@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Arrows size="8">
+  <Shaft material="cedar" />
+  <Shaft material="oak" />
+  <Shaft material="iron" />
+  <Shaft material="steel" />
+  <Shaft material="obsidian" />
+  <Shaft material="silver" />
+  <Shaft material="dragonScale" />
+  <!-- 一瓶で一束に塗布。powerPercent は薬効の何%を追加攻撃の威力にするか。 -->
+  <Coat effect="治癒" attack="神聖" powerPercent="75" />
+  <Coat effect="魔力" attack="魔力吸収" powerPercent="60" />
+  <Coat effect="解毒" attack="氷結" powerPercent="65" />
+  <Coat effect="変異" attack="歪みの呪い" powerPercent="80" />
+  <Coat effect="水" attack="氷結" powerPercent="30" />
+  <Coat effect="毒液" attack="毒" powerPercent="60" />
+  <Coat effect="火油" attack="火炎" powerPercent="100" />
+  <Coat effect="雷油" attack="電撃" powerPercent="100" />
+  <Coat effect="神経毒" attack="麻痺毒の矢" powerPercent="100" />
+</Arrows>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Plants generated="200">
+  <!-- 収穫物の効能は食事、製薬、術式に共通。touch は接触時の痛み、spores は胞子の毒量、detox は加熱による完全解毒。 -->
+
+  <!-- 作物 -->
+  <Plant id="wheat" name="金穂麦" type="作物" biomes="Grass Forest" minTemp="-4" maxTemp="36" days="2" yield="3" effect="Food" power="8" spread="Seed" vigor="3" range="2" />
+  <Plant id="millet" name="白粒黍" type="作物" biomes="Grass Mountain" minTemp="-9" maxTemp="34" days="3" yield="4" effect="Food" power="10" spread="Seed" vigor="4" range="2" />
+  <Plant id="yam" name="石皮芋" type="作物" biomes="Grass Mountain Forest" minTemp="-8" maxTemp="32" days="2" yield="3" effect="Food" power="9" spread="Runner" vigor="7" range="1" />
+  <Plant id="sunpea" name="日輪豆" type="作物" biomes="Grass Jungle" minTemp="5" maxTemp="43" days="3" yield="3" effect="Ward" power="3" spread="Burst" vigor="6" range="5" />
+  <Plant id="rainrice" name="雨音米" type="作物" biomes="Grass Jungle" minTemp="9" maxTemp="41" days="4" yield="4" effect="Food" power="12" spread="Water" vigor="6" range="8" />
+  <Plant id="silkroot" name="絹根大根" type="作物" biomes="Grass Snow" minTemp="-17" maxTemp="27" days="2" yield="2" effect="Antidote" power="3" spread="Seed" vigor="4" range="1" />
+  <Plant id="sapphire" name="青玉瓜" type="作物" biomes="Grass Forest" minTemp="0" maxTemp="35" days="3" yield="3" effect="Mana" power="4" spread="Animal" vigor="4" range="10" />
+  <Plant id="heron" name="白鷺菜" type="作物" biomes="Grass Forest" minTemp="-3" maxTemp="33" days="1" yield="2" effect="Heal" power="2" spread="Seed" vigor="3" range="1" />
+  <Plant id="nightbean" name="夜光豆" type="作物" biomes="Forest Jungle" minTemp="4" maxTemp="41" days="3" yield="3" effect="Light" power="6" spread="Burst" vigor="4" range="4" />
+  <Plant id="orchard" name="鹿角南瓜" type="作物" biomes="Forest Mountain" minTemp="-7" maxTemp="32" days="4" yield="3" effect="Food" power="11" spread="Animal" vigor="5" range="9" />
+  <Plant id="pale" name="雪さらし葱" type="作物" biomes="Snow Alpine" minTemp="-30" maxTemp="10" days="2" yield="2" effect="Ward" power="5" spread="Runner" vigor="7" range="1" />
+  <Plant id="snowpear" name="雪針苺" type="作物" biomes="Snow Mountain" minTemp="-15" maxTemp="21" days="3" yield="2" effect="Mana" power="5" spread="Animal" vigor="4" range="13" />
+  <Plant id="sunchili" name="火鳥唐辛子" type="作物" biomes="Desert Volcano" minTemp="25" maxTemp="58" days="2" yield="3" effect="Fire" power="5" touch="2" spread="Animal" vigor="2" range="10" />
+  <Plant id="dewmelon" name="露だめ西瓜" type="作物" biomes="Desert" minTemp="19" maxTemp="56" days="3" yield="2" effect="Food" power="12" spread="Animal" vigor="3" range="9" />
+  <Plant id="kingsvine" name="王冠蔓" type="作物" biomes="Jungle" minTemp="14" maxTemp="45" days="2" yield="3" effect="Poison" power="7" detox="true" spread="Runner" vigor="8" range="1" />
+  <Plant id="coalgrain" name="炭焼き稗" type="作物" biomes="Lava Volcano" minTemp="29" maxTemp="63" days="3" yield="3" effect="Food" power="10" spread="Seed" vigor="4" range="2" />
+
+  <!-- 薬草 -->
+  <Plant id="healleaf" name="癒し葉" type="薬草" biomes="Grass Forest" minTemp="-6" maxTemp="37" days="1" yield="2" effect="Heal" power="6" spread="Seed" vigor="2" range="2" />
+  <Plant id="dandelion" name="綿毛蒲公英" type="薬草" biomes="Grass Forest" minTemp="-2" maxTemp="33" days="2" yield="2" effect="Mana" power="7" spread="Wind" vigor="2" range="24" />
+  <Plant id="serpentleaf" name="蛇切り草" type="薬草" biomes="Grass Jungle" minTemp="4" maxTemp="42" days="2" yield="2" effect="Antidote" power="7" spread="Water" vigor="5" range="8" />
+  <Plant id="safron" name="金灯花" type="薬草" biomes="Grass Mountain" minTemp="0" maxTemp="31" days="2" yield="2" effect="Light" power="8" spread="Wind" vigor="3" range="14" />
+  <Plant id="poppy" name="眠り霞" type="薬草" biomes="Grass Forest" minTemp="-1" maxTemp="38" days="3" yield="2" effect="Drowsy" power="5" spread="Seed" vigor="3" range="2" />
+  <Plant id="nettles" name="鬼針草" type="薬草" biomes="Forest Jungle" minTemp="4" maxTemp="43" days="2" yield="2" effect="Pain" power="6" touch="6" spread="Runner" vigor="9" range="1" />
+  <Plant id="redthorn" name="緋棘薔薇" type="薬草" biomes="Forest Mountain" minTemp="-5" maxTemp="29" days="3" yield="2" effect="Heal" power="9" touch="4" spread="Animal" vigor="4" range="8" />
+  <Plant id="widow" name="後家百合" type="薬草" biomes="Jungle Forest" minTemp="11" maxTemp="43" days="2" yield="1" effect="Poison" power="11" touch="3" spread="Runner" vigor="8" range="1" />
+  <Plant id="dragonmint" name="竜息薄荷" type="薬草" biomes="Volcano Lava" minTemp="32" maxTemp="63" days="3" yield="2" effect="Ignite" power="10" spread="Wind" vigor="4" range="20" />
+  <Plant id="firemoss" name="炉心苔" type="薬草" biomes="Lava" minTemp="38" maxTemp="66" days="4" yield="2" effect="Heal" power="12" spread="Runner" vigor="8" range="1" />
+  <Plant id="iceiris" name="氷晶菖蒲" type="薬草" biomes="Alpine Snow" minTemp="-27" maxTemp="7" days="4" yield="2" effect="Frost" power="9" spread="Seed" vigor="3" range="2" />
+  <Plant id="sleet" name="霙の雫" type="薬草" biomes="Mountain Snow" minTemp="-18" maxTemp="22" days="3" yield="2" effect="Antidote" power="9" spread="Wind" vigor="3" range="17" />
+  <Plant id="sunreed" name="天照葦" type="薬草" biomes="Desert" minTemp="24" maxTemp="56" days="2" yield="1" effect="Ward" power="9" spread="Wind" vigor="2" range="19" />
+  <Plant id="thunderfern" name="鳴雷羊歯" type="薬草" biomes="Jungle" minTemp="14" maxTemp="46" days="3" yield="2" effect="Shock" power="8" touch="3" spread="Burst" vigor="6" range="4" />
+  <Plant id="wasp" name="蜂尾草" type="薬草" biomes="Jungle Forest" minTemp="6" maxTemp="41" days="3" yield="2" effect="Paralysis" power="6" spread="Burst" vigor="5" range="5" />
+  <Plant id="mirrorvine" name="万華蔓" type="薬草" biomes="Mountain Volcano" minTemp="2" maxTemp="47" days="5" yield="1" effect="Mutation" power="3" spread="Animal" vigor="5" range="10" />
+  <Plant id="mint" name="若葉薄荷" type="薬草" biomes="Grass Forest Mountain" minTemp="-3" maxTemp="33" days="3" yield="3" effect="Mana" power="8" spread="Runner" vigor="10" range="1" />
+  <Plant id="sandlotus" name="砂上蓮" type="薬草" biomes="Desert Volcano" minTemp="28" maxTemp="53" days="4" yield="2" effect="Antidote" power="11" spread="Water" vigor="7" range="8" />
+
+  <!-- キノコ -->
+  <Plant id="puffcap" name="白丸茸" type="キノコ" biomes="Grass Forest" minTemp="-5" maxTemp="36" days="1" yield="3" effect="Food" power="5" spread="Spore" vigor="4" range="6" />
+  <Plant id="ambercap" name="飴傘茸" type="キノコ" biomes="Grass Forest" minTemp="2" maxTemp="33" days="2" yield="3" effect="Poison" power="8" detox="true" spread="Spore" vigor="5" range="7" />
+  <Plant id="bluecap" name="露玉茸" type="キノコ" biomes="Grass Mountain" minTemp="-4" maxTemp="32" days="2" yield="2" effect="Mana" power="4" spread="Wind" vigor="3" range="10" />
+  <Plant id="saffroncap" name="火炙り茸" type="キノコ" biomes="Forest Jungle" minTemp="5" maxTemp="42" days="2" yield="2" effect="Poison" power="12" detox="true" spread="Spore" vigor="6" range="4" />
+  <Plant id="woodcap" name="楢の耳茸" type="キノコ" biomes="Forest" minTemp="0" maxTemp="31" days="3" yield="3" effect="Heal" power="5" spread="Runner" vigor="8" range="1" />
+  <Plant id="lanterncap" name="宵提灯茸" type="キノコ" biomes="Forest Mountain" minTemp="-7" maxTemp="29" days="2" yield="2" effect="Light" power="9" spread="Spore" vigor="4" range="6" />
+  <Plant id="deathcap" name="冥府の煙茸" type="キノコ" biomes="Jungle" minTemp="14" maxTemp="48" days="4" yield="1" effect="Poison" power="12" touch="2" spores="32" spread="Spore" vigor="7" range="8" />
+  <Plant id="snowcap" name="霜玉茸" type="キノコ" biomes="Snow Alpine" minTemp="-26" maxTemp="9" days="3" yield="3" effect="Frost" power="7" spread="Spore" vigor="4" range="4" />
+  <Plant id="veilcap" name="忘れ絹茸" type="キノコ" biomes="Jungle Forest" minTemp="8" maxTemp="43" days="2" yield="2" effect="Sleep" power="8" spread="Spore" vigor="6" range="8" />
+  <Plant id="foolscap" name="道化の傘茸" type="キノコ" biomes="Mountain Forest" minTemp="-5" maxTemp="28" days="3" yield="1" effect="Mutation" power="4" spread="Animal" vigor="3" range="7" />
+  <Plant id="rustcap" name="錆び松茸" type="キノコ" biomes="Mountain Volcano" minTemp="3" maxTemp="47" days="3" yield="2" effect="Paralysis" power="8" touch="4" spread="Spore" vigor="4" range="7" />
+  <Plant id="ashcap" name="炭団茸" type="キノコ" biomes="Lava Volcano" minTemp="32" maxTemp="65" days="3" yield="2" effect="Blast" power="7" touch="2" spread="Spore" vigor="7" range="4" />
+  <Plant id="dunecap" name="砂団子茸" type="キノコ" biomes="Desert" minTemp="20" maxTemp="56" days="2" yield="2" effect="Antidote" power="6" spread="Burst" vigor="4" range="4" />
+  <Plant id="crystalcap" name="瑠璃結晶茸" type="キノコ" biomes="Alpine Snow" minTemp="-28" maxTemp="10" days="4" yield="1" effect="Ward" power="10" spread="Runner" vigor="8" range="1" />
+  <Plant id="stormcap" name="雷鼓茸" type="キノコ" biomes="Jungle" minTemp="12" maxTemp="47" days="2" yield="2" effect="Shock" power="6" spread="Spore" vigor="6" range="6" />
+  <Plant id="mistcap" name="黄泉霧茸" type="キノコ" biomes="Mountain Forest" minTemp="-6" maxTemp="29" days="4" yield="1" effect="Poison" power="9" spores="27" spread="Spore" vigor="4" range="4" />
+</Plants>

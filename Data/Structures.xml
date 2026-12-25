@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Structures quota="81">
+  <!-- 生成命令は各階で順番に循環。最初に基本構造を作り、必要なら部屋や通路を追加する。 -->
+  <Generator id="stairs"><Floor code="Tower" /></Generator>
+  <Generator id="fort"><Floor code="Maze" /></Generator>
+  <Generator id="natural"><Floor code="Cavern" /><Floor code="Maze" /></Generator>
+  <Generator id="vault"><Floor code="DenseMaze" /></Generator>
+  <Generator id="gallery"><Floor code="Maze; Room -3 1 1 1; Join 4 -3" /><Floor code="Cavern" /></Generator>
+  <Depth id="fort" bands="1:3-6" />
+  <Depth id="tower" bands="1:12-40 9:2-9" />
+  <Depth id="dungeon" bands="48:3-5 30:6-12 14:13-30 8:31-50" />
+  <Depth id="dragon" bands="1:4-4" />
+  <Depth id="study" bands="1:2-5" />
+  <Depth id="observatory" bands="1:100-100" />
+  <Depth id="deep" bands="1:50-50" />
+  <Ruin minLevel="2" maxLevel="14" difficulty="2" wallSurvival="3" />
+  <Family layout="Keep" kind="Fort" generator="fort" depth="fort" minLevel="2" maxLevel="38" biomes="*">
+    <Form id="keep0" name="山砦" motif="0" />
+    <Form id="keep1" name="監獄" motif="1" />
+    <Form id="keep2" name="軍港跡" motif="2" />
+    <Form id="keep3" name="関所" motif="3" />
+    <Form id="keep4" name="城塞" motif="4" />
+  </Family>
+  <Family layout="Tower" kind="Tower" generator="stairs" depth="tower" minLevel="2" maxLevel="130" biomes="*">
+    <Form id="tower0" name="魔術師の塔" motif="0" wizard="true" />
+    <Form id="tower1" name="天文台" motif="1" />
+    <Form id="tower2" name="灯台" motif="2" />
+    <Form id="tower3" name="鐘楼" motif="3" />
+    <Form id="tower4" name="狼煙台" motif="4" />
+  </Family>
+  <Family layout="Hall" kind="Dungeon" generator="fort" depth="dungeon" minLevel="3" maxLevel="155" biomes="*">
+    <Form id="hall0" name="大聖堂" motif="0" memorial="true" />
+    <Form id="hall1" name="祭殿" motif="1" memorial="true" />
+    <Form id="hall2" name="礼拝堂" motif="2" memorial="true" />
+    <Form id="hall3" name="大図書館" motif="3" />
+    <Form id="hall4" name="謁見殿" motif="4" />
+  </Family>
+  <Family layout="Cave" kind="Dungeon" generator="natural" depth="dungeon" minLevel="1" maxLevel="180" biomes="*">
+    <Form id="cave0" name="鍾乳洞" motif="0" />
+    <Form id="cave1" name="岩窟" motif="1" />
+    <Form id="cave2" name="竜穴" motif="2" />
+    <Form id="cave3" name="風穴" motif="3" />
+    <Form id="cave4" name="地下水脈" motif="4" />
+  </Family>
+  <Family layout="Maze" kind="Dungeon" generator="vault" depth="dungeon" minLevel="4" maxLevel="175" biomes="*">
+    <Form id="maze0" name="地下墓地" motif="0" />
+    <Form id="maze1" name="迷宮" motif="1" />
+    <Form id="maze2" name="地下牢" motif="2" />
+    <Form id="maze3" name="試練場" motif="3" />
+    <Form id="maze4" name="隠し金庫" motif="4" />
+  </Family>
+  <Family layout="Mine" kind="Dungeon" generator="fort" depth="dungeon" minLevel="2" maxLevel="165" biomes="*">
+    <Form id="mine0" name="廃鉱" motif="0" />
+    <Form id="mine1" name="塩坑" motif="1" biomes="Desert Mountain Snow Alpine" generator="gallery" />
+    <Form id="mine2" name="宝石鉱床" motif="2" />
+    <Form id="mine3" name="採石場" motif="3" />
+    <Form id="mine4" name="熔鉱炉跡" motif="4" />
+  </Family>
+  <Family layout="Court" kind="Dungeon" generator="fort" depth="dungeon" minLevel="1" maxLevel="120" biomes="*">
+    <Form id="court0" name="円形闘技場" motif="0" />
+    <Form id="court1" name="石舞台" motif="1" />
+    <Form id="court2" name="環状列石" motif="2" />
+    <Form id="court3" name="決闘場" motif="3" />
+    <Form id="court4" name="剣塚" motif="4" />
+  </Family>
+  <Family layout="Palace" kind="Dungeon" generator="fort" depth="dungeon" minLevel="3" maxLevel="168" biomes="*">
+    <Form id="palace0" name="大浴場跡" motif="0" />
+    <Form id="palace1" name="王宮跡" motif="1" />
+    <Form id="palace2" name="修道院跡" motif="2" />
+    <Form id="palace3" name="水道橋跡" motif="3" />
+    <Form id="palace4" name="離宮跡" motif="4" />
+  </Family>
+  <Aspect hazard="Rubble" hint="崩れた石壁" names="未踏の 封印された 忘却の 崩落した 瓦礫に埋もれた" />
+  <Aspect hazard="Flood" hint="水に沈んだ床" names="露に濡れた 湧泉の 水没した 奔流の 飛瀑の" />
+  <Aspect hazard="Roots" hint="繁茂する樹木" names="苔むした 常緑の 樹根に覆われた 棘の 密林に沈んだ" />
+  <Aspect hazard="Rift" hint="落差のある床" names="風化した 段丘の 断層の 険崖の 大断裂の" />
+  <Aspect hazard="Fire" hint="溶岩の流れ" names="煤けた 燻る 燐火の 灼熱の 溶岩に呑まれた" />
+  <!-- 特殊な史実で使う設計を一般抽選から外す。aspect は上から通算した 0 始まりの番号。 -->
+  <Landmark project="Tower" form="tower0" aspect="1" depth="study" />
+  <Landmark project="Observatory" form="tower1" aspect="1" depth="observatory" />
+  <Landmark project="Labyrinth" form="maze1" aspect="0" depth="deep" />
+  <Landmark project="Refuge" form="cave2" aspect="24" depth="dragon" minLevel="50" maxLevel="50" />
+</Structures>

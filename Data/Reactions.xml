@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Reactions airborne="15" linger="25" zoneLinger="70">
+  <!-- 薬と呪文の副成分ごとに滞在を選ぶ確率。罠・霧・液溜まりには zoneLinger を使う。 -->
+  <!-- 経路ごとに発生手段と発動条件を独立抽選。組み合わせられる条件だけを指定する。 -->
+  <Path method="分泌液" triggers="接触 体内 傷口 高温 水濡れ" />
+  <Path method="棘" triggers="接触 体内 傷口" />
+  <Path method="胞子" triggers="接触 吸入 体内 傷口" />
+  <Path method="花粉" triggers="接触 吸入 体内 水濡れ" />
+  <Path method="霧" triggers="接触 吸入 体内 傷口 高温" />
+  <Path method="薬液" triggers="接触 体内 傷口 水濡れ 高温" />
+  <Path method="飛沫" triggers="接触 体内 吸入 傷口" />
+  <Path method="光線" triggers="接触 高温 水濡れ" />
+  <Path method="魔力波" triggers="接触 体内 傷口" />
+  <!-- 固定種でも放出の種類と条件、効能は個別に指定可能。威力は Plants.xml の touch / spores。 -->
+  <Fixed plant="nettles" method="棘" trigger="接触" effect="Pain" />
+  <Fixed plant="redthorn" method="棘" trigger="体内" effect="Pain" />
+  <Fixed plant="widow" method="分泌液" trigger="傷口" effect="Poison" />
+  <Fixed plant="thunderfern" method="分泌液" trigger="水濡れ" effect="Shock" />
+  <Fixed plant="sunchili" method="分泌液" trigger="接触" effect="Ignite" />
+  <Fixed plant="deathcap" method="胞子" trigger="吸入" effect="Poison" />
+  <Fixed plant="mistcap" method="胞子" trigger="接触" effect="Drowsy" />
+  <Fixed plant="ashcap" method="分泌液" trigger="高温" effect="Blast" />
+</Reactions>

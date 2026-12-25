@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workshop>
+  <!-- shops は設備を借りられる店。先頭の店で携帯用の設備も販売する。 -->
+  <Bench id="anvil" name="金床" material="iron" weight="5400" price="30" shops="Smith" />
+  <Bench id="lathe" name="木工台" material="oak" weight="3400" price="22" shops="Smith Market" />
+  <Bench id="sewing" name="裁縫台" material="cedar" weight="2300" price="18" shops="Market Smith" />
+  <Bench id="lab" name="調薬台" material="slate" weight="2200" price="24" shops="Magic Market" />
+  <Bench id="desk" name="写本机" material="cedar" weight="2500" price="20" shops="Magic" />
+  <!-- 各材質から素材を定義。鍛冶屋は常備品と、毎回各系統一種の入替品を扱う。 -->
+  <Stock group="metal" name="地金" bench="anvil" weight="420" price="3" regular="iron steel" />
+  <Stock group="stone" name="石材" bench="anvil" weight="480" price="2" regular="slate" />
+  <Stock group="gem" name="原石" bench="anvil" weight="150" price="5" regular="quartz" />
+  <Stock group="wood" name="木材" bench="lathe" weight="400" price="2" regular="cedar oak" />
+  <Stock group="hide" name="裁断片" bench="sewing" weight="240" price="3" regular="leather sharkSkin" />
+  <Stock group="cloth" name="生地" bench="sewing" weight="200" price="2" regular="cotton" />
+  <Supply id="herb" name="薬草" material="raw" weight="60" price="2" />
+  <Supply id="flower" name="月影花" material="raw" weight="30" price="4" />
+  <Supply id="venom" name="毒腺" material="raw" weight="60" price="4" />
+  <Supply id="water" name="蒸留水" material="water" weight="150" price="1" />
+  <Supply id="wax" name="蜜蝋" material="wax" weight="50" price="1" />
+  <Supply id="paper" name="白紙" material="paper" weight="70" price="2" />
+  <Supply id="ink" name="魔法のインク" material="water" weight="50" price="4" />
+  <Delivery shop="Market" parts="herb:4 water:5 wax:3 leather:3 cotton:4 cedar:4" />
+  <Delivery shop="Magic" parts="water:6 herb:4 flower:4 venom:3 wax:3 quartz:2 paper:8 ink:5 cotton:3" />
+
+  <!-- 製法の伝授と、対応する呪文の習得は別々の解放経路。 -->
+  <Recipe item="healing" bench="lab" teachers="Market Magic" spell="治癒" parts="herb:1 water:1" />
+  <Recipe item="mana" bench="lab" teachers="Magic" spell="魔力吸収" parts="flower:1 water:1" />
+  <Recipe item="antidote" bench="lab" teachers="Market Magic" spell="浄化の光" parts="herb:2 water:1" />
+  <Recipe item="balm" bench="lab" teachers="Magic" spell="神聖" parts="herb:1 flower:1 water:1" />
+  <Recipe item="mutation" bench="lab" teachers="Magic" spell="歪みの呪い" parts="flower:1 venom:1 water:1" />
+  <Recipe item="fireOil" bench="lab" teachers="Magic" spell="火矢" parts="wax:1 flower:1 water:1" />
+  <Recipe item="stormOil" bench="lab" teachers="Magic" spell="電撃" parts="quartz:1 wax:1 water:1" />
+  <Recipe item="nerveOil" bench="lab" teachers="Magic" spell="神経毒の霧" parts="venom:2 water:1" />
+  <Recipe item="bag" name="簡易バッグ" power="5" bench="sewing" teachers="Market Smith" spell="守護" parts="leather:1 cotton:1" />
+  <Recipe item="dryBag" bench="sewing" teachers="Smith" spell="氷結" parts="sharkSkin:2 cotton:1" />
+  <Recipe item="box" bench="lathe" teachers="Market Smith" spell="石化の視線" parts="cedar:3" />
+  <Recipe item="chest" bench="lathe" teachers="Smith" spell="鑑定" parts="oak:4 iron:2" />
+  <Recipe item="torch" bench="lathe" teachers="Market" spell="灯明" parts="cedar:1 wax:1" />
+  <Recipe item="sign" bench="lathe" teachers="Market" spell="風切りの息" parts="cedar:1" />
+  <Recipe item="cage" bench="anvil" teachers="Smith" spell="雷光" parts="iron:4" />
+  <Recipe item="loggingAxe" bench="anvil" teachers="Smith" spell="風切りの息" parts="iron:2 cedar:1" />
+  <Recipe item="shovel" bench="anvil" teachers="Smith" spell="氷結" parts="iron:1 oak:1" />
+  <Recipe item="pickaxe" bench="anvil" teachers="Smith" spell="雷光" parts="steel:2 oak:1" />
+  <Binding kind="Book" bench="desk" parts="paper:3 ink:2 cotton:1" />
+  <Binding kind="Scroll" bench="desk" parts="paper:1 ink:1" />
+</Workshop>

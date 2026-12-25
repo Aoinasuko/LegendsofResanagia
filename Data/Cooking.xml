@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Cooking>
+  <!-- Items.xml のうち、そのまま料理にも使えるもの。他の調理済み食品は再加工しない。 -->
+  <Food base="bread" type="パン" />
+  <Food base="meat" type="肉" raw="true" />
+  <Food base="pear" type="木の実" />
+
+  <!-- 料理専用の食材と調理道具。重さは材質補正前のグラム数。 -->
+  <Supply id="fish" type="魚" name="鮮魚" material="raw" weight="250" price="4" power="24" nutrition="知力:14 器用:10" raw="true" />
+  <Supply id="organ" type="肉" name="内臓" material="raw" weight="200" price="24" power="18" nutrition="耐久:10 魔力:4" raw="true" />
+  <Supply id="greens" type="野菜" name="野かぶ" material="raw" weight="160" price="2" power="16" nutrition="耐久:8 魅力:6" raw="true" />
+  <Supply id="nut" type="木の実" name="木の実" material="raw" weight="90" price="2" power="14" nutrition="魔力:10 知力:4" raw="true" />
+  <Supply id="salt" type="調味料" name="岩塩" material="salt" weight="15" price="1" />
+  <Supply id="herb" type="調味料" name="香草" material="raw" weight="10" price="1" />
+  <Supply id="pot" type="調理器具" name="火皿付きの旅鍋" material="iron" weight="1200" price="18" />
+
+  <!-- 世界ごとに魚と木の実を選び、毒を持つ種類を決める。海の生物と同名なら解体でも同じ魚になる。 -->
+  <Wild type="魚" names="トビウオ サーディン コーラルタイ シルバーシャーク ムーントラウト ミストアユ レッドカープ クリスタルキス ベルバス スターマカレル" />
+  <Wild type="木の実" names="藍胡桃 竜栗 灯りの実 月桂の実 赤榛 星橡 夕蜜の実 樫の実 黒松の実 銀桃" />
+  <Inedible names="スライム アシッドブロブ ゼラチンキューブ モールドゼリー ルビースライム ミラージュブロブ スライムキング 浮遊する目 ドレインアイ 睡魔の瞳 魔眼 サーチアイ アビスウォッチャー 火のスピリット 氷のスピリット 雷のスピリット 水のスピリット 土のスピリット 風のスピリット 星のスピリット ファイアエレメンタル アイスエレメンタル アースエレメンタル ウォーターエレメンタル エアエレメンタル サンダーエレメンタル ラヴァエレメンタル 胞子茸 ブルーモールド ブラウンモールド 人喰い茸 スクリームマッシュ マイコニド マンドラゴラ ゴースト ポルターガイスト 影法師 レイス バンシー デスレイス ナイトシェイド 吸血鬼 ヴァンパイアの従者 ヴァンパイアの狩人 ヴァンパイアの伯爵 ヴァンパイアの女王 ゾンビ ドロウンド 屍兵 グール 骸骨 スケルトンの弓兵 スケルトンの騎士 ミイラ リッチ 泥人形 石巨兵 ガラスのゴーレム アイアンゴーレム ミスリルゴーレム 歩く若木 呪木 トレント" />
+
+  <!-- 食材の順序は自由。spice の指定と一致すれば、伝授を受けずに試作からも会得できる。 -->
+  <Recipe id="broth" name="狩人の塩煮" types="肉 野菜" spice="salt" bonus="35" />
+  <Recipe id="hash" name="香草の肉団子" types="肉 野菜" spice="herb" bonus="30" />
+  <Recipe id="pie" name="山賊の肉詰めパン" types="肉 パン" spice="salt" bonus="30" />
+  <Recipe id="glaze" name="木の実と獣肉の香草焼き" types="肉 木の実" spice="herb" bonus="40" />
+  <Recipe id="fisher" name="漁師の潮汁" types="魚 野菜" spice="salt" bonus="35" />
+  <Recipe id="steam" name="魚と若菜の香草蒸し" types="魚 野菜" spice="herb" bonus="30" />
+  <Recipe id="toast" name="魚の香草パン粉焼き" types="魚 パン" spice="herb" bonus="30" />
+  <Recipe id="coast" name="木の実衣の魚の塩焼き" types="魚 木の実" spice="salt" bonus="40" />
+  <Recipe id="soup" name="野菜のパンスープ" types="パン 野菜" spice="salt" bonus="25" />
+  <Recipe id="flatbread" name="野菜と香草の薄焼き" types="パン 野菜" spice="herb" bonus="25" />
+  <Recipe id="crust" name="木の実の塩パン" types="パン 木の実" spice="salt" bonus="30" />
+  <Recipe id="pilgrim" name="巡礼の木の実和え" types="木の実 野菜" spice="herb" bonus="30" />
+</Cooking>

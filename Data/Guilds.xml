@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Guilds>
+  <!-- 初期都市には全支部。ほかの集落では chance (%)。 -->
+  <Guild id="fighters" name="戦士ギルド" service="Training" chance="72" fee="12" turns="288" />
+  <Guild id="mages" name="魔術師ギルド" service="Magic" chance="60" fee="5" stock="20" />
+  <Guild id="thieves" name="盗賊ギルド" service="Fence" chance="38" fee="10" />
+  <!-- 既存の術に加え、Elements.xml の技を指定する。 -->
+  <Spells>
+    <Spell name="火矢" />
+    <Spell name="治癒" />
+    <Spell name="守護" />
+    <Spell name="魔力充填" />
+    <Spell name="鑑定" />
+    <Spell name="灯明" />
+    <Spell name="灼熱の息" />
+    <Spell name="腐炎" />
+    <Spell name="氷結" />
+    <Spell name="凍傷の息" />
+    <Spell name="毒氷の槍" />
+    <Spell name="電撃" />
+    <Spell name="雷光" />
+    <Spell name="毒" />
+    <Spell name="革を蝕む霧" />
+    <Spell name="致死毒の呪い" />
+    <Spell name="神経毒の霧" />
+    <Spell name="眠れる毒煙" />
+    <Spell name="目眩の呪文" />
+    <Spell name="石化の視線" />
+    <Spell name="神聖" />
+    <Spell name="浄化の光" />
+    <Spell name="歪みの呪い" />
+    <Spell name="風切りの息" />
+    <Spell name="魔力吸収" />
+  </Spells>
+</Guilds>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Biomes patchSize="900">
+  <!-- zone は 0～8 の気候区。区内に複数の候補を置くと weight で分布を決める。cover は累積百分率。 -->
+  <Biome id="Grass" name="草原" zone="4" weight="100" glyph="." color="95C870" temperature="18" elevation="3" plantMin="2" plantMax="35" cover="Rock:2 Tree:5 Berry:9 Grass:46" />
+  <Biome id="Forest" name="森林" zone="2" weight="100" glyph="," color="52AE75" temperature="15" elevation="5" plantMin="1" plantMax="30" wet="true" cover="Rock:4 Berry:13 Tree:53 Grass:88" />
+  <Biome id="Jungle" name="ジャングル" zone="5" weight="100" glyph="%" color="49CE9A" temperature="29" elevation="4" plantMin="16" plantMax="45" wet="true" cover="Rock:4 Berry:13 Tree:69 Grass:88" />
+  <Biome id="Mountain" name="山岳" zone="3" weight="100" glyph="^" color="B8AC9E" temperature="12" elevation="13" plantMin="-6" plantMax="24" steep="true" cover="Rock:17 Tree:23 Berry:26 Grass:33" />
+  <Biome id="Snow" name="雪原" zone="1" weight="100" glyph="^" color="C4EDFA" temperature="0" elevation="6" plantMin="-19" plantMax="10" cover="Rock:5 Tree:14 Berry:16 Grass:23" />
+  <Biome id="Alpine" name="雪山" zone="0" weight="100" glyph="^" color="93BEDE" temperature="-4" elevation="16" plantMin="-30" plantMax="3" steep="true" cover="Rock:17 Tree:23 Berry:26 Grass:33" />
+  <Biome id="Desert" name="砂漠" zone="8" weight="100" glyph=":" color="E8C078" temperature="34" daySwing="12" elevation="3" plantMin="25" plantMax="53" oasis="true" cover="Rock:6 Grass:8" />
+  <Biome id="Lava" name="溶岩地帯" zone="7" weight="100" glyph="~" color="E5643F" temperature="43" elevation="7" plantMin="31" plantMax="61" magma="-8" cover="Rock:11" />
+  <Biome id="Volcano" name="火山地帯" zone="6" weight="100" glyph="*" color="B88484" temperature="35" elevation="12" plantMin="27" plantMax="52" magma="-14" steep="true" cover="Rock:11" />
+  <Biome id="Ocean" name="海洋" zone="-1" weight="100" glyph="~" color="5DBEEA" temperature="17" elevation="0" plantMin="0" plantMax="30" cover="Sea:100" />
+</Biomes>

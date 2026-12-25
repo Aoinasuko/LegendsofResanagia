@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Alchemy interval="5" spells="罠 発射物 接触 光線 自己中心 霧" potions="霧 飛散 液溜まり 塗布">
+  <!-- 蒸留水は既存の調薬素材を使用。各地の水の性質と濃さは創世時に決定。 -->
+  <Liquid id="water" name="蒸留水" source="店" effects="Antidote" min="1" max="2" />
+  <Liquid id="river" name="川水" source="川" effects="Heal Mana Light Food Antidote Frost" min="1" max="5" />
+  <Liquid id="spring" name="湧水" source="オアシス" effects="Heal Ward Mana Antidote Mutation" min="3" max="7" />
+  <Liquid id="sea" name="塩水" source="海" effects="Shock Pain Poison Frost Antidote" min="2" max="6" />
+  <Liquid id="falls" name="飛沫" source="滝" effects="Frost Ward Shock Mana Sleep" min="2" max="6" />
+  <Liquid id="dew" name="朝露" source="草地" effects="Food Heal Light Mana Sleep" min="1" max="4" />
+  <Liquid id="sap" name="樹液" source="木" effects="Heal Ward Food Paralysis Poison Fire" min="1" max="6" />
+  <Liquid id="volcanic" name="岩清水" source="火山" effects="Fire Pain Shock Mutation" min="4" max="8" />
+</Alchemy>

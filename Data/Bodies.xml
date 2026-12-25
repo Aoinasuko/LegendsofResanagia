@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Bodies>
+  <!-- 外層には指定不要。内層の inside は受傷する外層の slot、chance は内層にも損傷が届く確率（1～100％）。 -->
+  <!-- 部位ごとに基準 HP に対する割合（%）を設定。Head・Core・Brain・Neck は通常の即死部位。optionalWings は飛行種だけ翼を持つ。 -->
+  <Body id="person">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="160" />
+    <Part slot="LeftArm" name="左腕" percent="80" />
+    <Part slot="RightArm" name="右腕" percent="80" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="72" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="dwarf">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="200" />
+    <Part slot="LeftArm" name="左腕" percent="80" />
+    <Part slot="RightArm" name="右腕" percent="80" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="80" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="hobbit">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="160" />
+    <Part slot="LeftArm" name="左腕" percent="80" />
+    <Part slot="RightArm" name="右腕" percent="80" />
+    <Part slot="LeftLeg" name="左脚" percent="140" />
+    <Part slot="RightLeg" name="右脚" percent="140" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="72" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="fairy">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="128" />
+    <Part slot="LeftArm" name="左腕" percent="80" />
+    <Part slot="RightArm" name="右腕" percent="80" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="64" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+  </Body>
+  <Body id="biped" armed="true" optionalWings="true">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="150" />
+    <Part slot="LeftArm" name="左腕" percent="100" />
+    <Part slot="RightArm" name="右腕" percent="100" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="72" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+  </Body>
+  <Body id="quadruped" optionalWings="true">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="150" />
+    <Part slot="LeftArm" name="左前脚" percent="100" />
+    <Part slot="RightArm" name="右前脚" percent="100" />
+    <Part slot="LeftLeg" name="左後脚" percent="100" />
+    <Part slot="RightLeg" name="右後脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="76" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="Tail" name="尾" percent="58" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+  </Body>
+  <Body id="winged">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胸" percent="150" />
+    <Part slot="LeftWing" name="左翼" percent="100" />
+    <Part slot="RightWing" name="右翼" percent="100" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="60" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="Tail" name="尾" percent="58" />
+  </Body>
+  <Body id="arthropod" optionalWings="true">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胸腹部" percent="150" />
+    <Part slot="LeftArm" name="左前肢" percent="100" />
+    <Part slot="RightArm" name="右前肢" percent="100" />
+    <Part slot="LeftLeg" name="左脚群" percent="100" />
+    <Part slot="RightLeg" name="右脚群" percent="100" />
+    <Part slot="Brain" name="脳神経節" percent="52" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左複眼" percent="30" />
+    <Part slot="RightEye" name="右複眼" percent="30" />
+    <Part slot="LeftSensor" name="左触角" percent="28" />
+    <Part slot="RightSensor" name="右触角" percent="28" />
+    <Part slot="Neck" name="首" percent="55" />
+    <Part slot="Pump" name="背脈管" percent="46" inside="Core" chance="8" />
+    <Part slot="Filter" name="排出管" percent="36" inside="Core" chance="8" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="Shell" name="外殻" percent="95" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+  </Body>
+  <Body id="shell">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="甲羅" percent="150" />
+    <Part slot="LeftArm" name="左前肢" percent="100" />
+    <Part slot="RightArm" name="右前肢" percent="100" />
+    <Part slot="LeftLeg" name="左後肢" percent="100" />
+    <Part slot="RightLeg" name="右後肢" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="82" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+  </Body>
+  <Body id="serpent" optionalWings="true">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="150" />
+    <Part slot="LeftArm" name="左牙" percent="100" />
+    <Part slot="RightArm" name="右牙" percent="100" />
+    <Part slot="LeftLeg" name="尾元" percent="100" />
+    <Part slot="RightLeg" name="尾先" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="74" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+    <Part slot="Gland" name="毒腺" percent="51" inside="Head" chance="10" />
+  </Body>
+  <Body id="fish">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="150" />
+    <Part slot="LeftArm" name="左胸鰭" percent="100" />
+    <Part slot="RightArm" name="右胸鰭" percent="100" />
+    <Part slot="LeftLeg" name="背鰭" percent="100" />
+    <Part slot="RightLeg" name="尾鰭" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="78" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左えら" percent="54" inside="Head" chance="7" />
+    <Part slot="RightLung" name="右えら" percent="54" inside="Head" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+  </Body>
+  <Body id="tentacles">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="外套膜" percent="150" />
+    <Part slot="LeftArm" name="左触腕" percent="100" />
+    <Part slot="RightArm" name="右触腕" percent="100" />
+    <Part slot="LeftLeg" name="左腕群" percent="100" />
+    <Part slot="RightLeg" name="右腕群" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Pump" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Filter" name="腎嚢" percent="44" inside="Core" chance="8" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+  </Body>
+  <Body id="mollusc">
+    <Part slot="Head" name="蝶番" percent="100" />
+    <Part slot="Core" name="胴" percent="150" />
+    <Part slot="LeftArm" name="左殻" percent="100" />
+    <Part slot="RightArm" name="右殻" percent="100" />
+    <Part slot="LeftLeg" name="外套膜" percent="100" />
+    <Part slot="RightLeg" name="足" percent="100" />
+    <Part slot="LeftSensor" name="左感覚突起" percent="28" />
+    <Part slot="RightSensor" name="右感覚突起" percent="28" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Filter" name="ろ過器" percent="45" inside="Core" chance="8" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+  </Body>
+  <Body id="plant">
+    <Part slot="Head" name="頂芽" percent="100" />
+    <Part slot="Core" name="幹" percent="150" />
+    <Part slot="LeftArm" name="左枝" percent="100" />
+    <Part slot="RightArm" name="右枝" percent="100" />
+    <Part slot="LeftLeg" name="左根" percent="100" />
+    <Part slot="RightLeg" name="右根" percent="100" />
+    <Part slot="LeftSensor" name="左感光葉" percent="30" />
+    <Part slot="RightSensor" name="右感光葉" percent="30" />
+    <Part slot="Shell" name="樹皮" percent="92" />
+    <Part slot="Gland" name="花粉嚢" percent="40" inside="Head" chance="10" />
+  </Body>
+  <Body id="fungus">
+    <Part slot="Head" name="傘" percent="100" />
+    <Part slot="Core" name="柄" percent="150" />
+    <Part slot="LeftArm" name="左菌糸" percent="100" />
+    <Part slot="RightArm" name="右菌糸" percent="100" />
+    <Part slot="LeftLeg" name="前根" percent="100" />
+    <Part slot="RightLeg" name="後根" percent="100" />
+    <Part slot="LeftSensor" name="左感覚糸" percent="29" />
+    <Part slot="RightSensor" name="右感覚糸" percent="29" />
+    <Part slot="Shell" name="菌膜" percent="60" />
+    <Part slot="Gland" name="胞子嚢" percent="40" inside="Head" chance="10" />
+  </Body>
+  <Body id="spirit">
+    <Part slot="Head" name="霊核" percent="100" />
+    <Part slot="Core" name="魂" percent="150" />
+    <Part slot="LeftArm" name="左手" percent="100" />
+    <Part slot="RightArm" name="右手" percent="100" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="LeftSensor" name="左霊眼" percent="42" />
+    <Part slot="RightSensor" name="右霊眼" percent="42" />
+  </Body>
+  <Body id="eye">
+    <Part slot="Head" name="瞳孔" percent="100" />
+    <Part slot="Core" name="眼球" percent="150" />
+    <Part slot="LeftArm" name="左触手" percent="100" />
+    <Part slot="RightArm" name="右触手" percent="100" />
+    <Part slot="LeftLeg" name="左鰭" percent="100" />
+    <Part slot="RightLeg" name="右鰭" percent="100" />
+    <Part slot="LeftSensor" name="水晶体" percent="34" inside="Head" chance="20" />
+    <Part slot="RightSensor" name="網膜" percent="37" inside="Core" chance="15" />
+    <Part slot="Gland" name="涙腺" percent="35" inside="Core" chance="10" />
+  </Body>
+  <Body id="head">
+    <Part slot="Head" name="額" percent="100" />
+    <Part slot="Core" name="頭蓋底" percent="150" />
+    <Part slot="LeftArm" name="左牙" percent="100" />
+    <Part slot="RightArm" name="右牙" percent="100" />
+    <Part slot="LeftLeg" name="左耳" percent="100" />
+    <Part slot="RightLeg" name="右耳" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="60" />
+  </Body>
+  <Body id="gel">
+    <Part slot="Head" name="感覚点" percent="80" />
+    <Part slot="Core" name="粘体" percent="140" />
+    <Part slot="LeftArm" name="左仮足" percent="65" />
+    <Part slot="RightArm" name="右仮足" percent="65" />
+    <Part slot="LeftLeg" name="左粘膜" percent="80" />
+    <Part slot="RightLeg" name="右粘膜" percent="80" />
+    <Part slot="LeftSensor" name="光受容体" percent="30" />
+    <Part slot="RightSensor" name="振動受容体" percent="30" />
+    <Part slot="Pump" name="収縮胞" percent="55" inside="Core" chance="8" />
+    <Part slot="Filter" name="消化胞" percent="45" inside="Core" chance="8" />
+  </Body>
+  <Body id="mimic">
+    <Part slot="Head" name="口蓋" percent="110" />
+    <Part slot="Core" name="擬態殻" percent="165" />
+    <Part slot="LeftArm" name="左の鉤爪" percent="85" />
+    <Part slot="RightArm" name="右の鉤爪" percent="85" />
+    <Part slot="LeftLeg" name="歯列" percent="120" />
+    <Part slot="RightLeg" name="舌" percent="65" />
+    <Part slot="Brain" name="神経核" percent="45" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Pump" name="補助心臓" percent="41" inside="Core" chance="8" />
+    <Part slot="Filter" name="ろ過器" percent="45" inside="Core" chance="8" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+  </Body>
+  <Body id="crawler">
+    <Part slot="Head" name="口器" percent="100" />
+    <Part slot="Core" name="腹部" percent="125" />
+    <Part slot="LeftArm" name="左の触手" percent="100" />
+    <Part slot="RightArm" name="右の触手" percent="100" />
+    <Part slot="LeftLeg" name="左腹脚" percent="95" />
+    <Part slot="RightLeg" name="右腹脚" percent="95" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftSensor" name="左触角" percent="28" />
+    <Part slot="RightSensor" name="右触角" percent="28" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Filter" name="ろ過器" percent="45" inside="Core" chance="8" />
+    <Part slot="Stomach" name="胃袋" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="Gland" name="分泌腺" percent="38" inside="Head" chance="10" />
+  </Body>
+  <Body id="centaur" armed="true">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胸" percent="165" />
+    <Part slot="LeftArm" name="左腕" percent="105" />
+    <Part slot="RightArm" name="右腕" percent="105" />
+    <Part slot="LeftLeg" name="前脚" percent="125" />
+    <Part slot="RightLeg" name="後脚" percent="125" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="78" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="Tail" name="尾" percent="58" />
+  </Body>
+  <Body id="undead">
+    <Part slot="Head" name="頭蓋" percent="95" />
+    <Part slot="Core" name="胴" percent="135" />
+    <Part slot="LeftArm" name="左腕" percent="90" />
+    <Part slot="RightArm" name="右腕" percent="90" />
+    <Part slot="LeftLeg" name="左脚" percent="95" />
+    <Part slot="RightLeg" name="右脚" percent="95" />
+    <Part slot="LeftEye" name="左眼窩" percent="38" />
+    <Part slot="RightEye" name="右眼窩" percent="38" />
+    <Part slot="Neck" name="首" percent="62" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="armedUndead" armed="true">
+    <Part slot="Head" name="頭蓋" percent="95" />
+    <Part slot="Core" name="胴" percent="135" />
+    <Part slot="LeftArm" name="左腕" percent="90" />
+    <Part slot="RightArm" name="右腕" percent="90" />
+    <Part slot="LeftLeg" name="左脚" percent="95" />
+    <Part slot="RightLeg" name="右脚" percent="95" />
+    <Part slot="LeftEye" name="左眼窩" percent="38" />
+    <Part slot="RightEye" name="右眼窩" percent="38" />
+    <Part slot="Neck" name="首" percent="62" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="golem">
+    <Part slot="Head" name="額の印" percent="80" />
+    <Part slot="Core" name="胴" percent="180" />
+    <Part slot="LeftArm" name="左腕" percent="155" />
+    <Part slot="RightArm" name="右腕" percent="155" />
+    <Part slot="LeftLeg" name="左脚" percent="125" />
+    <Part slot="RightLeg" name="右脚" percent="125" />
+    <Part slot="LeftSensor" name="左の視石" percent="55" />
+    <Part slot="RightSensor" name="右の視石" percent="55" />
+    <Part slot="Shell" name="外装" percent="120" />
+    <Part slot="Gland" name="魔力導管" percent="50" inside="Core" chance="10" />
+  </Body>
+  <Body id="fairyGuard" armed="true">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="128" />
+    <Part slot="LeftArm" name="左腕" percent="80" />
+    <Part slot="RightArm" name="右腕" percent="80" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="64" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+  </Body>
+  <Body id="wingedGuard" armed="true">
+    <Part slot="Head" name="頭" percent="95" />
+    <Part slot="Core" name="胴" percent="145" />
+    <Part slot="LeftArm" name="左腕" percent="95" />
+    <Part slot="RightArm" name="右腕" percent="95" />
+    <Part slot="LeftLeg" name="左脚" percent="110" />
+    <Part slot="RightLeg" name="右脚" percent="110" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="72" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="LeftWing" name="左翼" percent="70" />
+    <Part slot="RightWing" name="右翼" percent="70" />
+  </Body>
+  <Body id="dragon">
+    <Part slot="Head" name="頭" percent="115" />
+    <Part slot="Core" name="胸" percent="175" />
+    <Part slot="LeftWing" name="左翼" percent="105" />
+    <Part slot="RightWing" name="右翼" percent="105" />
+    <Part slot="LeftLeg" name="左脚" percent="110" />
+    <Part slot="RightLeg" name="右脚" percent="110" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="92" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+    <Part slot="Tail" name="尾" percent="58" />
+    <Part slot="Gland" name="火炎嚢" percent="70" inside="Core" chance="10" />
+  </Body>
+  <Body id="tiny">
+    <Part slot="Head" name="頭" percent="85" />
+    <Part slot="Core" name="胸" percent="110" />
+    <Part slot="LeftWing" name="左翼" percent="75" />
+    <Part slot="RightWing" name="右翼" percent="75" />
+    <Part slot="LeftLeg" name="左脚" percent="90" />
+    <Part slot="RightLeg" name="右脚" percent="90" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="58" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="Tail" name="尾" percent="58" />
+  </Body>
+  <Body id="nymph">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="136" />
+    <Part slot="LeftArm" name="左腕" percent="82" />
+    <Part slot="RightArm" name="右腕" percent="82" />
+    <Part slot="LeftLeg" name="左脚" percent="105" />
+    <Part slot="RightLeg" name="右脚" percent="105" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="68" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="giant" armed="true">
+    <Part slot="Head" name="頭" percent="120" />
+    <Part slot="Core" name="胴" percent="185" />
+    <Part slot="LeftArm" name="左腕" percent="135" />
+    <Part slot="RightArm" name="右腕" percent="135" />
+    <Part slot="LeftLeg" name="左脚" percent="120" />
+    <Part slot="RightLeg" name="右脚" percent="120" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="92" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="LeftHand" name="左手" percent="52" />
+    <Part slot="RightHand" name="右手" percent="52" />
+    <Part slot="LeftFoot" name="左足" percent="56" />
+    <Part slot="RightFoot" name="右足" percent="56" />
+  </Body>
+  <Body id="fishMammal">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="150" />
+    <Part slot="LeftArm" name="左胸鰭" percent="90" />
+    <Part slot="RightArm" name="右胸鰭" percent="90" />
+    <Part slot="LeftLeg" name="背鰭" percent="75" />
+    <Part slot="RightLeg" name="尾鰭" percent="115" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="Neck" name="首" percent="82" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+  </Body>
+  <Body id="mutable">
+    <Part slot="Head" name="頭" percent="100" />
+    <Part slot="Core" name="胴" percent="100" />
+    <Part slot="LeftArm" name="左腕" percent="100" />
+    <Part slot="RightArm" name="右腕" percent="100" />
+    <Part slot="LeftLeg" name="左脚" percent="100" />
+    <Part slot="RightLeg" name="右脚" percent="100" />
+    <Part slot="Brain" name="脳" percent="58" inside="Head" chance="12" />
+    <Part slot="LeftEye" name="左目" percent="24" />
+    <Part slot="RightEye" name="右目" percent="24" />
+    <Part slot="LeftEar" name="左耳" percent="22" />
+    <Part slot="RightEar" name="右耳" percent="22" />
+    <Part slot="Neck" name="首" percent="72" />
+    <Part slot="Spine" name="脊椎" percent="74" inside="Core" chance="6" />
+    <Part slot="Heart" name="心臓" percent="61" inside="Core" chance="8" />
+    <Part slot="Liver" name="肝臓" percent="56" inside="Core" chance="8" />
+    <Part slot="LeftKidney" name="左腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="RightKidney" name="右腎臓" percent="42" inside="Core" chance="5" />
+    <Part slot="LeftLung" name="左肺" percent="45" inside="Core" chance="7" />
+    <Part slot="RightLung" name="右肺" percent="45" inside="Core" chance="7" />
+    <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
+    <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
+    <Part slot="Tail" name="尾" percent="58" />
+  </Body>
+
+  <!-- 固有個体の前肢・後肢の抽選。左右が対になり、翼は両方が無事な場合にのみ飛行可能。 -->
+  <Front name="翼" attack="0" wings="true" />
+  <Front name="鎌" attack="2" />
+  <Front name="鋏" attack="2" />
+  <Front name="腕" attack="0" />
+  <Front name="触手" attack="0" />
+  <Rear name="脚" defense="0" />
+  <Rear name="鰭" defense="0" />
+  <Rear name="根" defense="2" />
+  <Rear name="尾" defense="0" />
+  <Rear name="蹄" defense="0" />
+</Bodies>

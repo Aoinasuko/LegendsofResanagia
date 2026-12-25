@@ -1,0 +1,8 @@
+bin/
+obj/
+artifacts/
+Play/
+*.user
+*.lor
+*.lor.bak
+.vs/

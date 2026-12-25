@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements>
+  <!-- 属性名と同じ Attack は標準の効能。Touch は接触時、Inhale は後の煙・蒸気の吸入時。
+       chance は発生率（%）、threshold は攻撃威力の下限、amount は量または継続時間。 -->
+  <Element name="火炎" wound="火傷">
+    <Attack name="火炎" cloud="黒煙" radius="1" turns="3">
+      <Touch op="Scorch" amount="2" />
+      <Touch op="Ignite" threshold="8" chance="70" amount="3" />
+      <Touch op="BurnPaper" threshold="7" chance="22" />
+      <Inhale op="Dizzy" chance="28" amount="3" />
+    </Attack>
+    <Attack name="灼熱の息" cloud="煤煙" radius="2" turns="3">
+      <Touch op="Scorch" amount="3" />
+      <Touch op="Ignite" threshold="9" chance="75" amount="4" />
+      <Touch op="BurnPaper" chance="25" />
+      <Inhale op="Choke" chance="32" amount="2" />
+    </Attack>
+    <Attack name="腐炎" magic="true" cloud="酸性煙" radius="2" turns="4">
+      <Touch op="Scorch" amount="2" />
+      <Touch op="Acid" amount="20" />
+      <Touch op="Ignite" threshold="7" chance="50" amount="3" />
+      <Inhale op="Venom" chance="18" amount="4" />
+    </Attack>
+  </Element>
+  <Element name="氷結" wound="冷傷">
+    <Attack name="氷結" cloud="白い水蒸気" radius="1" turns="3" evaporate="1">
+      <Touch op="Soak" chance="32" />
+      <Touch op="Frostbite" threshold="6" chance="70" />
+      <Inhale op="Dizzy" chance="20" amount="2" />
+    </Attack>
+    <Attack name="凍傷の息" cloud="氷霧" radius="2" turns="4" evaporate="2">
+      <Touch op="Soak" chance="35" />
+      <Touch op="Frostbite" threshold="6" chance="85" />
+      <Inhale op="Choke" chance="20" amount="1" />
+    </Attack>
+    <Attack name="毒氷の槍" magic="true" cloud="毒の水蒸気" radius="2" turns="4" evaporate="5">
+      <Touch op="Taint" chance="35" />
+      <Touch op="Frostbite" threshold="7" chance="70" />
+      <Inhale op="SlowPoison" chance="30" amount="5" />
+    </Attack>
+  </Element>
+  <Element name="電撃" wound="電撃痕">
+    <Attack name="電撃">
+      <Touch op="Conduct" />
+      <Touch op="Stun" chance="20" amount="2" />
+      <Touch op="Shatter" chance="30" amount="45" />
+    </Attack>
+    <Attack name="雷光" magic="true">
+      <Touch op="Conduct" />
+      <Touch op="Shatter" chance="35" amount="60" />
+      <Touch op="Stun" chance="25" amount="3" />
+    </Attack>
+  </Element>
+  <Element name="毒" wound="腐蝕傷">
+    <Attack name="毒">
+      <Touch op="Venom" chance="70" amount="6" />
+    </Attack>
+    <Attack name="革を蝕む霧" cloud="酸霧" radius="2" turns="3">
+      <Touch op="Acid" amount="35" />
+      <Inhale op="Choke" chance="15" amount="1" />
+    </Attack>
+    <Attack name="致死毒の呪い" magic="true">
+      <Touch op="Venom" amount="12" />
+    </Attack>
+    <Attack name="麻痺毒の矢"><Touch op="Nerve" amount="10" /></Attack>
+    <Attack name="神経毒の霧" cloud="甘い霧" radius="3" turns="4">
+      <Inhale effect="Drowsy" amount="2" chance="15" />
+      <Touch op="Nerve" chance="25" amount="9" />
+      <Inhale op="Nerve" chance="12" amount="7" />
+    </Attack>
+    <Attack name="眠れる毒煙" cloud="薄紫の煙" radius="4" turns="5">
+      <Touch op="SlowPoison" chance="40" amount="8" />
+      <Inhale op="SlowPoison" chance="25" amount="6" />
+    </Attack>
+  </Element>
+  <Element name="精神" wound="心傷">
+    <Attack name="精神"><Touch op="Dizzy" chance="80" amount="5" /></Attack>
+    <Attack name="目眩の呪文" magic="true"><Touch op="Dizzy" amount="8" /></Attack>
+    <Attack name="石化の視線"><Touch op="Petrify" chance="35" amount="4" /></Attack>
+  </Element>
+  <Element name="神聖" wound="聖痕">
+    <Attack name="神聖"><Touch op="HolyBurn" unguarded="true" amount="3" /></Attack>
+    <Attack name="浄化の光" magic="true">
+      <Touch op="HolyBurn" unguarded="true" amount="4" />
+      <Touch op="Dizzy" chance="20" amount="2" />
+    </Attack>
+  </Element>
+  <Element name="混沌" wound="変質傷">
+    <Attack name="混沌"><Touch op="Mutate" unguarded="true" chance="28" /></Attack>
+    <Attack name="歪みの呪い" magic="true">
+      <Touch effect="Confuse" amount="3" chance="15" />
+      <Touch op="Mutate" unguarded="true" chance="40" />
+      <Touch op="Dizzy" chance="20" amount="4" />
+    </Attack>
+  </Element>
+  <Element name="物理" wound="打撲">
+    <Attack name="物理" />
+    <Attack name="風切りの息"><Touch op="Cut" /></Attack>
+  </Element>
+  <Element name="魔法" wound="魔力傷">
+    <Attack name="魔法" magic="true" />
+    <Attack name="魔力吸収" magic="true"><Touch op="Drain" amount="5" /></Attack>
+  </Element>
+</Elements>

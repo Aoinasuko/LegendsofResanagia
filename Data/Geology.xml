@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Geology span="4">
+  <!-- Z は地表 0 ～ 地下 -100。density は鉱石か宝石の占める割合。magma は自然坑道の溶岩率。 -->
+  <Layer minZ="0"    maxZ="0"   density="15" magma="0" />
+  <Layer minZ="-10"  maxZ="-1"  density="28" magma="0" />
+  <Layer minZ="-30"  maxZ="-11" density="32" magma="0" />
+  <Layer minZ="-50"  maxZ="-31" density="37" magma="6" />
+  <Layer minZ="-75"  maxZ="-51" density="44" magma="24" />
+  <Layer minZ="-100" maxZ="-76" density="52" magma="33" />
+
+  <!-- material は Materials.xml と Workshop.xml で定義した地金・原石・石材の ID。
+       weight は同じ土地・高さでの相対的な出現しやすさ。minHeight と maxHeight は地表の標高。 -->
+  <Ore material="copper"   name="銅鉱石"   minZ="-25" maxZ="0"   weight="28" color="E5955A" />
+  <Ore material="iron"     name="鉄鉱石"   minZ="-55" maxZ="0"   weight="45" color="DAA8A0" />
+  <Ore material="silver"   name="銀鉱石"   minZ="-60" maxZ="-6"  weight="17" color="D5E4FF" />
+  <Ore material="gold"     name="金鉱石"   minZ="-90" maxZ="-15" weight="10" color="FFD24C" />
+  <Ore material="seaSilver" name="海銀鉱石" minZ="-55" maxZ="-2"  weight="6"  color="7EDDCA" maxHeight="4" />
+  <Ore material="starIron" name="星鉄鉱石" minZ="-74" maxZ="-5"  weight="8"  color="D1A5FF" minHeight="10" biomes="Mountain Alpine Volcano" />
+  <Ore material="mithril"  name="魔銀鉱石" minZ="-99" maxZ="-32" weight="11" color="65CFFA" />
+  <Ore material="adamant"  name="金剛鋼鉱石" minZ="-100" maxZ="-55" weight="8" color="9AABEE" />
+
+  <Gem material="quartz"   minZ="-28" maxZ="0"   weight="12" color="F4E8D1" />
+  <Gem material="amber"    minZ="-16" maxZ="0"   weight="9"  color="FFA833" biomes="Forest Jungle Grass" />
+  <Gem material="amethyst" minZ="-55" maxZ="-4"  weight="9"  color="BE7DFF" />
+  <Gem material="garnet"   minZ="-49" maxZ="-6"  weight="9"  color="DF606E" />
+  <Gem material="opal"     minZ="-40" maxZ="-3"  weight="7"  color="E6BFD0" maxHeight="7" />
+  <Gem material="jade"     minZ="-43" maxZ="-2"  weight="9"  color="79F9A7" biomes="Mountain Forest Jungle" />
+  <Gem material="emerald"  minZ="-65" maxZ="-18" weight="6"  color="42E78A" />
+  <Gem material="ruby"     minZ="-98" maxZ="-24" weight="7"  color="FF425A" />
+  <Gem material="sapphire" minZ="-95" maxZ="-20" weight="7"  color="5F9DFF" />
+  <Gem material="diamond"  minZ="-100" maxZ="-45" weight="5" color="A2FDFF" />
+
+  <!-- 鉱脈のない場所の母岩。すべての場所で採れる種類を 1 種以上残す。 -->
+  <Rock material="slate"     minZ="-100" maxZ="0"   weight="20" />
+  <Rock material="limestone" minZ="-24" maxZ="0"    weight="20" maxHeight="9" />
+  <Rock material="sandstone" minZ="-21" maxZ="0"    weight="30" biomes="Desert Grass" />
+  <Rock material="pumice"    minZ="-18" maxZ="0"    weight="32" biomes="Lava Volcano" />
+  <Rock material="granite"   minZ="-65" maxZ="0"    weight="28" />
+  <Rock material="marble"    minZ="-60" maxZ="-7"   weight="17" />
+  <Rock material="flint"     minZ="-25" maxZ="0"    weight="18" />
+  <Rock material="basalt"    minZ="-100" maxZ="-25" weight="45" />
+  <Rock material="obsidian"  minZ="-100" maxZ="-48" weight="22" />
+  <Rock material="moonstone" minZ="-100" maxZ="-50" weight="9" />
+
+  <!-- 樹木タイルの種類。環境を問わず育つ種類を 1 種以上残す。 -->
+  <Tree material="cedar"     weight="20" />
+  <Tree material="oak"       weight="25" />
+  <Tree material="pine"      weight="35" biomes="Mountain Alpine Snow Forest" />
+  <Tree material="birch"     weight="24" biomes="Snow Forest Grass" />
+  <Tree material="ash"       weight="20" biomes="Grass Forest" />
+  <Tree material="yew"       weight="10" biomes="Mountain Snow Forest" />
+  <Tree material="ebony"     weight="20" biomes="Jungle" />
+  <Tree material="ironwood"  weight="8"  biomes="Jungle Forest" />
+  <Tree material="laurel"    weight="12" biomes="Forest Grass Jungle" />
+  <Tree material="worldTree" weight="1"  biomes="Jungle Forest" />
+</Geology>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Personality>
+  <!-- left は -100、right は +100。amount は右端での補正量。左端では符号が反転する。 -->
+  <Axis id="order" left="秩序" right="混沌" weight="3" effect="Outrage" amount="-6" />
+  <Axis id="diligence" left="真面目" right="適当" weight="2" effect="Restock" amount="1" />
+  <Axis id="courage" left="臆病" right="勇敢" weight="2" effect="Intervention" amount="2" />
+  <Axis id="patience" left="我慢強い" right="怒りやすい" weight="2" effect="Outrage" amount="7" />
+  <Axis id="sociability" left="社交的" right="遠慮がち" weight="2" effect="Conversation" amount="-1" />
+  <Axis id="assertion" left="自己主張が強い" right="自己主張が控えめ" weight="2" complementary="true" effect="Friendship" amount="-2" />
+  <Axis id="generosity" left="寛大" right="倹約家" weight="1" effect="Reward" amount="-20" />
+  <Axis id="curiosity" left="好奇心旺盛" right="慎重" weight="1" effect="Wander" amount="-2" />
+  <Axis id="kindness" left="親切" right="冷淡" weight="2" effect="Gift" amount="-4" />
+  <Axis id="optimism" left="楽観的" right="悲観的" weight="1" effect="FirstContact" amount="-4" />
+</Personality>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 事業の区分ごとに、製作する装備のベースと、その来歴を記す。
+     laterChance は501年以降に同じ事業が起こった場合の製作確率（%）。 -->
+<Relics>
+  <!-- 装備以外の唯一品を残す職人。具体的な効能は Wonders.xml で定義する。 -->
+  <Wonder kind="Potion" origin="{nation}の薬師{name}が、遠征中の兵のため幾度でも満ちる瓶を調合した。" />
+  <Wonder kind="Scroll" origin="{nation}の写字生{name}が、補給路の途絶に備えて物を生む文字を刻んだ。" />
+  <Wonder kind="Container" origin="{nation}の鞄職人{name}が、険しい道を往く運び手の重荷を和らげる術を編み込んだ。" />
+  <Event project="Frontier" laterChance="100">
+    <Relic base="sword" origin="{nation}の{ruler}{name}が出陣に際して特注し、腰に帯びた剣。"/>
+    <Relic base="sword" origin="{nation}の{ruler}{name}が守備隊の前で国境を守ると誓い、抜き放った特注の剣。"/>
+  </Event>
+  <Event project="Labyrinth" laterChance="100">
+    <Relic base="staff" origin="迷宮の主{name}が{nation}の宝を封じる鍵として作った伝説の杖。"/>
+    <Relic base="staff" origin="迷宮の主{name}が侵入者を惑わすために作り、最後の扉の奥に残した伝説の杖。"/>
+  </Event>
+  <Event project="Memorial" laterChance="100">
+    <Relic base="coat" origin="織師{name}が故郷を失い、亡き家族の名を縫い込んで慰霊の場に捧げた。"/>
+    <Relic base="mail" origin="生き残った鍛冶師{name}が犠牲者を弔うため、仲間の形見を集めて仕立てた。"/>
+  </Event>
+  <Event project="Tower" laterChance="100">
+    <Relic base="robe" origin="{nation}の魔術師{name}が竜の伝承を調べ、古い祈りの文様を織り込んだ。"/>
+  </Event>
+  <Event project="Observatory" laterChance="100">
+    <Relic base="coat" origin="天文学者{name}が航海の安全を願い、諸島から見える星の並びを刺繍した。"/>
+  </Event>
+  <Event project="Prospect" laterChance="20">
+    <Relic base="hammer" origin="採掘隊長{name}が新たな空洞を発見し、崩れた岩盤を砕くために作らせた。"/>
+    <Relic base="armor" origin="坑夫{name}が落盤から仲間を救った後、落石に耐えられるよう工夫を凝らした。"/>
+  </Event>
+  <Event project="Charter" laterChance="20">
+    <Relic base="plate" origin="{nation}の巡察使{name}が検分の旅に備え、名工を招いて作らせた。"/>
+    <Relic base="dagger" origin="{nation}の測量師{name}が新しい地図に境界線を刻むために誂えた。"/>
+    <Relic base="spear" origin="{nation}の護衛隊長{name}が最初の巡回を記念して守護神に奉納した。"/>
+    <Relic base="clothes" origin="職人{name}が事業の完成を祝い、働いた仲間全員の印を袖に入れた。"/>
+  </Event>
+</Relics>

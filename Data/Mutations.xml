@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mutations>
+  <!-- name は「[変異]あなたの体は」に続く文。HP の slot は頭・胴・左腕・右腕・左脚・右脚の順で 0～5。 -->
+  <Mutation name="骨の冠を備えている" stat="HP" slot="0" amount="4" />
+  <Mutation name="頭蓋が二重になった" stat="HP" slot="0" amount="8" />
+  <Mutation name="こめかみの骨が薄い" stat="HP" slot="0" amount="-3" />
+  <Mutation name="頭蓋に細かな亀裂がある" stat="HP" slot="0" amount="-6" />
+  <Mutation name="肋骨が多い" stat="HP" slot="1" amount="6" />
+  <Mutation name="第二の心臓が脈打つ" stat="HP" slot="1" amount="12" />
+  <Mutation name="胸郭が狭い" stat="HP" slot="1" amount="-5" />
+  <Mutation name="胸の骨が脆い" stat="HP" slot="1" amount="-9" />
+  <Mutation name="左腕に節が増えた" stat="HP" slot="2" amount="3" />
+  <Mutation name="左肩に硬い殻がある" stat="HP" slot="2" amount="7" />
+  <Mutation name="左肘が外れやすい" stat="HP" slot="2" amount="-3" />
+  <Mutation name="左腕の筋が退化した" stat="HP" slot="2" amount="-6" />
+  <Mutation name="右腕に太い腱がある" stat="HP" slot="3" amount="3" />
+  <Mutation name="右肩が角質に覆われた" stat="HP" slot="3" amount="7" />
+  <Mutation name="右手の骨が細い" stat="HP" slot="3" amount="-3" />
+  <Mutation name="右腕の筋が裂けやすい" stat="HP" slot="3" amount="-6" />
+  <Mutation name="左膝に鱗が生えた" stat="HP" slot="4" amount="4" />
+  <Mutation name="左の脛が鉄のように硬い" stat="HP" slot="4" amount="8" />
+  <Mutation name="左の足首が弱い" stat="HP" slot="4" amount="-3" />
+  <Mutation name="左脚の関節が弱い" stat="HP" slot="4" amount="-6" />
+  <Mutation name="右踵の骨が厚い" stat="HP" slot="5" amount="4" />
+  <Mutation name="右の腿に鎧のような皮がある" stat="HP" slot="5" amount="8" />
+  <Mutation name="右の土踏まずが浅い" stat="HP" slot="5" amount="-3" />
+  <Mutation name="右脚の骨がもろい" stat="HP" slot="5" amount="-6" />
+  <Mutation name="皮膚の下に薄い甲羅がある" stat="HP" amount="2" />
+  <Mutation name="骨格すべてが硬化した" stat="HP" amount="4" />
+  <Mutation name="皮下組織が薄い" stat="HP" amount="-2" />
+  <Mutation name="全身に脆い硝子の骨を持つ" stat="HP" amount="-4" />
+  <Mutation name="魔力を蓄える結晶を宿す" stat="MP" amount="4" />
+  <Mutation name="胸に星の光を宿す" stat="MP" amount="10" />
+  <Mutation name="魔力が漏れやすい" stat="MP" amount="-4" />
+  <Mutation name="魔力を食う虫が棲みついた" stat="MP" amount="-8" />
+  <Mutation name="腱が強くしなる" stat="Attack" amount="1" />
+  <Mutation name="鬼のような筋力を持つ" stat="Attack" amount="3" />
+  <Mutation name="筋に力が入りにくい" stat="Attack" amount="-1" />
+  <Mutation name="小枝のようにか細い" stat="Attack" amount="-2" />
+  <Mutation name="弾力のある皮膚を持つ" stat="Defense" amount="1" />
+  <Mutation name="骨板に覆われた" stat="Defense" amount="2" />
+  <Mutation name="痣ができやすい" stat="Defense" amount="-1" />
+  <Mutation name="毛細血管が傷つきやすい" stat="Defense" amount="-2" />
+  <Mutation name="弾むような足取りだ" stat="Speed" amount="8" />
+  <Mutation name="風のように軽い" stat="Speed" amount="20" />
+  <Mutation name="足取りが重い" stat="Speed" amount="-8" />
+  <Mutation name="鉛のように重い" stat="Speed" amount="-20" />
+  <Mutation name="遠くの輪郭まで見分ける" stat="Accuracy" amount="4" />
+  <Mutation name="額に第三の眼を持つ" stat="Accuracy" amount="8" />
+  <Mutation name="物が二重に映る" stat="Accuracy" amount="-4" />
+  <Mutation name="指先が常に震える" stat="Accuracy" amount="-8" />
+  <Mutation name="猫のようにしなやかだ" stat="Evasion" amount="3" />
+  <Mutation name="危険を察知するひげを持つ" stat="Evasion" amount="6" />
+  <Mutation name="重心が偏っている" stat="Evasion" amount="-3" />
+  <Mutation name="関節が硬直気味だ" stat="Evasion" amount="-6" />
+  <Mutation name="傷口が早く閉じる" stat="Regen" amount="25" />
+  <Mutation name="再生芽がすぐ伸びる" stat="Regen" amount="65" />
+  <Mutation name="血が固まりにくい" stat="Regen" amount="-25" />
+  <Mutation name="細胞の生まれ変わりが遅い" stat="Regen" amount="-60" />
+  <Mutation name="短い産毛に覆われた" stat="Cold" amount="4" />
+  <Mutation name="厚い冬毛を持つ" stat="Cold" amount="10" />
+  <Mutation name="体温が逃げやすい" stat="Cold" amount="-4" />
+  <Mutation name="霜にひどく弱い" stat="Cold" amount="-9" />
+  <Mutation name="汗を素早く蒸発させる" stat="Heat" amount="4" />
+  <Mutation name="熱を放つひれがある" stat="Heat" amount="10" />
+  <Mutation name="汗腺が少ない" stat="Heat" amount="-4" />
+  <Mutation name="熱を溜め込みやすい" stat="Heat" amount="-9" />
+  <Mutation name="赤銅色の鱗を持つ" stat="Resist" element="火炎" amount="2" />
+  <Mutation name="炎をはじく皮膜を持つ" stat="Resist" element="火炎" amount="5" />
+  <Mutation name="毛先に火が移りやすい" stat="Resist" element="火炎" amount="-2" />
+  <Mutation name="油を分泌する皮膚を持つ" stat="Resist" element="火炎" amount="-5" />
+  <Mutation name="凍りにくい血が流れる" stat="Resist" element="氷結" amount="2" />
+  <Mutation name="氷晶を砕く鱗を持つ" stat="Resist" element="氷結" amount="5" />
+  <Mutation name="指が凍えやすい" stat="Resist" element="氷結" amount="-2" />
+  <Mutation name="体液が凍りやすい" stat="Resist" element="氷結" amount="-5" />
+  <Mutation name="電気を逃がす角がある" stat="Resist" element="電撃" amount="2" />
+  <Mutation name="絶縁する樹皮に覆われる" stat="Resist" element="電撃" amount="5" />
+  <Mutation name="汗に塩分が多い" stat="Resist" element="電撃" amount="-2" />
+  <Mutation name="神経が帯電しやすい" stat="Resist" element="電撃" amount="-5" />
+  <Mutation name="苦味のある血が流れる" stat="Resist" element="毒" amount="2" />
+  <Mutation name="毒を分解する臓器を持つ" stat="Resist" element="毒" amount="5" />
+  <Mutation name="毒が回りやすい" stat="Resist" element="毒" amount="-2" />
+  <Mutation name="毒を濃縮する腺を持つ" stat="Resist" element="毒" amount="-5" />
+  <Mutation name="心が静かに澄んでいる" stat="Resist" element="精神" amount="2" />
+  <Mutation name="意識を守る殻がある" stat="Resist" element="精神" amount="5" />
+  <Mutation name="幻聴に悩まされる" stat="Resist" element="精神" amount="-2" />
+  <Mutation name="他人の意思に染まりやすい" stat="Resist" element="精神" amount="-5" />
+  <Mutation name="祈りを吸う紋様がある" stat="Resist" element="神聖" amount="2" />
+  <Mutation name="聖水をはじく肌を持つ" stat="Resist" element="神聖" amount="5" />
+  <Mutation name="聖印に触れると痛む" stat="Resist" element="神聖" amount="-2" />
+  <Mutation name="祝福の光で皮膚が爛れる" stat="Resist" element="神聖" amount="-5" />
+  <Mutation name="左右が完全に対称だ" stat="Resist" element="混沌" amount="2" />
+  <Mutation name="姿を留める刻印を持つ" stat="Resist" element="混沌" amount="5" />
+  <Mutation name="影が不規則に揺れる" stat="Resist" element="混沌" amount="-2" />
+  <Mutation name="異界と強く共鳴している" stat="Resist" element="混沌" amount="-5" />
+  <Mutation name="打たれると硬くなる" stat="Resist" element="物理" amount="2" />
+  <Mutation name="衝撃を吸う軟骨が育った" stat="Resist" element="物理" amount="5" />
+  <Mutation name="皮膚が裂けやすい" stat="Resist" element="物理" amount="-2" />
+  <Mutation name="衝撃が骨まで響きやすい" stat="Resist" element="物理" amount="-5" />
+  <Mutation name="魔力を逸らす角を持つ" stat="Resist" element="魔法" amount="2" />
+  <Mutation name="呪文を吸い込む空洞がある" stat="Resist" element="魔法" amount="5" />
+  <Mutation name="魔力に過敏だ" stat="Resist" element="魔法" amount="-2" />
+  <Mutation name="呪文を増幅する痣がある" stat="Resist" element="魔法" amount="-5" />
+
+  <!-- 六つの能力そのものが変化する。 -->
+  <Mutation name="鋼のような筋繊維を持つ" stat="Ability" target="筋力" amount="2" />
+  <Mutation name="筋肉が痩せ細っている" stat="Ability" target="筋力" amount="-2" />
+  <Mutation name="しなやかで丈夫な骨を持つ" stat="Ability" target="耐久" amount="2" />
+  <Mutation name="骨の内側が空洞だ" stat="Ability" target="耐久" amount="-2" />
+  <Mutation name="指先の感覚が鋭い" stat="Ability" target="器用" amount="2" />
+  <Mutation name="小刻みに震えている" stat="Ability" target="器用" amount="-2" />
+  <Mutation name="記憶を蓄える第二の脳を持つ" stat="Ability" target="知力" amount="2" />
+  <Mutation name="思考に霧がかかりやすい" stat="Ability" target="知力" amount="-2" />
+  <Mutation name="魔力を蓄える結晶を宿している" stat="Ability" target="魔力" amount="2" />
+  <Mutation name="指先から魔力が漏れている" stat="Ability" target="魔力" amount="-2" />
+  <Mutation name="心を和ませる香りを放つ" stat="Ability" target="魅力" amount="2" />
+  <Mutation name="周囲を不安にさせる唸りを発する" stat="Ability" target="魅力" amount="-2" />
+</Mutations>

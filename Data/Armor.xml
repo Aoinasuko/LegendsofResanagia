@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Armors>
+  <!-- power は防御力の基礎値。保温力と耐久の弱点は Materials.xml で指定する。 -->
+  <Armor id="clothes" name="服"   kana="シャツ"       power="1" price="11" materials="cloth hide" weight="480" slot="Body" />
+  <Armor id="armor"   name="鎧"   kana="アーマー"     power="2" price="15" materials="metal hide wood stone" weight="4400" slot="Body" />
+  <Armor id="mail"    name="胴鎧" kana="メイル"       power="2" price="15" materials="hide metal gem" weight="3750" slot="Body" />
+  <Armor id="plate"   name="板金鎧" kana="プレート"   power="3" price="16" materials="metal" weight="5900" slot="Body" />
+  <Armor id="coat"    name="外套" kana="コート"       power="1" price="12" materials="cloth hide" weight="1200" slot="Body" />
+  <Armor id="robe"    name="法衣" kana="ローブ"       power="1" price="13" materials="cloth" weight="550" slot="Body" />
+  <Armor id="cuirass" name="胸甲" kana="キュイラス"   power="2" price="14" materials="wood hide metal stone gem" weight="3100" slot="Body" />
+  <Armor id="tunic"   name="胴着" kana="チュニック"   power="1" price="12" materials="cloth hide" weight="800" slot="Body" />
+  <Armor id="chain"   name="帷子" kana="チェインメイル" power="2" price="14" materials="metal" weight="3600" slot="Body" />
+  <Armor id="mantle"  name="肩鎧" kana="ポールドロン" power="2" price="14" materials="wood hide metal stone" weight="1400" slot="Arms" />
+  <Armor id="shield" name="盾" kana="シールド" power="2" price="15" materials="wood metal hide" weight="1750" slot="Shield" />
+  <Armor id="buckler" name="小盾" kana="バックラー" power="1" price="11" materials="wood metal" weight="650" slot="Shield" />
+  <Armor id="helmet" name="兜" kana="ヘルム" power="2" price="15" materials="wood metal hide" weight="1450" slot="Head" />
+  <Armor id="hat" name="帽子" kana="ハット" power="1" price="11" materials="cloth hide" weight="180" slot="Head" />
+  <Armor id="bracer" name="籠手" kana="ガントレット" power="1" price="13" materials="metal hide cloth" weight="700" slot="Arms" />
+  <Armor id="greaves" name="脛当て" kana="グリーヴ" power="2" price="15" materials="wood metal hide" weight="1200" slot="Legs" />
+  <Armor id="trousers" name="脚衣" kana="パンツ" power="1" price="11" materials="cloth hide" weight="430" slot="Legs" />
+  <Armor id="boots" name="長靴" kana="ブーツ" power="1" price="13" materials="metal hide cloth" weight="920" slot="Feet" />
+  <Armor id="shoes" name="靴" kana="シューズ" power="1" price="12" materials="wood hide cloth" weight="450" slot="Feet" />
+  <!-- Ring は左右いずれかの指に、Neck は首に一つだけ。Pet は従う動物の専用枠。 -->
+  <Armor id="ringGuard" name="指輪" kana="リング" power="1" price="16" materials="gem metal" weight="10" slot="Ring" />
+  <Armor id="signet" name="印章指輪" kana="シグネット" power="1" price="16" materials="stone metal gem" weight="18" slot="Ring" />
+  <Armor id="amulet" name="護符" kana="アミュレット" power="1" price="15" materials="gem wood metal" weight="45" slot="Neck" />
+  <Armor id="necklace" name="首飾り" kana="ネックレス" power="1" price="15" materials="gem metal hide" weight="75" slot="Neck" />
+  <Armor id="collar" name="首輪" kana="カラー" power="1" price="13" materials="hide metal cloth" weight="120" slot="Neck" />
+  <Armor id="barding" name="獣鎧" kana="バーディング" power="3" price="16" materials="hide metal wood" weight="2300" slot="Pet" />
+  <Armor id="petVest" name="獣衣" kana="ペットベスト" power="2" price="14" materials="cloth hide" weight="550" slot="Pet" />
+</Armors>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wands baseMin="3" baseMax="6" gemWeight="35" fee="3" stock="3" chestChance="35">
+  <!-- 杖ごとに抽選する触媒。charges は使用上限、power は術の強さへの加算値。 -->
+  <Catalyst material="amber"    charges="2" power="0" />
+  <Catalyst material="quartz"   charges="0" power="1" />
+  <Catalyst material="amethyst" charges="1" power="1" />
+  <Catalyst material="garnet"   charges="0" power="2" />
+  <Catalyst material="opal"     charges="3" power="0" />
+  <Catalyst material="jade"     charges="4" power="0" />
+  <Catalyst material="emerald"  charges="2" power="1" />
+  <Catalyst material="ruby"     charges="0" power="3" />
+  <Catalyst material="sapphire" charges="1" power="2" />
+  <Catalyst material="diamond"  charges="3" power="2" />
+</Wands>
