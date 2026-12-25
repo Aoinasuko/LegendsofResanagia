@@ -1,0 +1,8 @@
+<Language>
+  <Text key="UI.Stat.Strength">STR</Text>
+  <Text key="UI.Stat.Endurance">END</Text>
+  <Text key="UI.Stat.Dexterity">DEX</Text>
+  <Text key="UI.Stat.Intellect">INT</Text>
+  <Text key="UI.Stat.Magic">MAG</Text>
+  <Text key="UI.Stat.Charisma">CHA</Text>
+</Language>

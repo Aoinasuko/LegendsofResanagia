@@ -1,0 +1,3 @@
+<Plants>
+  <Plant op="merge" id="healleaf" class="StoneGrove.Lowland" seasons="Spring Summer Autumn"/>
+</Plants>

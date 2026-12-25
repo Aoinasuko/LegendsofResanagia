@@ -1,0 +1,10 @@
+<StartingKits>
+  <Kit id="Tidewatch.Pupil" scenario="Tidewatch" priority="20" home="Village" gold="24" class="Tidewatch.Pupil">
+    <Equip slot="MainHand"/>
+    <Equip slot="Body"/>
+    <Supply item="fishingRod"/>
+    <Supply item="fishingBait" count="20"/>
+    <Supply item="rations" count="4"/>
+    <Skill id="tideWatch" points="2"/>
+  </Kit>
+</StartingKits>

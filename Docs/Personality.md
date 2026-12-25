@@ -45,7 +45,7 @@
 
 ## XML に軸を追加する
 
-[Personality.xml](../Data/Personality.xml) の `</Personality>` の直前に次のような行を加え、新しい世界を作る。配布版の編集先は `Play/Data/Personality.xml`。下の例では食事を大切にする人ほど、贈り物を喜ぶ。
+[Personality.xml](../Core/XML/Personality.xml) の `</Personality>` の直前に次のような行を加え、新しい世界を作る。配布版の編集先は `Play/Core/XML/Personality.xml`。下の例では食事を大切にする人ほど、贈り物を喜ぶ。
 
 ```xml
 <Axis id="appetite" left="食いしん坊" right="食に淡泊"
@@ -64,6 +64,6 @@
 
 初期の親しさは、乱数 −15 ～ 79 に「相性と 50 の差の半分」を加える。相性が 30 以下で乱数も −10 以下だった組は、古くからの因縁があり、−75 から相性が 30 を下回った分と乱数が −10 を下回った分を引く。下限は −100。季節の変わり目は、乱数 −4 ～ 13 に「相性と 50 の差の 4 分の 1」と、二人分の自己主張の補正を加えた分だけ親しさが変化する。差を割る際の端数は 0 の方向に丸める。
 
-[性格と計算](../Society/Personality.cs)　｜　[交友と婚姻](../Society/Lineage.cs)　｜　[交友関係の画面](../Interface/Family.cs)　｜　[検証](../Checks/PersonalityChecks.cs)
+[性格と計算](../Content/Personality/Personality.cs)　｜　[交友と婚姻](../Content/Races/Lineage.cs)　｜　[交友関係の画面](../Interface/Family.cs)　｜　[検証](../Checks/PersonalityChecks.cs)
 
-[喧嘩・決闘と衛兵の行動](../Simulation/TownFights.cs)　｜　[争いと鎮圧の検証](../Checks/TownFightChecks.cs)
+[喧嘩・決闘と衛兵の行動](../Content/Personality/TownFights.cs)　｜　[争いと鎮圧の検証](../Checks/TownFightChecks.cs)

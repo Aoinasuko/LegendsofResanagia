@@ -1,0 +1,7 @@
+<Services>
+  <Service id="RiverFair.Knot" guild="RiverFair.Anglers" name="釣り糸の結び方"
+           info="漁師と一緒に針を結び、釣りの経験を積む。" skill="fishing"/>
+  <Service id="RiverFair.Tale" broker="true" name="川開きの祭りの話" fee="2" once="true"
+           info="漁師たちが奉納した品について聞く。手帳に記録する。"
+           note="漁師たちは500年の祭りに剣を奉納した。年表を調べれば行き先が分かるだろう。"/>
+</Services>

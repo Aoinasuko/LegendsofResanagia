@@ -1,6 +1,6 @@
 # 固定の魔物と野生動物
 
-[通常敵 250 種](../Data/Creatures.xml)は遺跡・砦・塔・ダンジョンの各階に出現する。ほかに[野生動物 120 種](Simulation.md)、外見や技が変わる幻獣・悪魔・巨人、不老不死の竜リザナギアがいる。
+[通常敵 250 種](../Core/XML/Creatures.xml)は遺跡・砦・塔・ダンジョンの各階に出現する。ほかに[野生動物 120 種](Simulation.md)、外見や技が変わる幻獣・悪魔・巨人、不老不死の竜リザナギアがいる。
 
 **地図の英字は大文字と小文字で意味が変わる。** `f` はネコ科、`F` は妖精、`P` はキノコやカビ。`B` はコウモリ、`X` は幻獣。`D` には通常のドラゴンも含まれる。水色のリザナギアは固有の個体で、レベルは 50。旅人の地図記号は種族を問わず `@`。
 
@@ -25,11 +25,11 @@
 
 ## 設定ファイル
 
-[Creatures.xml](../Data/Creatures.xml) が種別・記号・能力・技・性別を、[Speeds.xml](../Data/Speeds.xml) が速度の下限・上限を決める。[Bodies.xml](../Data/Bodies.xml) には 33 通りの体型がある。能力の ID と抽選率は [Passives.xml](../Data/Passives.xml)、食肉の有無は [Cooking.xml](../Data/Cooking.xml) を参照。
+[Creatures.xml](../Core/XML/Creatures.xml) が種別・記号・能力・技・性別を、[Speeds.xml](../Core/XML/Speeds.xml) が速度の下限・上限を決める。[Bodies.xml](../Core/XML/Bodies.xml) には 33 通りの体型がある。能力の ID と抽選率は [Passives.xml](../Core/XML/Passives.xml)、食肉の有無は [Cooking.xml](../Core/XML/Cooking.xml) を参照。
 
 | 属性 | 指定 |
 |---|---|
-| `stats` | 筋力・耐久・器用・知力・魔力・魅力の順で 1～99 の整数を空白区切りで指定。旅人・住民には [Races.xml](../Data/Races.xml) を使う |
+| `stats` | 筋力・耐久・器用・知力・魔力・魅力の順で 1～99 の整数を空白区切りで指定。旅人・住民には [Races.xml](../Core/XML/Races.xml) を使う |
 | `sex` | ランダム、男性、女性、不明のいずれか。ランダムなら自動生成時に男女を等確率で決める。旅人登録時のみ本人が選択可能。固定なら登録画面の性別も固定される |
 | `lineage` | 基本種族名。人型職の生成時の年齢、種族技能の適性、武器の種族特効、食肉の扱いに使う。職業ごとの技能適性を定義した場合はそちらを優先 |
 | `passives` | 生得能力 ID を空白区切りで指定。固定した能力は毎回獲得する |

@@ -1,0 +1,10 @@
+<StartingKits default="traveler">
+  <Kit id="traveler" gold="80">
+    <Equip slot="MainHand"/>
+    <Equip slot="Body"/>
+    <Supply item="torch" count="2"/>
+    <Supply kind="Potion" effect="治癒"/>
+    <Supply kind="Book" effect="鑑定"/>
+    <Supply item="rations" count="6"/>
+  </Kit>
+</StartingKits>

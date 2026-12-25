@@ -1,0 +1,4 @@
+<Display>
+  <Option id="Tidewatch.Meter" name="潮読みの旅の進捗" info="右下に釣りと潮読みの技能を表示します。" default="true"/>
+  <Panel id="Tidewatch.Status" color="85E4D3" option="Tidewatch.Meter" class="Tidewatch.Meter"/>
+</Display>

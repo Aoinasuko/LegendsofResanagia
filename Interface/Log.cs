@@ -20,7 +20,7 @@ internal sealed partial class Adventure
         return RecordedPosition().Replace(text, match =>
         {
             int x = int.Parse(match.Groups[1].Value), y = int.Parse(match.Groups[2].Value);
-            string relative = P.Distance(x, y) == 0 ? "現在地" : "現在地から" + Bearing(x, y);
+            string relative = P.Distance(x, y) == 0 ? Loc.T("UI.Log.RecordText.01") : Loc.T("UI.Log.RecordText.02") + Bearing(x, y);
             string level = match.Groups[3].Success ? "  " + Game.LevelName(int.Parse(match.Groups[3].Value)) : "";
             return $"（{relative}{level}）";
         });
@@ -61,26 +61,16 @@ internal sealed partial class Adventure
     void DrawLog(Grid c)
     {
         c.Clear();
-        c.Fill(0, 0, Grid.W, 1, Ink.Panel);
-        c.Print(3, 0, "+  旅の記録", Gold);
+        c.Print(3, 0, Loc.T("UI.Log.DrawLog.01"), Gold);
         c.Print(25, 0, Date, Aqua);
         int count = Math.Min(LogHeight, logRows.Length);
-        c.Print(100, 0, $"{(count == 0 ? 0 : logTop + 1),5} ～ {logTop + count,5} / {logRows.Length} 行", Dim);
-        c.Rule(1, 1, Grid.W - 2);
+        c.Print(100, 0, Loc.T("UI.Log.DrawLog.02", (count == 0 ? 0 : logTop + 1), logTop + count, logRows.Length), Dim);
         for (int i = 0; i < count; i++)
         {
             var (line, color) = logRows[logTop + i];
             c.Print(3, i + 2, line, color);
         }
-        if (count == 0) c.Print(3, 3, "記録はまだありません。", Dim);
-        if (logRows.Length > LogHeight)
-        {
-            int size = Math.Max(1, LogHeight * LogHeight / logRows.Length);
-            int start = logTop * (LogHeight - size) / (logRows.Length - LogHeight);
-            for (int y = 0; y < LogHeight; y++)
-                c.Put(133, y + 2, y >= start && y < start + size ? '█' : '│', y >= start && y < start + size ? Aqua : Line);
-        }
-        c.Rule(1, 42, Grid.W - 2);
-        c.Center(0, 43, Grid.W, "[↑↓] １行    [PgUp/Dn] １頁    [Home] 最古    [End] 最新    [/] 閉じる", Aqua);
+        if (count == 0) c.Print(3, 3, Loc.T("UI.Log.DrawLog.03"), Dim);
+        c.Print(3, 43, Loc.T("UI.Log.DrawLog.04"), Aqua);
     }
 }

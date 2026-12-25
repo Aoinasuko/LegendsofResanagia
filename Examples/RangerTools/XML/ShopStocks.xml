@@ -1,0 +1,3 @@
+<ShopStocks>
+  <Stock id="rangerAxe" item="rangerAxe" shops="Smith" count="1" chance="100"/>
+</ShopStocks>

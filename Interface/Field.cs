@@ -3,52 +3,23 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    static readonly string[] Biomes = BiomeData.All.Select(b => b.Name).ToArray();
-    static readonly string[] TerrainNames = ["大地", "草むら", "樹木", "木の実", "岩壁", "川", "滝", "オアシス", "溶岩", "街道", "壁", "床", "扉", "橋", "階段", "吹き抜け", "崖", "海"];
-    static readonly string[] Facilities = ["屋外", "民家", "酒場", "鍛冶屋", "魔法店", "市場", "宿屋", "役所", "衛兵宿舎", "神殿", "教会"];
-    static readonly string[] Places = ["街", "村", "スラム", "部族の里", "廃墟", "迷宮", "塔", "砦", "竜の住処"];
-    static string TileName(Tile t) => t.Terrain == Terrain.Stairs && !t.Up && !t.Down ? "段道" : TerrainNames[(int)t.Terrain];
-    static readonly string[] Roles = ["旅人", "住民", "衛兵", "商人", "傭兵", "囚われ人", "野生動物", "魔物", "幻獣", "悪魔", "巨人", "不老不死の竜"];
-    static readonly string[] Rarities = ["コモン", "アンコモン", "レア", "エピック", "レジェンダリー", "ユニーク"];
+    static readonly string[] Biomes = BiomeData.All.Select(b => Loc.Label(b.Name)).ToArray();
+    static readonly string[] TerrainNames = [Loc.T("UI.Field.TerrainNames.Ground"), Loc.T("UI.Field.TerrainNames.Grass"), Loc.T("UI.Field.TerrainNames.Tree"), Loc.T("UI.Field.TerrainNames.Berry"), Loc.T("UI.Field.TerrainNames.Rock"), Loc.T("UI.Field.TerrainNames.River"), Loc.T("UI.Field.TerrainNames.Falls"), Loc.T("UI.Field.TerrainNames.Oasis"), Loc.T("UI.Field.TerrainNames.Lava"), Loc.T("UI.Field.TerrainNames.Road"), Loc.T("UI.Field.TerrainNames.Wall"), Loc.T("UI.Field.TerrainNames.Floor"), Loc.T("UI.Field.TerrainNames.Door"), Loc.T("UI.Field.TerrainNames.Bridge"), Loc.T("UI.Field.TerrainNames.Stairs"), Loc.T("UI.Field.TerrainNames.Chasm"), Loc.T("UI.Field.TerrainNames.Cliff"), Loc.T("UI.Field.TerrainNames.Sea")];
+    static readonly string[] Facilities = [Loc.T("UI.Field.Facilities.Outdoors"), Loc.T("UI.Field.Facilities.Home"), Loc.T("UI.Field.Facilities.Tavern"), Loc.T("UI.Field.Facilities.Smith"), Loc.T("UI.Field.Facilities.Magic"), Loc.T("UI.Field.Facilities.Market"), Loc.T("UI.Field.Facilities.Inn"), Loc.T("UI.Field.Facilities.Hall"), Loc.T("UI.Field.Facilities.Barracks"), Loc.T("UI.Field.Facilities.Temple"), Loc.T("UI.Field.Facilities.Church")];
+    static readonly string[] Places = [Loc.T("UI.Field.Places.Town"), Loc.T("UI.Field.Places.Village"), Loc.T("UI.Field.Places.Slum"), Loc.T("UI.Field.Places.Tribe"), Loc.T("UI.Field.Places.Ruin"), Loc.T("UI.Field.Places.Dungeon"), Loc.T("UI.Field.Places.Tower"), Loc.T("UI.Field.Places.Fort"), Loc.T("UI.Field.Places.Lair")];
+    static string TileName(Tile t) => t.Terrain switch
+    {
+        Terrain.Oasis when !BiomeData.Of(t.Biome).Oasis => Loc.T("Fishing.Pond"),
+        Terrain.Stairs when !t.Up && !t.Down => Loc.T("UI.Field.TileName.01"),
+        _ => TerrainNames[(int)t.Terrain]
+    };
+    static readonly string[] Roles = [Loc.T("UI.Field.Roles.Player"), Loc.T("UI.Field.Roles.Resident"), Loc.T("UI.Field.Roles.Guard"), Loc.T("UI.Field.Roles.Merchant"), Loc.T("UI.Field.Roles.Recruit"), Loc.T("UI.Field.Roles.Captive"), Loc.T("UI.Field.Roles.Animal"), Loc.T("UI.Field.Roles.Monster"), Loc.T("UI.Field.Roles.Beast"), Loc.T("UI.Field.Roles.Demon"), Loc.T("UI.Field.Roles.Giant"), Loc.T("UI.Field.Roles.Boss")];
+    static readonly string[] Rarities = [Loc.T("UI.Field.Rarities.Common"), Loc.T("UI.Field.Rarities.Uncommon"), Loc.T("UI.Field.Rarities.Rare"), Loc.T("UI.Field.Rarities.Epic"), Loc.T("UI.Field.Rarities.Legendary"), Loc.T("UI.Field.Rarities.Unique")];
     static readonly int[] Tints = BiomeData.All.Select(b => b.Color).ToArray();
-    static readonly int[] RareColors = [0xf3f3ef, 0x69da80, 0x579bff, 0xc479fa, 0xff9a38, 0xff5058];
-    static int Hue(Item i) => i.Identified ? RareColors[(int)i.Rarity] : Dim;
-    internal static (char Glyph, int Color) FacilityMark(Facility f) => f switch
-    {
-        Facility.Home => ('H', 0xccb69d),
-        Facility.Tavern => ('T', Sun),
-        Facility.Smith => ('S', 0xff8656),
-        Facility.Magic => ('M', Lilac),
-        Facility.Market => ('$', 0xffdb80),
-        Facility.Inn => ('I', Moss),
-        Facility.Hall => ('C', Aqua),
-        Facility.Barracks => ('G', Sky),
-        Facility.Temple => ('P', 0xfff2da),
-        Facility.Church => ('R', 0x8ef5c7),
-        _ => (' ', Dim)
-    };
-    internal static char Symbol(Item i) => i.Kind switch
-    {
-        Kind.Weapon => ')',
-        Kind.Armor => ']',
-        Kind.Potion or Kind.Blood => '!',
-        Kind.Book => '?',
-        Kind.Scroll => '~',
-        Kind.Food => '%',
-        Kind.Torch => 'i',
-        Kind.Material => '*',
-        Kind.Container => '=',
-        Kind.Arrow => '↑',
-        Kind.Sign => '|',
-        Kind.Cage => '&',
-        Kind.Corpse => 'X',
-        Kind.Ingredient => 'k',
-        Kind.Tool => ':',
-        Kind.Resource => 'r',
-        Kind.Seed => 's',
-        Kind.Wand => '/',
-        _ => throw new ArgumentOutOfRangeException(nameof(i.Kind))
-    };
+    static int Hue(Item i) => i.Identified ? DisplayRules.Colors[i.Rarity] : Dim;
+    internal static (char Glyph, int Color) FacilityMark(Facility f) =>
+        DisplayRules.Facilities.GetValueOrDefault(f, (' ', Dim));
+    internal static char Symbol(Item i) => DisplayRules.Symbols[i.Kind];
     internal static (char Ch, int Ink) TileStyle(Tile t, int hash)
     {
         if (t.Pillar != null) return ('O', MaterialDefinitions.All[t.Pillar].Group == "wood" ? 0xe3ae70 : 0xd5dae9);
@@ -78,7 +49,14 @@ internal sealed partial class Adventure
             _ => (' ', Dim)
         };
     }
-    string Date => $"{g.Year}年  {"春夏秋冬"[g.Day / 30]}節 {g.Day % 30 + 1,2}日  {g.Minute / 60:00}:{g.Minute % 60:00}";
+    static string SeasonName(int day) => (day / 30 % 4) switch
+    {
+        0 => Loc.T("Calendar.Spring"),
+        1 => Loc.T("Calendar.Summer"),
+        2 => Loc.T("Calendar.Autumn"),
+        _ => Loc.T("Calendar.Winter")
+    };
+    string Date => Loc.T("UI.Field.Date.01", g.Year, SeasonName(g.Day), g.Day % 30 + 1, g.Minute / 60, g.Minute % 60);
     string Location => Local?.Name ?? Biomes[(int)Here.Biome];
     string Bearing(int x, int y) => Game.BearingFrom(P.X, P.Y, x, y);
 
@@ -114,7 +92,14 @@ internal sealed partial class Adventure
             }
         }
         int topY = P.Y - MapHeight / 2;
+        var selectedEnemy = page == Page.Play ? g.LockedTarget : null;
         if (inspect || page == Page.Aim) topY = Math.Clamp(topY, lookY - MapHeight + 1, lookY);
+        else if (page == Page.Play && g.Frames is { Count: > 0 } frames)
+        {
+            int focus = frames.SelectMany(f => f.Marks).MaxBy(m => Math.Abs(m.Y - P.Y)).Y;
+            topY = Math.Clamp(topY, focus - MapHeight + 1, focus);
+        }
+        frameTop = topY;
         for (int row = 0; row < MapHeight; row++)
             for (int col = 0; col < 49; col++)
             {
@@ -135,27 +120,12 @@ internal sealed partial class Adventure
                 if (Construction.At(g, x, y, P.Z) is { } furnishing) (glyph, fg) = (furnishing.Glyph, furnishing.Color);
                 if (t.BandId != 0) (glyph, fg) = ('F', Coral);
                 if (t.ShelfId != 0) (glyph, fg) = ('=', Sun);
-                int bg = t.Terrain switch
-                {
-                    Terrain.Road => 0x272521,
-                    Terrain.Bridge => Mix(Ink.Void, fg, .16),
-                    Terrain.Wall => 0x29303b,
-                    Terrain.Floor => P.Z < 0 ? 0x28212b : P.Z > 0 ? 0x172930 : 0x201f22,
-                    Terrain.Cliff => 0x502229,
-                    Terrain.Chasm => 0x3d2354,
-                    Terrain.Stairs when t.Up || t.Down => t.Up ? 0x16433d : 0x584328,
-                    Terrain.Water or Terrain.Fall or Terrain.Oasis => 0x102e43,
-                    Terrain.Sea => Mix(0x104557, 0x0b1c38, t.Depth / 35.0),
-                    Terrain.Lava => 0x481f1b,
-                    Terrain.Door => 0x4b3724,
-                    _ => Mix(Ink.Void, Tints[(int)t.Biome], .035 + (hash % 6) * .008)
-                };
-                if (t.Facility != Facility.None && t.Terrain == Terrain.Floor)
-                    bg = Mix(bg, t.Facility switch { Facility.Tavern => Gold, Facility.Magic => Lilac, Facility.Temple => Sky, Facility.Church => Moss, _ => Dim }, .08);
-                if (decor?.Kind == DecorKind.絨毯) bg = Mix(bg, decor.Color, .24);
+                // Terrain is conveyed by the glyph and its light level. Reserve
+                // inverse colours for actors, hazards and interactive cues.
+                int bg = Ink.Void;
                 if (!vis)
                 {
-                    fg = Mix(Ink.Void, fg, t.Up || t.Down ? .91 : plan ? .78 : outskirts ? .36 : P.Z != 0 ? .55 : .29); bg = Mix(Ink.Void, bg, plan ? .64 : .46);
+                    fg = Mix(Ink.Void, fg, t.Up || t.Down ? .91 : plan ? .78 : outskirts ? .36 : P.Z != 0 ? .55 : .29);
                 }
                 else
                 {
@@ -164,11 +134,11 @@ internal sealed partial class Adventure
                         (glyph, fg) = PlantGlyph(g, stand);
                         if (stand.Plot != null) bg = stand.Mature(g) ? 0x4b3620 : 0x15362c;
                     }
-                    if (Errands.Board(g, t) != null) { glyph = '?'; fg = Gold; bg = 0x392c14; }
+                    if (Errands.Board(g, t) != null) { glyph = '?'; fg = Gold; }
                     double shadow = Construction.Lit(g, x, y, P.Z) ? .06 : Math.Pow(d / (double)radius, 2) * .54 + (radius < 20 ? .19 : 0);
                     fg = Mix(fg, Ink.Void, shadow); bg = Mix(bg, Ink.Void, shadow);
                     if (Sim.CloudAt(g, x, y, P.Z) != null && !t.Up && !t.Down) { glyph = '※'; fg = Lilac; bg = 0x372043; }
-                    if (t.ShelfId == 0 && t.BandId == 0 && loot[(x, y)].FirstOrDefault() is { } i && !t.Up && !t.Down) { glyph = Symbol(i); fg = Hue(i); bg = 0x293246; }
+                    if (t.ShelfId == 0 && t.BandId == 0 && loot[(x, y)].FirstOrDefault() is { } i && !t.Up && !t.Down) { glyph = Symbol(i); fg = Hue(i); }
                     if (g.Fields.Count > 0 && !t.Up && !t.Down && Discipline.At(g, x, y, P.Z) is { } area)
                     {
                         glyph = area.Symbol; fg = area.Formula.Spell ? Lilac : Aqua; bg = area.Armed ? 0x552033 : 0x143849;
@@ -189,13 +159,14 @@ internal sealed partial class Adventure
                         if (a.Companion) bg = 0x174643;
                         if (a.Sleep > 0 || a.Unconscious) fg = Mix(fg, Dim, .5);
                         if (a.Hostile) bg = 0x502129;
+                        if (a == selectedEnemy) { fg = 0x111825; bg = Aqua; }
                     }
                 }
                 if (signs.TryGetValue((x, y), out var sign) && (t.Terrain == Terrain.Wall || !vis || !actors[(x, y)].Any()))
                 {
                     (glyph, fg) = FacilityMark(sign);
                     if (radius < 20 && !vis) fg = Mix(Ink.Void, fg, .52);
-                    bg = Mix(Ink.Void, fg, .13);
+                    bg = Ink.Void;
                 }
                 if (d == 0) { glyph = '@'; fg = 0x161814; bg = Sun; }
                 if (page == Page.Aim && vis && trace.Cells.Contains((x, y)))
@@ -212,10 +183,8 @@ internal sealed partial class Adventure
                 c.Put(1 + col * 2, row, glyph, fg, bg, 2);
             }
         DrawSidebar(c, nearby);
-        c.Rule(1, MapHeight, Grid.W - 2);
         if (page == Page.Aim)
         {
-            c.Fill(0, 41, 136, 3, Ink.Panel);
             DrawAim(c);
             return;
         }
@@ -226,8 +195,8 @@ internal sealed partial class Adventure
             c.Put(x, y, !Sim.CanSee(g, lookX, lookY) ? '?' : symbol is ' ' or '\0' ? '+' : symbol, Base, Aqua, 2);
             c.Put(x, MapHeight, '▲', Aqua, -1, 2);
             c.Put(0, y, '>', Aqua);
-            c.Print(103, 20, "調査   " + Bearing(lookX, lookY), Aqua);
-            c.Paragraph(103, 22, 30, InspectText(), Paper, 11);
+            c.Print(SidebarX, 20, Loc.T("UI.Field.Field.01") + Bearing(lookX, lookY), Aqua);
+            c.Paragraph(SidebarX, 21, SidebarWidth, InspectText(), Paper, 13);
         }
         int logLines = page is Page.DigDirection or Page.BuildDirection ? 6 : inspect || Walking || page == Page.RunDirection ? 8 : 9;
         var lines = LogLines(g.Messages.TakeLast(logLines)).TakeLast(logLines).ToArray();
@@ -235,17 +204,15 @@ internal sealed partial class Adventure
             c.Print(3, MapHeight + 1 + i, lines[i].Text, lines[i].Color);
         if (page is Page.DigDirection or Page.BuildDirection)
         {
-            c.Fill(0, 41, 136, 3, Ink.Panel);
-            c.Print(3, 41, page == Page.DigDirection ? "D    伐採・採掘・柱の撤去・壁の破壊    道具は自動選択" :
-                "B    建築    場所を指定してから工法と材質を選ぶ", Gold);
-            c.Print(3, 42, "[方向キー / テンキー] 方角    [5 / .] 足元    [Esc] 取り消す", Aqua);
-            c.Print(3, 43, page == Page.DigDirection ? "[1] 精錬と地質図鑑    作業中も時間は進む" :
-                "[2] 家具の利用・解体と工法一覧    最後に建てたものを優先して選ぶ", Dim);
+            c.Print(3, 41, page == Page.DigDirection ? Loc.T("UI.Field.Field.02") :
+                Loc.T("UI.Field.Field.03"), Gold);
+            c.Print(3, 42, Loc.T("UI.Field.Field.04"), Aqua);
+            c.Print(3, 43, page == Page.DigDirection ? Loc.T("UI.Field.Field.05") :
+                Loc.T("UI.Field.Field.06"), Dim);
         }
         else if (inspect || Walking || page == Page.RunDirection)
         {
-            c.Fill(0, 43, Grid.W, 1, Ink.Panel);
-            c.Center(0, 43, Grid.W, page == Page.RunDirection ? "連続歩行    [方向] 最長20歩進む    [Esc] 戻る" : inspect ? "調査    [方向] 移動   [Shift+方向] ５歩   [Home] 自分   [Enter] 対象を選ぶ   [; / Esc] 戻る" : WalkingHint, Aqua);
+            c.Print(3, 43, page == Page.RunDirection ? Loc.T("UI.Field.Field.07") : inspect ? Loc.T("UI.Field.Field.08") : WalkingHint, Aqua);
         }
     }
 }

@@ -18,7 +18,8 @@ public static partial class Sim
     const int MemoryTurns = 32;
     static readonly (int X, int Y)[] Steps =
         [(0, 1), (1, 0), (0, -1), (-1, 0), (-1, -1), (1, -1), (1, 1), (-1, 1)];
-    static int Detection(Actor a) => a.Role switch { Role.Guard => 15, Role.Monster => 6, _ => 8 };
+    static int Detection(Actor a) => Math.Max(Gear.Range(a.Weapon),
+        a.Role switch { Role.Guard => 15, _ when a.Schools != null => 10, Role.Monster => 6, _ => 8 });
 
     // Only a witness remembers which floor a fleeing traveller reached. A
     // pursuer rounding a corner later can also pick up fresh tracks locally.
@@ -158,7 +159,7 @@ public static partial class Sim
                 bool visible = CanSee(g, a);
                 Step(a, slot.X, slot.Y, z);
                 if (visible || CanSee(g, a))
-                    g.Log($"{a.DisplayName(g)}が階段を{(dz > 0 ? "上った" : "下りた")}。");
+                    g.Log(Loc.T("Log.SimAi.UseStair.03", a.DisplayName(g), (dz > 0 ? Loc.T("Log.SimAi.UseStair.01") : Loc.T("Log.SimAi.UseStair.02"))));
                 return;
             }
         }
@@ -247,7 +248,8 @@ public static partial class Sim
         {
             if (Perception.Hidden(a, target)) return;
             if (target == p) a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
-            if (Tactics.Act(g, a, target) || Skill(g, a, target)) return;
+            if (NpcActions.Act(g, a, target) || Tactics.Act(g, a, target) || Skill(g, a, target)) return;
+            if (Gear.Range(a.Weapon) > 1 && Shoot(g, a, target)) return;
             if (a.Distance(target) <= 1) Strike(g, a, target);
             else Approach(a, target.X, target.Y);
         }
@@ -258,11 +260,12 @@ public static partial class Sim
             if (a.Hunger <= 20 && g.Turn % 4 == 0)
             {
                 if (a.Diet == Diet.Herbivore && Edible(g, a.X, a.Y, a.Z, true)) EatPlant(g, a);
-                else if (a.Hunger == 20) g.Log($"{a.DisplayName(g)}が空腹だ。食べ物を贈ろう。");
+                else if (a.Hunger == 20) g.Log(Loc.T("Log.SimAi.Companion.01", a.DisplayName(g)));
             }
             if (!Family.Child(a) && (a.Distance(p) <= 4 || a.Z != p.Z))
             {
-                var foe = Nearest(a, 3, other => other.Hostile && !other.Companion);
+                int reach = a.Skills.Count == 0 ? 3 : a.Schools == null ? 6 : 10;
+                var foe = Nearest(a, Math.Max(reach, Gear.Range(a.Weapon)), other => other.Hostile && !other.Companion);
                 if (foe != null) { Fight(a, foe); return; }
             }
             if (VisitStorage(a)) return;
@@ -309,7 +312,7 @@ public static partial class Sim
             {
                 a.Hostile = true;
                 a.Alert = 8;
-                if (CanSee(g, a)) g.Log($"{a.DisplayName(g)}が獲物を狙っている。");
+                if (CanSee(g, a)) g.Log(Loc.T("Log.SimAi.Hunt.01", a.DisplayName(g)));
                 Fight(a, p);
                 return true;
             }
@@ -341,7 +344,7 @@ public static partial class Sim
                 a.Sleep = 0;
                 a.Hostile = true;
                 a.Alert = 6;
-                g.Log($"{a.DisplayName(g)}の縄張りに入った！");
+                g.Log(Loc.T("Log.SimAi.WildlifeTurn.01", a.DisplayName(g)));
                 Fight(a, p);
                 return;
             }
@@ -404,6 +407,7 @@ public static partial class Sim
                 // A mindless creature responds to contact, but cannot track an unseen foe.
                 var neighbor = Nearest(a, 1, other => other.Companion);
                 if (neighbor != null) Fight(a, neighbor);
+                else if (d <= range && Gear.Range(a.Weapon) > 1 && Shoot(g, a, p)) return;
                 else if (d <= range && a.Skills.Count > 0 && g.Roll(3) == 0) Skill(g, a, p);
                 else Wander(a, 5);
                 return;
@@ -446,6 +450,8 @@ public static partial class Sim
                 for (int action = 0; action < actions && a.Alive && p.Alive && !Immobilized(a); action++)
                 {
                     if (a.Detained && !a.Companion || JusticeAction(a)) continue;
+                    if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
+                    if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
                     if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;
                     if (RoadAction(a)) continue;
                     if (a.Companion) Companion(a);

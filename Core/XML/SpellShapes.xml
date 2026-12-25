@@ -1,0 +1,11 @@
+<SpellShapes>
+  <Shape id="罠" form="罠" minRadius="1" maxRadius="2" minRange="2" maxRange="5"/>
+  <Shape id="発射物" form="発射物" minRadius="0" maxRadius="1" radiusOdds="3" minRange="4" maxRange="10"/>
+  <Shape id="接触" form="接触" minRadius="0" maxRadius="0" minRange="1" maxRange="1"/>
+  <Shape id="光線" form="光線" minRadius="0" maxRadius="0" minRange="4" maxRange="10"/>
+  <Shape id="自己中心" form="自己中心" minRadius="1" maxRadius="2" minRange="0" maxRange="0"/>
+  <Shape id="霧" form="霧" minRadius="1" maxRadius="2" minRange="4" maxRange="10" potionRange="5"/>
+  <Shape id="飛散" form="飛散" minRadius="1" maxRadius="2" minRange="5" maxRange="5"/>
+  <Shape id="液溜まり" form="液溜まり" minRadius="0" maxRadius="1" minRange="5" maxRange="5"/>
+  <Shape id="塗布" form="塗布" minRadius="0" maxRadius="0" minRange="5" maxRange="5"/>
+</SpellShapes>

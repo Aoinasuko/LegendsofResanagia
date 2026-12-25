@@ -45,6 +45,7 @@ internal static class Justice
         {
             if (killer != g.Player && killer?.Companion != true || killer == victim) return;
             g.Raids.Add(town.Id);
+            if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.Raid, town);
             string report = $"{g.Player.Name}の一行が{town.Name}の{victim.DisplayName(g)}を殺害し、襲撃が始まった。";
             WorldGen.Record(g, "の襲撃", report, town.Id);
             g.Log(report);
@@ -55,10 +56,10 @@ internal static class Justice
                 if (a.Role != Role.Guard) continue;
                 a.Hostile = true;
                 a.Sleep = 0;
-                a.Alert = 36;
+                a.Alert = JusticeRules.For(g, town).Alert;
                 a.Pursuit = new(g.Player.Id, g.Player.X, g.Player.Y, g.Player.Z, g.Turn);
             }
-            if (Defended(g, town.Id)) g.Log($"{town.Name}の衛兵が鎮圧に向かう！");
+            if (Defended(g, town.Id)) g.Log(Loc.T("Log.Justice.OnDeath.01", town.Name));
         }
         ResolveRaids(g);
     }
@@ -95,6 +96,7 @@ internal static class Justice
             if (town == null) continue;
             var news = new Testimony(g.Player.Id, origin.Id, a.Id);
             a.Flight = new() { News = news, Destination = town.Id };
+            if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.WitnessFled, origin, news);
             a.SiteId = 0;
             a.Role = Role.Resident;
             a.Facility = Facility.None;
@@ -106,7 +108,7 @@ internal static class Justice
             a.Background += $"{origin.Name}の襲撃を生き延びた。";
             count++;
         }
-        if (count > 0) g.Log($"{count}人が逃げ出した。逃げ延びれば、襲撃者の名を伝えるだろう。");
+        if (count > 0) g.Log(Loc.T("Log.Justice.Flee.01", count));
     }
 
     public static Site? Destination(Game g, Actor a, Flight flight)
@@ -137,9 +139,6 @@ internal static class Justice
     static Site? Court(Game g, int nation) => g.Sites.Where(s => s.IsTown && s.NationId == nation)
         .OrderByDescending(s => s.Kind == SiteKind.Town).ThenBy(s => s.Founded).ThenBy(s => s.Id).FirstOrDefault();
 
-    static int Delay(Site from, Site to) =>
-        12 + (Math.Max(Math.Abs(to.X - from.X), Math.Abs(to.Y - from.Y)) + 999) / 1000;
-
     public static void Arrived(Game g, Actor a, Site town)
     {
         if (a.Flight is not { } flight || !a.Alive || a.Detained || !town.IsTown ||
@@ -148,6 +147,7 @@ internal static class Justice
         var news = flight.News;
         if (news.Hero != g.Player.Id || Wanted(g, town.Id)) return;
         town.Warning = news;
+        if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.Testified, town, news);
         string report = $"{a.DisplayName(g)}が{town.Name}に逃げ込み、{g.Player.Name}による{g.Site(news.Origin)!.Name}襲撃を証言した。";
         WorldGen.Record(g, "の訴え", report, town.Id);
         g.Log(report);
@@ -155,7 +155,7 @@ internal static class Justice
         var nation = g.Nations.Find(n => n.Id == town.NationId);
         if (nation == null || nation.Warrant?.Hero == news.Hero || Court(g, nation.Id) is not { } court) return;
         if (!g.Couriers.Any(c => c.ToCourt && c.Nation == nation.Id && c.News.Hero == news.Hero))
-            g.Couriers.Add(new(news, nation.Id, court.Id, g.Turn + Delay(town, court), true));
+            g.Couriers.Add(new(news, nation.Id, court.Id, g.Turn + JusticeRules.Delay(g, town, court), true));
     }
 
     public static bool Wanted(Game g, int siteId) => siteId != 0 && g.Site(siteId) is { IsTown: true } town
@@ -166,12 +166,12 @@ internal static class Justice
 
     public static string Notice(Game g, Site town)
     {
-        if (g.Raids.Contains(town.Id)) return "【襲撃中】衛兵が鎮圧に出動し、住民は取引を拒んでいる。\n";
+        if (g.Raids.Contains(town.Id)) return Loc.T("Text.Justice.Notice.01");
         if (!Wanted(g, town.Id)) return "";
         var news = town.Warning!;
         string court = g.Nations.Any(n => n.Id == town.NationId && n.Warrant?.Hero == g.Player.Id)
-            ? "君主が討伐令を出した。" : "目撃者の証言が広まっている。";
-        return $"【手配中】{g.Site(news.Origin)?.Name}襲撃の容疑。\n{court} 売買は拒まれ、守備隊が襲ってくる。\n";
+            ? Loc.T("Text.Justice.Notice.02") : Loc.T("Text.Justice.Notice.03");
+        return Loc.T("Text.Justice.Notice.04", g.Site(news.Origin)?.Name, court);
     }
 
     public static void Watch(Game g)
@@ -185,10 +185,10 @@ internal static class Justice
             if (!a.Alive || a.Detained || a.SiteId != town.Id || a.Companion ||
                 a.Role is not (Role.Guard or Role.Recruit)) continue;
             if (!a.Hostile) responders++;
-            a.Hostile = true; a.Affinity = -100; a.Sleep = 0; a.Alert = 36;
+            a.Hostile = true; a.Affinity = -100; a.Sleep = 0; a.Alert = JusticeRules.For(g, town).Alert;
             a.Pursuit = new(p.Id, p.X, p.Y, p.Z, g.Turn);
         }
-        if (responders > 0) g.Log($"「{town.Warning!.OriginName(g)}を襲った者だ！」{town.Name}の守備隊が駆けつけた。");
+        if (responders > 0) g.Log(Loc.T("Log.Justice.Watch.01", town.Warning!.OriginName(g), town.Name));
     }
 
     static string OriginName(this Testimony news, Game g) => g.Site(news.Origin)!.Name;
@@ -209,22 +209,28 @@ internal static class Justice
                 if (g.Site(c.Destination) is { IsTown: true } s && s.NationId == nation.Id && !Wanted(g, s.Id))
                 {
                     s.Warning = c.News;
-                    g.Log($"{s.Name}に{g.Player.Name}の手配書が届いた。");
+                    if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.Reported, s, c.News);
+                    g.Log(Loc.T("Log.Justice.Tick.01", s.Name, g.Player.Name));
                     Watch(g);
                 }
                 continue;
             }
             if (nation.Warrant?.Hero == g.Player.Id || Court(g, nation.Id) is not { } court) continue;
+            var law = JusticeRules.For(g, court);
+            if (!law.Dispatch || law.Handler is { } h && !SocietyExtensions.Call(g, h,
+                () => h.Dispatch(g, court, nation, c.News), true)) continue;
             // A newly founded country may still be waiting for its first ruler.
             if (nation.Sovereign == null || Society.SendExpedition(g, court, nation) == 0)
             {
-                g.Couriers.Add(c with { Due = g.Turn + 12 });
+                g.Couriers.Add(c with { Due = g.Turn + law.Delay });
                 continue;
             }
             nation.Warrant = c.News;
             court.Warning = c.News;
-            foreach (var s in g.Sites.Where(s => s.IsTown && s.NationId == nation.Id && !Wanted(g, s.Id)))
-                g.Couriers.Add(new(c.News, nation.Id, s.Id, g.Turn + Delay(court, s), false));
+            if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.Warrant, court, c.News);
+            if (law.Broadcast)
+                foreach (var s in g.Sites.Where(s => s.IsTown && s.NationId == nation.Id && !Wanted(g, s.Id)))
+                    g.Couriers.Add(new(c.News, nation.Id, s.Id, g.Turn + JusticeRules.Delay(g, court, s), false));
             string order = $"{nation.Name}の君主{nation.Sovereign.Name}が{c.News.OriginName(g)}の襲撃を受け、{court.Name}から{g.Player.Name}の討伐隊を出した。";
             WorldGen.Record(g, "討伐令", order, court.Id);
             g.Log(order);
@@ -236,7 +242,12 @@ internal static class Justice
     {
         g.Raids.Clear();
         g.Couriers.Clear();
-        foreach (var s in g.Sites) s.Warning = null;
+        foreach (var s in g.Sites)
+        {
+            var previous = s.Warning;
+            s.Warning = null;
+            if (ModHooks.Active && previous != null) ModHooks.Law(g, JusticeEvent.Pardon, s, previous);
+        }
         foreach (var n in g.Nations) n.Warrant = null;
         foreach (var a in g.Actors)
         {
@@ -273,7 +284,7 @@ public static partial class Society
             Terrain: not (Terrain.Door or Terrain.Lava), Aquatic: false
         } && c.Tile.ShelfId == 0 &&
                 g.Player.Distance(c.X, c.Y, 0) != 0 && g.Occupant(c.X, c.Y) == null)
-            .OrderBy(c => Math.Abs(c.X - court.X) + Math.Abs(c.Y - court.Y)).Take(3);
+            .OrderBy(c => Math.Abs(c.X - court.X) + Math.Abs(c.Y - court.Y)).Take(JusticeRules.For(g, court).Troops);
         foreach (var cell in spots)
         {
             var soldier = Person(g, court, cell.X, cell.Y, Role.Guard, Facility.None);

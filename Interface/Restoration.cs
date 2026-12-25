@@ -12,22 +12,22 @@ internal sealed partial class Adventure
             int slot = i;
             if (!Restoration.Matches(P, item, slot)) continue;
             string limb = Restoration.FittingName(P, slot);
-            actions.Add(new($"{limb}に{item.Name}を装着", details + "\n\n教会 [R] で全身再生を受けると生身に戻る。",
+            actions.Add(new(Loc.T("UI.Restoration.ProsthesisActions.01", limb, item.Name), details + Loc.T("UI.Restoration.ProsthesisActions.02"),
                 () => Act(() => Restoration.Attach(g, item, slot)), Aqua));
         }
         if (actions.Count == before)
-            actions.Add(new(item.Durability <= 0 ? "破損している" : "装着できる欠損部位がない", details, null, Dim));
+            actions.Add(new(item.Durability <= 0 ? Loc.T("UI.Restoration.ProsthesisActions.03") : Loc.T("UI.Restoration.ProsthesisActions.04"), details, null, Dim));
     }
 
     Row ChurchService(Site town)
     {
-        string label = $"全身再生の奇跡    {Restoration.Fee} G";
-        string text = Service(Facility.Church) + $"\n\n所持金    {P.Gold} G";
-        if (!Restoration.WouldHelp(P)) return new(label, text + "\n治療が必要な傷や欠損はない。", null, Dim);
+        string label = Loc.T("UI.Restoration.ChurchService.01", Restoration.Fee);
+        string text = Service(Facility.Church) + Loc.T("UI.Restoration.ChurchService.02", P.Gold);
+        if (!Restoration.WouldHelp(P)) return new(label, text + Loc.T("UI.Restoration.ChurchService.03"), null, Dim);
         if (P.Gold < Restoration.Fee)
-            return new(label, text + $"\nあと {Restoration.Fee - P.Gold} G 必要。", null, Dim);
-        if (P.Prostheses != 0) text += "\n装着中の義肢は失われる。";
-        return new(label, text, () => Confirm(town.Name + "    /    全身再生", text + "\n\n奇跡を受けますか？",
+            return new(label, text + Loc.T("UI.Restoration.ChurchService.04", Restoration.Fee - P.Gold), null, Dim);
+        if (P.Prostheses != 0) text += Loc.T("UI.Restoration.ChurchService.05");
+        return new(label, text, () => Confirm(town.Name + Loc.T("UI.Restoration.ChurchService.06"), text + Loc.T("UI.Restoration.ChurchService.07"),
             () => Act(() => Restoration.Miracle(g)), () => Civic(Facility.Church)), Aqua);
     }
 }

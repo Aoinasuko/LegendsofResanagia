@@ -1,0 +1,5 @@
+<Scenarios>
+  <Scenario id="Tidewatch" name="潮読みの旅" glyph="~" goal="Skill" target="fishing" count="6" reward="bag"
+    background="Tide.Born" welcome="Tide.Welcome" title="Tide.Title" speech="Tide.Speech"
+    ending="Tide.End" log="Tide.Reward" history="Tide.History" event="Tide.Event" class="Tidewatch.Trial"/>
+</Scenarios>

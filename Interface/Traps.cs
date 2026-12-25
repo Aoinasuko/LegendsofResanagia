@@ -4,10 +4,10 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    static string SearchHint => $"見通せる周囲{Traps.Radius}マスと手持ちの容器を１行動で探す。探知と器用が高いほど罠や隠し扉を発見しやすい。";
+    static string SearchHint => Loc.T("UI.Traps.SearchHint.01", Traps.Radius);
 
     static string TrapInfo(Trap trap) =>
-        $"【発見済み】{trap.Name}\n{trap.Description}\n\n[c] 足元・隣接マス・手持ちの罠を解除";
+        Loc.T("UI.Traps.TrapInfo.01", trap.Name, trap.Description);
 
     void DisarmMenu()
     {
@@ -15,19 +15,19 @@ internal sealed partial class Adventure
         if (targets.Length == 0)
         {
             CloseMenu();
-            g.Log("解除できる罠がない。[s] で探知し、発見した罠の隣まで近づこう。");
+            g.Log(Loc.T("Log.Traps.DisarmMenu.01"));
             return;
         }
-        Open($"罠の解除    /    探知 Lv {Talents.Level(P, Talent.探知)}    器用 {Stats.Value(P, Stat.器用)}",
+        Open(Loc.T("UI.Traps.DisarmMenu.01", Talents.Level(P, Talent.探知), Stats.Value(P, Stat.器用)),
             targets.Select(t =>
             {
                 bool carried = t.Box != null && P.Bag.Contains(t.Box);
-                string place = carried ? "手持ち" : P.Distance(t.X, t.Y) == 0 ? "足元" : Bearing(t.X, t.Y);
-                string source = t.Box?.Label ?? "床";
-                string details = $"{place}の{source}\n\n{t.Trap.Name}    {t.Trap.Description}\n\n" +
-                    $"解除成功率   {Traps.Chance(g, t.Trap)}%\n失敗すると、あなたに罠が発動する。";
+                string place = carried ? Loc.T("UI.Traps.DisarmMenu.02") : P.Distance(t.X, t.Y) == 0 ? Loc.T("UI.Traps.DisarmMenu.03") : Bearing(t.X, t.Y);
+                string source = t.Box?.Label ?? Loc.T("UI.Traps.DisarmMenu.04");
+                string details = Loc.T("UI.Traps.DisarmMenu.05", place, source, t.Trap.Name, t.Trap.Description) +
+                    Loc.T("UI.Traps.DisarmMenu.06", Traps.Chance(g, t.Trap));
                 return new Row($"{Column(place, 12)}{t.Trap.Name}    {source}", details,
                     () => Act(() => Traps.Disarm(g, t)), t.Box == null ? Coral : Gold);
-            }), null, 0, "[Enter] 解除を試みる    [Esc] 戻る");
+            }), null, 0, Loc.T("UI.Traps.DisarmMenu.07"));
     }
 }

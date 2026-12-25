@@ -42,8 +42,9 @@ internal static class CookingChecks
         g.At(9, 11).Terrain = Terrain.Berry;
         g.At(11, 11).Terrain = Terrain.Sea;
         foreach (var h in Cooking.Nearby(g).ToList())
-            Check(Cooking.Gather(g, h) && !Cooking.Gather(g, h), "採取・釣りと再生待ち");
-        Check(p.Bag.Count == 3 && p.Bag.All(Cooking.Ingredient), "採取した食材を持ち帰る");
+            Check(Cooking.Gather(g, h) && !Cooking.Gather(g, h), "採取と再生待ち");
+        Check(p.Bag.Count == 2 && p.Bag.All(Cooking.Ingredient) && p.Bag.All(i => Cooking.Food(i)?.Type != "魚"),
+            "素手の採取では魚を釣れない");
         var greens = p.Bag.Single(i => Cooking.Food(i)?.Type == "野菜");
         Check(!Cooking.Cook(g, greens) && p.Bag.Contains(greens), "熱源の確認");
         p.Bag.Add(ItemDefinitions.Supply(g, "torch"));
@@ -84,7 +85,7 @@ internal static class CookingChecks
         var dish = p.Bag.Last();
         g.Turn += 288;
         p.X--;
-        Check(Cooking.Nearby(g).Count() == 3 && !Cooking.Burning(g, p.X, p.Y, 0), "再生と燃焼終了");
+        Check(Cooking.Nearby(g).Count() == 2 && !Cooking.Burning(g, p.X, p.Y, 0), "再生と燃焼終了");
         p.Bag.Add(ItemDefinitions.Supply(g, "torch"));
         Check(Cooking.Light(g), "再点火");
         string path = Path.Combine(Path.GetTempPath(), $"resanagia-cooking-{Guid.NewGuid():N}.lor");

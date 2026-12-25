@@ -1,9 +1,9 @@
 # XML でデータを編集する
 
-ゲームは起動時に、実行ファイルと同じ場所の `Data` フォルダから **31 個の XML** を読み込む。ファイルは UTF-8 で保存し、変更後にゲームを再起動する。
+ゲームは起動時に `Core/XML` から **56 個の XML** を読み、[有効な MOD の差分](Modding.md)を順に反映する。名前や説明の既定値は日本語。[別言語の表示名](Localization.md)や[年代記](HistoryStories.md)、[品物の銘](ItemNames.md)の語彙は `Core/Language` にある。ファイルは UTF-8 で保存し、変更後はゲームを再起動する。
 
-- **ソースから開発する場合**はプロジェクト直下の [Data](../Data) を編集する。`dotnet run -c Release` でビルド先へコピーされる。
-- **Windows 版を直接遊ぶ場合**は [Play/Data](../Play/Data) を編集する。再ビルドは不要。再配布するときは実行ファイルと一緒にフォルダごと渡す。再発行時に上書きされる場合があるため、継続的な編集はソース側で行う。
+- **ソースから開発する場合**はプロジェクト直下の [Core/XML](../Core/XML) を編集する。`dotnet run -c Release` はプロジェクト直下の Core と Mods を読む。
+- **Windows 版を直接遊ぶ場合**は [Play/Core/XML](../Play/Core/XML) を編集する。再ビルドは不要。再配布するときは実行ファイルと一緒にフォルダごと渡す。再発行時に上書きされる場合があるため、継続的な編集はソース側で行う。
 
 ## オブジェクトの表示記号
 
@@ -13,41 +13,66 @@
 
 ## ファイル一覧
 
-`Items.xml`、`Weapons.xml`、`Armor.xml` に登録する原型は **計 89 種**。内訳は一般の品物 47 種、武器 16 種、防具・装飾品 26 種。調理用の食材や道具、製作資材と作業台、世界ごとに生まれる工房の製法、各地の改良品、唯一品の効能の組み合わせは別に数える。
+`Items.xml`、`Weapons.xml`、`Armor.xml` に登録する原型は **計 91 種**。内訳は一般の品物 49 種、武器 16 種、防具・装飾品 26 種。調理用の食材や道具、製作資材と作業台、世界ごとに生まれる工房の製法、各地の改良品、唯一品の効能の組み合わせは別に数える。
 
 | 定義ファイル | 初期データ | 変更できる主な項目 |
 | --- | --- | --- |
-| [Creatures.xml](../Data/Creatures.xml) | 旅人 6 種族、住民 5 職種、[通常敵 250 種](Bestiary.md)、固有種 3 種、リザナギア、野生動物 120 種 | 記号、色、能力、耐性、体型、特技、食性、適温、生息域、[全体HPの有無](Vitality.md)、[賢さ](Tactics.md) |
-| [Races.xml](../Data/Races.xml) | 人型 6 種族 | [六大能力の初期値](Progression.md)、生成年齢、寿命、遺伝する特徴、婚姻条件。[家族と血統](Family.md) |
-| [Biomes.xml](../Data/Biomes.xml) | 海を含む 10 種 | 気候帯、出現比率、標高、気温、植生、地図の色と文字、動物相。[追加例](GeographyData.md) |
-| [Structures.xml](../Data/Structures.xml) | 40 種の基本形と 25 種の修飾、滅亡都市の廃墟 | 生成バイオーム、レベル範囲、階数、階ごとの命令、歴史上の役割。[生成命令](GeographyData.md) |
-| [Geology.xml](../Data/Geology.xml) | 鉱石 8 種、宝石 10 種、石材 10 種、樹木 10 種 | 生成高度、分布、材質と表示。[採掘・伐採](Mining.md) |
-| [Furniture.xml](../Data/Furniture.xml) | 壁、ドア、支柱、橋、床、階段、家具 6 種 | 材質、必要量、追加材料、教師、文字と色、効能。`Floor` と `Stairs` は初期習得。[建築と家具](Construction.md)・[床と階段](Storeys.md)・[橋](Bridges.md) |
-| [Skills.xml](../Data/Skills.xml) | 行動 20 種、武器 16 種、術 26 種と派生技能、6 種族の適性 | 技能ごとの初期 Lv、必要経験、獲得倍率、種族差。[技能の定義](Skills.md) |
-| [Cooking.xml](../Data/Cooking.xml) | 基本食材の分類、内臓を含む追加食材・道具 7 種、魚と木の実の候補、料理 12 種 | 生食、[解体](Butchery.md)の対象、世界ごとの毒、食材の組み合わせと栄養補正。[料理](Cooking.md) |
-| [Plants.xml](../Data/Plants.xml) | 固定 50 種と生成数 200 | 温度、成熟日数、収量、食用時の効能、繁殖方法と競争力。[植物の定義](Flora.md) |
-| [Reactions.xml](../Data/Reactions.xml) | 放出経路 9 種と固定種の例外 | 手段ごとの発動条件、植物の飛散率、魔法や薬液の滞在条件。[条件の意味](Alchemy.md) |
-| [Alchemy.xml](../Data/Alchemy.xml) | 液体 8 種、研究の間隔 | 採取地、世界ごとに選ぶ性質と濃さ。[薬と呪文の生成](Alchemy.md) |
-| [Workshop.xml](../Data/Workshop.xml) | 作業台 5 種、素材 6 系統、薬・道具の製法 18 種、魔法書と巻物の製本 | 店と作業台の対応、在庫、材料の個数、製法を教える職種と対応する術。[鍛冶と製作](Workshop.md) |
-| [Guilds.xml](../Data/Guilds.xml) | 3 ギルド、25 種類の術 | 支部の出現率、料金、修練時間、在庫、注文可能な術。[支部の編集](Guilds.md) |
-| [Arrows.xml](../Data/Arrows.xml) | 材質 7 種、塗布 9 通り | 矢の束の本数、材質候補、薬効と威力の換算率。[矢の編集](Arrows.md) |
-| [Bodies.xml](../Data/Bodies.xml) | 33 体型、固有種の前肢・後肢各 5 種 | 体型別の部位構成、名称と HP 配分、翼の有無、通常敵の武装。[生物の編集例](Creatures.md) |
-| [Speeds.xml](../Data/Speeds.xml) | 12 の役割と種族別の指定 370 件 | 個体ごとの基準速度の範囲。[行動と経過時間](Simulation.md) |
-| [Personality.xml](../Data/Personality.xml) | 10 軸 | 両端の名称、性格と行動・相性の関係。[性格を増やす](Personality.md) |
-| [Wands.xml](../Data/Wands.xml) | 触媒 10 種 | 基本回数、触媒ごとの回数と威力の補正。[魔法杖](Wands.md) |
-| [Items.xml](../Data/Items.xml) | 薬 8、魔法書・巻物各 6、魔法杖、矢、看板、檻、道具 6、食料 7、容器 4、交換品 4、松明、竜の血 | 名称、効能、基礎値、価格、材質、重量、容量、耐水性。[所持品と容器](Inventory.md) |
-| [Weapons.xml](../Data/Weapons.xml) | 剣・短剣・メイス・杖・弓など 16 種 | 攻撃力、表記、材質、重量、価格、必要な手の数、攻撃方法、射程 |
-| [Armor.xml](../Data/Armor.xml) | 盾・兜・鎧・指輪・首輪・獣鎧など 26 種 | 防御力、表記、材質、重量、価格、装備枠。[着脱と部位の対応](Equipment.md) |
-| [Materials.xml](../Data/Materials.xml) | 6 系統 × 10 種、その他 8 種、計 68 種 | 攻防補正、重量倍率、断熱、燃焼・腐食・破損・通電・水損の性質。[全材質と損傷条件](Materials.md) |
-| [Enchantments.xml](../Data/Enchantments.xml) | 希少度 6 段階、通常効果 51 候補、専用効果 42 候補 | 付与数、抽選の重み、能力補正、局所・全身耐性、種族特効、命中時の追撃。[装備の付与効果](Equipment.md) |
-| [Effects.xml](../Data/Effects.xml) | 従来の効能 43 種、地形・移動などの効能 50 種 | ID、名称、属性、有害性、危険度、抽選に入る確率、説明。[抽選率の指定](SharedEffects.md) |
-| [Passives.xml](../Data/Passives.xml) | 先天能力 201 種 | 固定・ランダム付与の可否、付与率、発動する場面・効能・威力・間隔。[先天能力の設定](Passives.md) |
-| [ExtraEffects.xml](../Data/ExtraEffects.xml) | 追加の共通効能 61 種 | [欠損再生](Anatomy.md)、[透明・赤外線・テレパシー](Perception.md)、時間、戦闘、道具、栽培など。[効能と使い方](ExtraEffects.md) |
-| [BodyEffects.xml](../Data/BodyEffects.xml) | 身体・持ち物の効能 50 種 | 同じ表に読み込む。即死・種族消滅・死の宣告・装備破壊は初期値 30％。[対象と対処](BodyEffects.md) |
-| [Elements.xml](../Data/Elements.xml) | 9 属性、標準攻撃と派生技を合わせて 25 種 | 傷名、魔法の指定、接触・吸入の効能、煙・蒸気の広がり方 |
-| [Mutations.xml](../Data/Mutations.xml) | 112 種 | 説明、補正先、増減量、部位、属性。[傷と属性、突然変異](Elements.md) |
-| [Relics.xml](../Data/Relics.xml) | 7 種類の事業に装備の来歴 14 通り、薬・巻物・鞄の来歴各 1 通り | 歴史上の製作理由、装備の原型、ゲーム開始後の発生率。[来歴の読み方と編集](Relics.md) |
-| [Wonders.xml](../Data/Wonders.xml) | 霊薬 99、巻物 204、鞄 88、計 391 通り | 祝福、攻撃属性、発動条件、生成物、軽くする荷物の種類。[装備以外の唯一品](Inventory.md) |
+| [Creatures.xml](../Core/XML/Creatures.xml) | 旅人 6 種族、住民 5 職種、[通常敵 250 種](Bestiary.md)、固有種 3 種、リザナギア、野生動物 120 種 | 記号、色、能力、耐性、体型、特技、食性、適温、生息域、[全体HPの有無](Vitality.md)、[賢さ](Tactics.md) |
+| [Races.xml](../Core/XML/Races.xml) | 人型 6 種族 | [六大能力の初期値](Progression.md)、生成年齢、寿命、遺伝する特徴、婚姻条件。[家族と血統](Family.md) |
+| [Biomes.xml](../Core/XML/Biomes.xml) | 海を含む 10 種 | 気候帯、出現比率、標高、気温、植生、地図の色と文字、動物相。[追加例](GeographyData.md) |
+| [Structures.xml](../Core/XML/Structures.xml) | 40 種の基本形と 25 種の修飾、滅亡都市の廃墟 | 生成バイオーム、レベル範囲、階数、階ごとの命令、歴史上の役割。[生成命令](GeographyData.md) |
+| [Geology.xml](../Core/XML/Geology.xml) | 鉱石 8 種、宝石 10 種、石材 10 種、樹木 10 種 | 生成高度、分布、材質と表示。[採掘・伐採](Mining.md) |
+| [Furniture.xml](../Core/XML/Furniture.xml) | 壁、ドア、支柱、橋、床、階段、家具 6 種 | 材質、必要量、追加材料、教師、文字と色、効能。`Floor` と `Stairs` は初期習得。[建築と家具](Construction.md)・[床と階段](Storeys.md)・[橋](Bridges.md) |
+| [Actions.xml](../Core/XML/Actions.xml) | 追加用の空の表 | [キー、対象、確認、行動時間、必要技能](ModJourney.md)。検索、使用条件、お気に入り |
+| [ToolUses.xml](../Core/XML/ToolUses.xml) | 斧、ショベル、つるはし | 用途、効率、耐久消費。[山守の斧](../Examples/RangerTools/XML) |
+| [ShopStocks.xml](../Core/XML/ShopStocks.xml) | 6 行 | 店ごとの追加商品、数量、確率、全店の入荷間隔と未鑑定率 |
+| [Fishing.xml](../Core/XML/Fishing.xml) | 海、川、池 | [釣り](Fishing.md)の道具、魚種別の重み、成功率、必要水面積、池の生成条件と納品依頼 |
+| [CombatVisuals.xml](../Core/XML/CombatVisuals.xml) | 飛翔、光線、範囲 | [攻撃演出](Targeting.md)の色、種類、1 コマの時間 |
+| [Skills.xml](../Core/XML/Skills.xml) | 行動 21 種、武器 16 種、術 26 種と派生技能、6 種族の適性 | 技能ごとの初期 Lv、必要経験、獲得倍率、種族差。[技能の定義](Skills.md) |
+| [Cooking.xml](../Core/XML/Cooking.xml) | 基本食材の分類、内臓を含む追加食材・道具 7 種、魚と木の実の候補、料理 12 種 | 生食、[解体](Butchery.md)の対象、世界ごとの毒、食材の組み合わせと栄養補正。[料理](Cooking.md) |
+| [Plants.xml](../Core/XML/Plants.xml) | 固定 50 種と生成数 200 | 温度、成熟日数、収量、食用時の効能、繁殖方法と競争力。[植物の定義](Flora.md) |
+| [Reactions.xml](../Core/XML/Reactions.xml) | 放出経路 9 種と固定種の例外 | 手段ごとの発動条件、植物の飛散率、魔法や薬液の滞在条件。[条件の意味](Alchemy.md) |
+| [Alchemy.xml](../Core/XML/Alchemy.xml) | 液体 8 種、研究の間隔 | 採取地、世界ごとに選ぶ性質と濃さ。[薬と呪文の生成](Alchemy.md) |
+| [Workshop.xml](../Core/XML/Workshop.xml) | 作業台 5 種、素材 6 系統、薬・道具の製法 18 種、魔法書と巻物の製本 | 店と作業台の対応、在庫、材料の個数、製法を教える職種と対応する術。[鍛冶と製作](Workshop.md) |
+| [Guilds.xml](../Core/XML/Guilds.xml) | 3 ギルド、25 種類の術 | 支部の出現率、料金、修練時間、在庫、注文可能な術。[支部の編集](Guilds.md) |
+| [Arrows.xml](../Core/XML/Arrows.xml) | 材質 7 種、塗布 9 通り | 矢の束の本数、材質候補、薬効と威力の換算率。[矢の編集](Arrows.md) |
+| [Bodies.xml](../Core/XML/Bodies.xml) | 33 体型、固有種の前肢・後肢各 5 種 | 体型別の部位構成、名称と HP 配分、翼の有無、通常敵の武装。[生物の編集例](Creatures.md) |
+| [Speeds.xml](../Core/XML/Speeds.xml) | 12 の役割と種族別の指定 370 件 | 個体ごとの基準速度の範囲。[行動と経過時間](Simulation.md) |
+| [Personality.xml](../Core/XML/Personality.xml) | 10 軸 | 両端の名称、性格と行動・相性の関係。[性格を増やす](Personality.md) |
+| [Wands.xml](../Core/XML/Wands.xml) | 触媒 10 種 | 基本回数、触媒ごとの回数と威力の補正。[魔法杖](Wands.md) |
+| [Items.xml](../Core/XML/Items.xml) | 薬 8、魔法書・巻物各 6、魔法杖、矢、看板、檻、道具 8、食料 7、容器 4、交換品 4、松明、竜の血 | 名称、効能、基礎値、価格、材質、重量、容量、耐水性。[所持品と容器](Inventory.md) |
+| [Weapons.xml](../Core/XML/Weapons.xml) | 剣・短剣・メイス・杖・弓など 16 種 | 攻撃力、表記、材質、重量、価格、必要な手の数、攻撃方法、射程 |
+| [Armor.xml](../Core/XML/Armor.xml) | 盾・兜・鎧・指輪・首輪・獣鎧など 26 種 | 防御力、表記、材質、重量、価格、装備枠。[着脱と部位の対応](Equipment.md) |
+| [Materials.xml](../Core/XML/Materials.xml) | 6 系統 × 10 種、その他 8 種、計 68 種 | 攻防補正、重量倍率、断熱、燃焼・腐食・破損・通電・水損の性質。[全材質と損傷条件](Materials.md) |
+| [Enchantments.xml](../Core/XML/Enchantments.xml) | 希少度 6 段階、通常効果 51 候補、専用効果 42 候補 | 付与数、抽選の重み、能力補正、局所・全身耐性、種族特効、命中時の追撃。[装備の付与効果](Equipment.md) |
+| [Effects.xml](../Core/XML/Effects.xml) | 従来の効能 43 種、地形・移動などの効能 50 種 | ID、名称、属性、有害性、危険度、抽選に入る確率、説明。[抽選率の指定](SharedEffects.md) |
+| [Passives.xml](../Core/XML/Passives.xml) | 先天能力 201 種 | 固定・ランダム付与の可否、付与率、発動する場面・効能・威力・間隔。[先天能力の設定](Passives.md) |
+| [ExtraEffects.xml](../Core/XML/ExtraEffects.xml) | 追加の共通効能 61 種 | [欠損再生](Anatomy.md)、[透明・赤外線・テレパシー](Perception.md)、時間、戦闘、道具、栽培など。[効能と使い方](ExtraEffects.md) |
+| [BodyEffects.xml](../Core/XML/BodyEffects.xml) | 身体・持ち物の効能 50 種 | 同じ表に読み込む。即死・種族消滅・死の宣告・装備破壊は初期値 30％。[対象と対処](BodyEffects.md) |
+| [Elements.xml](../Core/XML/Elements.xml) | 9 属性、標準攻撃と派生技を合わせて 25 種 | 傷名、魔法の指定、接触・吸入の効能、煙・蒸気の広がり方、[属性の追加](ModCombat.md) |
+| [Mutations.xml](../Core/XML/Mutations.xml) | 112 種 | 説明、補正先、増減量、部位、属性。[傷と属性、突然変異](Elements.md) |
+| [Relics.xml](../Core/XML/Relics.xml) | 7 種類の事業に装備の来歴 14 通り、薬・巻物・鞄の来歴各 1 通り | 歴史上の製作理由、装備の原型、ゲーム開始後の発生率。[来歴の読み方と編集](Relics.md) |
+| [Wonders.xml](../Core/XML/Wonders.xml) | 霊薬 99、巻物 204、鞄 88、計 391 通り | 祝福、攻撃属性、発動条件、生成物、軽くする荷物の種類。[装備以外の唯一品](Inventory.md) |
+| [Trade.xml](../Core/XML/Trade.xml) | 店・行商（6隊） | [入荷条件、行商の仕入れ優先度、納入先、取引の通知](ModSociety.md) |
+| [Loot.xml](../Core/XML/Loot.xml) | 通常の戦利品（5分類） | [床・箱・敵別の抽選、空振り、階層・危険度・種族、生成後の処理](ModJourney.md) |
+| [StartingKits.xml](../Core/XML/StartingKits.xml) | 旅人の支度（1組） | [物語・経歴・種族に応じた所持品、技能、装備と出発地](ModJourney.md) |
+| [Traps.xml](../Core/XML/Traps.xml) | 罠・隠し扉（8種） | [設置場所、重み、発見・解除難度、作動時の効果、隠し扉](ModCombat.md) |
+| [Spawns.xml](../Core/XML/Spawns.xml) | 通常敵（4階ごとに危険度上昇） | [階層・バイオーム・生成時刻の条件、群れ、上限、配置後の処理](ModCombat.md) |
+| [Requests.xml](../Core/XML/Requests.xml) | 依頼（15日更新） | [依頼条件と期限、報酬、達成判定、受注・報告・失効通知](ModSociety.md) |
+| [Services.xml](../Core/XML/Services.xml) | 施設と話題（追加サービス・情報屋） | [区画の生成率、独自支部、有料サービス、営業時間と利用条件](ModSociety.md) |
+| [NpcActions.xml](../Core/XML/NpcActions.xml) | NPCの意思決定（追加用の表） | [戦闘時・通常時の候補、性格、対象選び、優先度と独自行動](ModCombat.md) |
+| [EnemySkills.xml](../Core/XML/EnemySkills.xml) | 敵の技（射程と消費・再使用） | [射程、消費、準備、中断、再使用、発動時の処理](ModCombat.md) |
+| [CombatRules.xml](../Core/XML/CombatRules.xml) | 攻撃の補正（追加用の表） | [命中や威力、耐性の補正、攻撃結果の通知](ModCombat.md) |
+| [FixedFormulas.xml](../Core/XML/FixedFormulas.xml) | 固定処方（追加用の表） | [共通効能から作る薬、複合処方、魔法書と巻物、矢への塗布・命中通知](ModCombat.md) |
+| [SpellShapes.xml](../Core/XML/SpellShapes.xml) | 術と薬の形（9種） | [射程、半径、範囲内のマス、処方ごとの発動条件](ModCombat.md) |
+| [Anatomy.xml](../Core/XML/Anatomy.xml) | 部位と防護範囲（基本と追加の部位） | [部位の命中配分、致命性、採取、防護範囲、欠損・再生の通知](ModWorld.md) |
+| [WorldTerrain.xml](../Core/XML/WorldTerrain.xml) | 島と川（離島12個） | [離島や河川の生成条件、標高・地表の決定](ModWorld.md) |
+| [Flow.xml](../Core/XML/Flow.xml) | 流体（水系と溶岩） | [流下、押し流し判定、流入・異なる液体の接触時の処理](ModWorld.md) |
+| [HistoryEvents.xml](../Core/XML/HistoryEvents.xml) | 歴史事件（追加用の表） | [対象地、年・頻度・再発制限、史実の記録と発生後の処理](ModSociety.md) |
+| [Justice.xml](../Core/XML/Justice.xml) | 法令（既定の法） | [買取禁制品、証言の伝達、討伐隊と布告](ModSociety.md) |
+| [Scenarios.xml](../Core/XML/Scenarios.xml) | 物語（リザナギアの伝説） | [物語の選択、討伐・発見・技能などの達成判定、報酬、年表と結末](ModJourney.md) |
+| [Display.xml](../Core/XML/Display.xml) | 表示設定（施設・品種・希少度） | [施設・品種の記号、配色、付近の生物数、右欄・調査欄、設定の保存](ModJourney.md) |
+| [Difficulty.xml](../Core/XML/Difficulty.xml) | 難易度（標準） | [所持枠、重量と減速、技能・能力の経験倍率、行動時間](ModJourney.md) |
 
 ## 品物に必要な属性
 
@@ -60,7 +85,7 @@
 | 品目 | 追加の必須属性 | 指定方法 |
 | --- | --- | --- |
 | 食料・松明・交換品・血・看板・檻 | `material` | 材質 ID を一つ指定する。任意で `appearance` に外見を書ける。 |
-| 矢 | `materials` | 矢に使える系統や材質を指定する。[Arrows.xml](../Data/Arrows.xml) が実際の品揃えを決める。 |
+| 矢 | `materials` | 矢に使える系統や材質を指定する。[Arrows.xml](../Core/XML/Arrows.xml) が実際の品揃えを決める。 |
 | 容器 | `material` | `power` に収納個数を指定する。水損から中身を守る場合は `waterproof="true"` を加える。 |
 | 魔法杖 | `materials` | 軸の候補。触媒を Wands.xml から選び、世界で発見済みの呪文を封じる。 |
 | 薬・魔法書・巻物 | `material`、`effect` | 効能は下記の対応表から選ぶ。 |
@@ -104,7 +129,7 @@
 
 `materials` は空白区切りで材質系統と個別 ID を混ぜられる。上記の曲刀では全金属と竜鱗が候補になる。同じ材質を重複して指定しても抽選確率は変わらない。竜鱗を使った場合は「竜鱗の曲刀」「竜鱗製の曲刀」「ドラゴンスケイルサーベル」のいずれかに世界固有の銘が付く。鑑定後は別表記と材質補正も読める。
 
-工房は 40 か所。それぞれ武器・防具・魔法書・巻物・薬の製法を一つずつ残す。武器と防具はそれぞれの候補を一巡するまで同じ原型を引かない。武器・防具のどちらかに 40 件を超える原型を登録すると、その世界では一部だけが製法に残る。初期装備の候補に使うため、弓以外の武器と胴防具を残しておく。
+工房は基本 40 か所。流通対象の魔法書・巻物・薬の中で最も多い分類が 40 件を超えた場合、その件数まで増やす。それぞれ武器・防具・魔法書・巻物・薬の製法を一つずつ残す。武器と防具はそれぞれの候補を一巡するまで同じ原型を引かない。武器・防具のどちらかに工房数を超える原型を登録すると、その世界では一部だけが製法に残る。初期装備の候補に使うため、弓以外の武器と胴防具を残しておく。
 
 ### 性能と品質
 
@@ -120,12 +145,12 @@
 
 ### 薬と魔法の効能
 
-| 品目 | 使用できる `effect` |
+| 品目 | 標準の `effect` |
 | --- | --- |
 | 薬 | 治癒、魔力、解毒、変異、火油、雷油、神経毒 |
 | 魔法書・巻物 | 火矢、治癒、灯明、鑑定、守護、魔力充填 |
 
-薬・魔法書・巻物はそれぞれ 40 件まで。各品目に対応するすべての効能を一つ以上残す。火油・雷油・神経毒は市場で扱う矢の塗布用の薬。工房はこの 3 種を除き、薬・魔法書・巻物をそれぞれ XML 順で選び、同じ原型の 2 作目からはその時代の研究があれば、発見済みの処方や呪文を使う。新しい効能を追加するときは [使用時の処理](../Society/SocietyEquipment.cs) と [読込時の検査](../Engine/ItemDefinitions.cs) も変更する。
+既存の各効能に対応する品は一つ以上残す。薬の `effect` には共通効能 ID も指定できる。複数の効能を持つ薬や独自の術は [固定処方の例](ModCombat.md) に沿って `FixedFormulas.xml` に登録し、品目の `effect` から参照する。矢への塗布、使用方法、工房での流通も設定できる。工房は流通対象の薬・魔法書・巻物を XML 順で選ぶ。通常品の同じ原型の 2 作目からは、その時代に発見済みの処方や呪文を使うことがある。
 
 [ギルド](Guilds.md) と魔法店は、通常の魔法書・巻物を原型に術を指定した品も扱う。薬を矢に塗ったときは [矢の換算表](Arrows.md) から追加攻撃を決める。
 
@@ -134,9 +159,9 @@
 ## 生物・速度・効能を連携させる
 
 - `Creatures.xml` の `sex` に `ランダム`、`男性`、`女性`、`不明` のいずれかを指定する。性別を持たない種類もここで `sex="不明"` に固定する。旅人の `ランダム` はキャラクター作成での選択が優先される。
-- `passives="Regenerate Reflect"` のように能力 ID を空白で区切る。固定指定は必ず付く。追加抽選に出したくない能力は [Passives.xml](../Data/Passives.xml) で `random="false"` にする。
+- `passives="Regenerate Reflect"` のように能力 ID を空白で区切る。固定指定は必ず付く。追加抽選に出したくない能力は [Passives.xml](../Core/XML/Passives.xml) で `random="false"` にする。
 - `Creatures.xml` の `body` は `Bodies.xml` の体型 ID を参照する。頭、胴、左右の前肢と後肢を基本とし、目や脳、内臓、翼などは体型ごとに指定する。各部位に独立した HP があり、内層には外側の部位を示す `inside` と損傷確率 `chance` を指定する。`slot` で[欠損時の影響](Anatomy.md)と防具の対応が決まる。`armed="true"` を指定した体型の通常敵は自分のレベルに合う武器と胴防具を装備する。
-- 薬や魔法に使う「欠損再生」の ID は `Regrow`。[ExtraEffects.xml](../Data/ExtraEffects.xml) の `pool` は抽選候補に載る確率を示し、標準は 30％。通常の治癒や念動義肢では失った部位は戻らない。
+- 薬や魔法に使う「欠損再生」の ID は `Regrow`。[ExtraEffects.xml](../Core/XML/ExtraEffects.xml) の `pool` は抽選候補に載る確率を示し、標準は 30％。通常の治癒や念動義肢では失った部位は戻らない。
 - `Speeds.xml` は全役割に `Role` を一つずつ置き、`role`、`min`、`max` を指定する。標準の旅人は速度 100。旅人以外は `Species` の `name` が種族名に一致すると種族別の `min` ～ `max` を優先する。どちらの範囲も 1 ～ 300 の整数で指定する。
 - `Elements.xml` の各属性には同名の標準 `Attack` が必要。派生技を追加して敵に使わせるには、`Creatures.xml` の `skill` に技名を指定する。装備の `Resist` や変異の `stat="Resist"` は属性名を使う。[装備の追撃](Equipment.md)の `Burst` には属性名、[矢の塗布](Arrows.md)の `Coat` には攻撃名を使えるほか、どちらにも「効能・ID」で共通効能を指定できる。
 - `Creatures.xml` の `Mutation` は固有個体の生成時に使う。生まれた後に変異薬や混沌の影響で獲得する変異は `Mutations.xml` に定義する。

@@ -20,19 +20,19 @@
 
 ### 感覚を得る方法
 
-1. 薬や術などから[共通の効能](../Data/ExtraEffects.xml)を得る。赤外線は威力の 5 倍、テレパシーは 4 倍、透明は 3 倍のターン数続く。重ねて受けたときは長いほうが残る。**h** で残り時間を確認できる。
+1. 薬や術などから[共通の効能](../Core/XML/ExtraEffects.xml)を得る。赤外線は威力の 5 倍、テレパシーは 4 倍、透明は 3 倍のターン数続く。重ねて受けたときは長いほうが残る。**h** で残り時間を確認できる。
 2. **W** で[看破能力が付いた装備](Equipment.md)を身につける。装備ごとに有効な距離が決まる。たとえば赤外線 4 歩の兜と 3 歩の指輪を一緒に装備すれば、最大 7 歩先まで看破できる。外したり耐久が 0 になったりすると、その分が消える。
 3. 生まれつき赤外線やテレパシーを持つ者は常時使える。先天能力と一時的な効能は通常の視界の端まで、最大 20 歩。装備だけで同じ感覚を重ねる場合も上限は 20 歩。
 
 ## XML での指定
 
-[Passives.xml](../Data/Passives.xml) の `Invisible`、`Infrared`、`Telepathy` は先天能力の ID。[Creatures.xml](../Data/Creatures.xml) で `passives="Invisible Telepathy"` のように並べる。冷血の生物には `coldBlooded="true"` を指定できる。生身の有無には[死体を残す種族の定義](../Data/Cooking.xml)も使う。
+[Passives.xml](../Core/XML/Passives.xml) の `Invisible`、`Infrared`、`Telepathy` は先天能力の ID。[Creatures.xml](../Core/XML/Creatures.xml) で `passives="Invisible Telepathy"` のように並べる。冷血の生物には `coldBlooded="true"` を指定できる。生身の有無には[死体を残す種族の定義](../Core/XML/Cooking.xml)も使う。
 
-[Enchantments.xml](../Data/Enchantments.xml) の `Normal` と `Special` に次の形式で候補を追加できる。`min` と `max` は 1〜20 歩、`weight` は同じ表のほかの付与効果に対する重みを表す。
+[Enchantments.xml](../Core/XML/Enchantments.xml) の `Normal` と `Special` に次の形式で候補を追加できる。`min` と `max` は 1〜20 歩、`weight` は同じ表のほかの付与効果に対する重みを表す。
 
 ```xml
 <Sense target="赤外線" min="4" max="9" weight="5" />
 <Sense target="テレパシー" min="3" max="7" weight="3" />
 ```
 
-[看破判定](../Simulation/Perception.cs)　｜　[追跡](../Simulation/SimAi.cs)　｜　[装備の定義](../Engine/Gear.cs)　｜　[検証](../Checks/PerceptionChecks.cs)
+[看破判定](../Content/Passives/Perception.cs)　｜　[追跡](../Simulation/SimAi.cs)　｜　[装備の定義](../Content/Enchantments/Gear.cs)　｜　[検証](../Checks/PerceptionChecks.cs)

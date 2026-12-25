@@ -1,0 +1,51 @@
+<Language>
+  <Def id="fishingRod" name="Fishing Rod" appearance="Slender rod" effect="Use with bait from the shore of a sea, river or pond." />
+  <Def id="fishingBait" name="Fishing Bait" appearance="Packet of bait" effect="Use with a fishing rod. Each cast consumes one bait, even on a miss." />
+  <Def id="healing" name="Healing Potion" />
+  <Def id="mana" name="Mana Potion" />
+  <Def id="antidote" name="Antidote" />
+  <Def id="balm" name="Vitality Elixir" />
+  <Def id="mutation" name="Mutation Potion" />
+  <Def id="fireBook" name="Book of Fire Arrows" />
+  <Def id="healBook" name="Book of Healing" />
+  <Def id="lightBook" name="Book of Light" />
+  <Def id="loreBook" name="Book of Identification" />
+  <Def id="wardBook" name="Book of Warding" />
+  <Def id="chargeBook" name="Book of Recharge" />
+  <Def id="fireScroll" name="Scroll of Fire Arrows" />
+  <Def id="healScroll" name="Scroll of Healing" />
+  <Def id="lightScroll" name="Scroll of Light" />
+  <Def id="loreScroll" name="Scroll of Identification" />
+  <Def id="wardScroll" name="Scroll of Warding" />
+  <Def id="chargeScroll" name="Scroll of Recharge" />
+  <Def id="wand" name="Wand" />
+  <Def id="sign" name="Wooden Sign" />
+  <Def id="loggingAxe" name="Wood Axe" />
+  <Def id="butcherKnife" name="Butcher's Knife" />
+  <Def id="shovel" name="Shovel" />
+  <Def id="pickaxe" name="Pickaxe" />
+  <Def id="prosthetic-arm" name="Prosthetic Arm" />
+  <Def id="prosthetic-leg" name="Prosthetic Leg" />
+  <Def id="cage" name="Iron Cage" />
+  <Def id="arrow" name="Arrow" />
+  <Def id="fireOil" name="Fire Oil" />
+  <Def id="stormOil" name="Storm Oil" />
+  <Def id="nerveOil" name="Neurotoxin" />
+  <Def id="bag" name="Travel Bag" />
+  <Def id="dryBag" name="Waterproof Bag" />
+  <Def id="box" name="Crate" />
+  <Def id="chest" name="Chest" />
+  <Def id="rations" name="Rations" />
+  <Def id="bread" name="Rye Bread" />
+  <Def id="pear" name="Wild Pear" />
+  <Def id="fish" name="Grilled River Fish" />
+  <Def id="porridge" name="Honey Porridge" />
+  <Def id="stew" name="Hunter's Stew" />
+  <Def id="meat" name="Game Meat" />
+  <Def id="torch" name="Torch" />
+  <Def id="moonSalt" name="Moon Salt" />
+  <Def id="redCoral" name="Red Coral" />
+  <Def id="amber" name="Amber" />
+  <Def id="ring" name="Bronze Loop" />
+  <Def id="immortal" name="Blood of Immortality" />
+</Language>

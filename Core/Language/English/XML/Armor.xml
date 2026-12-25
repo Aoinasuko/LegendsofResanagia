@@ -1,0 +1,28 @@
+<Language>
+  <Def id="clothes" name="Clothes" />
+  <Def id="armor" name="Armor" />
+  <Def id="mail" name="Mail" />
+  <Def id="plate" name="Plate Armor" />
+  <Def id="coat" name="Coat" />
+  <Def id="robe" name="Robe" />
+  <Def id="cuirass" name="Cuirass" />
+  <Def id="tunic" name="Tunic" />
+  <Def id="chain" name="Chain Shirt" />
+  <Def id="mantle" name="Pauldrons" />
+  <Def id="shield" name="Shield" />
+  <Def id="buckler" name="Buckler" />
+  <Def id="helmet" name="Helmet" />
+  <Def id="hat" name="Hat" />
+  <Def id="bracer" name="Gauntlets" />
+  <Def id="greaves" name="Greaves" />
+  <Def id="trousers" name="Trousers" />
+  <Def id="boots" name="Boots" />
+  <Def id="shoes" name="Shoes" />
+  <Def id="ringGuard" name="Ring" />
+  <Def id="signet" name="Signet Ring" />
+  <Def id="amulet" name="Amulet" />
+  <Def id="necklace" name="Necklace" />
+  <Def id="collar" name="Collar" />
+  <Def id="barding" name="Barding" />
+  <Def id="petVest" name="Pet Vest" />
+</Language>

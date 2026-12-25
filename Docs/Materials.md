@@ -4,7 +4,7 @@
 
 ## 材質を追加する
 
-[Materials.xml](../Data/Materials.xml) の `<Materials>` 内に材質を 1 行ずつ記入する。竜鱗と琥珀の定義は次のようになる。
+[Materials.xml](../Core/XML/Materials.xml) の `<Materials>` 内に材質を 1 行ずつ記入する。竜鱗と琥珀の定義は次のようになる。
 
 ```xml
 <Material id="dragonScale" group="hide" name="竜鱗" kana="ドラゴンスケイル"
@@ -24,7 +24,7 @@
 | `conductive` / `waterWeak` | 通電する、水損しやすい。省略時は `false`。金属・銀糸布・水などは通電性を持ち、水や紙は氷結で変質することがある |
 | `burns` / `corrodes` / `brittle` | 燃える、腐食する、割れる。各属性は `true` または `false`。省略した属性は `false` |
 
-[Weapons.xml](../Data/Weapons.xml) と [Armor.xml](../Data/Armor.xml) の `materials` には系統名と材質 ID を空白で区切って指定する。たとえば `materials="metal stone gem dragonScale"` の剣には、金属・石・宝石の全種と、皮革・鱗のうち竜鱗だけを使える。追加した材質は指定された系統の候補に入る。[Items.xml](../Data/Items.xml) では `material` に材質 ID を一つ指定する。
+[Weapons.xml](../Core/XML/Weapons.xml) と [Armor.xml](../Core/XML/Armor.xml) の `materials` には系統名と材質 ID を空白で区切って指定する。たとえば `materials="metal stone gem dragonScale"` の剣には、金属・石・宝石の全種と、皮革・鱗のうち竜鱗だけを使える。追加した材質は指定された系統の候補に入る。[Items.xml](../Core/XML/Items.xml) では `material` に材質 ID を一つ指定する。
 
 ## 標準データ
 

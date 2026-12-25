@@ -11,9 +11,21 @@ internal static class Program
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        if (args.Contains("--check") || args.Contains("--preview") || args.Contains("--validate-data"))
+        if (args.Any(arg => arg is "--check" or "--preview" or "--validate-data" or "--check-language" or "--check-mods"))
             return Verification.Run(args);
-        try { XmlData.Load(); }
+        try
+        {
+            string language = Preferences.ReadLanguage(new Store().PreferencesPath);
+            if (args.Contains("--manage-mods")) ContentPacks.RecoveryError = "";
+            try { XmlData.Load(language); }
+            catch (Exception error) when (ContentPacks.RecoveryError == null && Directory.Exists(Path.Combine(ContentPacks.Root, "Mods")))
+            {
+                // A failed installation must not lock the user out of the manager.
+                // This session can only repair the configuration and restart or quit.
+                ContentPacks.RecoveryError = error.GetBaseException().Message;
+                XmlData.Load(language);
+            }
+        }
         catch (Exception ex)
         {
             MessageBox.Show("ゲームの定義を読み込めません。\n" + ex.GetBaseException().Message +
@@ -23,12 +35,22 @@ internal static class Program
         Application.Run(new GameWindow());
         return 0;
     }
+
+    internal static void RestartGame()
+    {
+        string exe = Environment.ProcessPath ?? throw new InvalidOperationException(Loc.T("Mods.NoPath"));
+        var start = new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = false, CreateNoWindow = true };
+        // Framework-dependent launches can use either an apphost or dotnet host.dll.
+        if (Path.GetFileNameWithoutExtension(exe).Equals("dotnet", StringComparison.OrdinalIgnoreCase))
+            start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, typeof(Program).Assembly.GetName().Name + ".dll"));
+        using var child = System.Diagnostics.Process.Start(start) ?? throw new InvalidOperationException(Loc.T("Mods.NoPath"));
+    }
 }
 
 internal sealed class Store
 {
     // In development, bump both the file name and signature instead of migrating older saves.
-    public const string Version = "19";
+    public const string Version = "22";
     static readonly byte[] Signature = System.Text.Encoding.ASCII.GetBytes("LOR" + Version);
     public readonly string FilePath, PreferencesPath;
     static readonly JsonSerializerOptions Options = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };
@@ -43,6 +65,9 @@ internal sealed class Store
     public bool Exists => File.Exists(FilePath);
     public void Save(Game g)
     {
+        ModHooks.Saving(g);
+        g.ContentOrder = ContentPacks.SaveOrder;
+        g.NumericDefinitions = Game.CurrentDefinitions();
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         string temp = FilePath + ".tmp";
         using (var output = File.Create(temp))
@@ -60,11 +85,17 @@ internal sealed class Store
         using var stream = new BrotliStream(file, CompressionMode.Decompress);
         Span<byte> format = stackalloc byte[Signature.Length];
         stream.ReadExactly(format);
-        if (!format.SequenceEqual(Signature)) throw new InvalidDataException("旧版の記録です。新しい世界を作成してください。");
+        if (!format.SequenceEqual(Signature)) throw new InvalidDataException(Loc.T("Save.WrongVersion"));
         var g = JsonSerializer.Deserialize<Game>(stream, Options) ?? throw new InvalidDataException();
         if (g.Sites.Count == 0 || !g.Inside(g.Player.X, g.Player.Y, g.Player.Z))
-            throw new InvalidDataException("現在地を復元できません。");
+            throw new InvalidDataException(Loc.T("Save.InvalidPosition"));
+        if (!g.NumericDefinitions.SequenceEqual(Game.CurrentDefinitions()))
+            throw new InvalidDataException(Loc.T("Save.Definitions"));
+        if (!g.ContentOrder.SequenceEqual(ContentPacks.SaveOrder))
+            throw new InvalidDataException(Loc.T("Save.ContentOrder", string.Join(", ", g.ContentOrder), string.Join(", ", ContentPacks.SaveOrder)));
+        Scenarios.Current(g);
         ItemKnowledge.Restore(g);
+        ModHooks.Loaded(g);
         return g;
     }
 }
@@ -76,13 +107,14 @@ internal sealed class GameWindow : Form
 #else
     readonly Adventure session = new(new Store());
 #endif
-    readonly Grid grid = new();
+    readonly Grid grid = new(), animation = new();
+    bool playingFrame;
     readonly TextBox entry = new()
     {
         Visible = false,
         BorderStyle = BorderStyle.None,
         ShortcutsEnabled = true,
-        BackColor = Color.FromArgb(24, 56, 69),
+        BackColor = Color.FromArgb(9, 15, 25),
         ForeColor = Color.FromArgb(255, 249, 223)
     };
     readonly System.Windows.Forms.Timer timer = new() { Interval = 80 };
@@ -94,7 +126,8 @@ internal sealed class GameWindow : Form
     Rectangle previous;
     public GameWindow()
     {
-        Text = "Legends of Resanagia   /   リザナギアの伝説";
+        session.RestartGame = Program.RestartGame;
+        Text = Loc.T("Window.Title");
         BackColor = Color.FromArgb(9, 15, 25);
         DoubleBuffered = true; AutoScaleMode = AutoScaleMode.None;
         StartPosition = FormStartPosition.CenterScreen;
@@ -112,7 +145,11 @@ internal sealed class GameWindow : Form
                 session.Editing = false; entry.Visible = false; Focus(); k.SuppressKeyPress = true; Redraw();
             }
         };
-        timer.Tick += (_, _) => { if (session.Walking && ContainsFocus) { session.StepRoute(); Redraw(); } };
+        timer.Tick += (_, _) =>
+        {
+            if (playingFrame) { DrawNextFrame(); return; }
+            if (session.Walking && ContainsFocus) { session.StepRoute(); Redraw(); }
+        };
         // Use the current Windows sound scheme only when enabled in-game.
         session.Signal = warning =>
         {
@@ -120,7 +157,7 @@ internal sealed class GameWindow : Form
             catch (InvalidOperationException) { /* A notification must never block saving. */ }
         };
         Shown += (_, _) => { ApplyWindowMode(); Redraw(); timer.Start(); };
-        Deactivate += (_, _) => { if (session.Walking) { session.StopWalking("画面から離れた。"); Redraw(); } };
+        Deactivate += (_, _) => { if (session.Walking) { session.StopWalking(Loc.T("Window.FocusLost")); Redraw(); } };
         Resize += (_, _) => { if (WindowState != FormWindowState.Minimized) Redraw(); };
         FormClosing += (_, e) =>
         {
@@ -132,13 +169,25 @@ internal sealed class GameWindow : Form
         if (disposing) { timer.Dispose(); display?.Dispose(); }
         base.Dispose(disposing);
     }
+    void DrawNextFrame()
+    {
+        grid.Cells.CopyTo(animation.Cells, 0);
+        animation.HighContrast = grid.HighContrast;
+        playingFrame = session.NextFrame(animation);
+        if (!playingFrame) session.Draw(grid);
+        timer.Interval = playingFrame ? CombatVisuals.StepMs : 80;
+        display!.Render(playingFrame ? animation : grid);
+        Invalidate();
+    }
     void Redraw()
     {
         int size = Math.Max(6, Math.Min(ClientSize.Width / Grid.W, ClientSize.Height / (Grid.H * 2)));
         if (display?.Size != size) { display?.Dispose(); display = new Display(size); }
         origin = new((ClientSize.Width - size * Grid.W) / 2, (ClientSize.Height - size * Grid.H * 2) / 2);
         session.Draw(grid);
-        display.Render(grid);
+        session.BeginVisuals();
+        if (session.Animating || playingFrame) DrawNextFrame();
+        else display.Render(grid);
         if (session.Editing)
         {
             var box = session.InputBox;
@@ -190,6 +239,11 @@ internal sealed class GameWindow : Form
         if (key is Keys.ShiftKey or Keys.ControlKey or Keys.Menu || keys.HasFlag(Keys.Control)) return true;
         // Confirmations and run starts require a fresh press. Never pass a stop key on to play.
         bool repeat = (msg.LParam.ToInt64() & (1L << 30)) != 0;
+        if (playingFrame)
+        {
+            if (repeat) return true;
+            session.SkipFrames();
+        }
         if (!repeat) stopRepeat = session.Walking || session.BlockRepeat(key, keys.HasFlag(Keys.Shift)) ? key : Keys.None;
         if (repeat && (key == stopRepeat || session.Walking || session.BlockRepeat(key, keys.HasFlag(Keys.Shift)))) return true;
         // Only the separate navigation cluster carries the extended-key bit.

@@ -1,0 +1,8 @@
+<Language>
+  <Def id="人間" name="Human" />
+  <Def id="エルフ" name="Elf" />
+  <Def id="ドワーフ" name="Dwarf" />
+  <Def id="ノーム" name="Gnome" />
+  <Def id="ホビット" name="Hobbit" />
+  <Def id="フェアリー" name="Fairy" />
+</Language>

@@ -6,7 +6,7 @@ internal sealed partial class Adventure
 {
     public Preferences Settings { get; private set; }
     internal Action<bool>? Signal;
-    static readonly string[] PauseItems = ["続ける", "ヘルプ", "オプション", "セーブしてタイトルに戻る"];
+    static readonly string[] PauseItems = [Loc.T("UI.Pause.Resume"), Loc.T("UI.Pause.Help"), Loc.T("UI.Pause.Options"), Loc.T("UI.Pause.SaveAndQuit")];
 
     void MenuSignal()
     {
@@ -22,6 +22,13 @@ internal sealed partial class Adventure
     void PauseKey(Keys key)
     {
         if (key == Keys.Escape) { CloseMenu(); return; }
+        if (key is >= Keys.A and <= Keys.Z)
+        {
+            int choice = MenuLetters.Index(key, PauseItems.Length);
+            if (choice < 0) return;
+            cursor = choice;
+            key = Keys.Enter;
+        }
         int dy = Direction(key).Y;
         if (dy != 0) cursor = Cycle(cursor + dy, PauseItems.Length);
         if (key == Keys.Home) cursor = 0;
@@ -39,46 +46,34 @@ internal sealed partial class Adventure
 
     void DrawPause(Grid c)
     {
-        c.Shade();
-        c.Box(23, 8, 90, 27, Base);
-        c.Print(28, 10, "+  一時停止", Gold);
-        c.Print(62, 10, Grid.Cut(Date, 46), Dim);
-        c.Rule(27, 12, 82);
+        c.Clear();
+        c.Print(28, 11, Loc.T("UI.Pause.DrawPause.01"), Gold);
+        c.Print(70, 11, Grid.Cut(Date, 46), Dim);
         for (int i = 0; i < PauseItems.Length; i++)
         {
-            int y = 15 + i * 3;
-            if (cursor == i)
-            {
-                c.Fill(27, y - 1, 36, 3, Focus);
-                c.Print(29, y, ">", Aqua);
-            }
-            c.Print(32, y, PauseItems[i], i == cursor ? Aqua : Paper);
+            int y = 15 + i * 2;
+            MenuLetters.Mark(c, 26, y, i, cursor == i);
+            c.Print(32, y, PauseItems[i], cursor == i ? Aqua : Paper);
         }
-        for (int y = 14; y <= 25; y++) c.Put(66, y, '│', Line);
-        c.Print(71, 15, "@  " + Grid.Cut(P.Name, 34), Sun);
-        c.Print(71, 17, Grid.Cut(Location, 36), Paper);
-        c.Print(71, 19, TravelLayer(Here, P.Z), Dim);
-        c.Rule(71, 21, 37);
-        string description = cursor switch
-        {
-            0 => "今いる場所から冒険を続けます。",
-            1 => "操作方法や記号、旅の手引きを読みます。",
-            2 => "音や画面表示を設定し、よく使う行動にキーを追加できます。",
-            _ => "現在の世界と旅人を保存します。タイトルの「旅を続ける」から再開できます。"
-        };
-        c.Paragraph(71, 23, 37, description, Paper, 4);
-        c.Rule(27, 28, 82);
-        c.Center(24, 30, 88, "[↑↓] 選択      [Enter] 決定      [F1] ヘルプ      [Esc] 続ける", Aqua);
-        c.Center(24, 32, 88, Grid.Cut($"{g.Name}    /    世界の種 {g.Seed}    /    第{g.Generation}代", 78), Dim);
+        c.Print(70, 15, "@  " + Grid.Cut(P.Name, 38), Sun);
+        c.Print(70, 17, Grid.Cut(Location, 42), Paper);
+        c.Print(70, 19, TravelLayer(Here, P.Z), Paper);
+        c.Print(70, 21, Grid.Cut(Loc.T("UI.Pause.DrawPause.07", g.Name, g.Seed, g.Generation), 54), Dim);
+        c.Print(28, 26, Loc.T("UI.Pause.DrawPause.06"), Dim);
     }
 
-    enum SettingTab { Sound, Graphics, Keys }
-    static readonly string[] TabNames = ["サウンド", "グラフィック", "キーコンフィグ"];
+    enum SettingTab { Sound, Graphics, Keys, Mods }
+    static readonly string[] TabNames = [Loc.T("UI.Options.Sound"), Loc.T("UI.Options.Graphics"),
+        Loc.T("UI.Options.Keys"), .. DisplayRules.Options.Count > 0 ? new[] { "MOD" } : Array.Empty<string>()];
     SettingTab settingTab;
     readonly int[] settingRows = new int[TabNames.Length];
     bool captureKey;
     internal bool BlockRepeat(Keys key, bool shift)
     {
+        // A held menu key must not also activate a row on the next screen.
+        if (key is >= Keys.A and <= Keys.Z &&
+            page is Page.Title or Page.Create or Page.Pause or Page.Options or Page.List or Page.Actions
+                or Page.Floors or Page.Dead or Page.End or Page.Museum or Page.Mods) return true;
         if (page == Page.RunDirection || key is Keys.Escape or Keys.Enter or Keys.F1) return true;
         if (page == Page.Play)
             return shift || (Direction(KeypadKey(key)) == (0, 0) && key is not (Keys.Space or Keys.OemPeriod or Keys.Decimal or Keys.NumPad5));
@@ -87,21 +82,23 @@ internal sealed partial class Adventure
     }
     int SettingRow => settingRows[(int)settingTab];
     const int ShortcutPage = 15;
+    const int TogglePage = 10;
 
-    (string Name, string Value, string Info)[] Toggles() => settingTab == SettingTab.Sound ?
+    (string Name, string Value, string Info)[] Toggles() => settingTab == SettingTab.Mods ?
+        DisplayRules.Options.Select(o => (o.Name, Loc.T(DisplayRules.Enabled(o.Id) ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"), o.Info)).ToArray()
+        : settingTab == SettingTab.Sound ?
     [
-        ("メニューの決定音", Settings.MenuSound ? "オン" : "オフ",
-            "メニューで項目を決定したときに通知音を鳴らします。"),
-        ("セーブの通知音", Settings.SaveSound ? "オン" : "オフ",
-            "手動保存と自動保存の結果を音で知らせます。保存に失敗したときは警告音を鳴らします。")
+        (Loc.T("UI.Pause.Toggles.01"), Settings.MenuSound ? Loc.T("UI.Pause.Toggles.02") : Loc.T("UI.Pause.Toggles.03"),
+            Loc.T("UI.Pause.Toggles.04")),
+        (Loc.T("UI.Pause.Toggles.05"), Settings.SaveSound ? Loc.T("UI.Pause.Toggles.02") : Loc.T("UI.Pause.Toggles.03"),
+            Loc.T("UI.Pause.Toggles.06"))
     ] :
     [
-        ("画面モード", Settings.Fullscreen ? "全画面" : "ウィンドウ",
-            "現在のモニターをいっぱいに使う全画面と、サイズを変えられるウィンドウを切り替えます。"),
-
-
-        ("補助文字のコントラスト", Settings.HighContrast ? "高い" : "標準",
-            "説明やキー案内を明るくします。夜の暗さや視界は変わりません。")
+        (Loc.T("UI.Pause.Toggles.07"), Settings.Fullscreen ? Loc.T("UI.Pause.Toggles.08") : Loc.T("UI.Pause.Toggles.09"),
+            Loc.T("UI.Pause.Toggles.10")),
+        (Loc.T("UI.Pause.Toggles.11"), Settings.HighContrast ? Loc.T("UI.Pause.Toggles.12") : Loc.T("UI.Pause.Toggles.13"),
+            Loc.T("UI.Pause.Toggles.14")),
+        (Loc.T("Settings.Language"), Loc.DisplayName(Settings.Language), Loc.T("Settings.Restart"))
     ];
 
     bool Apply(Preferences next)
@@ -109,10 +106,11 @@ internal sealed partial class Adventure
         try { next.Save(store.PreferencesPath); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            notice = "設定を保存できませんでした。変更前の設定を使います。  " + e.Message;
+            notice = Loc.T("UI.Pause.Apply.01") + e.Message;
             return false;
         }
         Settings = next;
+        DisplayRules.Use(Settings);
         return true;
     }
 
@@ -127,7 +125,7 @@ internal sealed partial class Adventure
         if (reason != "") { notice = reason; return; }
         if (!Apply(Settings with { Bindings = bindings })) return;
         captureKey = false;
-        notice = $"{name}に {Shortcuts.Label(shortcut)} を追加しました。";
+        notice = Loc.T("UI.Pause.CaptureShortcut.01", name, Shortcuts.Label(shortcut));
         MenuSignal();
     }
 
@@ -142,11 +140,20 @@ internal sealed partial class Adventure
         }
         bool keyboard = settingTab == SettingTab.Keys;
         int count = keyboard ? Shortcuts.Actions.Length : Toggles().Length;
+        int pageSize = keyboard ? ShortcutPage : TogglePage;
         ref int row = ref settingRows[(int)settingTab];
+        if (!shift && key is >= Keys.A and <= Keys.Z)
+        {
+            int start = MenuLetters.Start(row, pageSize);
+            int choice = MenuLetters.Index(key, Math.Min(pageSize, count - start));
+            if (choice < 0) return;
+            row = start + choice;
+            key = Keys.Enter;
+        }
         if (key == Keys.Home) row = 0;
         if (key == Keys.End) row = count - 1;
         if (key is Keys.PageUp or Keys.PageDown)
-            row = Math.Clamp(row + (key == Keys.PageUp ? -ShortcutPage : ShortcutPage), 0, count - 1);
+            row = Math.Clamp(row + (key == Keys.PageUp ? -pageSize : pageSize), 0, count - 1);
         int dy = Direction(key).Y;
         if (dy != 0) row = Cycle(row + dy, count);
         if (keyboard)
@@ -156,104 +163,101 @@ internal sealed partial class Adventure
             {
                 var bindings = new Dictionary<Keys, Keys>(Settings.Bindings);
                 if (bindings.Remove(Shortcuts.Actions[row].Command) && Apply(Settings with { Bindings = bindings }))
-                    notice = "追加キーを解除しました。";
+                    notice = Loc.T("UI.Pause.OptionsKey.01");
             }
             if (key == Keys.R && shift && Settings.Bindings.Count != 0)
             {
                 void Return() { page = Page.Options; cursor = active ? 2 : 4; }
-                Confirm("追加キーを初期化", "すべての追加キーを解除します。基本キーは残ります。", () =>
+                Confirm(Loc.T("UI.Pause.OptionsKey.02"), Loc.T("UI.Pause.OptionsKey.03"), () =>
                 {
-                    if (Apply(Settings with { Bindings = [] })) notice = "追加キーを初期化しました。";
+                    if (Apply(Settings with { Bindings = [] })) notice = Loc.T("UI.Pause.OptionsKey.04");
                     Return();
                 }, Return);
             }
             return;
         }
         if (key is not (Keys.Enter or Keys.Space)) return;
+        if (settingTab == SettingTab.Mods)
+        {
+            var keyId = DisplayRules.Options[row].Id;
+            var settings = new Dictionary<string, bool>(Settings.ModOptions) { [keyId] = !DisplayRules.Enabled(keyId) };
+            if (Apply(Settings with { ModOptions = settings })) MenuSignal();
+            return;
+        }
         var next = (settingTab, row) switch
         {
             (SettingTab.Sound, 0) => Settings with { MenuSound = !Settings.MenuSound },
             (SettingTab.Sound, _) => Settings with { SaveSound = !Settings.SaveSound },
             (SettingTab.Graphics, 0) => Settings with { Fullscreen = !Settings.Fullscreen },
 
-            _ => Settings with { HighContrast = !Settings.HighContrast }
+            (SettingTab.Graphics, 1) => Settings with { HighContrast = !Settings.HighContrast },
+            _ => Settings with { Language = Loc.Next(Settings.Language) }
         };
         if (Apply(next)) MenuSignal();
     }
 
     void DrawOptions(Grid c)
     {
-        c.Shade();
-        c.Box(11, 3, 114, 38, Base);
-        c.Print(16, 5, "+  オプション", Gold);
-        c.Print(87, 5, "変更は自動で保存されます", Dim);
+        c.Clear();
+        c.Print(16, 5, Loc.T("UI.Pause.DrawOptions.01"), Gold);
+        c.Print(87, 5, Loc.T("UI.Pause.DrawOptions.02"), Dim);
         for (int i = 0; i < TabNames.Length; i++)
         {
-            int x = 16 + i * 35;
+            int span = 105 / TabNames.Length;
+            int x = 16 + i * span;
             bool selected = (int)settingTab == i;
-            c.Fill(x, 8, 34, 2, selected ? Focus : Ink.Panel);
-            c.Center(x, 8, 34, TabNames[i], selected ? Aqua : Dim);
-            c.Rule(x, 9, 34, selected ? Aqua : Line);
+            c.Print(x, 8, selected ? "[" + TabNames[i] + "]" : TabNames[i], selected ? Aqua : Dim, width: span - 1);
         }
         if (settingTab == SettingTab.Keys) DrawShortcuts(c);
         else
         {
             var items = Toggles();
-            for (int i = 0; i < items.Length; i++)
+            int start = MenuLetters.Start(SettingRow, TogglePage);
+            if (items.Length > TogglePage)
+                c.Print(81, 11, Loc.T("UI.Pause.DrawShortcuts.04", SettingRow + 1, items.Length), Dim);
+            for (int i = start; i < Math.Min(start + TogglePage, items.Length); i++)
             {
-                int y = 13 + i * 4;
-                if (i == SettingRow)
-                {
-                    c.Fill(16, y - 1, 104, 3, Focus);
-                    c.Print(18, y, ">", Aqua);
-                }
-                c.Print(22, y, items[i].Name, i == SettingRow ? Aqua : Paper);
-                c.Center(88, y, 27, items[i].Value, i == SettingRow ? Sun : Paper);
+                int y = 13 + (i - start) * (items.Length <= 6 ? 2 : 1);
+                bool selected = i == SettingRow;
+                MenuLetters.Mark(c, 14, y, i - start, selected);
+                c.Print(20, y, Grid.Cut(items[i].Name, 59), selected ? Aqua : Paper);
+                c.Print(81, y, Grid.Cut(items[i].Value, 38), selected ? Sun : Paper);
             }
-            c.Rule(16, 25, 104);
-            c.Paragraph(19, 27, 96, items[SettingRow].Info, Paper, 3);
-            string info = settingTab == SettingTab.Sound
-                ? "Windows の通知音を使用します。音量は Windows の設定に従います。"
-                : "画面表示の設定はタイトルと次の冒険でも使われます。";
-            c.Paragraph(19, 32, 96, info, Dim, 2);
+            int details = items.Length <= 6 ? 15 + items.Length * 2 : 25;
+            c.Paragraph(16, details, 104, items[SettingRow].Info, Paper, 5);
+            if (settingTab == SettingTab.Sound)
+                c.Print(16, details + 2, Loc.T("UI.Pause.DrawOptions.03"), Dim);
         }
-        c.Rule(16, 36, 104);
-        c.Center(12, 38, 112, captureKey ? "追加するキーを押してください。    [Esc] 入力を取り消す" :
-            "[←→ / Tab] タブ切替     [↑↓] 選択     [Enter] 変更     [Esc] 戻る", Aqua);
+        c.Print(16, 37, captureKey ? Loc.T("UI.Pause.DrawOptions.05") :
+            Loc.T("UI.Pause.DrawOptions.06"), Aqua);
     }
 
     void DrawShortcuts(Grid c)
     {
         int count = Shortcuts.Actions.Length;
-        int first = Math.Clamp(SettingRow - ShortcutPage / 2, 0, count - ShortcutPage);
-        c.Print(20, 12, "行動", Dim);
-        c.Print(45, 12, "基本キー", Dim);
-        c.Print(60, 12, "追加キー", Dim);
-        c.Print(81, 12, $"{SettingRow + 1} / {count}     [PgUp/Dn] 頁", Dim);
-        c.Rule(16, 13, 104);
-        for (int i = first; i < first + ShortcutPage; ++i)
+        int first = MenuLetters.Start(SettingRow, ShortcutPage);
+        c.Print(20, 12, Loc.T("UI.Pause.DrawShortcuts.01"), Dim);
+        c.Print(45, 12, Loc.T("UI.Pause.DrawShortcuts.02"), Dim);
+        c.Print(60, 12, Loc.T("UI.Pause.DrawShortcuts.03"), Dim);
+        c.Print(81, 12, Loc.T("UI.Pause.DrawShortcuts.04", SettingRow + 1, count), Dim);
+        for (int i = first; i < Math.Min(count, first + ShortcutPage); ++i)
         {
             int y = 15 + i - first;
             var (name, cmd) = Shortcuts.Actions[i];
             bool selected = i == SettingRow;
-            if (selected)
-            {
-                c.Fill(16, y, 58, 1, Focus);
-                c.Print(17, y, ">", Aqua);
-            }
+            if (!captureKey) MenuLetters.Mark(c, 14, y, i - first, selected);
+            else if (selected) c.Print(14, y, ">", Aqua);
             c.Print(20, y, Grid.Cut(name, 24), selected ? Aqua : Paper);
             c.Print(45, y, Shortcuts.Label(cmd), Dim);
             bool assigned = Settings.Bindings.TryGetValue(cmd, out var added);
-            c.Print(60, y, selected && captureKey ? "入力待ち" : assigned ? Shortcuts.Label(added) : "─",
+            c.Print(60, y, selected && captureKey ? Loc.T("UI.Pause.DrawShortcuts.05") : assigned ? Shortcuts.Label(added) : "-",
                 selected && captureKey ? Sun : assigned ? Moss : Dim);
-            c.Put(76, y, '│', Line);
         }
-        c.Print(81, 15, captureKey ? "キー入力待ち" : "フィールドの追加キー", captureKey ? Sun : Gold);
-        c.Paragraph(81, 17, 38, "基本キーはそのまま使えます。選んだ行動にもう１つキーを設定できます。", Paper, 5);
+        c.Print(81, 15, captureKey ? Loc.T("UI.Pause.DrawShortcuts.06") : Loc.T("UI.Pause.DrawShortcuts.07"), captureKey ? Sun : Gold);
+        c.Paragraph(81, 17, 38, Loc.T("UI.Pause.DrawShortcuts.08"), Paper, 5);
         c.Paragraph(81, 23, 38, Shortcuts.Allowed, Aqua, 4);
-        c.Print(81, 28, $"設定済み    {Settings.Bindings.Count} 件", Dim);
-        c.Rule(16, 31, 104);
-        c.Center(16, 33, 104, captureKey ? "使用中のキーは割り当てられません。" :
-            "[Delete] 追加キーを解除       [Shift+R] すべて解除       [Home / End] 先頭・末尾", Paper);
+        c.Print(81, 28, Loc.T("UI.Pause.DrawShortcuts.09", Settings.Bindings.Count), Dim);
+        c.Print(16, 34, captureKey ? Loc.T("UI.Pause.DrawShortcuts.10") :
+            Loc.T("UI.Pause.DrawShortcuts.11"), Paper);
     }
 }

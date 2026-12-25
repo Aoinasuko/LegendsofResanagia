@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Traps.Arrow">An arrow flies at {0}!</Text>
+  <Text key="Traps.Stone">A stone flies at {0}!</Text>
+  <Text key="Traps.Acid">A vial breaks at the feet of {0} and acid spreads!</Text>
+  <Text key="Traps.Bolt">A bolt of magic flies at {0}!</Text>
+  <Text key="Traps.Trigger">A trap goes off near {0}!</Text>
+  <Text key="Combat.Charging">{0} prepares {1}.</Text>
+</Language>

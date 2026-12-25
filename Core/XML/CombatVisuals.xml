@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CombatVisuals stepMs="40">
+  <Style id="arrow" mode="Bolt" color="FFE6A2"/>
+  <Style id="spell" mode="Bolt" color="CEA6FF"/>
+  <Style id="breath" mode="Burst" color="62F6FF"/>
+  <Style id="爆発" mode="Burst" color="FFC052"/>
+  <Style id="風切りの息" mode="Burst" color="C0F1E5"/>
+  <Style id="吸血" mode="Ray" color="FF5262"/>
+  <Style id="地響き" mode="Burst" color="E1B67D"/>
+  <Style id="治癒の歌" mode="Burst" color="9DF796"/>
+  <Style id="火矢" mode="Bolt" color="FF8746"/>
+  <Style id="火炎" mode="Bolt" color="FF743E"/>
+  <Style id="灼熱の息" mode="Burst" color="FF8040"/>
+  <Style id="凍傷の息" mode="Burst" color="86E9FF"/>
+  <Style id="革を蝕む霧" mode="Burst" color="C2F968"/>
+  <Style id="神経毒の霧" mode="Burst" color="C2F968"/>
+  <Style id="氷結" mode="Bolt" color="99E6FF"/>
+  <Style id="電撃" mode="Ray" color="F4E665"/>
+  <Style id="雷光" mode="Ray" color="FBF696"/>
+  <Style id="浄化の光" mode="Ray" color="FFF5CA"/>
+  <Style id="石化の視線" mode="Ray" color="FF88AF"/>
+  <Style id="治癒" mode="Burst" color="9DF796"/>
+  <Style id="守護" mode="Burst" color="A9CBFF"/>
+  <Style id="灯明" mode="Burst" color="FFEBA5"/>
+</CombatVisuals>

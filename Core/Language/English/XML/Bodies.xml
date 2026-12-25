@@ -1,0 +1,156 @@
+<Language>
+  <Def id="頭" name="Head" />
+  <Def id="胴" name="Torso" />
+  <Def id="左腕" name="Left arm" />
+  <Def id="右腕" name="Right arm" />
+  <Def id="左脚" name="Left leg" />
+  <Def id="右脚" name="Right leg" />
+  <Def id="脳" name="Brain" />
+  <Def id="左目" name="Left eye" />
+  <Def id="右目" name="Right eye" />
+  <Def id="左耳" name="Left ear" />
+  <Def id="右耳" name="Right ear" />
+  <Def id="首" name="Neck" />
+  <Def id="脊椎" name="Spine" />
+  <Def id="心臓" name="Heart" />
+  <Def id="肝臓" name="Liver" />
+  <Def id="左腎臓" name="Left kidney" />
+  <Def id="右腎臓" name="Right kidney" />
+  <Def id="左肺" name="Left lung" />
+  <Def id="右肺" name="Right lung" />
+  <Def id="胃" name="Stomach" />
+  <Def id="腸" name="Intestines" />
+  <Def id="左手" name="Left hand" />
+  <Def id="右手" name="Right hand" />
+  <Def id="左足" name="Left foot" />
+  <Def id="右足" name="Right foot" />
+  <Def id="左翼" name="Left wing" />
+  <Def id="右翼" name="Right wing" />
+  <Def id="左前脚" name="Left foreleg" />
+  <Def id="右前脚" name="Right foreleg" />
+  <Def id="左後脚" name="Left hind leg" />
+  <Def id="右後脚" name="Right hind leg" />
+  <Def id="尾" name="Tail" />
+  <Def id="胸" name="Chest" />
+  <Def id="胸腹部" name="Trunk" />
+  <Def id="左前肢" name="Left forelimb" />
+  <Def id="右前肢" name="Right forelimb" />
+  <Def id="左脚群" name="Left legs" />
+  <Def id="右脚群" name="Right legs" />
+  <Def id="脳神経節" name="Brain ganglion" />
+  <Def id="左複眼" name="Left compound eye" />
+  <Def id="右複眼" name="Right compound eye" />
+  <Def id="左触角" name="Left antenna" />
+  <Def id="右触角" name="Right antenna" />
+  <Def id="背脈管" name="Dorsal vessel" />
+  <Def id="排出管" name="Excretory duct" />
+  <Def id="外殻" name="Exoskeleton" />
+  <Def id="甲羅" name="Carapace" />
+  <Def id="左後肢" name="Left hindlimb" />
+  <Def id="右後肢" name="Right hindlimb" />
+  <Def id="左牙" name="Left fang" />
+  <Def id="右牙" name="Right fang" />
+  <Def id="尾元" name="Tail base" />
+  <Def id="尾先" name="Tail tip" />
+  <Def id="毒腺" name="Venom gland" />
+  <Def id="左胸鰭" name="Left pectoral fin" />
+  <Def id="右胸鰭" name="Right pectoral fin" />
+  <Def id="背鰭" name="Dorsal fin" />
+  <Def id="尾鰭" name="Tail fin" />
+  <Def id="左えら" name="Left gill" />
+  <Def id="右えら" name="Right gill" />
+  <Def id="外套膜" name="Mantle" />
+  <Def id="左触腕" name="Left tentacle" />
+  <Def id="右触腕" name="Right tentacle" />
+  <Def id="左腕群" name="Left arms" />
+  <Def id="右腕群" name="Right arms" />
+  <Def id="腎嚢" name="Renal sac" />
+  <Def id="蝶番" name="Hinge" />
+  <Def id="左殻" name="Left shell" />
+  <Def id="右殻" name="Right shell" />
+  <Def id="足" name="Foot" />
+  <Def id="左感覚突起" name="Left feeler" />
+  <Def id="右感覚突起" name="Right feeler" />
+  <Def id="ろ過器" name="Filter organ" />
+  <Def id="頂芽" name="Terminal bud" />
+  <Def id="幹" name="Trunk" />
+  <Def id="左枝" name="Left branch" />
+  <Def id="右枝" name="Right branch" />
+  <Def id="左根" name="Left root" />
+  <Def id="右根" name="Right root" />
+  <Def id="左感光葉" name="Left light-sensitive leaf" />
+  <Def id="右感光葉" name="Right light-sensitive leaf" />
+  <Def id="樹皮" name="Bark" />
+  <Def id="花粉嚢" name="Pollen sac" />
+  <Def id="傘" name="Cap" />
+  <Def id="柄" name="Stalk" />
+  <Def id="左菌糸" name="Left hyphae" />
+  <Def id="右菌糸" name="Right hyphae" />
+  <Def id="前根" name="Front root" />
+  <Def id="後根" name="Rear root" />
+  <Def id="左感覚糸" name="Left sensory thread" />
+  <Def id="右感覚糸" name="Right sensory thread" />
+  <Def id="菌膜" name="Fungal veil" />
+  <Def id="胞子嚢" name="Spore sac" />
+  <Def id="霊核" name="Spirit core" />
+  <Def id="魂" name="Soul" />
+  <Def id="左霊眼" name="Left spirit eye" />
+  <Def id="右霊眼" name="Right spirit eye" />
+  <Def id="瞳孔" name="Pupil" />
+  <Def id="眼球" name="Eyeball" />
+  <Def id="左触手" name="Left tentacle" />
+  <Def id="右触手" name="Right tentacle" />
+  <Def id="左鰭" name="Left fin" />
+  <Def id="右鰭" name="Right fin" />
+  <Def id="水晶体" name="Lens" />
+  <Def id="網膜" name="Retina" />
+  <Def id="涙腺" name="Tear gland" />
+  <Def id="額" name="Forehead" />
+  <Def id="頭蓋底" name="Skull base" />
+  <Def id="感覚点" name="Sensory spot" />
+  <Def id="粘体" name="Slime mass" />
+  <Def id="左仮足" name="Left pseudopod" />
+  <Def id="右仮足" name="Right pseudopod" />
+  <Def id="左粘膜" name="Left membrane" />
+  <Def id="右粘膜" name="Right membrane" />
+  <Def id="光受容体" name="Photoreceptor" />
+  <Def id="振動受容体" name="Vibration receptor" />
+  <Def id="収縮胞" name="Contractile vacuole" />
+  <Def id="消化胞" name="Digestive vacuole" />
+  <Def id="口蓋" name="Palate" />
+  <Def id="擬態殻" name="Mimic shell" />
+  <Def id="左の鉤爪" name="Left talon" />
+  <Def id="右の鉤爪" name="Right talon" />
+  <Def id="歯列" name="Teeth" />
+  <Def id="舌" name="Tongue" />
+  <Def id="神経核" name="Nerve center" />
+  <Def id="補助心臓" name="Auxiliary heart" />
+  <Def id="口器" name="Mouthparts" />
+  <Def id="腹部" name="Abdomen" />
+  <Def id="左の触手" name="Left tentacle" />
+  <Def id="右の触手" name="Right tentacle" />
+  <Def id="左腹脚" name="Left proleg" />
+  <Def id="右腹脚" name="Right proleg" />
+  <Def id="胃袋" name="Stomach sac" />
+  <Def id="分泌腺" name="Secretory gland" />
+  <Def id="前脚" name="Foreleg" />
+  <Def id="後脚" name="Hind leg" />
+  <Def id="頭蓋" name="Skull" />
+  <Def id="左眼窩" name="Left eye socket" />
+  <Def id="右眼窩" name="Right eye socket" />
+  <Def id="額の印" name="Forehead sigil" />
+  <Def id="左の視石" name="Left sightstone" />
+  <Def id="右の視石" name="Right sightstone" />
+  <Def id="外装" name="Outer casing" />
+  <Def id="魔力導管" name="Mana conduit" />
+  <Def id="火炎嚢" name="Flame sac" />
+  <Def id="翼" name="Wing" />
+  <Def id="鎌" name="Scythe" />
+  <Def id="鋏" name="Pincer" />
+  <Def id="腕" name="Arm" />
+  <Def id="触手" name="Tentacle" />
+  <Def id="脚" name="Leg" />
+  <Def id="鰭" name="Fin" />
+  <Def id="根" name="Root" />
+  <Def id="蹄" name="Hoof" />
+</Language>

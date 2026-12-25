@@ -1,0 +1,13 @@
+<Language>
+  <Text key="Target.Title">Choose a target</Text>
+  <Text key="Target.Active">Target  {0}</Text>
+  <Text key="Target.None">No enemies in sight.</Text>
+  <Text key="Target.Move">Aim at a visible enemy.</Text>
+  <Text key="Target.Clear">Target cleared.</Text>
+  <Text key="Target.Distance">Distance  {0} tiles</Text>
+  <Text key="Target.BowClear">Clear shot.</Text>
+  <Text key="Target.BowBlocked">Out of range or blocked.</Text>
+  <Text key="Target.SpellRange">Out of spell range ({0} tiles).</Text>
+  <Text key="Target.Explain">Aim bows, attack spells and wands at a visible enemy.</Text>
+  <Text key="Target.Keys">[Arrows] Aim  [Tab/Shift+Tab] Cycle enemies  [Enter] Select  [Del] Clear  [Esc] Cancel</Text>
+</Language>

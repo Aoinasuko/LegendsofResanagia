@@ -5,7 +5,7 @@
 1. **V → 鍛冶屋** へ。棚の上で **G** を押し、弓と矢を取ったら **T** で [店主に支払う](Markets.md)。矢は 1 束 8 本。重さと攻撃力が材質ごとに異なる。
 2. **W** で弓を装備する。弓は両手で扱うので、盾や左手の武器は先に外す。
 3. **Shift＋O → 矢の束 → この矢を使う** で選ぶ。選択中の束に ◆ が付く。**I** からも選択できる。鞄にしまっているときは手荷物に取り出す。
-4. **O** で標的を選び、**Enter** で射撃する。弓を装備していて矢を選んでいなければ、先に矢の準備画面が開く。射線が通らず発射できないときは減らない。撃てば外れても 1 本使う。残りの本数に合わせて総重量と売値が減る。
+4. **Shift＋T** で[標的を指定](Targeting.md)したら **O** で射撃する。指定がなければ **O** で相手を選び **Enter** で撃つ。弓を装備していて矢を選んでいなければ、先に矢の準備画面が開く。射線が通らず発射できないときは減らない。撃てば外れても 1 本使う。残りの本数に合わせて総重量と売値が減る。
 5. 最後の 1 本を使ったら次の束を **Shift＋O** で選ぶ。別の薬を塗った矢を誤って使わないように、自動では切り替わらない。選択した束の ID と残数は保存される。
 
 薬を塗った矢や装備の付与効果で、射線から外れた人も煙や感電に巻き込まれることがある。確認画面が出たら、危険にさらされる相手を確かめよう。「戻る」や **Esc** で取り消せば、矢は消費しない。
@@ -38,9 +38,9 @@
 
 ## 定義を変更する
 
-- [Items.xml](../Data/Items.xml) の `Arrow` が 1 本の原型。初期威力 2 に [材質](Materials.md) の攻撃補正を加え、最低 1 とする。1 本の重さは 40 g に材質の重量倍率を掛けた値。
-- [Arrows.xml](../Data/Arrows.xml) の `size` で 1 束の本数を 1 ～ 99 本に変更できる。`Shaft` の `material` には原型が許可した材質の ID を指定する。初期設定は 7 種類。
-- `Coat` の `effect` は薬の効能、`attack` は [Elements.xml](../Data/Elements.xml) にある攻撃名か「効能・ID」。`powerPercent` は 1 ～ 200。薬の効能ごとに一つずつ設定する。
+- [Items.xml](../Core/XML/Items.xml) の `Arrow` が 1 本の原型。初期威力 2 に [材質](Materials.md) の攻撃補正を加え、最低 1 とする。1 本の重さは 40 g に材質の重量倍率を掛けた値。
+- [Arrows.xml](../Core/XML/Arrows.xml) の `size` で 1 束の本数を 1 ～ 99 本に変更できる。`Shaft` の `material` には原型が許可した材質の ID を指定する。初期設定は 7 種類。
+- `Coat` の `effect` は薬の効能、`attack` は [Elements.xml](../Core/XML/Elements.xml) にある攻撃名か「効能・ID」。`powerPercent` は 1 ～ 200。薬の効能ごとに一つずつ設定する。
 
 ```xml
 <Shaft material="dragonScale" />
@@ -53,4 +53,4 @@
 <Coat effect="火油" attack="効能・Silence" powerPercent="100" />
 ```
 
-[生成と加工](../Society/Arrows.cs) ／ [射撃](../Simulation/Weapons.cs) ／ [操作](../Interface/FieldTools.cs) ／ [検証](../Checks/FieldChecks.cs) ／ [共通効能の検証](../Checks/WeaponEffectChecks.cs)
+[生成と加工](../Content/Arrows/Arrows.cs) ／ [射撃](../Content/Weapons/Weapons.cs) ／ [操作](../Interface/FieldTools.cs) ／ [検証](../Checks/FieldChecks.cs) ／ [共通効能の検証](../Checks/WeaponEffectChecks.cs)

@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Action.Angle">Fishing</Text>
+  <Text key="Action.Angle.Help">Fish in a sea, river or pond with a rod and bait. Small pools are unsuitable.</Text>
+  <Text key="Action.Lock">Select target</Text>
+  <Text key="Action.Lock.Help">Choose a visible target for arrows and ranged spells.</Text>
+  <Text key="Save.Definitions">Game definitions have changed. Restore the definitions used when saving this world.</Text>
+  <Text key="Action.Unavailable">This action was disabled after an error.</Text>
+</Language>

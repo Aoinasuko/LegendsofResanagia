@@ -18,14 +18,14 @@ public static partial class Sim
         if (!p.Alive || p.Unconscious) return false;
         if (p.Z != 0)
         {
-            g.Log("筏は地表か水面で用意しよう。");
+            g.Log(Loc.T("Log.SimWater.ToggleBoat.01"));
             return false;
         }
         bool wet = g.At(p.X, p.Y).Aquatic;
         p.Boat = !p.Boat;
         g.Log(p.Boat
-            ? (wet ? "筏に乗り込んだ。岸に着くと自動で降りられる。" : "筏を用意した。川や海に踏み出すと乗り込める。")
-            : (wet ? "筏を畳んだ。水面を移動すると沈む危険がある。" : "筏を畳んだ。"));
+            ? (wet ? Loc.T("Log.SimWater.ToggleBoat.02") : Loc.T("Log.SimWater.ToggleBoat.03"))
+            : (wet ? Loc.T("Log.SimWater.ToggleBoat.04") : Loc.T("Log.SimWater.ToggleBoat.05")));
         return true;
     }
 
@@ -54,19 +54,19 @@ public static partial class Sim
             a.Z = z;
         }
         if (a == g.Player && a.Z < 0)
-            g.Log($"足を取られて水面下{-a.Z}層まで沈んだ！ [PgUp] で浮上し、[Y] で筏に乗ろう。");
+            g.Log(Loc.T("Log.SimWater.EnterWater.01", -a.Z));
     }
 
     static bool Swim(Game g, int dz, Tile here)
     {
         Actor p = g.Player;
         int z = p.Z + dz;
-        if (z > 0) { g.Log("ここは水面だ。"); return false; }
-        if (p.Z == 0 && p.Boat) { g.Log("潜るには [Y] で筏を畳もう。"); return false; }
+        if (z > 0) { g.Log(Loc.T("Log.SimWater.Swim.01")); return false; }
+        if (p.Z == 0 && p.Boat) { g.Log(Loc.T("Log.SimWater.Swim.02")); return false; }
         var next = g.At(p.X, p.Y, z);
         if (dz > 0 && next.BridgeMaterial != null)
         {
-            g.Log("頭上は橋だ。横に泳いでから浮上しよう。");
+            g.Log(Loc.T("Log.SimWater.Swim.03"));
             return false;
         }
         bool exit = here.Flood != null && dz > 0 && next.Walkable &&
@@ -74,12 +74,12 @@ public static partial class Sim
         var upper = dz > 0 ? next : here;
         if (!next.Aquatic && !exit || upper.Flood != null && !Drain(upper))
         {
-            g.Log(dz < 0 ? "すぐ下は水底だ。" : "頭上に天井がある。横へ泳いで出口を探そう。");
+            g.Log(dz < 0 ? Loc.T("Log.SimWater.Swim.04") : Loc.T("Log.SimWater.Swim.05"));
             return false;
         }
         if (g.Occupant(p.X, p.Y, z) != null)
         {
-            g.Log("生き物が行く手を塞いでいる。横へ泳いでみよう。");
+            g.Log(Loc.T("Log.SimWater.Swim.06"));
             return false;
         }
         if (p.Z == 0) p.Air = Talents.Breath(p);
@@ -89,16 +89,16 @@ public static partial class Sim
         if (!next.Aquatic)
         {
             p.Air = Talents.Breath(p);
-            g.Log(next.Down ? "階段を伝って水から上がった。" : "浅瀬に浮かび上がった。");
+            g.Log(next.Down ? Loc.T("Log.SimWater.Swim.07") : Loc.T("Log.SimWater.Swim.08"));
         }
         else if (z == 0)
         {
             p.Air = Talents.Breath(p);
-            g.Log("水面に顔を出し、大きく息を吸った。[Y] 筏に乗る");
+            g.Log(Loc.T("Log.SimWater.Swim.09"));
         }
         else if (dz < 0 && !g.At(p.X, p.Y, z - 1).Aquatic)
-            g.Log($"水面下{-z}層の水底に着いた。[PgUp] 浮上");
-        else g.Log($"水面下{-z}層まで{(dz < 0 ? "潜った" : "浮かんだ")}。");
+            g.Log(Loc.T("Log.SimWater.Swim.10", -z));
+        else g.Log(Loc.T("Log.SimWater.Swim.13", -z, (dz < 0 ? Loc.T("Log.SimWater.Swim.11") : Loc.T("Log.SimWater.Swim.12"))));
         Arrive(g, p);
         if (p.Alive) EnterTile(g);
         return true;
@@ -117,7 +117,7 @@ public static partial class Sim
         if (a.Air == 0)
             Harm(g, Originator(g, here.Flood?.Owner), a, 1, 5, "溺水", impact: false);
         else if (a == g.Player && (a.Air <= 3 || a.Air == -a.Z))
-            g.Log(here.Flood != null ? $"息が苦しい！ 残り {a.Air}。浮上するか横に泳いで水から出よう。" :
-                $"息が苦しい！ 残り {a.Air}。水面まで{-a.Z}層。[PgUp] 浮上");
+            g.Log(here.Flood != null ? Loc.T("Log.SimWater.Breathe.01", a.Air) :
+                Loc.T("Log.SimWater.Breathe.02", a.Air, -a.Z));
     }
 }

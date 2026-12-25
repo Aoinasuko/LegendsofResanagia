@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Fishing.Title">Fishing  Lv {0}    Bait left  {1}</Text>
+  <Text key="Fishing.Sea">Sea</Text>
+  <Text key="Fishing.River">River</Text>
+  <Text key="Fishing.Pond">Pond</Text>
+  <Text key="Fishing.Order">Fresh fish</Text>
+  <Text key="Fishing.OrderBrief">We need fresh fish for our next gathering. Please bring them whole and uncooked.</Text>
+  <Text key="Fishing.OrderHint">Recommended fishing spot  {0}. Bought fish of the right species count too. No fillets or cooked fish.</Text>
+  <Text key="Fishing.Spot">{0}    {1}    Catch chance {2}%</Text>
+  <Text key="Fishing.Gear">Rod   {0}&#10;Bait  {1}</Text>
+  <Text key="Fishing.Guide">Stand by a sea, river or pond on the surface and choose where to cast. At least {0} water tiles must connect along their edges.&#10;&#10;Buy a rod and bait at the market. Taverns also sell bait. Carry paid and identified supplies.&#10;&#10;Each cast uses one bait and trains Fishing and Dexterity. Fish species and toxicity vary by world.</Text>
+  <Text key="Fishing.NoRod">No usable rod</Text>
+  <Text key="Fishing.NoBait">No usable bait</Text>
+  <Text key="Fishing.Unable">You cannot hold a rod</Text>
+  <Text key="Fishing.NoWater">No nearby waters of at least {0} tiles</Text>
+  <Text key="Fishing.NoFish">There are no signs of fish right now.</Text>
+  <Text key="Fishing.Miss">Something took the bait and got away.</Text>
+  <Text key="Fishing.Caught">You caught {0}. {1}</Text>
+  <Text key="Fishing.Dropped">You caught {0}. Your pack is full, so you set it down at your feet. {1}</Text>
+</Language>

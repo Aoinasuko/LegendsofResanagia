@@ -48,22 +48,24 @@ public static partial class Society
 
     static bool Broker(Game g, Actor a, int price) =>
         g.Player.Alive && a.Informant && a.Facility == Facility.Tavern && !a.Detained && CanSpeak(g, a)
-        && (g.Player.Gold >= price || Fail(g, $"情報屋に払う {price} G が足りない。"));
+        && (g.Player.Gold >= price || Fail(g, Loc.T("Log.Informants.Broker.01", price)));
 
     internal static bool Appraise(Game g, Actor a, Item i)
     {
-        if (!Broker(g, a, 5) || (!g.Player.Bag.Contains(i) && !Equipped(g.Player).Contains(i)) ||
+        if (!Broker(g, a, SocialServices.Appraisal) || (!g.Player.Bag.Contains(i) && !Equipped(g.Player).Contains(i)) ||
             i.Identified || Markets.Unpaid(i)) return false;
-        g.Player.Gold -= 5;
-        a.Gold += 5;
-        return Reveal(g, i);
+        g.Player.Gold -= SocialServices.Appraisal;
+        a.Gold += SocialServices.Appraisal;
+        if (!Reveal(g, i)) return false;
+        if (ModHooks.Active) ModHooks.Information(g, a, "Appraisal", SocialServices.Appraisal);
+        return true;
     }
 
     internal static int Fee(Intelligence offer) => offer switch
     {
-        Intelligence.Hearsay => 3,
-        Intelligence.Investigation => 20,
-        _ => 8
+        Intelligence.Hearsay => SocialServices.Hearsay,
+        Intelligence.Investigation => SocialServices.Investigation,
+        _ => SocialServices.Lesson
     };
 
     internal static bool BuyInformation(Game g, Actor a, Intelligence offer)
@@ -75,24 +77,25 @@ public static partial class Society
         if (offer == Intelligence.Lesson)
         {
             var note = TeachTip(g);
-            if (note == null) return Fail(g, "今は新しく教えられる知恵がない。");
+            if (note == null) return Fail(g, Loc.T("Log.Informants.BuyInformation.01"));
             p.FieldNotes.Add(note with { Text = note.Text + $"\n\n情報屋   {a.DisplayName(g)}    {g.Site(a.SiteId)?.Name}" });
-            g.Log($"「{note.Title}」を覚えた。[J] → [Tab] 2回で生活の知恵を確認。");
+            g.Log(Loc.T("Log.Informants.BuyInformation.02", note.Title));
         }
         else
         {
             bool cheap = offer == Intelligence.Hearsay;
             var pool = g.Rumors.Where(r => !r.Obsolete && r.Level < (cheap ? 1 : 3)).ToArray();
-            if (pool.Length == 0) return Fail(g, "今はその値段で売れる新しい噂がない。");
+            if (pool.Length == 0) return Fail(g, Loc.T("Log.Informants.BuyInformation.03"));
             var rumor = g.Pick(pool);
-            rumor.Level = cheap ? 1 : rumor.Level == 2 || g.Roll(5) != 0 ? 3 : 2;
+            rumor.Level = cheap ? 1 : rumor.Level == 2 || g.Roll(100) >= 100 - SocialServices.Certainty ? 3 : 2;
             if (!rumor.Sources.Contains(a.Id)) rumor.Sources.Add(a.Id);
             string quality = rumor.Level switch { 1 => "曖昧", 2 => "明確", _ => "確実" };
-            g.Log($"情報屋【{quality}】{rumor.DisplayName(g)}   [J] 情報一覧");
+            g.Log(Loc.T("Log.Informants.BuyInformation.04", quality, rumor.DisplayName(g)));
             g.Log(RumorText(g, rumor));
         }
         p.Gold -= price;
         a.Gold += price;
+        if (ModHooks.Active) ModHooks.Information(g, a, offer.ToString(), price);
         return true;
     }
 

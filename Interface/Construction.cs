@@ -10,33 +10,33 @@ internal sealed partial class Adventure
         var lessons = Construction.Plans.Values.Where(p => p.Teachers.Contains(teacher.Facility) &&
             !p.Learned(P)).ToArray();
         if (lessons.Length == 0) return;
-        menu.Add(new("建築・家具を教わる", "工法を１つ無料で教わる。材料を集め、野外で [B] → 方向で設置しよう。\n\n" +
+        menu.Add(new(Loc.T("UI.Construction.ConstructionActions.01"), Loc.T("UI.Construction.ConstructionActions.02") +
             string.Join("、", lessons.Select(p => p.Name)), () =>
-                Open(teacher.Name + "の工法    /    建築・家具", lessons.Select(plan =>
-                    new Row($"{plan.Glyph}   {plan.Name}", PlanText(plan) + "\n\n[Enter] この工法を教わる",
+                Open(teacher.Name + Loc.T("UI.Construction.ConstructionActions.03"), lessons.Select(plan =>
+                    new Row($"{plan.Glyph}   {plan.Name}", PlanText(plan) + Loc.T("UI.Construction.ConstructionActions.04"),
                         () => Act(() => Construction.Learn(g, teacher, plan.Id)), plan.Color)), () => Meet(teacher)), Gold));
     }
 
-    static string MaterialsFor(BuildingPlan plan) => string.Join("・",
+    static string MaterialsFor(BuildingPlan plan) => string.Join(Loc.T("UI.Construction.MaterialsFor.01"),
         plan.Choices.Select(p => p.Material.Group switch
         {
-            "wood" => "木材",
-            "stone" => "石材",
-            "metal" => "金属",
-            "gem" => "宝石",
-            "cloth" => "布",
-            "hide" => "皮と鱗",
+            "wood" => Loc.T("UI.Construction.MaterialsFor.02"),
+            "stone" => Loc.T("UI.Construction.MaterialsFor.03"),
+            "metal" => Loc.T("UI.Construction.MaterialsFor.04"),
+            "gem" => Loc.T("UI.Construction.MaterialsFor.05"),
+            "cloth" => Loc.T("UI.Construction.MaterialsFor.06"),
+            "hide" => Loc.T("UI.Construction.MaterialsFor.07"),
             var group => group
         }).Distinct());
 
     string PlanText(BuildingPlan plan, WorkshopPart? material = null)
     {
-        string costs = material == null ? $"{MaterialsFor(plan)}から１種 ×{plan.Units}" :
-            $"{material.Name} ×{plan.Units}    所持 {Construction.Stock(P, material).Count()}";
+        string costs = material == null ? Loc.T("UI.Construction.PlanText.01", MaterialsFor(plan), plan.Units) :
+            Loc.T("UI.Construction.PlanText.02", material.Name, plan.Units, Construction.Stock(P, material).Count());
         foreach (var extra in plan.Extras)
-            costs += $"\n{extra.Part.Name} ×{extra.Amount}    所持 {Construction.Stock(P, extra.Part).Count()}";
-        string lesson = plan.IsStorey ? "初めから使える工法" : $"工法を教える店    {Workshops(plan.Teachers)}";
-        return $"{plan.Description}\n\n材料\n{costs}\n\n{lesson}";
+            costs += Loc.T("UI.Construction.PlanText.03", extra.Part.Name, extra.Amount, Construction.Stock(P, extra.Part).Count());
+        string lesson = plan.IsStorey ? Loc.T("UI.Construction.PlanText.04") : Loc.T("UI.Construction.PlanText.05", Workshops(plan.Teachers));
+        return Loc.T("UI.Construction.PlanText.06", plan.Description, costs, lesson);
     }
 
     void PlacedRows(List<Row> entries, int x, int y)
@@ -53,18 +53,18 @@ internal sealed partial class Adventure
         for (int y = P.Y - 1; y <= P.Y + 1; y++)
             for (int x = P.X - 1; x <= P.X + 1; x++)
                 PlacedRows(entries, x, y);
-        entries.Add(new("建築する", "方向を選んでから工法と材質を指定する。\n足元は [5] か [.]。\n\n床と階段は初めから作れる。[D] で掘った穴の隣に立ち、[B] で穴の方向を選ぶと下り階段を作れる。", StartBuild, Gold));
+        entries.Add(new(Loc.T("UI.Construction.ConstructionMenu.01"), Loc.T("UI.Construction.ConstructionMenu.02"), StartBuild, Gold));
         foreach (var plan in Construction.Plans.Values.OrderByDescending(p => p.Learned(P)))
         {
             bool learned = plan.Learned(P);
             string text = learned ? string.Join("\n", plan.Choices.Select(m =>
-                $"{Column(m.Name, 22)}{Construction.Stock(P, m).Count()} / {plan.Units} 個    {SupplyPlace(m)}")) :
-                "店主の隣で [T] → 建築・家具を教わる。";
-            entries.Add(new($"{(learned ? "習得済" : "未習得")}   {plan.Glyph}   {plan.Name}",
+                Loc.T("UI.Construction.ConstructionMenu.03", Column(m.Name, 22), Construction.Stock(P, m).Count(), plan.Units, SupplyPlace(m)))) :
+                Loc.T("UI.Construction.ConstructionMenu.04");
+            entries.Add(new($"{(learned ? Loc.T("UI.Construction.ConstructionMenu.05") : Loc.T("UI.Construction.ConstructionMenu.06"))}   {plan.Glyph}   {plan.Name}",
                 PlanText(plan) + "\n\n" + text, learned ? StartBuild : null, learned ? Paper : Dim));
         }
-        Open($"家具と工法    /    {Game.LevelName(P.Z)}    /    道具製作 Lv {Talents.Level(P, Talent.道具製作)}",
-            entries, footer: "[T] 工法を学ぶ    [D] 採掘    [B] 建築");
+        Open(Loc.T("UI.Construction.ConstructionMenu.07", Game.LevelName(P.Z), Talents.Level(P, Talent.道具製作)),
+            entries, footer: Loc.T("UI.Construction.ConstructionMenu.08"));
     }
 
     void BuildAt(int x, int y)
@@ -80,23 +80,23 @@ internal sealed partial class Adventure
                 string reason = Construction.Requirements(g, plan, part, x, y);
                 int minutes = Fieldwork.BuildTime(P, plan, part) * 5;
                 bool down = plan.Kind == BuildingKind.Stairs && g.At(x, y, P.Z).Open;
-                string action = plan.Kind != BuildingKind.Stairs ? "この場所に設置する" :
-                    down ? "下り階段を作る" : "上り階段を作る";
-                string label = $"{(down ? '>' : plan.Glyph)}   {Column(part.Material.Name + "の" + plan.Name, 27)}" +
-                    (reason == "" ? $"{minutes,3} 分" : "設置不可");
+                string action = plan.Kind != BuildingKind.Stairs ? Loc.T("UI.Construction.BuildAt.01") :
+                    down ? Loc.T("UI.Construction.BuildAt.02") : Loc.T("UI.Construction.BuildAt.03");
+                string label = $"{(down ? '>' : plan.Glyph)}   {Column(part.Material.Name + Loc.T("UI.Construction.BuildAt.04") + plan.Name, 27)}" +
+                    (reason == "" ? Loc.T("UI.Construction.BuildAt.05", minutes) : Loc.T("UI.Construction.BuildAt.06"));
                 if (last) previous = entries.Count;
-                entries.Add(new(label, PlanText(plan, part) + $"\n\n作業時間    {minutes} 分\n" +
-                    (reason == "" ? $"[Enter] {action}。負傷すると中断。" : reason),
+                entries.Add(new(label, PlanText(plan, part) + Loc.T("UI.Construction.BuildAt.07", minutes) +
+                    (reason == "" ? Loc.T("UI.Construction.BuildAt.08", action) : reason),
                     reason == "" ? () => Act(() => Fieldwork.Build(g, plan, part, x, y), false) : null,
                     reason == "" ? plan.Color : Dim));
             }
         }
         PlacedRows(entries, x, y);
         if (entries.Count == 0)
-            entries.Add(new("使える材料がない", "床と階段は木材・石材・金属で作れる。[2] で必要な材料を確認しよう。\nほかの工法は店主に [T] で教わる。", ConstructionMenu, Gold));
+            entries.Add(new(Loc.T("UI.Construction.BuildAt.09"), Loc.T("UI.Construction.BuildAt.10"), ConstructionMenu, Gold));
         int selected = previous >= 0 ? previous : entries.FindIndex(r => r.Choose != null);
-        Open($"建築    /    {Game.LevelName(P.Z)}    /    {Bearing(x, y)}", entries,
-            selected: selected, footer: "作業時間はゲーム内の時間");
+        Open(Loc.T("UI.Construction.BuildAt.11", Game.LevelName(P.Z), Bearing(x, y)), entries,
+            selected: selected, footer: Loc.T("UI.Construction.BuildAt.12"));
     }
 
     Row StoreyRow(int x, int y)
@@ -104,14 +104,14 @@ internal sealed partial class Adventure
         int z = P.Z;
         var tile = g.At(x, y, z);
         bool near = P.Distance(x, y) <= 1;
-        var (glyph, target) = tile.StairAbove != null ? ('<', "上り階段") :
-            tile.StairBelow != null ? ('>', "下り階段") : ('.', "床");
+        var (glyph, target) = tile.StairAbove != null ? ('<', Loc.T("UI.Construction.StoreyRow.01")) :
+            tile.StairBelow != null ? ('>', Loc.T("UI.Construction.StoreyRow.02")) : ('.', Loc.T("UI.Construction.StoreyRow.03"));
         string name = Storeys.Name(tile);
-        string warning = WorkSite(x, y, z) + $"{name}を解体する。\n" +
-            "床や階段がなくなると、落下や上階の崩落の恐れがある。\n" + FlowRisk(x, y, z);
-        string detail = Storeys.Description(tile) + "\n\n" + (near ? $"[Enter] {target}を解体する" : "足元か隣で [2] を押そう。");
-        return new($"設置済    {glyph}   {name}  {Bearing(x, y)}", detail, near ?
-            () => Confirm(target + "を解体する", warning,
+        string warning = WorkSite(x, y, z) + Loc.T("UI.Construction.StoreyRow.04", name) +
+            Loc.T("UI.Construction.StoreyRow.05") + FlowRisk(x, y, z);
+        string detail = Storeys.Description(tile) + "\n\n" + (near ? Loc.T("UI.Construction.StoreyRow.06", target) : Loc.T("UI.Construction.StoreyRow.07"));
+        return new(Loc.T("UI.Construction.StoreyRow.08", glyph, name, Bearing(x, y)), detail, near ?
+            () => Confirm(target + Loc.T("UI.Construction.StoreyRow.09"), warning,
                 () => Act(() => Storeys.Remove(g, x, y, z)), ConstructionMenu)
             : null, glyph == '.' ? Gold : Aqua);
     }
@@ -122,26 +122,26 @@ internal sealed partial class Adventure
         var tile = g.At(x, y, z);
         bool near = P.Distance(x, y) <= 1;
         string name = Bridges.Name(tile);
-        string warning = WorkSite(x, y, z) + $"この１マスの{name}を壊す。材料は戻らない。";
+        string warning = WorkSite(x, y, z) + Loc.T("UI.Construction.BridgeRow.01", name);
         if (Construction.At(g, x, y, z) is { } work)
         {
-            string above = work.Support == null ? work.Name : $"{work.Support.Name}と{work.Name}";
-            warning += $"\n{above}も壊れる。" + (work.Suits.Count > 0 ? "防具はその場に落ちる。" : "");
+            string above = work.Support == null ? work.Name : Loc.T("UI.Construction.BridgeRow.02", work.Support.Name, work.Name);
+            warning += Loc.T("UI.Construction.BridgeRow.03", above) + (work.Suits.Count > 0 ? Loc.T("UI.Construction.BridgeRow.04") : "");
         }
         if (tile.BuiltSteps)
-            warning += "\nこのマスにつながる階段も壊れる。";
-        warning += "\n橋の上の生き物は巻き込まれる。上の建物にも崩落の危険がある。";
+            warning += Loc.T("UI.Construction.BridgeRow.05");
+        warning += Loc.T("UI.Construction.BridgeRow.06");
         warning += tile.UnderBridge switch
         {
-            Terrain.Lava => "\n下には溶岩がある。",
-            Terrain.Water or Terrain.Sea or Terrain.Fall => "\n水に落ちて溺れる恐れがある。",
-            _ => "\n下の階へ落下する恐れがある。"
+            Terrain.Lava => Loc.T("UI.Construction.BridgeRow.07"),
+            Terrain.Water or Terrain.Sea or Terrain.Fall => Loc.T("UI.Construction.BridgeRow.08"),
+            _ => Loc.T("UI.Construction.BridgeRow.09")
         };
         if (near && (P.Distance(x, y) == 0 ? P : g.Occupant(x, y, z)) is { } victim)
-            warning += "\n橋の上    " + (victim == P ? "あなた" : victim.DisplayName(g));
-        string description = Bridges.Description(tile) + "\n\n" + (near ? "[Enter] 橋を壊す\n" + warning : "足元か隣で [2] を押そう。");
+            warning += Loc.T("UI.Construction.BridgeRow.10") + (victim == P ? Loc.T("UI.Construction.BridgeRow.11") : victim.DisplayName(g));
+        string description = Bridges.Description(tile) + "\n\n" + (near ? Loc.T("UI.Construction.BridgeRow.12") + warning : Loc.T("UI.Construction.BridgeRow.13"));
         return new($"=   {name}  {Bearing(x, y)}", description, near ?
-            () => Confirm("橋を壊す", warning,
+            () => Confirm(Loc.T("UI.Construction.BridgeRow.14"), warning,
                 () => Act(() => P.Distance(x, y, z) <= 1 && Bridges.Break(g, x, y, z)), ConstructionMenu)
             : null, Bridges.Color(tile.BridgeMaterial));
     }
@@ -149,10 +149,10 @@ internal sealed partial class Adventure
     Row BuildingRow(Furnishing f)
     {
         bool near = P.Distance(f.X, f.Y, f.Z) <= 1;
-        string hint = near ? "[Enter] 利用・解体" : "足元か隣で [2] を押そう。";
-        string detail = f.Plan.Kind == BuildingKind.Rack ? $"\n掛けている防具    {f.Suits.Count} 点    {Sharing.Status(f.Shared)}" : "";
-        if (f.Support != null) detail += "\n取り付け先    " + f.Support.Name;
-        return new($"設置済    {f.Glyph}   {f.Name}  {Bearing(f.X, f.Y)}", f.Plan.Description + detail + "\n\n" + hint,
+        string hint = near ? Loc.T("UI.Construction.BuildingRow.01") : Loc.T("UI.Construction.BuildingRow.02");
+        string detail = f.Plan.Kind == BuildingKind.Rack ? Loc.T("UI.Construction.BuildingRow.03", f.Suits.Count, Sharing.Status(f.Shared)) : "";
+        if (f.Support != null) detail += Loc.T("UI.Construction.BuildingRow.04") + f.Support.Name;
+        return new(Loc.T("UI.Construction.BuildingRow.05", f.Glyph, f.Name, Bearing(f.X, f.Y)), f.Plan.Description + detail + "\n\n" + hint,
             near ? () => FurnitureOptions(f) : null, f.Color);
     }
 
@@ -160,25 +160,25 @@ internal sealed partial class Adventure
     {
         List<Row> entries = [];
         if (f.Plan.Kind == BuildingKind.Bed)
-            entries.Add(new("ベッドで眠る", f.Plan.Description + "\n\n時間は進む。敵が近いと危険。", () => RestOptions(false), Moss));
+            entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.01"), f.Plan.Description + Loc.T("UI.Construction.FurnitureOptions.02"), () => RestOptions(false), Moss));
         if (f.Plan.Kind == BuildingKind.Rack)
         {
-            string outfit = "部位   身に着けている防具 → 防具立て\n" +
+            string outfit = Loc.T("UI.Construction.FurnitureOptions.03") +
                 string.Join('\n', Construction.Slots.Select(slot =>
-                    $"{Gear.Label(slot)}    {Gear.At(P, slot)?.Name ?? "なし"} → {f.Suits.GetValueOrDefault(slot)?.Name ?? "なし"}"));
+                    $"{Gear.Label(slot)}    {Gear.At(P, slot)?.Name ?? Loc.T("UI.Construction.FurnitureOptions.04")} → {f.Suits.GetValueOrDefault(slot)?.Name ?? Loc.T("UI.Construction.FurnitureOptions.04")}"));
             if (f.Suits.ContainsKey(WearSlot.Shield) && Hands.Restriction(P, WearSlot.Shield) is { } reason)
-                entries.Add(new("防具を一括交換    左手が使えない", reason + "\n盾を先に取れば、残りの防具を交換できる。\n\n" + outfit, null, Dim));
-            else entries.Add(new("防具を一括交換", outfit + "\n\n空き部位を含む６か所をまとめて交換する。武器と装飾品はそのまま。盾を持つには左手を空けよう。",
+                entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.05"), reason + Loc.T("UI.Construction.FurnitureOptions.06") + outfit, null, Dim));
+            else entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.07"), outfit + Loc.T("UI.Construction.FurnitureOptions.08"),
                 () => Act(() => Construction.Swap(g, f)), Moss));
             foreach (var (slot, item) in f.Suits)
-                entries.Add(new($"取る    {Gear.Label(slot)}   {item.Name}", "持ち物へ戻す。\n\n" + outfit,
+                entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.09", Gear.Label(slot), item.Name), Loc.T("UI.Construction.FurnitureOptions.10") + outfit,
                     () => Act(() => Construction.Take(g, f, slot)), Gold));
             foreach (var item in P.Bag.Where(Construction.Wearable))
             {
                 var slot = Gear.Slot(item);
                 bool empty = !f.Suits.ContainsKey(slot);
-                entries.Add(new($"掛ける  {Gear.Label(slot)}   {item.Name}", (empty ? "持ち物から防具立てに移す。" :
-                    "同じ部位の防具を先に取ろう。") + "\n\n" + outfit,
+                entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.11", Gear.Label(slot), item.Name), (empty ? Loc.T("UI.Construction.FurnitureOptions.12") :
+                    Loc.T("UI.Construction.FurnitureOptions.13")) + "\n\n" + outfit,
                     empty ? () => Act(() => Construction.Hang(g, f, item)) : null, empty ? Paper : Dim));
             }
         }
@@ -186,10 +186,10 @@ internal sealed partial class Adventure
         if (f.Plan.Interval > 0)
         {
             bool ready = g.Turn >= f.NextUse;
-            entries.Add(new(ready ? "力を借りる" : $"再使用まで {f.NextUse - g.Turn} ターン", f.Plan.Description,
+            entries.Add(new(ready ? Loc.T("UI.Construction.FurnitureOptions.14") : Loc.T("UI.Construction.FurnitureOptions.15", f.NextUse - g.Turn), f.Plan.Description,
                 ready ? () => Act(() => Construction.Activate(g, f)) : null, ready ? Aqua : Dim));
         }
-        entries.Add(new("解体する", f.Plan.Description + "\n\n" + DismantleNote(f), f.Suits.Count == 0 ?
+        entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.16"), f.Plan.Description + "\n\n" + DismantleNote(f), f.Suits.Count == 0 ?
             () => ConfirmDismantle(f, () => FurnitureOptions(f)) : null, Coral));
         Open($"{f.Glyph}   {f.Name}    /    {Bearing(f.X, f.Y)}", entries, ConstructionMenu);
     }
@@ -197,14 +197,14 @@ internal sealed partial class Adventure
     string DismantleNote(Furnishing f)
     {
         int salvage = f.Plan.Units / 2;
-        string note = f.Suits.Count > 0 ? "先に防具をすべて取ろう。" :
-            salvage == 0 ? "材料は戻らない。" : $"{Workshop.Parts[f.MaterialId].Name}が{salvage}個戻る。";
-        if (f.Support != null) note += "\n取り付け先の壁は残る。";
-        if (f.Plan.Kind is BuildingKind.Wall or BuildingKind.Pillar)
-            note += "\n支えを失った上階が崩落する恐れがある。\n" + FlowRisk(f.X, f.Y, f.Z);
+        string note = f.Suits.Count > 0 ? Loc.T("UI.Construction.DismantleNote.01") :
+            salvage == 0 ? Loc.T("UI.Construction.DismantleNote.02") : Loc.T("UI.Construction.DismantleNote.03", Workshop.Parts[f.MaterialId].Name, salvage);
+        if (f.Support != null) note += Loc.T("UI.Construction.DismantleNote.04");
+        if (f.Plan.Bearing || f.Plan.Kind == BuildingKind.Wall)
+            note += Loc.T("UI.Construction.DismantleNote.05") + FlowRisk(f.X, f.Y, f.Z);
         return WorkSite(f.X, f.Y, f.Z) + note;
     }
 
     void ConfirmDismantle(Furnishing f, Action cancel) =>
-        Confirm(f.Name + "を解体する", DismantleNote(f), () => Act(() => Construction.Dismantle(g, f)), cancel);
+        Confirm(f.Name + Loc.T("UI.Construction.ConfirmDismantle.01"), DismantleNote(f), () => Act(() => Construction.Dismantle(g, f)), cancel);
 }

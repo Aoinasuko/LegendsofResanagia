@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Core.Torch.Lit">You light a torch. {0} turns remaining.</Text>
+  <Text key="Core.Regrow.Part">[Regrowth] {0} regrew a missing body part ({1}).</Text>
+  <Text key="Core.Regrow.None">There are no missing parts to regrow.</Text>
+  <Text key="Mod.Handler.Disabled">MOD handler {0} has been disabled. {1}</Text>
+</Language>

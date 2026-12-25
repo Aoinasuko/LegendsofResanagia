@@ -4,10 +4,7 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    const int SidebarX = 103, SidebarWidth = 30;
-
-    static int Filled(int width, int amount, int max) =>
-        (int)Math.Ceiling(width * Math.Clamp(amount / (double)Math.Max(1, max), 0, 1));
+    const int SidebarX = 103, SidebarWidth = 30, NearbyRow = 21;
 
     static void SidebarPair(Grid c, int row, string left, int leftColor, string right, int rightColor)
     {
@@ -18,55 +15,46 @@ internal sealed partial class Adventure
 
     void DrawSidebar(Grid c, List<Actor> nearby)
     {
-        c.Fill(100, 0, Grid.W - 100, MapHeight, Base);
-        for (int y = 0; y < MapHeight; y++) c.Put(100, y, '│', Line);
-
         var tile = Here;
         bool water = tile.Aquatic && tile.Flood == null;
         string level = TravelLayer(tile, P.Z);
         string place = P.Z != 0 && HasLevels ? LevelSite : Location;
-        SidebarPair(c, 1, "+  " + g.Name, Gold, $"{Sim.Temperature(g, P.X, P.Y)}℃", Paper);
-        c.Print(SidebarX, 3, Date, Aqua);
-        SidebarPair(c, 4, place, White, level, P.Z == 0 ? Dim : Gold);
-        string terrain = tile.Flood != null && tile.Aquatic ? "浸水中" :
-            water ? $"{TileName(tile)}  水深 {tile.Depth}層" :
-            tile.Up && tile.Down ? "↕ 上下階段" : tile.Up ? "< 上り階段" : tile.Down ? "> 下り階段" :
+        SidebarPair(c, 1, g.Name, Gold, $"{Sim.Temperature(g, P.X, P.Y)}℃", Paper);
+        c.Print(SidebarX, 2, Date, Aqua);
+        SidebarPair(c, 3, place, White, level, P.Z == 0 ? Dim : Gold);
+        string terrain = tile.Flood != null && tile.Aquatic ? Loc.T("UI.Sidebar.DrawSidebar.01") :
+            water ? Loc.T("UI.Sidebar.DrawSidebar.02", TileName(tile), tile.Depth) :
+            tile.Up && tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.03") : tile.Up ? Loc.T("UI.Sidebar.DrawSidebar.04") : tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.05") :
             tile.BridgeMaterial != null ? Bridges.Name(tile) :
             tile.Facility != Facility.None ? Facilities[(int)tile.Facility] : TileName(tile);
         if (tile.Trap is { Found: true } floorTrap)
-            c.Print(SidebarX, 5, Grid.Cut("^  " + floorTrap.Name, SidebarWidth), Coral);
+            c.Print(SidebarX, 4, Grid.Cut("^  " + floorTrap.Name, SidebarWidth), Coral);
         else if (g.Ground.FirstOrDefault(i => AtFeet(i) && i.Trap is { Found: true }) is { } chest)
-            c.Print(SidebarX, 5, Grid.Cut("=  罠あり  " + chest.Label, SidebarWidth), Coral);
+            c.Print(SidebarX, 4, Grid.Cut(Loc.T("UI.Sidebar.DrawSidebar.06") + chest.Label, SidebarWidth), Coral);
         else if (Discipline.At(g, P.X, P.Y, P.Z) is { } field)
-            SidebarPair(c, 5, field.Formula.Name, Lilac, $"残り{field.End - g.Turn}ターン", Dim);
+            SidebarPair(c, 4, field.Formula.Name, Lilac, Loc.T("UI.Sidebar.DrawSidebar.07", field.End - g.Turn), Dim);
         else if (g.MarkX >= 0 && P.Z == 0)
-            SidebarPair(c, 5, terrain, Dim, "* " + Bearing(g.MarkX, g.MarkY), Gold);
-        else c.Print(SidebarX, 5, Grid.Cut(terrain, SidebarWidth), Dim);
+            SidebarPair(c, 4, terrain, Dim, "* " + Bearing(g.MarkX, g.MarkY), Gold);
+        else c.Print(SidebarX, 4, Grid.Cut(terrain, SidebarWidth), Dim);
 
-        c.Rule(SidebarX, 7, SidebarWidth);
-        SidebarPair(c, 8, "@  " + P.Name, Sun, $"{P.Gold} G", Gold);
-        var hp = GaugeHp(P);
+        SidebarPair(c, 6, "@  " + P.Name, Gold, $"{P.Gold} G", Gold);
+        var hp = DisplayHp(P);
         int hpColor = P.Unconscious || AnatomyRules.Failing(P) || hp.Value * 4 <= hp.Max ? Coral : hp.Value * 2 < hp.Max ? Gold : Moss;
-        Meter(10, P.HeadOnly ? "頭部HP" : P.HasVitality ? "全体HP" : "コアHP", hp.Value, hp.Max, hpColor);
-        Meter(11, "MP", P.Mp, P.MaxMp, Sky);
-        Meter(12, "満腹", P.Hunger, 100, P.Hunger <= 20 ? Coral : Gold);
-        if (tile.Aquatic && P.Z < 0)
-            Meter(13, "息", P.Air, Talents.Breath(P), P.Air <= (water ? -P.Z : 4) ? Coral : Aqua);
-
+        string hpLabel = P.HeadOnly ? Loc.T("UI.Sidebar.DrawSidebar.08") : P.HasVitality ? Loc.T("UI.Sidebar.DrawSidebar.09") : Loc.T("UI.Sidebar.DrawSidebar.10");
+        SidebarPair(c, 7, hpLabel, Paper, $"{hp.Value}/{hp.Max}", hpColor);
+        SidebarPair(c, 8, "MP", Paper, $"{P.Mp}/{P.MaxMp}", Sky);
+        SidebarPair(c, 9, Loc.T("UI.Sidebar.DrawSidebar.11"), Paper, $"{P.Hunger}/100", P.Hunger <= 20 ? Coral : Gold);
         int load = Society.LoadGrams(P);
-        SidebarPair(c, 14, $"速度 {Sim.Speed(P)}", Paper, $"{load / 1000.0:0.0} / {Sim.FreeLoad / 1000} kg", load > Sim.FreeLoad ? Coral : Dim);
+        SidebarPair(c, 10, Loc.T("UI.Sidebar.Speed"), Paper, Sim.Speed(P).ToString(), load > Sim.FreeLoad ? Coral : Paper);
+        SidebarPair(c, 11, Loc.T("UI.Sidebar.Load"), Paper, $"{load / 1000.0:0.0}/{Sim.FreeLoad / 1000.0:0.###} kg", load > Sim.FreeLoad ? Coral : Paper);
+        if (tile.Aquatic && P.Z < 0)
+            SidebarPair(c, 12, Loc.T("UI.Sidebar.DrawSidebar.12"), Paper, $"{P.Air}/{Talents.Breath(P)}", P.Air <= (water ? -P.Z : 4) ? Coral : Aqua);
         DrawConditions(c);
-        c.Rule(SidebarX, 19, SidebarWidth);
-        if (page is not (Page.Inspect or Page.Aim)) DrawNearbyHp(c, nearby);
-
-        void Meter(int row, string label, int value, int max, int color)
+        if (page is not (Page.Inspect or Page.Aim))
         {
-            string amount = $"{value}/{max}";
-            SidebarPair(c, row, label, Paper, amount, color);
-            int width = Math.Min(12, SidebarWidth - 9 - Grid.Width(amount));
-            int filled = Filled(width, value, max);
-            for (int i = 0; i < width; i++)
-                c.Put(SidebarX + 8 + i, row, i < filled ? '▄' : '-', i < filled ? color : Line);
+            int row = DrawNearbyHp(c, nearby) + 1;
+            foreach (var line in DisplayRules.Lines(g).Take(MapHeight - row))
+                c.Print(SidebarX, row++, Grid.Cut(line.Text, SidebarWidth), line.Tint);
         }
     }
 
@@ -74,66 +62,76 @@ internal sealed partial class Adventure
     {
         var effects = new List<string>();
         bool failing = AnatomyRules.Failing(P);
-        if (failing) effects.Add($"臓器不全  {(P.HasVitality ? "全体HP" : "コアHP")}−{AnatomyRules.LossPerTurn(P)}/ターン");
-        else if (P.Unconscious) effects.Add($"意識不明  HP{P.WakeHp}で復帰");
-        if (P.Poison > 0) effects.Add($"毒{P.Poison}");
-        if (P.Hunger <= 20) effects.Add("飢餓");
+        if (failing) effects.Add(Loc.T("UI.Sidebar.DrawConditions.03", (P.HasVitality ? Loc.T("UI.Sidebar.DrawConditions.01") : Loc.T("UI.Sidebar.DrawConditions.02")), AnatomyRules.LossPerTurn(P)));
+        else if (P.Unconscious) effects.Add(Loc.T("UI.Sidebar.DrawConditions.04", P.WakeHp));
+        if (P.Poison > 0) effects.Add(Loc.T("UI.Sidebar.DrawConditions.05", P.Poison));
+        if (P.Hunger <= 20) effects.Add(Loc.T("UI.Sidebar.DrawConditions.06"));
         if (P.Exposure > 0)
         {
             var (cold, heat) = Sim.ThermalStress(g, P);
-            effects.Add(cold > 0 ? "冷え" : heat > 0 ? "熱気" : "体温回復中");
+            effects.Add(cold > 0 ? Loc.T("UI.Sidebar.DrawConditions.07") : heat > 0 ? Loc.T("UI.Sidebar.DrawConditions.08") : Loc.T("UI.Sidebar.DrawConditions.09"));
         }
         if (Sim.Statuses(P, false) is { Length: > 0 } conditions) effects.Add(conditions);
-        if (P.Boat) effects.Add(Here.Aquatic ? "乗船" : "筏");
-        if (P.Torch > 0) effects.Add($"灯{P.Torch}");
+        if (P.Boat) effects.Add(Here.Aquatic ? Loc.T("UI.Sidebar.DrawConditions.10") : Loc.T("UI.Sidebar.DrawConditions.11"));
+        if (P.Torch > 0) effects.Add(Loc.T("UI.Sidebar.DrawConditions.12", P.Torch));
+        if (effects.Count > 0)
+        {
+            int tint = failing || P.Unconscious || P.Poison > 0 || P.Burning > 0 ? Coral : Aqua;
+            int x = SidebarX, row = 13;
+            foreach (string effect in effects)
+            {
+                int width = Grid.Width(effect);
+                if (x != SidebarX && x + width > SidebarX + SidebarWidth)
+                {
+                    if (++row >= 16) break;
+                    x = SidebarX;
+                }
+                c.Print(x, row, Grid.Cut(effect, SidebarWidth), tint);
+                x += width + 2;
+            }
+        }
         int y = 16;
         foreach (int i in AnatomyRules.Urgent(P).Take(3))
         {
             int color = PartColor(P, i);
-            SidebarPair(c, y, Grid.Cut(Sim.BodyPart(P, i), 10), color, $"{P.Hp[i]}/{P.MaxHp[i]}", color);
             string state = PartState(P, i);
-            if (state.Length > 0) c.Print(SidebarX + 12, y, state, color);
-            else
-            {
-                int fill = Filled(8, P.Hp[i], P.MaxHp[i]);
-                for (int j = 0; j < 8; j++)
-                    c.Put(SidebarX + 12 + j, y, j < fill ? '▄' : '-', j < fill ? color : Line);
-            }
-            y++;
+            string part = Loc.Label(Sim.BodyPart(P, i));
+            SidebarPair(c, y++, state.Length > 0 ? part + "  " + state : part, color, $"{P.Hp[i]}/{P.MaxHp[i]}", color);
         }
-        if (effects.Count > 0)
-            c.Print(SidebarX, y == 16 ? 17 : 15, Grid.Cut(failing ? effects[0] : string.Join("  ", effects), SidebarWidth),
-                failing || P.Unconscious || P.Poison > 0 || P.Burning > 0 ? Coral : Aqua);
     }
 
     // A mobile undead can have a destroyed Core and an intact head.
-    static (int Value, int Max) GaugeHp(Actor a) => a.HeadOnly ? (a.Hp[0], a.MaxHp[0]) : a.HasVitality
+    static (int Value, int Max) DisplayHp(Actor a) => a.HeadOnly ? (a.Hp[0], a.MaxHp[0]) : a.HasVitality
         ? (a.VitalHp, a.MaxVitalHp) : (a.Hp[1], a.MaxHp[1]);
 
-    void DrawNearbyHp(Grid c, List<Actor> nearby)
+    int DrawNearbyHp(Grid c, List<Actor> nearby)
     {
-        c.Print(SidebarX, 21, "付近の生物", Gold);
+        var target = g.LockedTarget;
+        c.Print(SidebarX, NearbyRow - 1, target == null ? Loc.T("UI.Sidebar.DrawNearbyHp.01") :
+            Grid.Cut(Loc.T("Target.Active", target.DisplayName(g)), SidebarWidth), target == null ? Gold : Aqua);
         if (nearby.Count == 0)
         {
-            c.Print(SidebarX + 2, 23, "見当たらない", Dim);
-            return;
+            c.Print(SidebarX + 2, NearbyRow, Loc.T("UI.Sidebar.DrawNearbyHp.02"), Dim);
+            return NearbyRow + 1;
         }
-        int row = 23;
-        foreach (var a in nearby.OrderBy(a => a.Distance(P)).ThenByDescending(a => a.Hostile).Take(5))
+        int row = NearbyRow;
+        foreach (var a in nearby.OrderBy(a => a.Distance(P)).ThenByDescending(a => a.Hostile).Take(DisplayRules.Nearby))
         {
             int x = SidebarX + 2;
-            c.Put(x, row, a.Glyph, a.Color, a.Hostile ? 0x502129 : a.Companion ? 0x174643 : Base, 2);
-            c.Put(x + 3, row, '[', Dim);
+            if (a == target) c.Put(SidebarX, row, '>', Aqua);
+            c.Put(x, row, a.Glyph, a.Color);
+            string info = CreatureLore.Label(g, a);
+            int tint = Dim;
             if (CreatureLore.Certain(g, a))
             {
-                var (value, max) = GaugeHp(a);
-                int filled = Filled(10, value, max);
-                int color = filled <= 3 ? Coral : filled <= 6 ? Gold : Moss;
-                for (int i = 0; i < filled; i++) c.Put(x + 4 + i * 2, row, '■', color, Base, 2);
+                var (value, max) = DisplayHp(a);
+                info = $"{value}/{max}";
+                tint = value * 10 <= max * 3 ? Coral : value * 10 <= max * 6 ? Gold : Moss;
             }
-            else c.Center(x + 4, row, 20, CreatureLore.Label(g, a), Dim);
-            c.Put(x + 24, row, ']', Dim);
-            row += 2;
+            int right = SidebarX + SidebarWidth - Grid.Width(info);
+            c.Print(x + 3, row, Grid.Cut(a.DisplayName(g), right - x - 4), a.Hostile ? Coral : a.Companion ? Aqua : Paper);
+            c.Print(right, row++, info, tint);
         }
+        return row;
     }
 }

@@ -7,12 +7,25 @@ namespace Resanagia;
 internal sealed record Preferences
 {
     public int KeyLayout { get; init; }
+    public string Language { get; init; } = "Japanese";
     public bool MenuSound { get; init; }
     public bool SaveSound { get; init; }
     public bool Fullscreen { get; init; }
+    public Dictionary<string, bool> ModOptions { get; init; } = [];
     public HashSet<string> Favorites { get; init; } = [];
     public bool HighContrast { get; init; }
     public Dictionary<Keys, Keys> Bindings { get; init; } = [];
+
+    // Resolve the language before shortcut validation initializes translated action names.
+    internal static string ReadLanguage(string path)
+    {
+        if (!File.Exists(path)) return "Japanese";
+        try { return JsonSerializer.Deserialize<Preferences>(File.ReadAllBytes(path))?.Language ?? "Japanese"; }
+        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return "Japanese"; // The full load reports the error after language data is available.
+        }
+    }
 
     internal static Preferences Load(string path, out string message)
     {
@@ -21,7 +34,7 @@ internal sealed record Preferences
         try
         {
             var loaded = JsonSerializer.Deserialize<Preferences>(File.ReadAllBytes(path));
-            if (loaded?.Bindings == null || loaded.Favorites == null) throw new JsonException();
+            if (loaded?.Bindings == null || loaded.Favorites == null || loaded.ModOptions == null) throw new JsonException();
             // Favorites and additional bindings are stored by the old command key.
             if (loaded.KeyLayout == 0)
             {
@@ -46,13 +59,13 @@ internal sealed record Preferences
                 };
                 if (command == key) continue;
                 if (Shortcuts.Assign(valid, command, key) != "")
-                    message = "新しい基本キーと競合するか、使えなくなった追加キーを解除しました。";
+                    message = Loc.T("Text.Preferences.Load.01");
             }
             return loaded with { Bindings = valid, KeyLayout = 1 };
         }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
         {
-            message = "オプションを読めないため、初期設定で起動しました。";
+            message = Loc.T("Text.Preferences.Load.02");
             return new();
         }
     }

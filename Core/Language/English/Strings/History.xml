@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Stories>
+  <Group id="layout" replace="true">
+    <Part id="p001" text="{fact} “{detail}” — {witness}" />
+    <Part id="p002" text="{fact} {detail}" />
+    <Part id="p003" text="{fact} A note in {source} reads, “{detail}”" />
+    <Part id="p004" text="{fact} “{detail}” This account was preserved by {witness}." />
+  </Group>
+  <Group id="witness" replace="true">
+    <Part id="p001" text="a traveling scholar" />
+    <Part id="p002" text="a merchant passing through" />
+    <Part id="p003" text="a local scribe" />
+    <Part id="p004" text="an itinerant healer" />
+    <Part id="p005" text="a pilgrim" />
+    <Part id="p006" text="a young apprentice" />
+    <Part id="p007" text="a shepherd" />
+    <Part id="p008" text="a court historian" />
+    <Part id="p009" text="a mapmaker" />
+    <Part id="p010" text="a storyteller" />
+    <Part id="p011" text="a peddler" />
+    <Part id="p012" text="a woodcarver" />
+  </Group>
+  <Group id="source" replace="true">
+    <Part id="p001" text="a faded ledger" />
+    <Part id="p002" text="a family chronicle" />
+    <Part id="p003" text="the back of a letter" />
+    <Part id="p004" text="a travel diary" />
+    <Part id="p005" text="the margins of a map" />
+    <Part id="p006" text="the archives" />
+    <Part id="p007" text="a yellowed notebook" />
+    <Part id="p008" text="a journal" />
+    <Part id="p009" text="an anonymous account" />
+    <Part id="p010" text="a trader’s memoirs" />
+  </Group>
+  <Group id="event.Capital" replace="true">
+    <Part id="p001" text="The realm of {1} was founded with {0} as its capital." />
+  </Group>
+  <Group id="event.Found" replace="true">
+    <Part id="p001" text="{0} founded {1} and established the realm of {2}." />
+  </Group>
+  <Group id="event.Village" replace="true">
+    <Part id="p001" text="Settlers from {0} established {1}." />
+  </Group>
+  <Group id="event.Pact" replace="true">
+    <Part id="p001" text="Fearing famine at the hands of counterfeiters, {0} accepted only {1} in trade." />
+  </Group>
+  <Group id="event.Abandon" replace="true">
+    <Part id="p001" text="Cut off from provisions from {1}, the garrison abandoned {0}." />
+  </Group>
+  <Group id="event.Fall" replace="true">
+    <Part id="p001" text="Deprived of its last lands, {0} fell." />
+  </Group>
+  <Group id="event.Ruin" replace="true">
+    <Part id="p001" text="{0} was destroyed by {1}." />
+  </Group>
+  <Group id="event.War" replace="true">
+    <Part id="p001" text="The dispute over {0} led to war between {1} and {2}." />
+  </Group>
+  <Group id="event.Treaty" replace="true">
+    <Part id="p001" text="Victorious {0} took control of {2} from {1} by treaty." />
+  </Group>
+  <Group id="event.Revolt" replace="true">
+    <Part id="p001" text="{1} broke away from {0} to form {2}." />
+  </Group>
+  <Group id="event.Mayor" replace="true">
+    <Part id="p001" text="{0} settled in {1} and became its first mayor." />
+  </Group>
+  <Group id="event.Refuge" replace="true">
+    <Part id="p001" text="A refuge was set up in {1} for those fleeing {0}." />
+  </Group>
+  <Group id="event.Building" replace="true">
+    <Part id="p001" text="{0} — {1}" />
+  </Group>
+  <Group id="event.Dragon" replace="true">
+    <Part id="p001" text="The legend of {0} begins here. {1}" />
+  </Group>
+  <Group id="event.Memorial" replace="true">
+    <Part id="p001" text="At the memorial of {0} the inscription reads, “{1}”" />
+  </Group>
+  <Group id="event.Road" replace="true">
+    <Part id="p001" text="{0} opened to travelers. Milestones marked its {1} steps." />
+  </Group>
+  <Group id="event.Learn" replace="true">
+    <Part id="p001" text="Artisans of {0} adopted the technique of making “{2}” from {1}." />
+  </Group>
+  <Group id="event.Discover" replace="true">
+    <Part id="p001" text="In {1}, {0}, artisans developed “{2}”. {3}." />
+  </Group>
+  <Group id="event.Recipe" replace="true">
+    <Part id="p001" text="Cooks in {0} devised “{1}”. {2}. Nutrition +{3}%." />
+  </Group>
+  <Group id="event.Improve" replace="true">
+    <Part id="p001" text="Cooks in {0} refined “{1}”. {2}. Nutrition +{3}%." />
+  </Group>
+  <Group id="event.Founder" replace="true">
+    <Part id="p001" text="{1} became the first sovereign of {0}." />
+  </Group>
+  <Group id="event.Council" replace="true">
+    <Part id="p001" text="Left without an heir, the council of {0} elected {1} to rule." />
+  </Group>
+  <Group id="event.Crown" replace="true">
+    <Part id="p001" text="{2}, child of {1}, succeeded to the throne of {0}." />
+  </Group>
+  <Group id="event.Wedding" replace="true">
+    <Part id="p001" text="{1}, ruler of {0}, married {2}." />
+  </Group>
+  <Group id="event.Loss" replace="true">
+    <Part id="p001" text="With the death of {1}, the throne of {0} was left without an heir." />
+  </Group>
+  <Group id="event.Heir" replace="true">
+    <Part id="p001" text="In {0}, {1} and {2} welcomed an heir, {3}." />
+  </Group>
+  <Group id="event.Birth" replace="true">
+    <Part id="p001" text="In {0}, a child named {3} was born to {1} and {2}." />
+  </Group>
+  <Group id="Realm.detail" replace="true">
+    <Part id="p001" text="The first flag still smelled of fresh dye." />
+    <Part id="p002" text="The seal on the charter was still wet." />
+  </Group>
+  <Group id="Village.detail" replace="true">
+    <Part id="p001" text="The first boundary was marked with a piece of twine." />
+    <Part id="p002" text="A shared hearth was the first to be built." />
+  </Group>
+  <Group id="Pact.detail" replace="true">
+    <Part id="p001" text="Children learned the new prices by heart." />
+    <Part id="p002" text="A false coin went from hand to hand." />
+  </Group>
+  <Group id="War.detail" replace="true">
+    <Part id="p001" text="Arrows sold for twice their usual price." />
+    <Part id="p002" text="Children imitated the marching troops." />
+  </Group>
+  <Group id="Ruins.detail" replace="true">
+    <Part id="p001" text="Empty thresholds lay open to the wind." />
+    <Part id="p002" text="Our old street names lived on in a song." />
+  </Group>
+  <Group id="Treaty.detail" replace="true">
+    <Part id="p001" text="The first new maps bore a seam right through the fields." />
+    <Part id="p002" text="Passes changed color overnight." />
+  </Group>
+  <Group id="Revolt.detail" replace="true">
+    <Part id="p001" text="Someone covered the old crest with cloth." />
+    <Part id="p002" text="The watch learned a new password." />
+  </Group>
+  <Group id="Build.detail" replace="true">
+    <Part id="p001" text="The crew marked the way back with stones." />
+    <Part id="p002" text="Even the hardness of the rock was recorded." />
+  </Group>
+  <Group id="Dragon.detail" replace="true">
+    <Part id="p001" text="The old poem breaks off just before the last line." />
+    <Part id="p002" text="Travelers tied pale blue threads to their coats." />
+  </Group>
+  <Group id="Road.detail" replace="true">
+    <Part id="p001" text="It took a song to remember the distances." />
+    <Part id="p002" text="The first wheel tracks filled with rain." />
+  </Group>
+  <Group id="Craft.detail" replace="true">
+    <Part id="p001" text="The apprentice filled a notebook with failed attempts." />
+    <Part id="p002" text="Even the windows were crowded during the demonstration." />
+  </Group>
+  <Group id="Kitchen.detail" replace="true">
+    <Part id="p001" text="There was a queue just to taste it." />
+    <Part id="p002" text="One copy of the recipe bears a greasy fingerprint." />
+  </Group>
+  <Group id="Crown.detail" replace="true">
+    <Part id="p001" text="A clerk turned a fresh page." />
+    <Part id="p002" text="They had to join two tables to spread out the genealogies." />
+  </Group>
+  <Group id="Wedding.detail" replace="true">
+    <Part id="p001" text="Petals still lined the street the next day." />
+    <Part id="p002" text="Guests took home the little cards bearing their names." />
+  </Group>
+  <Group id="Memory.detail" replace="true">
+    <Part id="p001" text="One chair stood empty." />
+    <Part id="p002" text="The mourners took turns tending the lamps." />
+  </Group>
+  <Group id="Birth.detail" replace="true">
+    <Part id="p001" text="Everyone spoke more softly at the door." />
+    <Part id="p002" text="Another line went into the family register." />
+  </Group>
+</Stories>

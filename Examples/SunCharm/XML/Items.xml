@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Tool id="sunCharm" class="SunCharm.Item_SunCharm" name="日だまりのお守り" appearance="小さな木彫り" material="oak" power="4" weight="60" price="25" effect="一度使うと MP を回復し、日向で魔力を得るようになる。" />
+</Items>

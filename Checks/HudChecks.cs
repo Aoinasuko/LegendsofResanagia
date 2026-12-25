@@ -23,31 +23,31 @@ internal sealed partial class Adventure
             string text = Screen();
             Check(!text.Contains(p.X.ToString()) && !text.Contains(p.Y.ToString()) && !text.Contains("Z -"), "内部座標を表示しない");
         }
-        void Gauge(int index, Actor actor, int count)
+        void NearbyHp(int index, Actor actor, string health)
         {
-            int y = 23 + index * 2;
+            int y = NearbyRow + index;
             Check(At(105, y).Glyph == actor.Glyph && At(105, y).Fg == actor.Color, "生物の色とシンボル");
-            Check(RowText(y, 108, 22) == "[" + new string('■', count) + new string(' ', (10 - count) * 2) + "]", "HP の目盛り " + actor.Glyph);
+            Check(RowText(y, SidebarX, SidebarWidth).EndsWith(health, StringComparison.Ordinal), "HP の現在値と最大値 " + actor.Glyph);
         }
         g.Actors.Clear();
-        Actor Add(char glyph, int dx, int color, int hp)
+        Actor Add(char glyph, string name, int dx, int color, int hp)
         {
-            var actor = new Actor { Id = g.Id(), X = p.X + dx, Y = p.Y, Glyph = glyph, Color = color, Role = Role.Animal };
+            var actor = new Actor { Id = g.Id(), Name = name, X = p.X + dx, Y = p.Y, Glyph = glyph, Color = color, Role = Role.Animal };
             actor.MaxHp[0] = actor.Hp[0] = 40;
             actor.MaxHp[1] = actor.Hp[1] = 60;
             actor.VitalLoss = 100 - hp;
             g.Actors.Add(actor);
             return actor;
         }
-        var sixth = Add('d', 7, Ink.Dim, 100);
-        var fifth = Add('o', 5, Ink.Sky, 20);
-        var fourth = Add('a', -4, Ink.Moss, 30);
-        var third = Add('n', 3, Ink.Lilac, 100);
+        var sixth = Add('d', "ウルフ", 7, Ink.Dim, 100);
+        var fifth = Add('o', "オーク", 5, Ink.Sky, 20);
+        var fourth = Add('a', "ジャイアントアント", -4, Ink.Moss, 30);
+        var third = Add('n', "ニンフ", 3, Ink.Lilac, 100);
         third.HasVitality = false;
         third.Hp[1] = 30;
-        var second = Add('&', 2, Ink.Coral, 80);
+        var second = Add('&', "アズレル", 2, Ink.Coral, 80);
         second.Hostile = true;
-        var first = Add('@', -1, Ink.Sun, 100);
+        var first = Add('@', "アルカ", -1, Ink.Sun, 100);
         first.Companion = true;
         p.Hp[1] -= 6;
         p.VitalLoss = 12;
@@ -55,19 +55,28 @@ internal sealed partial class Adventure
         p.Hunger = 78;
         var start = (g.Turn, g.State);
         a.Draw(grid);
-        Check(At(49, 17).Glyph == '@' && RowText(1, SidebarX).Contains(g.Name) && RowText(3, SidebarX).Contains(a.Date)
-            && RowText(8, SidebarX).Contains(p.Name) && RowText(10, SidebarX).Contains($"{p.VitalHp}/{p.MaxVitalHp}")
+        Check(At(49, 17).Glyph == '@' && RowText(1, SidebarX).Contains(g.Name) && RowText(2, SidebarX).Contains(a.Date)
+            && RowText(6, SidebarX).Contains(p.Name) && RowText(7, SidebarX).Contains($"{p.VitalHp}/{p.MaxVitalHp}")
             && RowText(16, SidebarX).Contains($"{p.Hp[1]}/{p.MaxHp[1]}"), "地図とワールド・プレイヤーの右欄");
         NoCoordinates();
-        Check(RowText(23, SidebarX).Contains("不明") && !grid.Cells.Any(c => c.Glyph == '■'), "未判明の生物に残りHPを表示しない");
+        string firstRow = RowText(NearbyRow, SidebarX, SidebarWidth);
+        Check(firstRow.Contains("アルカ") && firstRow.Contains("不明") && !firstRow.Contains('/'), "未判明の生物に残りHPを表示しない");
+        for (int stage = 1; stage < 3; stage++)
+        {
+            g.CreatureRecords[first.Id] = new() { Stage = stage };
+            a.Draw(grid);
+            string display = RowText(NearbyRow, SidebarX, SidebarWidth);
+            Check(display.Contains(CreatureLore.Label(g, first)) && !display.Contains('/'), "確信前の知識とHPの非表示");
+        }
         foreach (var creature in g.Actors) g.CreatureRecords[creature.Id] = new() { Stage = 3 };
         a.Draw(grid);
-        Gauge(0, first, 10);
-        Gauge(1, second, 8);
-        Gauge(2, third, 5);
-        Gauge(3, fourth, 3);
-        Gauge(4, fifth, 2);
-        Check(Enumerable.Range(20, 14).Count(y => RowText(y, SidebarX).Contains('[')) == 5, "表示上限は5体");
+        NearbyHp(0, first, "100/100");
+        NearbyHp(1, second, "80/100");
+        NearbyHp(2, third, "30/60");
+        NearbyHp(3, fourth, "30/100");
+        NearbyHp(4, fifth, "20/100");
+        Check(Enumerable.Range(NearbyRow, 6).Count(y => RowText(y, SidebarX, SidebarWidth).Contains('/')) == 5, "表示上限は5体");
+        Check(!grid.Cells.Any(c => c.Glyph is '■' or '▄' or '█'), "残りHPと部位は数値のみ");
         if (preview)
         {
             using var display = new Display(10);
@@ -80,14 +89,14 @@ internal sealed partial class Adventure
         third.Hp[1] = 0;
         third.Hp[0] = 24;
         a.Draw(grid);
-        Gauge(2, third, 6);
+        NearbyHp(2, third, "24/40");
         third.Passives.Remove("HeadOnly");
         third.Hp[0] = third.MaxHp[0];
         third.Hp[1] = 30;
         second.X = p.X + 1;
         a.Draw(grid);
-        Gauge(0, second, 8);
-        Gauge(1, first, 10);
+        NearbyHp(0, second, "80/100");
+        NearbyHp(1, first, "100/100");
         first.Dead = true;
         second.Z = -1;
         third.Hp[1] = 1;
@@ -97,12 +106,12 @@ internal sealed partial class Adventure
         g.Pin(p.X, p.Y + 1).Terrain = Terrain.Wall;
         sixth.Y = p.Y - 19;
         a.Draw(grid);
-        Gauge(0, third, 1);
-        Gauge(1, fourth, 0);
-        Check(!RowText(27, SidebarX).Contains('['), "死亡・別階・壁越し・画面外を除く");
+        NearbyHp(0, third, "1/60");
+        NearbyHp(1, fourth, "-5/100");
+        Check(string.IsNullOrWhiteSpace(RowText(NearbyRow + 2, SidebarX, SidebarWidth)), "死亡・別階・壁越し・画面外を除く");
         fourth.VitalLoss = 100;
         a.Draw(grid);
-        Gauge(1, fourth, 0);
+        NearbyHp(1, fourth, "0/100");
         a.StartInspect(p.X, p.Y - 20);
         a.Draw(grid);
         Check(At(49, 0).Bg == Ink.Aqua && RowText(20, SidebarX).Contains("北 20歩") && !Screen().Contains("付近の生物"), "上端の調査");
@@ -113,7 +122,7 @@ internal sealed partial class Adventure
         g.Actors.Clear();
         a.page = Page.Play;
         a.Draw(grid);
-        Check(RowText(23, SidebarX).Contains("見当たらない") && (g.Turn, g.State) == start, "周囲に生物なし・表示で時間や乱数が進まない");
+        Check(RowText(NearbyRow, SidebarX).Contains("見当たらない") && (g.Turn, g.State) == start, "周囲に生物なし・表示で時間や乱数が進まない");
         a.Key(Keys.H);
         Check(Enumerable.Range(0, 6).All(i => a.rows[0].Text.Contains($"{Sim.BodyPart(p, i)} {p.Hp[i]}/{p.MaxHp[i]}")), "体調と負傷で全身の部位HPを確認");
         a.Key(Keys.Escape);

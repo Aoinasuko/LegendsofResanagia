@@ -1,0 +1,5 @@
+<Furniture>
+  <Plan id="GroveShrine" name="樹霊の祭壇" kind="Shrine" glyph="*" color="5CF3A6"
+        groups="#ferrous" units="2" teachers="Magic" supports="true" light="4"
+        effect="Mana" power="6" interval="40" class="StoneGrove.Shrine"/>
+</Furniture>

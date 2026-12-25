@@ -5,36 +5,36 @@ internal sealed partial class Adventure
     bool CanCast(string spell) => SpellStock.Remaining(P, spell) != 0 && Mana.CanPay(g, P, Talents.Cost(P, spell));
 
     string StockLabel(string spell) =>
-        SpellStock.Remaining(P, spell) is int count ? $"残り {count} 回" : "無制限";
+        SpellStock.Remaining(P, spell) is int count ? Loc.T("UI.SpellStocks.StockLabel.01", count) : Loc.T("UI.SpellStocks.StockLabel.02");
 
     string StockNotes(string spell)
     {
-        string text = $"ストック    {StockLabel(spell)}";
-        if (SpellStock.Remaining(P, spell) == 0) text += "\n魔法書を読み直して補充しよう。";
-        if (P.Silenced > 0) text += $"\n沈黙中。あと {P.Silenced} ターンは唱えられない。";
+        string text = Loc.T("UI.SpellStocks.StockNotes.01", StockLabel(spell));
+        if (SpellStock.Remaining(P, spell) == 0) text += Loc.T("UI.SpellStocks.StockNotes.02");
+        if (P.Silenced > 0) text += Loc.T("UI.SpellStocks.StockNotes.03", P.Silenced);
         return text + "\n\n";
     }
 
     string ReadingNotes(Item book)
     {
         if (book.Kind != Kind.Book || book.Identified && book.Effect == "白紙") return "";
-        string text = $"読書 Lv {Talents.Level(P, Talent.読書)}";
+        string text = Loc.T("UI.SpellStocks.ReadingNotes.01", Talents.Level(P, Talent.読書));
         if (book.Identified)
         {
             int chance = Reading.Chance(P, book);
             var (min, max) = Reading.StockRange(P, book);
-            text += $"    成功率 {chance}%\n";
+            text += Loc.T("UI.SpellStocks.ReadingNotes.02", chance);
             if (KnowsSpell(book.Effect) && SpellStock.Remaining(P, book.Effect) == null)
-                text += "自分で唱えられる回数は無制限。";
+                text += Loc.T("UI.SpellStocks.ReadingNotes.03");
             else
             {
                 string gain = min == max ? min.ToString() : $"{min}～{max}";
-                text += $"成功時のストック    ＋{gain} 回";
-                if (KnowsSpell(book.Effect)) text += $"    現在 {StockLabel(book.Effect)}";
+                text += Loc.T("UI.SpellStocks.ReadingNotes.04", gain);
+                if (KnowsSpell(book.Effect)) text += Loc.T("UI.SpellStocks.ReadingNotes.05", StockLabel(book.Effect));
             }
             if (chance == 100) return text + "\n\n";
         }
-        else text += "    成功率 不明";
-        return text + "\n失敗時は何も起きない 50％、混乱 30％、\n周囲で魔法が暴走 20％。\n\n";
+        else text += Loc.T("UI.SpellStocks.ReadingNotes.06");
+        return text + Loc.T("UI.SpellStocks.ReadingNotes.07");
     }
 }

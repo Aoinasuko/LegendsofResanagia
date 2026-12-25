@@ -27,6 +27,6 @@
 
 ## データと検証
 
-[Items.xml](../Data/Items.xml) の `butcherKnife` でナイフの定価と材質を変更できる。[Cooking.xml](../Data/Cooking.xml) の `organ` は内臓の重さ・栄養・価格を定義する。買取額は通常の販売ルールに従い、基本価格の半額。体の部位は [Bodies.xml](../Data/Bodies.xml) を参照。
+[Items.xml](../Core/XML/Items.xml) の `butcherKnife` でナイフの定価と材質を変更できる。[Cooking.xml](../Core/XML/Cooking.xml) の `organ` は内臓の重さ・栄養・価格を定義する。買取額は通常の販売ルールに従い、基本価格の半額。体の部位は [Bodies.xml](../Core/XML/Bodies.xml) を参照。
 
-[解体処理](../Society/Butchery.cs)　｜　[対象選択と確認](../Interface/Cooking.cs)　｜　[検証](../Checks/ButcheryChecks.cs)
+[解体処理](../Content/Cooking/Butchery.cs)　｜　[対象選択と確認](../Interface/Cooking.cs)　｜　[検証](../Checks/ButcheryChecks.cs)

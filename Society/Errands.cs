@@ -1,17 +1,18 @@
 namespace Resanagia;
 
-public enum ErrandKind { Herb, Supply, Meat, Bounty }
-public enum ErrandState { Posted, Accepted, Completed, Withdrawn }
+public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment }
+public enum ErrandState { Posted, Accepted, Completed, Withdrawn, Expired }
 
 public sealed class Errand
 {
     public int TownId, ClientId, Until, Count = 1, Gold, Goodwill;
     public int TargetId, X, Y;
+    public string? RuleId;
     public string Key = "", Goal = "", RewardId = "", Brief = "";
     public ErrandKind Kind;
     public ErrandState State;
     public bool Slain;
-    public string GoalText(Game g) => Kind == ErrandKind.Bounty && Perception.Hidden(g, TargetId) ? "何か" : Goal;
+    public string GoalText(Game g) => Kind == ErrandKind.Bounty && Perception.Hidden(g, TargetId) ? Loc.T("Text.Errands.GoalText.01") : Goal;
 }
 
 public partial class Game
@@ -32,7 +33,7 @@ public partial class Tile
 
 internal static class Errands
 {
-    public const int Period = 15;
+    public static int Period => RequestRules.Period;
     public static Site? Board(Game g, Tile tile) =>
         tile.BoardId != 0 && tile.SiteId == tile.BoardId && g.Site(tile.BoardId) is { IsTown: true } town ? town : null;
     public static Site? Nearby(Game g) => g.Player.Z == 0 ? g.Sites.Find(s => s.IsTown && s.BoardUntil > 0 &&
@@ -44,8 +45,12 @@ internal static class Errands
     {
         int today = Markets.Date(g);
         int expired = g.Errands.Count(q => q.State == ErrandState.Accepted && q.Until <= today);
-        if (expired > 0) g.Log($"掲示板の更新で受注中の依頼 {expired} 件が期限を迎えた。");
-        g.Errands.RemoveAll(q => q.Until <= today || g.Site(q.TownId)?.IsTown != true);
+        if (expired > 0) g.Log(Loc.T("Log.Errands.Refresh.01", expired));
+        foreach (var q in g.Errands.Where(q => q.Until <= today || g.Site(q.TownId)?.IsTown != true).ToArray())
+        {
+            g.Errands.Remove(q);
+            if (q.State is ErrandState.Posted or ErrandState.Accepted) RequestRules.Changed(g, q, ErrandState.Expired);
+        }
         foreach (var town in g.Sites.Where(s => s.IsTown && s.BoardUntil <= today))
         {
             town.BoardX = town.X + 1;
@@ -67,25 +72,44 @@ internal static class Errands
         var people = g.Actors.Where(a => a.SiteId == town.Id && Resident(a))
             .OrderBy(a => a.Role == Role.Resident ? 0 : 1).ThenBy(_ => rng.Next()).ToList();
         if (people.Count == 0) return;
-        int capacity = Math.Min(people.Count, 5);
+        int capacity = Math.Min(people.Count, RequestRules.Slots);
         var prizes = ItemDefinitions.All.Values.Where(i => i.Kind == Kind.Potion && i.Effect is "治癒" or "解毒" or "魔力" ||
             i.Kind == Kind.Scroll || i.Id is "torch" or "rations").ToArray();
 
         void Add(Errand q)
         {
             if (capacity <= 0) return;
+            var defaults = RequestRules.BuiltIn.GetValueOrDefault(q.Kind);
+            if (q.RuleId == null && defaults is { Chance: < 100 } &&
+                ModApi.RandomFor(g, "Requests." + q.Kind + q.Key, town.Id, town.BoardUntil).Next(100) >= defaults.Chance) return;
             var client = people[--capacity];
             q.TownId = town.Id;
-            q.Until = town.BoardUntil;
+            q.Until = q.RuleId == null ? town.BoardUntil :
+                Math.Min(town.BoardUntil, Markets.Date(g) + RequestRules.All[q.RuleId].Days);
             q.ClientId = client.Id;
-            q.Gold = Personality.Reward(client, q.Gold);
-            q.Goodwill = q.Kind == ErrandKind.Bounty ? 18 : q.Kind == ErrandKind.Meat ? 12 : 8;
-            if (q.Kind is ErrandKind.Bounty or ErrandKind.Herb || rng.Next(3) == 0)
+            if (q.Gold > 0) q.Gold = Personality.Reward(client, q.Gold);
+            if (q.RuleId == null) q.Goodwill = defaults?.Goodwill ?? Fishing.OrderGoodwill;
+            int odds = defaults?.Bonus ?? 3;
+            if (q.RuleId == null && (odds == 1 || odds > 1 && rng.Next(odds) == 0))
             {
                 var rewards = prizes.Where(i => i.Id != q.Key).ToArray();
                 q.RewardId = rewards[rng.Next(rewards.Length)].Id;
             }
             g.Errands.Add(q);
+            RequestRules.Changed(g, q, ErrandState.Posted);
+        }
+
+        // Reserve at most one commission per resident. Only unused slots may be swapped.
+        foreach (var rule in RequestRules.All.Values)
+        {
+            if (capacity == 0) break;
+            if (rule.Town != null && rule.Town != town.Kind ||
+                ModApi.RandomFor(g, "Request." + rule.Id, town.Id, town.BoardUntil).Next(100) >= rule.Chance) continue;
+            int index = people.FindIndex(a => rule.Eligible(g, town, a));
+            if (index < 0) continue;
+            (people[index], people[capacity - 1]) = (people[capacity - 1], people[index]);
+            Add(rule.Create());
+            people.RemoveAt(capacity);
         }
 
         var local = FindHerb(g, town, rng);
@@ -97,7 +121,7 @@ internal static class Errands
                 Goal = plant.Name,
                 X = local?.X ?? 0,
                 Y = local?.Y ?? 0,
-                Gold = rng.Next(16, 26),
+                Gold = RequestRules.BuiltIn[ErrandKind.Herb].Gold(rng),
                 Brief = rng.Next(2) == 0 ? "薬師が試作に使う生の葉を探しています。火を通さずにお持ちください。" :
                     "薬草の標本帳に挟む葉が足りません。自分で育てたものも歓迎です。"
             });
@@ -117,12 +141,14 @@ internal static class Errands
                 Key = camp.Name,
                 X = camp.X,
                 Y = camp.Y,
-                Gold = rng.Next(55, 86),
+                Gold = RequestRules.BuiltIn[ErrandKind.Bounty].Gold(rng),
                 Brief = "荷車が襲われ、もう誰も街道に出たがりません。名指しの賊を討ってください。"
             });
         }
 
         if (GameMeat(g, town, rng) is { } meat) Add(meat);
+        // Leave at least one slot for everyday supplies.
+        if (capacity > 1 && Fishing.Order(g, rng) is { } fish) Add(fish);
 
         var goods = ItemDefinitions.Foods.Append(ItemDefinitions.All["torch"]).OrderBy(_ => rng.Next());
         foreach (var item in goods)
@@ -135,7 +161,7 @@ internal static class Errands
                 Key = item.Id,
                 Count = count,
                 Goal = item.Name,
-                Gold = 9 + count * item.Price + rng.Next(7),
+                Gold = count * item.Price + RequestRules.BuiltIn[ErrandKind.Supply].Gold(rng),
                 Brief = item.Kind == Kind.Torch ? "夜の見回りに明かりが要ります。倉の在庫が尽きる前に届けてください。" :
                     rng.Next(2) == 0 ? "明日の街道工事で人手が増えます。差し入れを用意していただけますか。" :
                     "旅の一座が泊まりに来ます。人数分の食事を用意するのに手を貸してください。"
@@ -163,7 +189,7 @@ internal static class Errands
             Goal = species + "の肉",
             X = x,
             Y = y,
-            Gold = rng.Next(26, 41),
+            Gold = RequestRules.BuiltIn[ErrandKind.Meat].Gold(rng),
             Brief = "この辺りの獣で郷土料理を作ります。死体を解体して、生肉のまま届けてください。"
         };
         var edible = g.WildFoods.Where(w => w.Type == "肉").Select(w => w.Name).ToHashSet();
@@ -201,12 +227,14 @@ internal static class Errands
                     item.BaseId == "plant-" + q.Key && item.Serving is { Raw: true },
                 ErrandKind.Meat => item.Kind == Kind.Food && item.BaseId == Cooking.Prefix + "cut-" + q.Key &&
                     item.Serving is { Type: "肉", Raw: true, Human: false } cut && cut.Source == q.Key,
+                ErrandKind.Fish => Fishing.Matches(item, q.Key),
                 ErrandKind.Supply => item.BaseId == q.Key,
                 _ => false
             };
 
     public static bool Ready(Game g, Errand q) =>
-        q.Kind == ErrandKind.Bounty ? q.Slain : Goods(g.Player, q).Count() >= q.Count;
+        q.Kind == ErrandKind.Bounty ? q.Slain :
+            (q.Kind == ErrandKind.Assignment || Goods(g.Player, q).Count() >= q.Count) && RequestRules.Complete(g, q);
 
     public static bool CanSpeak(Game g, Actor client) => client.Distance(g.Player) <= 1 && !Perception.Hidden(g.Player, client) &&
         client.Sleep <= 0 && !Sim.Immobilized(client) && !Justice.Refuses(g, client);
@@ -217,12 +245,12 @@ internal static class Errands
     {
         if (!g.Player.Alive || q.State != ErrandState.Posted || !Valid(g, q) ||
             Justice.Wanted(g, q.TownId) || Client(g, q) is not { } client || Justice.Refuses(g, client))
-            return Fail(g, "その依頼はもう受けられない。");
+            return Fail(g, Loc.T("Log.Errands.Accept.01"));
         if (Nearby(g)?.Id != q.TownId && !CanSpeak(g, client))
-            return Fail(g, "掲示板か、起きている依頼人のそばで受けよう。");
-        q.State = ErrandState.Accepted;
+            return Fail(g, Loc.T("Log.Errands.Accept.02"));
+        RequestRules.Changed(g, q, ErrandState.Accepted);
         if (q.Kind == ErrandKind.Meat && !Ready(g, q)) Sim.EnsureGameAnimal(g, q);
-        g.Log($"【受注】{q.GoalText(g)}。依頼人は{client.DisplayName(g)}。[Shift+J] で確認。");
+        g.Log(Loc.T("Log.Errands.Accept.03", q.GoalText(g), client.DisplayName(g)));
         return true;
     }
 
@@ -235,9 +263,9 @@ internal static class Errands
             if (attacker == g.Player || attacker?.Companion == true)
             {
                 q.Slain = true;
-                g.Log($"【討伐】{q.GoalText(g)}を倒した。依頼人に [T] で報告しよう。");
+                g.Log(Loc.T("Log.Errands.OnDeath.01", q.GoalText(g)));
             }
-            else g.Log($"【依頼中止】他の者が{q.GoalText(g)}を倒した。");
+            else g.Log(Loc.T("Log.Errands.OnDeath.02", q.GoalText(g)));
         }
     }
 
@@ -245,10 +273,10 @@ internal static class Errands
     {
         if (!g.Player.Alive || q.State != ErrandState.Accepted || !Valid(g, q) ||
             Justice.Wanted(g, q.TownId) || Client(g, q) is not { } client || !CanSpeak(g, client))
-            return Fail(g, "起きている依頼人の隣で、期限までに報告しよう。");
+            return Fail(g, Loc.T("Log.Errands.Deliver.01"));
         var items = Goods(g.Player, q).Take(q.Count).ToArray();
-        if (q.Kind == ErrandKind.Bounty ? !q.Slain : items.Length < q.Count)
-            return Fail(g, "まだ依頼の条件を満たしていない。");
+        if (!Ready(g, q))
+            return Fail(g, Loc.T("Log.Errands.Deliver.02"));
         Item? prize = null;
         if (q.RewardId != "")
         {
@@ -256,19 +284,20 @@ internal static class Errands
             prize = def.Create(0, def.Materials.Single());
             if (!Society.CanCarry(g.Player, [prize], items)) return Fail(g, Inventory.Full);
         }
+        q.State = ErrandState.Completed;
         foreach (var item in items) g.Player.Bag.Remove(item);
         if (prize != null)
         {
-            prize.Id = g.Id();
+            prize = ItemDefinitions.Materialize(g, prize);
             prize.Year = g.Year;
             g.Player.Bag.Add(prize);
         }
-        q.State = ErrandState.Completed;
         int prior = client.Affinity;
         client.Affinity = Math.Min(100, prior + q.Goodwill);
         g.Player.Gold += q.Gold;
-        g.Log($"【依頼達成】{q.GoalText(g)}    +{q.Gold} G" + (prize != null ? $" と{prize.Name}" : "") +
-            $"    {client.DisplayName(g)}の好感度 +{client.Affinity - prior}");
+        RequestRules.Changed(g, q, ErrandState.Completed);
+        g.Log(Loc.T("Log.Errands.Deliver.03", q.GoalText(g), q.Gold) + (prize != null ? Loc.T("Log.Errands.Deliver.04", prize.Name) : "") +
+            Loc.T("Log.Errands.Deliver.05", client.DisplayName(g), client.Affinity - prior));
         return true;
     }
 }

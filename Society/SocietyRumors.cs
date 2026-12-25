@@ -6,7 +6,7 @@ public partial class Rumor
     public List<int> Witnesses = [];
     public string Subject = "";
     public int EventYear;
-    public string DisplayName(Game g) => Perception.Hidden(g, ActorId) ? "何か" : Name;
+    public string DisplayName(Game g) => Perception.Hidden(g, ActorId) ? Loc.T("Text.SocietyRumors.DisplayName.01") : Name;
 }
 
 public static partial class Society
@@ -66,7 +66,7 @@ public static partial class Society
         int year = lost ? site.Ruined : site.Founded;
         if (g.Rumors.Any(r => r.SiteId == site.Id && r.EventYear == year && r.ItemId == 0 && r.ActorId == 0)) return;
         var entry = g.History.FirstOrDefault(e => e.SiteId == site.Id && e.Year == year &&
-            (!lost || e.Text.Contains("滅びた")));
+            (!lost || e.IsRuin));
         g.Rumors.Add(new()
         {
             Name = site.Name + (lost ? "の最期" : "の由来"),
@@ -132,38 +132,38 @@ public static partial class Society
 
     static string Direction(int dx, int dy)
     {
-        string vertical = Math.Abs(dy) * 2 < Math.Abs(dx) || dy == 0 ? "" : dy < 0 ? "北" : "南";
-        string horizontal = Math.Abs(dx) * 2 < Math.Abs(dy) || dx == 0 ? "" : dx < 0 ? "西" : "東";
+        string vertical = Math.Abs(dy) * 2 < Math.Abs(dx) || dy == 0 ? "" : dy < 0 ? Loc.T("Text.SocietyRumors.Direction.01") : Loc.T("Text.SocietyRumors.Direction.02");
+        string horizontal = Math.Abs(dx) * 2 < Math.Abs(dy) || dx == 0 ? "" : dx < 0 ? Loc.T("Text.SocietyRumors.Direction.03") : Loc.T("Text.SocietyRumors.Direction.04");
         return vertical + horizontal;
     }
 
     public static string RumorText(Game g, Rumor r)
     {
-        if (r.Level < 1) return "手掛かりなし";
+        if (r.Level < 1) return Loc.T("Text.SocietyRumors.RumorText.01");
         bool hidden = Perception.Hidden(g, r.ActorId);
-        string subject = hidden ? "何か" : r.Subject;
+        string subject = hidden ? Loc.T("Text.SocietyRumors.RumorText.02") : r.Subject;
         string compass = Direction(r.X - Game.W / 2, r.Y - Game.H / 2);
-        string region = compass.Length == 0 ? "世界の中央" : $"世界の{compass}側";
-        if (r.Level == 1) return $"{region}に伝わる{subject}の噂。";
+        string region = compass.Length == 0 ? Loc.T("Text.SocietyRumors.RumorText.03") : Loc.T("Text.SocietyRumors.RumorText.04", compass);
+        if (r.Level == 1) return Loc.T("Text.SocietyRumors.RumorText.05", region, subject);
         if (r.Level == 2)
         {
             Site? near = g.Sites.Where(s => s.IsTown).MinBy(s => Math.Abs(s.X - r.X) + Math.Abs(s.Y - r.Y));
-            if (near == null) return $"{region}の{subject}。";
+            if (near == null) return Loc.T("Text.SocietyRumors.RumorText.06", region, subject);
             string where = Direction(r.X - near.X, r.Y - near.Y);
             int d = Math.Max(Math.Abs(near.X - r.X), Math.Abs(near.Y - r.Y));
-            return $"{near.Name}から{where}へ約{Math.Max(10, (d + 5) / 10 * 10)}歩。{subject}の記録あり。";
+            return Loc.T("Text.SocietyRumors.RumorText.07", near.Name, where, Math.Max(10, (d + 5) / 10 * 10), subject);
         }
         var site = g.Site(r.SiteId);
-        string origin = site?.Name ?? $"{region}の野生地";
-        string date = r.EventYear > 0 ? $"{r.EventYear}年、" : "";
+        string origin = site?.Name ?? Loc.T("Text.SocietyRumors.RumorText.08", region);
+        string date = r.EventYear > 0 ? Loc.T("Text.SocietyRumors.RumorText.09", r.EventYear) : "";
         string floor = Game.LevelName(r.Z);
-        string detail = hidden ? "何かの目撃記録。正体は不明。" : r.ActorId != 0 && (g.CreatureRecords.GetValueOrDefault(r.ActorId)?.Stage ?? 0) < 2
-            ? $"{r.Name}の目撃記録。耐性や技は未確認。" : r.Detail;
+        string detail = hidden ? Loc.T("Text.SocietyRumors.RumorText.10") : r.ActorId != 0 && (g.CreatureRecords.GetValueOrDefault(r.ActorId)?.Stage ?? 0) < 2
+            ? Loc.T("Text.SocietyRumors.RumorText.11", r.Name) : r.Detail;
         if (r.Z != 0 && site != null)
         {
             string entrance = g.Player.Z == 0 ? $"（{Game.BearingFrom(g.Player.X, g.Player.Y, site.X, site.Y)}）" : "";
-            string area = r.X == site.X && r.Y == site.Y ? "中央" : $"中央から{Game.BearingFrom(site.X, site.Y, r.X, r.Y)}";
-            return $"{origin}  地表の階段{entrance}から{floor}へ。\nその階の{area}。{date}{detail}";
+            string area = r.X == site.X && r.Y == site.Y ? Loc.T("Text.SocietyRumors.RumorText.12") : Loc.T("Text.SocietyRumors.RumorText.13", Game.BearingFrom(site.X, site.Y, r.X, r.Y));
+            return Loc.T("Text.SocietyRumors.RumorText.14", origin, entrance, floor, area, date, detail);
         }
         string bearing = g.Player.Z == r.Z ? $"  {Game.BearingFrom(g.Player.X, g.Player.Y, r.X, r.Y)}" : "";
         return $"{origin}  {floor}{bearing}\n{date}{detail}";
@@ -172,9 +172,9 @@ public static partial class Society
     public static bool Talk(Game g, Actor npc)
     {
         if (!CanSpeak(g, npc)) return false;
-        if (npc.Role is Role.Animal or Role.Beast) return Fail(g, "こちらの言葉は通じない。");
-        if (npc.Role == Role.Captive) return Fail(g, "「縄をほどいてくれないか」");
-        if (npc.Affinity < -10) return Fail(g, "「話すことはない」 贈り物で信頼を取り戻そう。");
+        if (npc.Role is Role.Animal or Role.Beast) return Fail(g, Loc.T("Log.SocietyRumors.Talk.01"));
+        if (npc.Role == Role.Captive) return Fail(g, Loc.T("Log.SocietyRumors.Talk.02"));
+        if (npc.Affinity < -10) return Fail(g, Loc.T("Log.SocietyRumors.Talk.03"));
         int previous = npc.Affinity;
         int welcome = Math.Clamp(2 + Personality.Change(npc, TraitEffect.Conversation), 1, 10);
         npc.Affinity = Math.Min(100, previous + welcome + Talents.Rapport(g.Player));
@@ -198,7 +198,7 @@ public static partial class Society
         int weight = npc.Knowledge == 3 ? 3 : Math.Clamp(npc.Knowledge + (npc.Affinity >= 30 ? 1 : 0), 1, 2);
         topic.Level = Math.Min(3, topic.Level + weight);
         string certainty = topic.Level switch { 1 => "曖昧", 2 => "明確", _ => "確実" };
-        g.Log($"{npc.DisplayName(g)}の証言【{certainty}】{topic.DisplayName(g)}");
+        g.Log(Loc.T("Log.SocietyRumors.Talk.04", npc.DisplayName(g), certainty, topic.DisplayName(g)));
         g.Log(RumorText(g, topic));
         return true;
     }

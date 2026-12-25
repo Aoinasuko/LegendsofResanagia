@@ -1,0 +1,381 @@
+<Language>
+  <Def id="人間" name="Human" gift="Well balanced. Start with 25 extra G." />
+  <Def id="エルフ" name="Elf" gift="+12 base MP. Resists cold." />
+  <Def id="ドワーフ" name="Dwarf" gift="+2 base attack, +1 defense and +10 base torso HP." />
+  <Def id="ノーム" name="Gnome" gift="+8 base MP and +1 defense." />
+  <Def id="ホビット" name="Hobbit" gift="Light on your feet. +10 base HP per leg and +1 defense." />
+  <Def id="フェアリー" name="Fairy" gift="+22 base MP and -8 base torso HP. Resists heat." />
+  <Def id="ワイルドラビット" name="Wild Rabbit" />
+  <Def id="マスタング" name="Mustang" />
+  <Def id="グラスディア" name="Grass Deer" />
+  <Def id="バッファロー" name="Buffalo" />
+  <Def id="グラスラット" name="Grass Rat" />
+  <Def id="ヤギ" name="Goat" />
+  <Def id="グラスウルフ" name="Grass Wolf" />
+  <Def id="ゴールデンリンクス" name="Golden Lynx" />
+  <Def id="ホーク" name="Hawk" />
+  <Def id="ブラックスネーク" name="Black Snake" />
+  <Def id="ハニービー" name="Honeybee" />
+  <Def id="アナグマ" name="Badger" />
+  <Def id="リス" name="Squirrel" />
+  <Def id="フォレストディア" name="Forest Deer" />
+  <Def id="ワイルドボア" name="Wild Boar" />
+  <Def id="ウッドマウス" name="Wood Mouse" />
+  <Def id="キジ" name="Pheasant" />
+  <Def id="スタッグビートル" name="Stag Beetle" />
+  <Def id="モリフクロウ" name="Tawny Owl" />
+  <Def id="ティンバーウルフ" name="Timber Wolf" />
+  <Def id="ワイルドキャット" name="Wildcat" />
+  <Def id="ヒグマ" name="Brown Bear" />
+  <Def id="バインスネーク" name="Vine Snake" />
+  <Def id="グリーンリザード" name="Green Lizard" />
+  <Def id="ツリーフロッグ" name="Tree Frog" />
+  <Def id="アフリカゾウ" name="African Elephant" />
+  <Def id="サンバー" name="Sambar" />
+  <Def id="イグアナ" name="Iguana" />
+  <Def id="グリーンモンキー" name="Green Monkey" />
+  <Def id="ゴクラクチョウ" name="Bird of Paradise" />
+  <Def id="レパード" name="Leopard" />
+  <Def id="カイマン" name="Caiman" />
+  <Def id="ポイズンアント" name="Poison Ant" />
+  <Def id="パイソン" name="Python" />
+  <Def id="ドール" name="Dhole" />
+  <Def id="バク" name="Tapir" />
+  <Def id="ロックヘア" name="Rock Hare" />
+  <Def id="アイベックス" name="Ibex" />
+  <Def id="ビッグホーン" name="Bighorn Sheep" />
+  <Def id="ハイラックス" name="Hyrax" />
+  <Def id="ヤマネ" name="Dormouse" />
+  <Def id="ハイランドポニー" name="Highland Pony" />
+  <Def id="ピューマ" name="Puma" />
+  <Def id="ダイアウルフ" name="Dire Wolf" />
+  <Def id="ハゲワシ" name="Vulture" />
+  <Def id="バイパー" name="Viper" />
+  <Def id="ロックスコーピオン" name="Rock Scorpion" />
+  <Def id="ヤク" name="Yak" />
+  <Def id="スノウヘア" name="Snow Hare" />
+  <Def id="カリブー" name="Caribou" />
+  <Def id="ジャコウウシ" name="Musk Ox" />
+  <Def id="レミング" name="Lemming" />
+  <Def id="ライチョウ" name="Ptarmigan" />
+  <Def id="フロストモス" name="Frost Moth" />
+  <Def id="カナダオオヤマネコ" name="Canada Lynx" />
+  <Def id="ホッキョクギツネ" name="Arctic Fox" />
+  <Def id="シロフクロウ" name="Snowy Owl" />
+  <Def id="ホッキョクグマ" name="Polar Bear" />
+  <Def id="スノウポニー" name="Snow Pony" />
+  <Def id="アザラシ" name="Seal" />
+  <Def id="マウンテンゴート" name="Mountain Goat" />
+  <Def id="ムフロン" name="Mouflon" />
+  <Def id="シマリス" name="Chipmunk" />
+  <Def id="フロストラット" name="Frost Rat" />
+  <Def id="ユキドリ" name="Snow Petrel" />
+  <Def id="アイスビートル" name="Ice Beetle" />
+  <Def id="スノウレパード" name="Snow Leopard" />
+  <Def id="シルバーウルフ" name="Silver Wolf" />
+  <Def id="アイスイーグル" name="Ice Eagle" />
+  <Def id="フロストベア" name="Frost Bear" />
+  <Def id="ロングホーン" name="Longhorn" />
+  <Def id="ホワイトホース" name="White Horse" />
+  <Def id="ジェルボア" name="Jerboa" />
+  <Def id="デザートヘア" name="Desert Hare" />
+  <Def id="ガゼル" name="Gazelle" />
+  <Def id="ドロメダリー" name="Dromedary" />
+  <Def id="サンドグラウス" name="Sandgrouse" />
+  <Def id="サンドリザード" name="Sand Lizard" />
+  <Def id="サンドフォックス" name="Sand Fox" />
+  <Def id="カラカル" name="Caracal" />
+  <Def id="ファルコン" name="Falcon" />
+  <Def id="ホーンバイパー" name="Horned Viper" />
+  <Def id="キラーアント" name="Killer Ant" />
+  <Def id="デザートトータス" name="Desert Tortoise" />
+  <Def id="ラヴァラット" name="Lava Rat" />
+  <Def id="アイアンハート" name="Ironheart" />
+  <Def id="シンダーラビット" name="Cinder Rabbit" />
+  <Def id="ファイアリザード" name="Fire Lizard" />
+  <Def id="ラヴァタートル" name="Lava Turtle" />
+  <Def id="サルファーモス" name="Sulfur Moth" />
+  <Def id="ブレイズキャット" name="Blaze Cat" />
+  <Def id="ヴォルカンウルフ" name="Volcanic Wolf" />
+  <Def id="シンダーイーグル" name="Cinder Eagle" />
+  <Def id="マグマボア" name="Magma Boar" />
+  <Def id="レッドオックス" name="Red Ox" />
+  <Def id="ファイアバード" name="Firebird" />
+  <Def id="アッシュマウス" name="Ash Mouse" />
+  <Def id="アッシュヘア" name="Ash Hare" />
+  <Def id="ブラックゴート" name="Black Goat" />
+  <Def id="レッドボア" name="Red Boar" />
+  <Def id="アッシュフェザント" name="Ash Pheasant" />
+  <Def id="ポーラスビートル" name="Porous Beetle" />
+  <Def id="フレイムリンクス" name="Flame Lynx" />
+  <Def id="アッシュウルフ" name="Ash Wolf" />
+  <Def id="ハヤブサ" name="Peregrine Falcon" />
+  <Def id="サルファースネーク" name="Sulfur Snake" />
+  <Def id="ロックベア" name="Rock Bear" />
+  <Def id="アッシュゲッコー" name="Ash Gecko" />
+  <Def id="トビウオ" name="Flying Fish" />
+  <Def id="ウミガメ" name="Sea Turtle" />
+  <Def id="ジュゴン" name="Dugong" />
+  <Def id="サーディン" name="Sardine" />
+  <Def id="コーラルタイ" name="Coral Bream" />
+  <Def id="ホタテ" name="Scallop" />
+  <Def id="シルバーシャーク" name="Silver Shark" />
+  <Def id="ダイオウイカ" name="Giant Squid" />
+  <Def id="イルカ" name="Dolphin" />
+  <Def id="オクトパス" name="Octopus" />
+  <Def id="ウミヘビ" name="Sea Snake" />
+  <Def id="リーフクラブ" name="Reef Crab" />
+  <Def id="ワーカーアント" name="Worker Ant" />
+  <Def id="ロングホーンビートル" name="Longhorn Beetle" />
+  <Def id="グリーンマンティス" name="Green Mantis" />
+  <Def id="ファイアアント" name="Fire Ant" />
+  <Def id="ジャイアントビー" name="Giant Bee" />
+  <Def id="ハニークイーン" name="Honey Queen" />
+  <Def id="ヘラクレスビートル" name="Hercules Beetle" />
+  <Def id="タイタンマンティス" name="Titan Mantis" />
+  <Def id="ドラゴンフライ" name="Dragonfly" />
+  <Def id="スライム" name="Slime" />
+  <Def id="アシッドブロブ" name="Acid Blob" />
+  <Def id="ゼラチンキューブ" name="Gelatinous Cube" />
+  <Def id="モールドゼリー" name="Mold Jelly" />
+  <Def id="ルビースライム" name="Ruby Slime" />
+  <Def id="ミラージュブロブ" name="Mirage Blob" />
+  <Def id="スライムキング" name="Slime King" />
+  <Def id="雄鶏" name="Rooster" />
+  <Def id="雌鶏" name="Hen" />
+  <Def id="コカトリス" name="Cockatrice" />
+  <Def id="バジリコック" name="Basilicock" />
+  <Def id="金のガチョウ" name="Golden Goose" />
+  <Def id="猟犬" name="Hound" />
+  <Def id="グレイウルフ" name="Gray Wolf" />
+  <Def id="ワーグ" name="Warg" />
+  <Def id="ヘルハウンド" name="Hellhound" />
+  <Def id="ブリンクドッグ" name="Blink Dog" />
+  <Def id="フロストウルフ" name="Frost Wolf" />
+  <Def id="フェネック" name="Fennec Fox" />
+  <Def id="フレイムフォックス" name="Flame Fox" />
+  <Def id="ケルベロス" name="Cerberus" />
+  <Def id="浮遊する目" name="Floating Eye" />
+  <Def id="ドレインアイ" name="Draining Eye" />
+  <Def id="睡魔の瞳" name="Eye of Slumber" />
+  <Def id="魔眼" name="Evil Eye" />
+  <Def id="サーチアイ" name="Seeking Eye" />
+  <Def id="アビスウォッチャー" name="Abyss Watcher" />
+  <Def id="野良猫" name="Stray Cat" />
+  <Def id="ライオン" name="Lion" />
+  <Def id="ジャガー" name="Jaguar" />
+  <Def id="サーベルタイガー" name="Saber-Toothed Tiger" />
+  <Def id="ブラックパンサー" name="Black Panther" />
+  <Def id="スフィンクス" name="Sphinx" />
+  <Def id="ウィンドリンクス" name="Wind Lynx" />
+  <Def id="ゴブリン" name="Goblin" />
+  <Def id="ゴブリンの斥候" name="Goblin Scout" />
+  <Def id="ゴブリンの弓兵" name="Goblin Archer" />
+  <Def id="ゴブリンの盗賊" name="Goblin Thief" />
+  <Def id="ゴブリンの魔術師" name="Goblin Mage" />
+  <Def id="ゴブリンの罠師" name="Goblin Trapper" />
+  <Def id="ゴブリンの衛兵" name="Goblin Guard" />
+  <Def id="ゴブリンの錬金術師" name="Goblin Alchemist" />
+  <Def id="ゴブリンの王" name="Goblin King" />
+  <Def id="コボルト" name="Kobold" />
+  <Def id="コボルトの戦士" name="Kobold Warrior" />
+  <Def id="リザードマン" name="Lizardfolk" />
+  <Def id="トロール" name="Troll" />
+  <Def id="獣人" name="Beastfolk" />
+  <Def id="ウェアウルフ" name="Werewolf" />
+  <Def id="ミノタウロス" name="Minotaur" />
+  <Def id="ラミア" name="Lamia" />
+  <Def id="オーガ" name="Ogre" />
+  <Def id="メデューサ" name="Medusa" />
+  <Def id="インプ" name="Imp" />
+  <Def id="ブルーインプ" name="Blue Imp" />
+  <Def id="スモークインプ" name="Smoke Imp" />
+  <Def id="インプの道化師" name="Imp Jester" />
+  <Def id="インプの密偵" name="Imp Spy" />
+  <Def id="インプの火術師" name="Imp Pyromancer" />
+  <Def id="火のスピリット" name="Fire Spirit" />
+  <Def id="氷のスピリット" name="Ice Spirit" />
+  <Def id="雷のスピリット" name="Thunder Spirit" />
+  <Def id="水のスピリット" name="Water Spirit" />
+  <Def id="土のスピリット" name="Earth Spirit" />
+  <Def id="風のスピリット" name="Wind Spirit" />
+  <Def id="レプラコーン" name="Leprechaun" />
+  <Def id="星のスピリット" name="Star Spirit" />
+  <Def id="ミミック" name="Mimic" />
+  <Def id="コインミミック" name="Coin Mimic" />
+  <Def id="ドアミミック" name="Door Mimic" />
+  <Def id="アーマーミミック" name="Armor Mimic" />
+  <Def id="クリスタルミミック" name="Crystal Mimic" />
+  <Def id="クロウラー" name="Crawler" />
+  <Def id="キャリオンクロウラー" name="Carrion Crawler" />
+  <Def id="ドライアド" name="Dryad" />
+  <Def id="ナイアド" name="Naiad" />
+  <Def id="オレイアド" name="Oread" />
+  <Def id="ニンフの歌姫" name="Nymph Songstress" />
+  <Def id="ニンフの薬師" name="Nymph Apothecary" />
+  <Def id="ヘスペリデス" name="Hesperides" />
+  <Def id="暴れ馬" name="Wild Horse" />
+  <Def id="ラクダ" name="Camel" />
+  <Def id="ユニコーン" name="Unicorn" />
+  <Def id="ペガサス" name="Pegasus" />
+  <Def id="ナイトメア" name="Nightmare" />
+  <Def id="シカの王" name="Stag King" />
+  <Def id="ケルピー" name="Kelpie" />
+  <Def id="オーク" name="Orc" />
+  <Def id="オークの槍兵" name="Orc Spearman" />
+  <Def id="オークの盾兵" name="Orc Shieldbearer" />
+  <Def id="オークの狂戦士" name="Orc Berserker" />
+  <Def id="オークの射手" name="Orc Archer" />
+  <Def id="オークの呪術師" name="Orc Shaman" />
+  <Def id="オークの鼓手" name="Orc Drummer" />
+  <Def id="オークの処刑人" name="Orc Executioner" />
+  <Def id="オークの将軍" name="Orc General" />
+  <Def id="ハウスラット" name="House Rat" />
+  <Def id="ジャイアントラット" name="Giant Rat" />
+  <Def id="ペストラット" name="Plague Rat" />
+  <Def id="シャドウラット" name="Shadow Rat" />
+  <Def id="ラットキング" name="Rat King" />
+  <Def id="キラースパイダー" name="Killer Spider" />
+  <Def id="タランチュラ" name="Tarantula" />
+  <Def id="ウィドウスパイダー" name="Widow Spider" />
+  <Def id="スコーピオン" name="Scorpion" />
+  <Def id="キングスコーピオン" name="King Scorpion" />
+  <Def id="オーブウィーバー" name="Orb Weaver" />
+  <Def id="コモドドラゴン" name="Komodo Dragon" />
+  <Def id="バジリスク" name="Basilisk" />
+  <Def id="天使" name="Angel" />
+  <Def id="天使の衛士" name="Angelic Guard" />
+  <Def id="大天使" name="Archangel" />
+  <Def id="エンジェルヒーラー" name="Angelic Healer" />
+  <Def id="ケルビム" name="Cherub" />
+  <Def id="セラフィム" name="Seraph" />
+  <Def id="フルーツバット" name="Fruit Bat" />
+  <Def id="オオコウモリ" name="Flying Fox" />
+  <Def id="ヴァンパイアバット" name="Vampire Bat" />
+  <Def id="ソニックバット" name="Sonic Bat" />
+  <Def id="ストームバット" name="Storm Bat" />
+  <Def id="ケンタウロス" name="Centaur" />
+  <Def id="ケンタウロスの射手" name="Centaur Archer" />
+  <Def id="ケンタウロスの薬師" name="Centaur Apothecary" />
+  <Def id="ケンタウロスの槍騎士" name="Centaur Lancer" />
+  <Def id="ケンタウロスの星読み" name="Centaur Astrologer" />
+  <Def id="ドラゴン" name="Dragon" title="Resanagia" />
+  <Def id="ベビードラゴン" name="Baby Dragon" />
+  <Def id="ワイバーン" name="Wyvern" />
+  <Def id="レッドドラゴン" name="Red Dragon" />
+  <Def id="ブルードラゴン" name="Blue Dragon" />
+  <Def id="ホワイトドラゴン" name="White Dragon" />
+  <Def id="ブラックドラゴン" name="Black Dragon" />
+  <Def id="ゴールドドラゴン" name="Gold Dragon" />
+  <Def id="ドレイク" name="Drake" />
+  <Def id="エルダードラゴン" name="Elder Dragon" />
+  <Def id="ファイアエレメンタル" name="Fire Elemental" />
+  <Def id="アイスエレメンタル" name="Ice Elemental" />
+  <Def id="アースエレメンタル" name="Earth Elemental" />
+  <Def id="ウォーターエレメンタル" name="Water Elemental" />
+  <Def id="エアエレメンタル" name="Air Elemental" />
+  <Def id="サンダーエレメンタル" name="Thunder Elemental" />
+  <Def id="ラヴァエレメンタル" name="Lava Elemental" />
+  <Def id="胞子茸" name="Sporecap" />
+  <Def id="ブルーモールド" name="Blue Mold" />
+  <Def id="ブラウンモールド" name="Brown Mold" />
+  <Def id="人喰い茸" name="Man-Eating Mushroom" />
+  <Def id="スクリームマッシュ" name="Screaming Mushroom" />
+  <Def id="マイコニド" name="Myconid" />
+  <Def id="マンドラゴラ" name="Mandragora" />
+  <Def id="ノームの坑夫" name="Gnome Miner" />
+  <Def id="ノームの狩人" name="Gnome Hunter" />
+  <Def id="ノームの職人" name="Gnome Artisan" />
+  <Def id="ノームの幻術師" name="Gnome Illusionist" />
+  <Def id="ノームの機工士" name="Gnome Engineer" />
+  <Def id="ノームの賢者" name="Gnome Sage" />
+  <Def id="丘の巨人" name="Hill Giant" />
+  <Def id="サイクロプス" name="Cyclops" />
+  <Def id="フロストジャイアント" name="Frost Giant" />
+  <Def id="ファイアジャイアント" name="Fire Giant" />
+  <Def id="ストームジャイアント" name="Storm Giant" />
+  <Def id="タイタン" name="Titan" />
+  <Def id="巨人の鍛冶師" name="Giant Smith" />
+  <Def id="巨人の巫女" name="Giant Priestess" />
+  <Def id="キングコブラ" name="King Cobra" />
+  <Def id="アナコンダ" name="Anaconda" />
+  <Def id="サンドワーム" name="Sandworm" />
+  <Def id="パープルワーム" name="Purple Worm" />
+  <Def id="ウロボロス" name="Ouroboros" />
+  <Def id="翼蛇" name="Winged Serpent" />
+  <Def id="ナーガ" name="Naga" />
+  <Def id="ゴースト" name="Ghost" />
+  <Def id="ポルターガイスト" name="Poltergeist" />
+  <Def id="影法師" name="Shadow" />
+  <Def id="レイス" name="Wraith" />
+  <Def id="バンシー" name="Banshee" />
+  <Def id="デスレイス" name="Death Wraith" />
+  <Def id="ナイトシェイド" name="Nightshade" />
+  <Def id="吸血鬼" name="Vampire" />
+  <Def id="ヴァンパイアの従者" name="Vampire Thrall" />
+  <Def id="ヴァンパイアの狩人" name="Vampire Stalker" />
+  <Def id="ヴァンパイアの伯爵" name="Vampire Count" />
+  <Def id="ヴァンパイアの女王" name="Vampire Queen" />
+  <Def id="ゾンビ" name="Zombie" />
+  <Def id="ドロウンド" name="Drowned Zombie" />
+  <Def id="屍兵" name="Undead Soldier" />
+  <Def id="グール" name="Ghoul" />
+  <Def id="骸骨" name="Skeleton" />
+  <Def id="スケルトンの弓兵" name="Skeleton Archer" />
+  <Def id="スケルトンの騎士" name="Skeleton Knight" />
+  <Def id="ミイラ" name="Mummy" />
+  <Def id="リッチ" name="Lich" />
+  <Def id="妖精の戦士" name="Fairy Warrior" />
+  <Def id="妖精の魔術師" name="Fairy Mage" />
+  <Def id="妖精の踊り子" name="Fairy Dancer" />
+  <Def id="ピクシー" name="Pixie" />
+  <Def id="スプライト" name="Sprite" />
+  <Def id="シルフ" name="Sylph" />
+  <Def id="妖精の女王" name="Fairy Queen" />
+  <Def id="悪魔の使者" name="Demonic Herald" />
+  <Def id="サキュバス" name="Succubus" />
+  <Def id="インキュバス" name="Incubus" />
+  <Def id="グレーターデーモン" name="Greater Demon" />
+  <Def id="バロール" name="Balor" />
+  <Def id="アークデーモン" name="Archdemon" />
+  <Def id="人間の狩人" name="Human Hunter" />
+  <Def id="人間の剣士" name="Human Swordsman" />
+  <Def id="人間の傭兵" name="Human Mercenary" />
+  <Def id="人間の盗賊" name="Human Thief" />
+  <Def id="人間の魔法使い" name="Human Wizard" />
+  <Def id="人間の神官" name="Human Priest" />
+  <Def id="人間の暗殺者" name="Human Assassin" />
+  <Def id="人間の騎士" name="Human Knight" />
+  <Def id="人間の錬金術師" name="Human Alchemist" />
+  <Def id="人間の死霊術師" name="Human Necromancer" />
+  <Def id="エルフの狩人" name="Elven Hunter" />
+  <Def id="エルフの魔法使い" name="Elven Wizard" />
+  <Def id="エルフの剣士" name="Elven Swordsman" />
+  <Def id="エルフの吟遊詩人" name="Elven Bard" />
+  <Def id="エルフの賢者" name="Elven Sage" />
+  <Def id="ドワーフの鉱夫" name="Dwarven Miner" />
+  <Def id="ドワーフの戦士" name="Dwarven Warrior" />
+  <Def id="ドワーフの鍛冶師" name="Dwarven Smith" />
+  <Def id="ドワーフの近衛兵" name="Dwarven Royal Guard" />
+  <Def id="ホビットの斥候" name="Hobbit Scout" />
+  <Def id="ホビットの盗賊" name="Hobbit Thief" />
+  <Def id="泥人形" name="Mud Doll" />
+  <Def id="石巨兵" name="Stone Colossus" />
+  <Def id="ガラスのゴーレム" name="Glass Golem" />
+  <Def id="アイアンゴーレム" name="Iron Golem" />
+  <Def id="ミスリルゴーレム" name="Mithril Golem" />
+  <Def id="ゾウ" name="Elephant" />
+  <Def id="キリン" name="Giraffe" />
+  <Def id="ウーリーマンモス" name="Woolly Mammoth" />
+  <Def id="サイ" name="Rhinoceros" />
+  <Def id="カバ" name="Hippopotamus" />
+  <Def id="バイソン" name="Bison" />
+  <Def id="グレートベア" name="Great Bear" />
+  <Def id="ベヒーモス" name="Behemoth" />
+  <Def id="歩く若木" name="Walking Sapling" />
+  <Def id="呪木" name="Cursed Tree" />
+  <Def id="トレント" name="Treant" />
+  <Def id="悪魔" name="Demon" />
+  <Def id="巨人" name="Giant" />
+  <Def id="幻獣" name="Mythical Beast" />
+</Language>

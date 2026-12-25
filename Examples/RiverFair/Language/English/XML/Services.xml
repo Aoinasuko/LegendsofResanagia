@@ -1,0 +1,5 @@
+<Language>
+  <Def id="RiverFair.Knot" name="Practice fishing knots" info="Tie hooks with an angler to gain Fishing experience."/>
+  <Def id="RiverFair.Tale" name="The river fair" info="Ask about the fishers' offering. Adds a note to your journal."
+       note="The fishers dedicated a sword at the fair in year 500. The chronicle should tell you where."/>
+</Language>

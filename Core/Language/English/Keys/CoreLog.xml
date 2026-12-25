@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Language>
+  <Text key="Log.Adventure.Key.01">Journey resumed.</Text>
+  <Text key="Log.Adventure.Start.01">Welcome to {0}. Press [T] to speak to people nearby and ask about the dragon.</Text>
+  <Text key="Log.Adventure.Start.02">Press [Enter] to see what you can do here.</Text>
+  <Text key="Log.Adventure.NextGeneration.01">Two years pass. It is now year {0}. The previous traveler lives on in the chronicles.</Text>
+  <Text key="Log.Walking.WalkReport.01">Run</Text>
+  <Text key="Log.Flow.Carry.01">Lava</Text>
+  <Text key="Log.PlantEffects.ApplyCore.01">You</Text>
+  <Text key="Log.PlantEffects.ApplyCore.03">Something</Text>
+  <Text key="Log.SimCombat.Harm.01">A second heart saved {0}!</Text>
+  <Text key="Log.SimCombat.DamagePart.01">{0} → {1} / {2} −{3} HP{4}</Text>
+  <Text key="Log.SimCombat.DamagePart.02">[Loss] {0} lost {1}.</Text>
+  <Text key="Log.SimCombat.DamagePart.03">[Critical] Losing {0} each turn! Restore the lost part.</Text>
+  <Text key="Log.SimCombat.Harm.02">{0} hit something.</Text>
+  <Text key="Log.SimCombat.Harm.03">{0} (through {1})</Text>
+  <Text key="Log.SimCombat.Harm.04">{0} lost consciousness.</Text>
+  <Text key="Log.SimCombat.OrganDeath.01">Organ failure drained the last HP from {0}.</Text>
+  <Text key="Log.SimCombat.Die.01">{0} fell.</Text>
+  <Text key="Log.SimCombat.Die.02">“You have proven your worth.” You received the Blood of Immortality from Resanagia!</Text>
+  <Text key="Log.SimCombat.Provoke.01">An alarm rings in {0}! The guards are on their way.</Text>
+  <Text key="Log.SimCombat.Provoke.02">The witnesses turn away.</Text>
+  <Text key="Log.SimCombat.Wear.01">{0} / {1} {2}! </Text>
+  <Text key="Log.SimCombat.Wear.02">Broken and no longer effective.</Text>
+  <Text key="Log.SimCombat.Wear.03">Durability {0}/100</Text>
+  <Text key="Log.SimCombat.Cast.01">Learn Fire Arrow from a spellbook first.</Text>
+  <Text key="Log.SimCombat.Cast.02">Fire Arrow requires 4 MP.</Text>
+  <Text key="Log.SimCombat.Magic.01">Choose a visible target within 8 steps.</Text>
+  <Text key="Log.SimCombat.Breath.01">Something exhales a pale blue blast!</Text>
+  <Text key="Log.SimCombat.Breath.02">Resanagia exhales a pale blue blast!</Text>
+  <Text key="Log.SimCombat.Skill.01">{0} used {1}.</Text>
+  <Text key="Log.SimCombat.Skill.02"> missed.</Text>
+  <Text key="Log.SimCombat.Skill.03">. The wound has closed.</Text>
+  <Text key="Log.SimElements.Ail.02">Poison {0}</Text>
+  <Text key="Log.SimEnvironment.Forage.01">You are full.</Text>
+  <Text key="Log.Stats.Gain.01">You</Text>
+  <Text key="Log.Arcana.CastAt.04">You</Text>
+  <Text key="Log.Wands.Recharge.07">You</Text>
+</Language>

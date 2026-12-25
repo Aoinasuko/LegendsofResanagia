@@ -28,19 +28,19 @@ internal sealed partial class Adventure
     static int ClampX(int x) => Math.Clamp(x, 0, Game.W - 1);
     static int ClampY(int y) => Math.Clamp(y, 0, Game.H - 1);
     static string TravelLayer(Tile t, int z) => t.Aquatic && t.Flood == null
-        ? z == 0 ? "水面" : $"水面下{-z}層" : Game.LevelName(z);
+        ? z == 0 ? Loc.T("UI.Travel.TravelLayer.01") : Loc.T("UI.Travel.TravelLayer.02", -z) : Game.LevelName(z);
     string Whereabouts(Actor a)
     {
         var t = g.At(a.X, a.Y, a.Z);
-        string area = g.ChartedAt(a.X, a.Y) ? g.Site(t.SiteId)?.Name ?? Biomes[(int)t.Biome] : "未踏の地";
+        string area = g.ChartedAt(a.X, a.Y) ? g.Site(t.SiteId)?.Name ?? Biomes[(int)t.Biome] : Loc.T("UI.Travel.Whereabouts.01");
         string direction = g.AwaitingHeir || P.Distance(a.X, a.Y) == 0 ? "" : "   " + Bearing(a.X, a.Y);
         return $"{area}   {TravelLayer(t, a.Z)}{direction}";
     }
     string DestinationName(int x, int y)
     {
-        if (!g.ChartedAt(x, y)) return GuideAt(x, y) ?? "未踏の地";
+        if (!g.ChartedAt(x, y)) return GuideAt(x, y) ?? Loc.T("UI.Travel.DestinationName.01");
         var t = g.At(x, y);
-        return Known().FirstOrDefault(s => s.Id == t.SiteId)?.Name ?? Biomes[(int)t.Biome] + "の目的地";
+        return Known().FirstOrDefault(s => s.Id == t.SiteId)?.Name ?? Biomes[(int)t.Biome] + Loc.T("UI.Travel.DestinationName.02");
     }
     internal static char SiteGlyph(Site s) => s.Kind switch
     {
@@ -58,41 +58,41 @@ internal sealed partial class Adventure
     {
         var n = g.Nations.Find(n => n.Id == s.NationId);
         string limit = s.IsTown ? "" : $"    Lv {s.MinLevel} ～ {s.MaxLevel}";
-        string extent = s.EndZ == 0 ? "" : "  /  " + Game.LevelName(s.EndZ) + "まで";
-        return Justice.Notice(g, s) + $"{Places[(int)s.Kind]}{extent}{limit}   {n?.Name}\n{s.Description}" + (s.Tribute == "" ? "" : $"\n交換品  {s.Tribute}") +
-            (!includeOrigin || s.Origin.Length == 0 ? "" : $"\n{s.Founded}年  {s.Origin}") +
+        string extent = s.EndZ == 0 ? "" : "  /  " + Game.LevelName(s.EndZ) + Loc.T("UI.Travel.SiteInfo.01");
+        return Justice.Notice(g, s) + $"{Places[(int)s.Kind]}{extent}{limit}   {n?.Name}\n{s.Description}" + (s.Tribute == "" ? "" : Loc.T("UI.Travel.SiteInfo.02", s.Tribute)) +
+            (!includeOrigin || s.Origin.Length == 0 ? "" : Loc.T("UI.Travel.SiteInfo.03", s.Founded, s.Origin)) +
             (s.IsTown ? "\n" + Technology.Summary(g, s.Id, false) : "");
     }
     string InspectText()
     {
-        if (!Sim.CanSee(g, lookX, lookY)) return "見えない。";
+        if (!Sim.CanSee(g, lookX, lookY)) return Loc.T("UI.Travel.InspectText.01");
         Tile t = g.At(lookX, lookY, P.Z);
         var a = g.Occupant(lookX, lookY, P.Z);
         if (a != null && Perception.Hidden(P, a)) a = null;
         var i = g.Ground.FirstOrDefault(i => i.X == lookX && i.Y == lookY && i.Z == P.Z);
         int depth = g.DropDepth(lookX, lookY, P.Z);
-        string feature = t.Aquatic ? $"水深 {t.Depth} 層  /  水底まで {t.Depth + P.Z} 層" : t.Open ? $"落差 {depth}階分  {Game.LevelName(P.Z - depth)}へ落下" : t.Up ? "[PgUp] 上る" : t.Down ? "[PgDn] 下りる" : t.Facility != Facility.None ? Facilities[(int)t.Facility] : P.Z == 0 ? "地表" : "";
+        string feature = t.Aquatic ? Loc.T("UI.Travel.InspectText.02", t.Depth, t.Depth + P.Z) : t.Open ? Loc.T("UI.Travel.InspectText.03", depth, Game.LevelName(P.Z - depth)) : t.Up ? Loc.T("UI.Travel.InspectText.04") : t.Down ? Loc.T("UI.Travel.InspectText.05") : t.Facility != Facility.None ? Facilities[(int)t.Facility] : P.Z == 0 ? Loc.T("UI.Travel.InspectText.06") : "";
         if (t.Flood != null && t.BridgeMaterial == null)
-            feature = (t.Terrain == Terrain.Lava ? "流れ込んだ溶岩" : "浸水した場所") + (t.Up ? "  [PgUp] 上る" : "");
+            feature = (t.Terrain == Terrain.Lava ? Loc.T("UI.Travel.InspectText.07") : Loc.T("UI.Travel.InspectText.08")) + (t.Up ? Loc.T("UI.Travel.InspectText.09") : "");
         if (Sim.FlowHint(g, lookX, lookY, P.Z) is { Length: > 0 } flow) feature += "\n" + flow;
-        string altitude = P.Z == 0 ? $"標高 {t.Height}" : TravelLayer(t, P.Z);
-        string warnings = t.Trap is { Found: true } trap ? $"^  {trap.Name}  [c] 解除\n" : "";
+        string altitude = P.Z == 0 ? Loc.T("UI.Travel.InspectText.10", t.Height) : TravelLayer(t, P.Z);
+        string warnings = t.Trap is { Found: true } trap ? Loc.T("UI.Travel.InspectText.11", trap.Name) : "";
         if (g.Ground.Any(box => box.X == lookX && box.Y == lookY && box.Z == P.Z && box.Trap is { Found: true }))
-            warnings += "=  容器に罠  [c] 解除\n";
+            warnings += Loc.T("UI.Travel.InspectText.12");
         return $"{TileName(t)}   {altitude}\n" + (feature.Length == 0 ? "" : feature + "\n") +
             warnings +
-            (Discipline.At(g, lookX, lookY, P.Z) is { } field ? $"{field.Symbol}  {field.Formula.Name}\n残り {field.End - g.Turn} ターン\n" : "") +
-            (Errands.Board(g, t) != null ? "?  依頼掲示板  [Shift+J]\n" : "") +
-            (t.BridgeMaterial != null ? Bridges.Name(t) + "  [Enter] 詳細\n" : "") +
-            (Construction.At(g, lookX, lookY, P.Z) is { } work ? work.Name + "  [2] 建築と家具\n" : "") +
-            (Heritage.At(g, lookX, lookY, P.Z) is { } decor ? $"{decor.Name}\n{decor.Year}年   [Enter] 家具の来歴\n" : "") +
-            (t.BuiltLevel ? Storeys.Name(t) + "  [Enter] 詳細\n" : "") +
+            (Discipline.At(g, lookX, lookY, P.Z) is { } field ? Loc.T("UI.Travel.InspectText.13", field.Symbol, field.Formula.Name, field.End - g.Turn) : "") +
+            (Errands.Board(g, t) != null ? Loc.T("UI.Travel.InspectText.14") : "") +
+            (t.BridgeMaterial != null ? Bridges.Name(t) + Loc.T("UI.Travel.InspectText.15") : "") +
+            (Construction.At(g, lookX, lookY, P.Z) is { } work ? work.Name + Loc.T("UI.Travel.InspectText.16") : "") +
+            (Heritage.At(g, lookX, lookY, P.Z) is { } decor ? Loc.T("UI.Travel.InspectText.17", decor.Name, decor.Year) : "") +
+            (t.BuiltLevel ? Storeys.Name(t) + Loc.T("UI.Travel.InspectText.15") : "") +
             Stability.Summary(g, lookX, lookY, P.Z) +
             Mining.Summary(g, lookX, lookY, P.Z) +
             PlantSummary(lookX, lookY) +
             (Sim.CloudAt(g, lookX, lookY, P.Z) is { } cloud ? cloud + "\n" : "") +
-            (a == null ? "" : $"{a.Name}  {a.Species}\n知識  {CreatureLore.Label(g, a)}\n") +
-            (t.ShelfId != 0 ? "商品棚  [G] 品を取る" : i == null ? "" : i.Kind == Kind.Sign ? i.Inscription : "地面  " + i.Label);
+            (a == null ? "" : Loc.T("UI.Travel.InspectText.18", a.DisplayName(g), Loc.Label(a.Species), CreatureLore.Label(g, a))) +
+            (t.ShelfId != 0 ? Loc.T("UI.Travel.InspectText.19") : i == null ? "" : i.Kind == Kind.Sign ? i.Inscription : Loc.T("UI.Travel.InspectText.20") + i.Label);
     }
     bool inspectingDetails;
     void StartInspect(int x, int y)
@@ -109,10 +109,10 @@ internal sealed partial class Adventure
         lookY = ClampY(Math.Clamp(lookY + dy * (shift ? 5 : 1), P.Y - 20, P.Y + 20));
         if (k == Keys.Escape || !shift && InspectKey(k)) { CloseMenu(); return; }
         if (k == Keys.Home) (lookX, lookY) = (P.X, P.Y);
-        if (k == Keys.Enter && !Sim.CanSee(g, lookX, lookY)) { notice = "視界外のため調査できません。"; return; }
+        if (k == Keys.Enter && !Sim.CanSee(g, lookX, lookY)) { notice = Loc.T("UI.Travel.LookKey.01"); return; }
         if (k == Keys.Enter && Sim.CanSee(g, lookX, lookY))
         {
-            List<Row> detail = [new("地形    " + TileName(g.At(lookX, lookY, P.Z)), InspectText())];
+            List<Row> detail = [new(Loc.T("UI.Travel.LookKey.02") + TileName(g.At(lookX, lookY, P.Z)), InspectText())];
             if (g.At(lookX, lookY, P.Z).Trap is { Found: true } trap)
                 detail.Insert(0, new("^  " + trap.Name, TrapInfo(trap), null, Coral));
             if (g.At(lookX, lookY, P.Z).BuiltLevel) detail.Insert(0, StoreyRow(lookX, lookY));
@@ -124,49 +124,49 @@ internal sealed partial class Adventure
             if (Farming.At(g, lookX, lookY, P.Z) is { } stand)
                 detail.Insert(0, PlantRow(stand, () => page = Page.Inspect));
             if (g.Camps.Find(c => !c.Destroyed && c.X == lookX && c.Y == lookY && P.Z == 0) is { } camp)
-                detail.Insert(0, new(camp.Name + "の旗", camp.Origin + "\n\n周囲の賊を倒し、旗の隣で [Shift+B] を押すと根城を壊せる。", null, Coral));
+                detail.Insert(0, new(camp.Name + Loc.T("UI.Travel.LookKey.03"), camp.Origin + Loc.T("UI.Travel.LookKey.04"), null, Coral));
             foreach (var corpse in g.Corpses.Where(b => b.X == lookX && b.Y == lookY && b.Z == P.Z))
             {
                 var gear = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z && corpse.Items.Contains(i.Id)).ToArray();
                 if (gear.Length > 0)
-                    detail.Add(new(corpse.Name + "の遺品", "地面に残る装備\n" + string.Join("\n", gear.Select(i => i.Label)) +
-                        "\n\n賊は遺品を奪い、根城に持ち帰る。", null, Dim));
+                    detail.Add(new(corpse.Name + Loc.T("UI.Travel.LookKey.05"), Loc.T("UI.Travel.LookKey.06") + string.Join("\n", gear.Select(i => i.Label)) +
+                        Loc.T("UI.Travel.LookKey.07"), null, Dim));
             }
             foreach (var a in g.Actors.Where(a => a.Alive && a.Distance(lookX, lookY, P.Z) == 0 && !Perception.Hidden(P, a)))
-                detail.Insert(0, new($"{a.Glyph}  {a.Name}", Profile(a), null, a.Color));
+                detail.Insert(0, new($"{a.Glyph}  {a.DisplayName(g)}", Profile(a), null, a.Color));
             foreach (var field in Discipline.Covering(g, lookX, lookY, P.Z))
             {
                 var f = field.Formula;
-                string state = field.Armed ? "作動待ち" : "残留中";
-                string targets = !f.Spell ? "誰にでも作用" :
-                    Discipline.Affects(g, f, field.Party, field.Hostile, P) ? "あなたも対象" : "あなたは対象外";
+                string state = field.Armed ? Loc.T("UI.Travel.LookKey.08") : Loc.T("UI.Travel.LookKey.09");
+                string targets = !f.Spell ? Loc.T("UI.Travel.LookKey.10") :
+                    Discipline.Affects(g, f, field.Party, field.Hostile, P) ? Loc.T("UI.Travel.LookKey.11") : Loc.T("UI.Travel.LookKey.12");
                 string dwell = "";
                 if (f.Effects.Any(d => d.When == Trigger.滞在) && field.Entered.TryGetValue(P.Id, out long entered))
-                    dwell = entered < 0 ? "\n今回の滞在は判定済み。" :
-                        $"\nあなたの滞在判定まで あと {Math.Max(0, 2 - (g.Turn - entered))} ターン。";
-                detail.Insert(0, new($"{field.Symbol}  {f.Name}", $"{state}    残り {field.End - g.Turn} ターン\n{targets}{dwell}\n\n" +
+                    dwell = entered < 0 ? Loc.T("UI.Travel.LookKey.13") :
+                        Loc.T("UI.Travel.LookKey.14", Math.Max(0, 2 - (g.Turn - entered)));
+                detail.Insert(0, new($"{field.Symbol}  {f.Name}", Loc.T("UI.Travel.LookKey.15", state, field.End - g.Turn, targets, dwell) +
                     Discipline.Describe(f, field.Bonus), null, f.Effects.Any(d => Discipline.Harmful(d.Effect)) ? Coral : Aqua));
             }
             if (g.Site(g.At(lookX, lookY, P.Z).SiteId) is { } s) detail.Add(new(s.Name, SiteInfo(s)));
             if (P.X == lookX && P.Y == lookY) detail.Add(new("@  " + P.Name, Profile(P), null, Sun));
             var items = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z).ToList();
             detail.InsertRange(0, items.Select(i => new Row($"{Symbol(i)}  {i.Label}",
-                i.Kind == Kind.Sign ? (i.Inscription == "" ? "何も書かれていない。" : i.Inscription) : ItemText(i), null, Hue(i))));
+                i.Kind == Kind.Sign ? (i.Inscription == "" ? Loc.T("UI.Travel.LookKey.16") : i.Inscription) : ItemText(i), null, Hue(i))));
             // A survey is read-only. Do not forward the original construction or harvesting callbacks.
             inspectingDetails = true;
             void ListTargets(int index)
             {
-                Open($"調査   {Bearing(lookX, lookY)}    /    対象を選ぶ", detail.Select((entry, n) =>
+                Open(Loc.T("UI.Travel.ListTargets.01", Bearing(lookX, lookY)), detail.Select((entry, n) =>
                 {
                     string description = entry.Choose == null ? entry.Text :
                         string.Join('\n', entry.Text.Split('\n').Where(line => !line.Contains("[Enter]"))).Trim();
                     var view = entry with { Text = description, Choose = null };
                     return view with
                     {
-                        Choose = () => Open("調査    /    " + entry.Name, [view],
-                        () => ListTargets(n), 0, "[;] 調査を終える")
+                        Choose = () => Open(Loc.T("UI.Travel.ListTargets.02") + entry.Name, [view],
+                        () => ListTargets(n), 0, Loc.T("UI.Travel.ListTargets.03"))
                     };
-                }), () => StartInspect(lookX, lookY), index, "[Enter] 詳細    [;] 調査を終える");
+                }), () => StartInspect(lookX, lookY), index, Loc.T("UI.Travel.ListTargets.04"));
             }
             ListTargets(focus == null ? 0 : Math.Max(0, items.IndexOf(focus)));
         }
@@ -176,9 +176,9 @@ internal sealed partial class Adventure
     void Mark(int x, int y, string name, bool guided = true)
     {
         g.MarkX = x; g.MarkY = y; g.MarkName = name; g.MarkGuided = guided; CloseMenu();
-        string action = P.Z != 0 ? "地表へ戻る" : P.Distance(x, y) <= WalkLimit ? "歩いて向かう"
-            : !guided && !g.ChartedAt(x, y) ? "400歩以内で探索" : "渡りの術を確認";
-        g.Log($"「{name}」に目印を付けた。 {Bearing(x, y)}   [U] {action}");
+        string action = P.Z != 0 ? Loc.T("UI.Travel.Mark.01") : P.Distance(x, y) <= WalkLimit ? Loc.T("UI.Travel.Mark.02")
+            : !guided && !g.ChartedAt(x, y) ? Loc.T("UI.Travel.Mark.03") : Loc.T("UI.Travel.Mark.04");
+        g.Log(Loc.T("Log.Travel.Mark.01", name, Bearing(x, y), action));
     }
 
     const int WalkLimit = 400;
@@ -193,7 +193,7 @@ internal sealed partial class Adventure
     {
         CloseMenu(); BeginWalk(false);
         if (P.Z == 0 && P.Distance(tx, ty) > WalkLimit) { OfferPassage(tx, ty); return; }
-        if (Here.Aquatic && P.Z < 0) { WalkReport("水中では [PgUp] で浮上しよう。"); return; }
+        if (Here.Aquatic && P.Z < 0) { WalkReport(Loc.T("UI.Travel.Travel.01")); return; }
         PlanWalk(tx, ty);
     }
 
@@ -248,7 +248,7 @@ internal sealed partial class Adventure
                 queue.Enqueue((x, y), cost + 16 * distance);
             }
         }
-        WalkReport("安全に歩ける道が見つからない。水を渡るなら [Y] で筏を用意しよう。");
+        WalkReport(Loc.T("UI.Travel.PlanWalk.01"));
     }
 
     // Long voyages use the same clock as sleep. The ritual takes place at the
@@ -260,24 +260,24 @@ internal sealed partial class Adventure
         void Reject(string text) { notice = text; if (!onMap) g.Log(text); }
         if (!g.ChartedAt(x, y) && GuideAt(x, y) == null)
         {
-            Reject("未踏の地には案内が必要だ。400歩以内なら [U] で歩いて探索できる。");
+            Reject(Loc.T("Log.Travel.OfferPassage.01"));
             return;
         }
         if (P.Bag.Any(Markets.Unpaid)) { Reject(UnpaidWarning); return; }
         if (P.Z != 0 || Here.Aquatic || Visible(12).Any(a => a.Hostile))
-        { Reject("渡りの術は地表の陸地で唱えよう。敵の近くでは使えない。"); return; }
+        { Reject(Loc.T("Log.Travel.OfferPassage.02")); return; }
         int cost = Talents.Cost(P, "渡りの術");
-        if (P.Silenced > 0) { Reject("沈黙しているため渡りの術を唱えられない。"); return; }
-        if (!Mana.CanPay(g, P, cost)) { Reject($"渡りの術には {cost} MP が必要だ。"); return; }
-        if (g.At(x, y).Aquatic) { Reject("水面には着地できない。陸地を選ぼう。"); return; }
+        if (P.Silenced > 0) { Reject(Loc.T("Log.Travel.OfferPassage.03")); return; }
+        if (!Mana.CanPay(g, P, cost)) { Reject(Loc.T("Log.Travel.OfferPassage.04", cost)); return; }
+        if (g.At(x, y).Aquatic) { Reject(Loc.T("Log.Travel.OfferPassage.05")); return; }
         int range = Talents.TravelRange(P);
         int turns = Math.Max(1, (P.Distance(x, y) + range - 1) / range);
         string name = DestinationName(x, y);
         int penalty = Mana.VitalCost(P, cost);
-        string price = penalty == 0 ? $"{cost} MP" : $"{P.Mp} MP と全体HP {penalty}";
+        string price = penalty == 0 ? $"{cost} MP" : Loc.T("UI.Travel.OfferPassage.01", P.Mp, penalty);
         string warning = penalty == 0 ? "" : $"\n{Sim.VitalStatus(P)}" +
-            (penalty >= P.VitalHp ? "   意識を失うおそれがある。" : "") + "\n中断しても代償は戻らない。";
-        Confirm($"渡りの術   /   {name}   {Bearing(x, y)}", $"渡りの術  Lv {Talents.SpellLevel(P, "渡りの術")}    5 分ごとに {range} 歩\n{price} を使って {turns * 5} 分間詠唱する。{warning}\nその間も世界は動き、敵が近づくと中断する。\n\n近くの仲間と一緒に陸地へ渡る。遺跡や街には外から歩いて入る。", () => Act(() =>
+            (penalty >= P.VitalHp ? Loc.T("UI.Travel.OfferPassage.02") : "") + Loc.T("UI.Travel.OfferPassage.03");
+        Confirm(Loc.T("UI.Travel.OfferPassage.04", name, Bearing(x, y)), Loc.T("UI.Travel.OfferPassage.05", Talents.SpellLevel(P, "渡りの術"), range, price, turns * 5, warning), () => Act(() =>
         {
             int loss = Mana.Reserve(g, P, "渡りの術", cost);
             for (int i = 0; i < turns; i++)
@@ -285,7 +285,7 @@ internal sealed partial class Adventure
                 int hp = P.Hp.Sum();
                 Sim.Tick(g);
                 if (!P.Alive || Sim.Immobilized(P) || P.Hp.Sum() < hp || Visible(12).Any(a => a.Hostile))
-                { if (P.Alive) g.Log("危険を感じて詠唱を中断した。"); return Mana.Complete(g, loss); }
+                { if (P.Alive) g.Log(Loc.T("Log.Travel.OfferPassage.06")); return Mana.Complete(g, loss); }
             }
             var party = g.Actors.Where(a => a.Alive && a.Companion && P.Distance(a) <= 5).Prepend(P).ToArray();
             var spots = new List<(int X, int Y)>();
@@ -304,12 +304,12 @@ internal sealed partial class Adventure
                     }
                 }
             }
-            if (spots.Count < party.Length) { g.Log("安全な着地点がない。"); return Mana.Complete(g, loss); }
+            if (spots.Count < party.Length) { g.Log(Loc.T("Log.Travel.OfferPassage.07")); return Mana.Complete(g, loss); }
             for (int i = 0; i < party.Length; i++) (party[i].X, party[i].Y) = spots[i];
             foreach (var traveler in party) Sim.Arrive(g, traveler);
             Talents.TrainSpell(g, P, "渡りの術");
             g.MarkX = x; g.MarkY = y; g.MarkName = name; g.MarkGuided = true;
-            g.Log($"風に乗って{name}付近に降り立った。  [U] 目印へ歩く");
+            g.Log(Loc.T("Log.Travel.OfferPassage.08", name));
             return Mana.Complete(g, loss);
         }, false), Cancel);
     }

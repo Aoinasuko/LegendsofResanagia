@@ -17,7 +17,7 @@ internal static class Ink
     }
 }
 
-// One logical buffer, including the title illustration. A wide character consumes two cells.
+// One logical text buffer. A wide character consumes two cells.
 internal sealed class Grid
 {
     public const int W = 136, H = 44;
@@ -37,9 +37,33 @@ internal sealed class Grid
     {
         int n = 0;
         var line = new StringBuilder();
-        foreach (char c in s)
+        for (int i = 0; i < s.Length; i++)
         {
-            if (c == '\n' || n + Width(c) > width) { yield return line.ToString(); line.Clear(); n = 0; }
+            char c = s[i];
+            // Keep words intact in space-separated translations. Long tokens and CJK
+            // still use cell widths so a word can never push text past the panel.
+            if (Loc.Language != "Japanese" && c == ' ' && n > 0)
+            {
+                int end = i + 1;
+                while (end < s.Length && s[end] is > ' ' and <= '~') end++;
+                if (end > i + 1 && end - i - 1 <= width && n + end - i > width)
+                {
+                    yield return line.ToString();
+                    line.Clear();
+                    n = 0;
+                    continue;
+                }
+            }
+            // Keep Japanese punctuation with its preceding glyph when a line wraps.
+            bool beforePunctuation = Loc.Language == "Japanese" && n > 0 && i + 1 < s.Length &&
+                s[i + 1] is '。' or '、' or '」' or '』' or '）' or '！' or '？' &&
+                n + Width(c) + Width(s[i + 1]) > width;
+            if (c == '\n' || n + Width(c) > width || beforePunctuation)
+            {
+                yield return line.ToString();
+                line.Clear();
+                n = 0;
+            }
             if (c != '\n') { line.Append(c); n += Width(c); }
         }
         if (line.Length != 0) yield return line.ToString();
@@ -80,22 +104,7 @@ internal sealed class Grid
     {
         for (int j = y; j < y + h; j++) for (int i = x; i < x + w; i++) Put(i, j, ' ', Ink.Paper, bg);
     }
-    public void Rule(int x, int y, int w, int fg = Ink.Line) => Print(x, y, new string('─', w), fg);
-    public void Box(int x, int y, int w, int h, int bg = Ink.Panel, int fg = Ink.Line)
-    {
-        Fill(x, y, w, h, bg);
-        Rule(x, y, w, fg); Rule(x, y + h - 1, w, fg);
-        for (int i = 1; i < h - 1; i++) { Put(x, y + i, '│', fg); Put(x + w - 1, y + i, '│', fg); }
-        Put(x, y, '┌', fg); Put(x + w - 1, y, '┐', fg); Put(x, y + h - 1, '└', fg); Put(x + w - 1, y + h - 1, '┘', fg);
-    }
-    public void Shade()
-    {
-        for (int i = 0; i < Cells.Length; i++)
-        {
-            var c = Cells[i];
-            Cells[i] = c with { Fg = Ink.Mix(Ink.Void, c.Fg, .27), Bg = Ink.Mix(Ink.Void, c.Bg, .45) };
-        }
-    }
+
 }
 
 // Blit only changed cells. GDI gives us precise cell advances and system Japanese font support.

@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Extension.NeedSkill">必要技能  {0} Lv {1}</Text>
+  <Text key="Extension.Light">照明の半径  {0} 歩</Text>
+  <Text key="Extension.WallLight">自作の壁に掛け、取り付けた側の {0} 歩先まで照らす。</Text>
+  <Text key="Extension.NoSupport">歩いて通れる飾り柱。天井を支える力はない。</Text>
+</Language>

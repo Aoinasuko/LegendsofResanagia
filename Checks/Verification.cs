@@ -11,12 +11,44 @@ internal static class Verification
         var report = new List<string>();
         try
         {
-            XmlData.Load();
+            int languageIndex = Array.IndexOf(args, "--language");
+            XmlData.Load(languageIndex >= 0 ? args.ElementAtOrDefault(languageIndex + 1) ?? throw new ArgumentException("--language") : "Japanese");
+            report.AddRange(XmlDefinitions.Conflicts.Select(s => "WARN XML merge: " + s));
+            if (args.Contains("--check-mods") || args.Contains("--check"))
+            {
+                ModHookChecks.Run();
+                if (ContentPacks.Ordered.Any(pack => pack is { Id: "Tidewatch", AllowCode: true }))
+                {
+                    Adventure.CheckTidewatch(args.Contains("--sample-images") ? folder : null);
+                    report.Add("PASS Tidewatch selection, loot, targeted actions, skills, custom UI, reward and reload");
+                }
+                report.Add("PASS mod hooks and definitions");
+                if (ContentPacks.Ordered.Count > 1)
+                    report.Add("PASS active content packs: " + string.Join(", ", ContentPacks.Ordered.Select(p => p.Id)));
+            }
             report.Add($"PASS XML definitions, {ItemDefinitions.All.Count} item bases, {MaterialDefinitions.All.Count} materials");
-            if (args.Contains("--validate-data") && !args.Contains("--check") && !args.Contains("--preview")) return 0;
+            if (args.Contains("--check-language"))
+            {
+                Adventure.CheckLanguage(folder, args.Contains("--preview"));
+                report.Add($"PASS {Loc.Language} translation, options, world creation and resume");
+                if (!args.Contains("--check")) return 0;
+            }
+            if ((args.Contains("--validate-data") || args.Contains("--check-mods")) && !args.Contains("--check") && !args.Contains("--preview")) return 0;
             if (args.Contains("--check"))
             {
+                ModManagerChecks.Run(args.Contains("--preview") ? folder : null); report.Add("PASS MOD menu, dependency ordering and conflicts");
+                FishingChecks.Run(); report.Add("PASS core fishing, water bodies, catches, skills and persistence");
+                TargetChecks.Run(); report.Add("PASS off-axis targeting, ranged attacks and NPCs");
+                Adventure.CheckJourneyRules(); report.Add("PASS scenario, kits, loot determinism, skill curve, capacity and display");
+                CombatExtensionChecks.Run(); report.Add("PASS combat, tactics, traps, spawns, spells and elements");
+                WorldExtensionChecks.Run(); report.Add("PASS materials, crafting, flora, anatomy, structures, terrain and flow");
+                SocietyExtensionChecks.Run(); report.Add("PASS trade, society, requests, history events and services");
+                ExtensionChecks.Run(); report.Add("PASS XML extensions, stocks, tools and combat visuals");
+                ContentChecks.Run(); report.Add("PASS pack order, overlays, item names and language fallback");
+                HistoryStoryChecks.Run(); report.Add($"PASS history narrative groups, {HistoryStories.Count} parts and event facts");
                 TrapChecks.Run(); report.Add("PASS secret doors, floor and container traps, detection, effects and persistence");
+                Adventure.CheckTextMenus(); report.Add("PASS text menus, letters, paging, confirmations and epitaph");
+                Adventure.CheckSpecialMenus(); report.Add("PASS letter choices in pause, settings, mods, museum and floors");
                 ShortcutChecks.Run(); report.Add("PASS field shortcuts, reserved controls and conflicts");
                 GlyphChecks.Run(); report.Add("PASS map and object glyphs, XML validation");
                 StoreyChecks.Run(); report.Add("PASS open shafts, hand-built stairs, upper floors, demolition, collapse and reload");
@@ -122,8 +154,9 @@ internal sealed partial class Adventure
             var original = a.g;
             Check(original.Year == 501 && a.page == Page.Play && file.Exists, "new journey");
             Frame("Field");
+            if (preview) CheckVisuals(file, folder);
             CheckAnatomyUi(file, folder, preview); report.Add("PASS anatomy list, triage, sidebar and healing targets");
-            CheckHud(file, folder, preview); report.Add("PASS field sidebar, nearby life and core gauges, visibility and inspection");
+            CheckHud(file, folder, preview); report.Add("PASS field sidebar, nearby life and core HP, visibility and inspection");
             CheckControls(file, folder, preview); report.Add("PASS action search, favorites, inspection, nine-line HUD and scrolling log");
             CheckSearchControls(file, folder, preview); report.Add("PASS search, inspect, disarm, guarded opening, health and precise wait controls");
             CheckCreatureLore(file, folder, preview); report.Add("PASS individual creature knowledge, stages, informants, inheritance and costs");
@@ -260,7 +293,12 @@ internal sealed partial class Adventure
                 a.g.Actors.Any(n => n.Hostile && n.Role == Role.Guard && n.SiteId == a.Here.SiteId), "automatic raid");
             a.P.Hp[1] = 1; a.P.Poison = 1;
             KeysIn(Keys.Space); Check(a.page == Page.Dead, "death screen"); Frame("Death");
-            KeysIn(Keys.Enter);
+            KeysIn(Keys.B);
+            Check(a.page == Page.Title && !a.active, "save from the grave");
+            a = new Adventure(file);
+            KeysIn(Keys.A);
+            Check(a.page == Page.Dead && a.P.Name == player.Name && a.g.Year == 501, "restore grave before succession");
+            KeysIn(Keys.A);
             Check(a.g.Year == 503 && a.g.AwaitingHeir && a.page == Page.Create, "succession");
             a = new Adventure(file);
             KeysIn(Keys.Enter, Keys.Shift | Keys.Enter);

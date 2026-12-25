@@ -1,0 +1,3 @@
+<Loot>
+  <Drop id="Tidewatch.Bait" source="Floor" item="fishingBait" weight="2" count="3" maxDepth="3" class="Tidewatch.Bait"/>
+</Loot>

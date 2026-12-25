@@ -1,0 +1,27 @@
+<Language>
+  <Def id="火炎" name="Fire" />
+  <Def id="灼熱の息" name="Searing Breath" />
+  <Def id="腐炎" name="Corrosive Flame" />
+  <Def id="氷結" name="Frost" />
+  <Def id="凍傷の息" name="Freezing Breath" />
+  <Def id="毒氷の槍" name="Toxic Ice Spear" />
+  <Def id="電撃" name="Shock" />
+  <Def id="雷光" name="Lightning" />
+  <Def id="毒" name="Poison" />
+  <Def id="革を蝕む霧" name="Hide-Eating Mist" />
+  <Def id="致死毒の呪い" name="Deadly Curse" />
+  <Def id="麻痺毒の矢" name="Paralysis Arrow" />
+  <Def id="神経毒の霧" name="Numbing Mist" />
+  <Def id="眠れる毒煙" name="Sleep Fumes" />
+  <Def id="精神" name="Mind" />
+  <Def id="目眩の呪文" name="Dizzy Spell" />
+  <Def id="石化の視線" name="Petrifying Gaze" />
+  <Def id="神聖" name="Holy" />
+  <Def id="浄化の光" name="Purifying Light" />
+  <Def id="混沌" name="Chaos" />
+  <Def id="歪みの呪い" name="Warp Curse" />
+  <Def id="物理" name="Physical" />
+  <Def id="風切りの息" name="Gale Breath" />
+  <Def id="魔法" name="Magic" />
+  <Def id="魔力吸収" name="Mana Drain" />
+</Language>

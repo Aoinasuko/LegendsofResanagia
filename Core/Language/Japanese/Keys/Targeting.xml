@@ -1,0 +1,13 @@
+<Language>
+  <Text key="Target.Title">標的を選ぶ</Text>
+  <Text key="Target.Active">標的  {0}</Text>
+  <Text key="Target.None">視界内に敵がいない。</Text>
+  <Text key="Target.Move">敵に照準を合わせる。</Text>
+  <Text key="Target.Clear">標的を解除した。</Text>
+  <Text key="Target.Distance">距離 {0}マス</Text>
+  <Text key="Target.BowClear">弓の射線が通る。</Text>
+  <Text key="Target.BowBlocked">射程外か障害物あり。</Text>
+  <Text key="Target.SpellRange">呪文の射程外（{0}マス）。</Text>
+  <Text key="Target.Explain">弓・攻撃呪文・魔法杖で、視界内の標的を狙う。</Text>
+  <Text key="Target.Keys">[方向] 照準  [Tab/Shift+Tab] 敵を切替  [Enter] 指定  [Del] 解除  [Esc] 取消</Text>
+</Language>

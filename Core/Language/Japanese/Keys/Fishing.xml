@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Fishing.Title">釣り  Lv {0}    餌 {1}個</Text>
+  <Text key="Fishing.Sea">海</Text>
+  <Text key="Fishing.River">川</Text>
+  <Text key="Fishing.Pond">池</Text>
+  <Text key="Fishing.Order">鮮魚</Text>
+  <Text key="Fishing.OrderBrief">寄り合いに出す魚を、丸ごと生で届けてほしい。</Text>
+  <Text key="Fishing.OrderHint">釣り場は{0}。同種の鮮魚なら購入可。切り身・料理は不可。</Text>
+  <Text key="Fishing.Spot">{0}    {1}    成功率 {2}%</Text>
+  <Text key="Fishing.Gear">竿  {0}&#10;餌  {1}</Text>
+  <Text key="Fishing.Guide">地表の海・川・池の岸で方向を選ぶ。&#10;縦横につながる水面が{0}マス以上必要。&#10;&#10;市場で竿と餌を買い、精算・鑑定。餌は酒場にもある。&#10;一投で餌1個を消費。釣りと器用が育つ。&#10;魚種や毒性は世界ごとに異なる。</Text>
+  <Text key="Fishing.NoRod">使える釣り竿がない</Text>
+  <Text key="Fishing.NoBait">使える釣り餌がない</Text>
+  <Text key="Fishing.Unable">竿を握れない</Text>
+  <Text key="Fishing.NoWater">近くに {0} マス以上の水面がない</Text>
+  <Text key="Fishing.NoFish">魚の気配がない。</Text>
+  <Text key="Fishing.Miss">餌を取られた。</Text>
+  <Text key="Fishing.Caught">{0}を釣った。{1}</Text>
+  <Text key="Fishing.Dropped">{0}を釣った。持てず足元に置いた。{1}</Text>
+</Language>

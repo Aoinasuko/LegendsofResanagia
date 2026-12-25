@@ -3,12 +3,12 @@ namespace Resanagia;
 internal sealed partial class Adventure
 {
     const int RunLimit = 20;
-    const string UnpaidWarning = "未払いの品あり。[T] で店主に支払うか、[I] で返品しよう。";
+    static readonly string UnpaidWarning = Loc.T("UI.Walking.UnpaidWarning.01");
     bool running;
     int walkZ;
     long walkHits;
     (int X, int Y)? departure, unknown, approach, nextLeg;
-    string WalkingHint => (running ? "連続歩行中" : "目的地へ移動中") + "    任意のキーで停止    [Esc] 一時停止メニュー";
+    string WalkingHint => (running ? Loc.T("UI.Walking.WalkingHint.01") : Loc.T("UI.Walking.WalkingHint.02")) + Loc.T("UI.Walking.WalkingHint.03");
 
     void BeginWalk(bool straight)
     {
@@ -42,15 +42,15 @@ internal sealed partial class Adventure
     void WalkReport(string text)
     {
         string progress = departure is { } start && P.Distance(start.X, start.Y) > 0
-            ? "  出発点から" + Game.BearingFrom(start.X, start.Y, P.X, P.Y) : "";
-        g.Log($"{(running ? "連続歩行" : "自動移動")}  {Whereabouts(P)}{progress}  {text}");
+            ? Loc.T("UI.Walking.WalkReport.01") + Game.BearingFrom(start.X, start.Y, P.X, P.Y) : "";
+        g.Log($"{(running ? Loc.T("Log.Walking.WalkReport.01") : Loc.T("Log.Walking.WalkReport.02"))}  {Whereabouts(P)}{progress}  {text}");
     }
 
     public void StopWalking(string reason)
     {
         if (!Walking) return;
         route.Clear();
-        WalkReport("停止。 " + reason);
+        WalkReport(Loc.T("UI.Walking.StopWalking.01") + reason);
     }
 
     // Shared by the path search and the just-in-time check before each step.
@@ -62,12 +62,12 @@ internal sealed partial class Adventure
         if (g.Fields.Count > 0)
             foreach (var field in Discipline.Covering(g, x, y, z))
             {
-                if (!field.Formula.Spell) return "薬液";
+                if (!field.Formula.Spell) return Loc.T("UI.Walking.WalkHazard.01");
                 if (!Discipline.Affects(g, field.Formula, field.Party, field.Hostile, P)) continue;
-                if (field.Armed) return "罠";
-                if (field.Formula.Effects.Any(d => Discipline.Harmful(d.Effect))) return "危険な魔法";
+                if (field.Armed) return Loc.T("UI.Walking.WalkHazard.02");
+                if (field.Formula.Effects.Any(d => Discipline.Harmful(d.Effect))) return Loc.T("UI.Walking.WalkHazard.03");
             }
-        if (Farming.At(g, x, y, z) is { Dangerous: true } plant && plant.Mature(g)) return "危険な植物";
+        if (Farming.At(g, x, y, z) is { Dangerous: true } plant && plant.Mature(g)) return Loc.T("UI.Walking.WalkHazard.04");
         return null;
     }
 
@@ -96,38 +96,38 @@ internal sealed partial class Adventure
 
     string? WalkInterruption()
     {
-        if (P.Z != walkZ) return "階が変わった。";
-        if (P.Confusion > 0) return "混乱して道をたどれない。";
-        if (g.PlayerHits != walkHits) return "負傷した。[h] で体調を確認しよう。";
-        if (Sim.Immobilized(P) || P.Sleep > 0) return "体を動かせない。";
-        if (P.Hunger <= 15) return "空腹だ。[I] で食料を確認しよう。";
-        if (Here.Aquatic && P.Z < 0) return "水中では [PgUp] で浮上しよう。";
+        if (P.Z != walkZ) return Loc.T("UI.Walking.WalkInterruption.01");
+        if (P.Confusion > 0) return Loc.T("UI.Walking.WalkInterruption.02");
+        if (g.PlayerHits != walkHits) return Loc.T("UI.Walking.WalkInterruption.03");
+        if (Sim.Immobilized(P) || P.Sleep > 0) return Loc.T("UI.Walking.WalkInterruption.04");
+        if (P.Hunger <= 15) return Loc.T("UI.Walking.WalkInterruption.05");
+        if (Here.Aquatic && P.Z < 0) return Loc.T("UI.Walking.WalkInterruption.06");
         if (Visible(8).FirstOrDefault(a => a.Hostile) is { } enemy)
-            return $"{Bearing(enemy.X, enemy.Y)}に敵がいる。";
+            return Loc.T("UI.Walking.WalkInterruption.07", Bearing(enemy.X, enemy.Y));
         return null;
     }
 
     string? BlockedStep(int x, int y)
     {
-        if (P.Distance(x, y) != 1) return "予定した道から外れた。";
-        if (!g.Inside(x, y, P.Z)) return "この先に足場がない。";
+        if (P.Distance(x, y) != 1) return Loc.T("UI.Walking.BlockedStep.01");
+        if (!g.Inside(x, y, P.Z)) return Loc.T("UI.Walking.BlockedStep.02");
         string ahead = Bearing(x, y);
-        if (unknown == (x, y)) return $"{ahead}は歩き始めた時に見えていなかった。";
-        if (g.Occupant(x, y, P.Z) != null) return $"{ahead}に生き物がいる。";
+        if (unknown == (x, y)) return Loc.T("UI.Walking.BlockedStep.03", ahead);
+        if (g.Occupant(x, y, P.Z) != null) return Loc.T("UI.Walking.BlockedStep.04", ahead);
         var to = g.At(x, y, P.Z);
-        if (to.Open) return $"{ahead}に落下の危険がある。";
-        if (!to.Walkable) return $"{ahead}は通れない。";
-        if (to.Terrain == Terrain.Lava) return $"{ahead}に溶岩。";
-        if (!SafeStep(to)) return to.Flood != null ? $"{ahead}は浸水している。" : $"{ahead}は水中に沈む危険がある。";
-        if (Steep(Here, to)) return $"{ahead}に危険な落差がある。";
-        if (WalkHazard(x, y) is { } hazard) return $"{ahead}に{hazard}。[;] で確認しよう。";
+        if (to.Open) return Loc.T("UI.Walking.BlockedStep.05", ahead);
+        if (!to.Walkable) return Loc.T("UI.Walking.BlockedStep.06", ahead);
+        if (to.Terrain == Terrain.Lava) return Loc.T("UI.Walking.BlockedStep.07", ahead);
+        if (!SafeStep(to)) return to.Flood != null ? Loc.T("UI.Walking.BlockedStep.08", ahead) : Loc.T("UI.Walking.BlockedStep.09", ahead);
+        if (Steep(Here, to)) return Loc.T("UI.Walking.BlockedStep.10", ahead);
+        if (WalkHazard(x, y) is { } hazard) return Loc.T("UI.Walking.BlockedStep.11", ahead, hazard);
         foreach (var item in P.Bag)
         {
             if (!Markets.Unpaid(item)) continue;
             var owner = g.Actors.Find(a => a.Id == item.ShopId);
             if (owner is not { Alive: true } || !Markets.InsideShop(g, owner, x, y, P.Z)) return UnpaidWarning;
         }
-        if (running && Junction(x, y, to)) return $"{ahead}に分岐がある。";
+        if (running && Junction(x, y, to)) return Loc.T("UI.Walking.BlockedStep.12", ahead);
         return null;
     }
 
@@ -146,7 +146,7 @@ internal sealed partial class Adventure
         Act(() => Sim.Move(g, x - P.X, y - P.Y));
         if (!Walking) return;
         if (WalkInterruption() is { } interruption) { StopWalking(interruption); return; }
-        if (P.Distance(x, y) != 0) { StopWalking("予定した道から外れた。"); return; }
+        if (P.Distance(x, y) != 0) { StopWalking(Loc.T("UI.Walking.StepRoute.01")); return; }
         route.Dequeue();
         if (!Walking && nextLeg is { } goal) PlanWalk(goal.X, goal.Y);
         else if (!Walking) ReportArrival();
@@ -155,7 +155,7 @@ internal sealed partial class Adventure
     void ReportArrival()
     {
         if (approach is { } goal)
-            WalkReport("目的地の隣で停止。 " + BlockedStep(goal.X, goal.Y));
-        else WalkReport(running ? $"同じ方向に{RunLimit}歩進んだ。" : "目的地に着いた。");
+            WalkReport(Loc.T("UI.Walking.ReportArrival.01") + BlockedStep(goal.X, goal.Y));
+        else WalkReport(running ? Loc.T("UI.Walking.ReportArrival.02", RunLimit) : Loc.T("UI.Walking.ReportArrival.03"));
     }
 }

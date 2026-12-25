@@ -27,11 +27,11 @@ internal sealed partial class Adventure
     // never on a hidden spell, poison, blessing or application method.
     static string? UseVerb(Kind kind) => kind switch
     {
-        Kind.Book or Kind.Scroll => "読む",
-        Kind.Food => "食べる",
-        Kind.Potion => "飲む",
-        Kind.Wand => "魔法杖を振る",
-        Kind.Torch => "火をつける",
+        Kind.Book or Kind.Scroll => Loc.T("UI.UseItems.UseVerb.01"),
+        Kind.Food => Loc.T("UI.UseItems.UseVerb.02"),
+        Kind.Potion => Loc.T("UI.UseItems.UseVerb.03"),
+        Kind.Wand => Loc.T("UI.UseItems.UseVerb.04"),
+        Kind.Torch => Loc.T("UI.UseItems.UseVerb.05"),
         _ => null
     };
 
@@ -39,10 +39,10 @@ internal sealed partial class Adventure
     {
         if (item.NameKnown) { perform(); return; }
         string risk = item.Kind == Kind.Book ?
-            $"\n\nあと {item.ReadsLeft} 回読める。失敗しても 1 回分を使い、混乱や魔法の暴走が起こるおそれがある。" :
-            "\n\nどんな効果があるか分からない。品物を消費したり、自分や周囲の人を傷つけたりする恐れがある。";
-        Confirm("未鑑定品を試す", item.Label + risk +
-            "\n\n成功すると名前が分かる。詳しい性能を調べるには鑑定が必要。", perform, cancel);
+            Loc.T("UI.UseItems.ConfirmUnidentified.01", item.ReadsLeft) :
+            Loc.T("UI.UseItems.ConfirmUnidentified.02");
+        Confirm(Loc.T("UI.UseItems.ConfirmUnidentified.03"), item.Label + risk +
+            Loc.T("UI.UseItems.ConfirmUnidentified.04"), perform, cancel);
     }
 
     void TryItem(Item item, Func<bool> perform) =>
@@ -51,11 +51,13 @@ internal sealed partial class Adventure
     bool UsableItem(Item item, bool carried)
     {
         if (Markets.Unpaid(item)) return false;
+        if (ItemDefinitions.Behavior(item) is Item_Usable) return carried && item.Durability > 0;
         if (!item.Identified) return item.Kind == Kind.Container || carried && UseVerb(item.Kind) != null;
         if (item.Kind is Kind.Sign or Kind.Container or Kind.Cage) return true;
         if (item.Kind == Kind.Corpse) return item.Serving != null && item.Rarity != Rarity.Unique;
         if (Smithing.IsBench(item)) return item.Durability > 0;
         if (Cooking.Knife(item)) return carried && Cooking.ReadyKnife(item);
+        if (Fishing.IsTackle(item)) return carried && Fishing.Usable(item);
         if (!carried || item.Effect == "白紙") return false;
         return item.Kind switch
         {
@@ -92,10 +94,10 @@ internal sealed partial class Adventure
             foreach (var (item, count) in Inventory.Stacks(items.Where(i => UsableItem(i, carried))))
             {
                 if (item == selected) focus = entries.Count;
-                string label = (carried ? "手持ち  " : "足元  ") + item.Label;
+                string label = (carried ? Loc.T("UI.UseItems.Include.01") : Loc.T("UI.UseItems.Include.02")) + item.Label;
                 if (count > 1) label += $" ×{count}";
-                if (item.Identified && item.Kind == Kind.Wand) label += $"   {item.Charges}/{item.MaxCharges}回";
-                if (item.Kind == Kind.Book) label += $"   {item.ReadsLeft}/{item.MaxReads}回";
+                if (item.Identified && item.Kind == Kind.Wand) label += Loc.T("UI.UseItems.Include.03", item.Charges, item.MaxCharges);
+                if (item.Kind == Kind.Book) label += Loc.T("UI.UseItems.Include.03", item.ReadsLeft, item.MaxReads);
                 string details = ReadingNotes(item) + ItemText(item, carried) + Nutrition.Preview(P, item) + ScrollPreview(item);
                 entries.Add(new(label, details, carried ? () => ItemMenu(item, FromUseList) :
                     () => GroundItem(item, () => UseItems(item), useOnly: true), Hue(item)));
@@ -104,8 +106,8 @@ internal sealed partial class Adventure
         Include(P.Bag, true);
         Include(g.Ground.Where(AtFeet), false);
         if (entries.Count == 0)
-            entries.Add(new("使える品がない", "未払いの品は先に [T] で会計しよう。足元の薬や食料は [G] で拾うと使える。", null, Dim));
-        Open("使う    /    手持ちと足元", entries, selected: focus, footer: "[Enter] 操作を選ぶ");
+            entries.Add(new(Loc.T("UI.UseItems.UseItems.01"), Loc.T("UI.UseItems.UseItems.02"), null, Dim));
+        Open(Loc.T("UI.UseItems.UseItems.03"), entries, selected: focus, footer: Loc.T("UI.UseItems.UseItems.04"));
     }
 
     static string UseNotes(Item item)
@@ -113,16 +115,16 @@ internal sealed partial class Adventure
         if (!item.Identified || item.Effect == "白紙") return "";
         return item.Kind switch
         {
-            Kind.Book => "失敗しても 1 回分を使う。最後まで読むと本は崩れる。\n\n",
-            Kind.Scroll when item.WonderId != "" => "読むと生成の停止と再開が切り替わる。巻物は残る。\n\n",
-            Kind.Scroll => "発動すると巻物を1枚消費する。\n\n",
-            Kind.Potion when item.WonderId != "" => "飲んでも瓶は再び満ちる。\n\n",
-            Kind.Potion when !Arrows.Oil(item.Effect) => "飲むと1本消費する。\n\n",
+            Kind.Book => Loc.T("UI.UseItems.UseNotes.01"),
+            Kind.Scroll when item.WonderId != "" => Loc.T("UI.UseItems.UseNotes.02"),
+            Kind.Scroll => Loc.T("UI.UseItems.UseNotes.03"),
+            Kind.Potion when item.WonderId != "" => Loc.T("UI.UseItems.UseNotes.04"),
+            Kind.Potion when !Arrows.Oil(item.Effect) => Loc.T("UI.UseItems.UseNotes.05"),
             _ => ""
         };
     }
 
     void ButcherAction(Item body, List<Row> actions) =>
-        actions.Add(new("解体する", "死体を解体し、食材を手荷物に入れる。\n\n" + ItemText(body),
+        actions.Add(new(Loc.T("UI.UseItems.ButcherAction.01"), Loc.T("UI.UseItems.ButcherAction.02") + ItemText(body),
             () => Act(() => Cooking.Butcher(g, body)), Gold));
 }

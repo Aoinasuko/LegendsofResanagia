@@ -41,10 +41,10 @@ internal sealed class Museum(string path)
         var exhibits = Read();
         if (exhibits.Any(e => e.WorldId == g.WorldId && e.ItemId == item.Id)) return false;
         var entry = g.History.Find(e => e.ItemId == item.Id);
-        string origin = entry == null ? item.Origin : $"{entry.Year}年   {entry.Text}";
+        string origin = entry == null ? item.Origin : Loc.T("Text.Museum.Register.01", entry.Year, entry.Text);
         if (entry != null && g.Site(entry.SiteId) is { } site)
             origin += $"\n\n{site.Name}   {Game.LevelName(site.EndZ)}\n{site.Origin}";
-        if (item.Kind == Kind.Blood) origin = $"{item.Year}年   {g.Player.Name}が竜リザナギアから不老不死の血を授かった。";
+        if (item.Kind == Kind.Blood) origin = Loc.T("Text.Museum.Register.02", item.Year, g.Player.Name);
         exhibits.Insert(0, new(g.WorldId, item.Id, g.Name, g.Seed, g.Generation, g.Player.Name,
             g.Year, item.Name, symbol, details, origin, JsonSerializer.SerializeToElement(item, Options)));
         Write(exhibits);

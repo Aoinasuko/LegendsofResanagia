@@ -1,0 +1,4 @@
+<Workshop>
+  <Recipe id="GroveTonic" item="healing" name="森の秘薬" bench="lab" teachers="Magic"
+          spell="治癒" parts="flower|herb:2 water:1" count="2" class="StoneGrove.Tonic"/>
+</Workshop>

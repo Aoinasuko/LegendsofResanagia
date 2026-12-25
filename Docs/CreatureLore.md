@@ -36,4 +36,4 @@
 
 発見と知識の段階は世界に保存する。死亡後の 2 年間が過ぎても、実子を選んだ場合も新しい旅人を作った場合も引き継がれる。亡くなった相手の記録にも「死亡」と付く。別の世界を始めると新しい記録になる。
 
-[記録と料金](../Society/CreatureLore.cs)　｜　[詳細の表示](../Interface/CreatureProfiles.cs)　｜　[情報一覧と購入](../Interface/Informants.cs)　｜　[検証](../Checks/CreatureLoreChecks.cs)
+[記録と料金](../Content/Creatures/CreatureLore.cs)　｜　[詳細の表示](../Interface/CreatureProfiles.cs)　｜　[情報一覧と購入](../Interface/Informants.cs)　｜　[検証](../Checks/CreatureLoreChecks.cs)

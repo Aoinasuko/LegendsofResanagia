@@ -52,7 +52,7 @@
 
 ## 重量と速度
 
-[Items.xml](../Data/Items.xml)・[Weapons.xml](../Data/Weapons.xml)・[Armor.xml](../Data/Armor.xml) の `weight` はグラム単位の基準重量。[Materials.xml](../Data/Materials.xml) の `weightPercent` は材質による百分率。製作時に二つを掛けて 100 で割り、端数を切り捨てて最低 1 g とする。たとえば牛革の旅鞄は 650 g × 70% で 455 g になる。
+[Items.xml](../Core/XML/Items.xml)・[Weapons.xml](../Core/XML/Weapons.xml)・[Armor.xml](../Core/XML/Armor.xml) の `weight` はグラム単位の基準重量。[Materials.xml](../Core/XML/Materials.xml) の `weightPercent` は材質による百分率。製作時に二つを掛けて 100 で割り、端数を切り捨てて最低 1 g とする。たとえば牛革の旅鞄は 650 g × 70% で 455 g になる。
 
 | 容器 | 収容個数 | 空の重量 | 水損を防ぐ |
 | --- | ---: | ---: | --- |
@@ -68,7 +68,7 @@
 
 ## 装備以外の唯一品
 
-[Wonders.xml](../Data/Wonders.xml) では、独立した二つの効能や発動条件を組み合わせる。標準定義は**計 391 通り**。同じ効果の数値だけを変えた品はこの数に含めない。
+[Wonders.xml](../Core/XML/Wonders.xml) では、独立した二つの効能や発動条件を組み合わせる。標準定義は**計 391 通り**。同じ効果の数値だけを変えた品はこの数に含めない。
 
 | 系列 | 組み合わせ | 使い方 |
 | --- | --- | --- |
@@ -86,17 +86,17 @@
 
 最初の 500 年間に行われた建設事業から、装備の唯一品を置かなかった場所を 3 か所選ぶ。薬、巻物、鞄をそれぞれの建物の最深部または最上階に残す。501 年以降も採掘事業と通常の公共事業で、装備の唯一品が作られなかった場合に 10% の確率で新たな品が生まれる。同じ効能の組を同じ世界で再度発明することはない。
 
-製作年は事業年、職人と国の記録は [Relics.xml](../Data/Relics.xml) の `Wonder` から作る。作られた事情を [年代記と情報一覧](Relics.md) で確認できる。鑑定した後は博物館への登録にも対応する。
+製作年は事業年、職人と国の記録は [Relics.xml](../Core/XML/Relics.xml) の `Wonder` から作る。作られた事情を [年代記と情報一覧](Relics.md) で確認できる。鑑定した後は博物館への登録にも対応する。
 
 ### XML で変更する例
 
-耐水鞄を軽くしたい場合は [Items.xml](../Data/Items.xml) の該当する行を変更する。次の例では基礎重量が 600 g、鮫肌の倍率が 65% なので空の重量は 390 g となる。
+耐水鞄を軽くしたい場合は [Items.xml](../Core/XML/Items.xml) の該当する行を変更する。次の例では基礎重量が 600 g、鮫肌の倍率が 65% なので空の重量は 390 g となる。
 
 ```xml
 <Container id="dryBag" name="耐水鞄" power="8" price="23"
            weight="600" material="sharkSkin" waterproof="true" />
 ```
 
-物を生む巻物の候補を増やすには [Wonders.xml](../Data/Wonders.xml) の `Parchment` に `<Product base="mutation" />` のように品物の ID を追記する。発動条件が 12 種なら 12 通りの巻物が加わる。食料、松明、交換品、薬、魔法書、巻物を指定できる。
+物を生む巻物の候補を増やすには [Wonders.xml](../Core/XML/Wonders.xml) の `Parchment` に `<Product base="mutation" />` のように品物の ID を追記する。発動条件が 12 種なら 12 通りの巻物が加わる。食料、松明、交換品、薬、魔法書、巻物を指定できる。
 
-[重量と収納処理](../Society/Inventory.cs) ／ [効能の読込](../Engine/WonderDefinitions.cs) ／ [発動処理](../Society/Wonders.cs) ／ [検証項目](../Checks/InventoryChecks.cs)
+[重量と収納処理](../Content/Items/Inventory.cs) ／ [効能の読込](../Content/Wonders/WonderDefinitions.cs) ／ [発動処理](../Content/Wonders/Wonders.cs) ／ [検証項目](../Checks/InventoryChecks.cs)

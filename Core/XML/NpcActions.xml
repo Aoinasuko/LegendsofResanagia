@@ -1,0 +1,3 @@
+<NpcActions>
+  <!-- 標準行動の前に判定。action は Use / Shoot / Melee / Skill / Wait / Custom。 -->
+</NpcActions>

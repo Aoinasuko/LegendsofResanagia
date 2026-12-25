@@ -59,7 +59,7 @@
 
 ## Geology.xml の編集
 
-[Geology.xml](../Data/Geology.xml) に地層と、鉱石 8 種、宝石 10 種、石材 10 種、樹木 10 種の分布を記載する。以下は星鉄の定義。
+[Geology.xml](../Core/XML/Geology.xml) に地層と、鉱石 8 種、宝石 10 種、石材 10 種、樹木 10 種の分布を記載する。以下は星鉄の定義。
 
 ```xml
 <Ore material="starIron" name="星鉄鉱石" minZ="-74" maxZ="-5"
@@ -71,13 +71,13 @@
 | `Geology` の `span` | 鉱種を共通に抽選する区画の一辺。1 ～ 24 マス。標準は 4。区画内では各マスで鉱石か母岩かを判定する |
 | `Layer` | `minZ` ～ `maxZ` を両端込みで指定し、−100 ～ 0 を隙間や重複なく覆う |
 | `density`、`magma` | `Layer` ごとの鉱石・宝石の確率 0 ～ 100%、溶岩率 0 ～ 90%。地表と地下 1 階を含む層の溶岩率は 0 |
-| `Ore`、`Gem`、`Rock`、`Tree` | `material` に [Materials.xml](../Data/Materials.xml) と [Workshop.xml](../Data/Workshop.xml) の共通の材料 ID。順に金属・宝石・石・木を使う |
+| `Ore`、`Gem`、`Rock`、`Tree` | `material` に [Materials.xml](../Core/XML/Materials.xml) と [Workshop.xml](../Core/XML/Workshop.xml) の共通の材料 ID。順に金属・宝石・石・木を使う |
 | `weight` | 同じ区分で条件を満たす候補間の相対的な出やすさ。1 ～ 10,000。鉱石と宝石は同じ抽選に参加する |
 | `minZ`、`maxZ` | 出現する Z の範囲。地表は 0。樹木は地表のみなので両属性を省く |
 | `minHeight`、`maxHeight` | 地表の標高で絞り込む。省略時は −100 ～ 100 |
-| `biomes` | [Biomes.xml](../Data/Biomes.xml) の ID を空白区切りで並べる。省略時は全地域 |
+| `biomes` | [Biomes.xml](../Core/XML/Biomes.xml) の ID を空白区切りで並べる。省略時は全地域 |
 | `name`、`color` | 鉱石の名称と表示色。色は RGB 16 進数 6 桁。宝石は色が必須で、石材は両方省略可。樹木では両方指定しない |
 
 全地域・全標高に対応する樹木を 1 種以上、母岩を各 Z で 1 種以上残す。候補の鉱種がなければ母岩を選ぶ。鉱脈は世界のシードと座標から再現する。調査画面や図鑑を開いても行動用の乱数は進まない。分布を変更して再起動すると、既存の世界でも未採掘の岩に新しい定義が反映される。
 
-[地質の読み込みと抽選](../World/Geology.cs) ／ [採取・掘削と精錬](../Society/Mining.cs) ／ [操作と保存の検証](../Checks/MiningChecks.cs)
+[地質の読み込みと抽選](../Content/Geology/Geology.cs) ／ [採取・掘削と精錬](../Content/Geology/Mining.cs) ／ [操作と保存の検証](../Checks/MiningChecks.cs)

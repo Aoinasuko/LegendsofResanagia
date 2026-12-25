@@ -37,7 +37,7 @@
 
 ## 旅人の死後
 
-死亡画面で Enter を押すと、同じ世界で 2 年が経過する。この期間に誕生日や出産予定日が来た場合も、経過日数に応じて処理される。生きている実子がいれば、次の旅人としてその子を選ぶか、新しい旅人を作成できる。子がいないときは直接作成画面に進む。
+死亡時は墓に旅人の名、世代、没日時と場所が刻まれる。**B** または **Esc** で中断すれば、続きは墓の画面から。**A** または **Enter** を押すと、同じ世界で 2 年が経過する。この期間に誕生日や出産予定日が来た場合も、経過日数に応じて処理される。生きている実子がいれば、次の旅人としてその子を選ぶか、新しい旅人を作成できる。子がいないときは直接作成画面に進む。
 
 ![実子と新しい旅人を選べる後継者画面](Images/Heir.png)
 
@@ -55,7 +55,7 @@
 
 ## XML と実装
 
-[Races.xml](../Data/Races.xml) の `Race` は、[Creatures.xml](../Data/Creatures.xml) にある `People` の名前ごとに一つずつ必要になる。
+[Races.xml](../Core/XML/Races.xml) の `Race` は、[Creatures.xml](../Core/XML/Creatures.xml) にある `People` の名前ごとに一つずつ必要になる。
 
 | 種族 | 住民の生成年齢 | 平均寿命 | 個体差 |
 |---|---:|---:|---:|
@@ -67,8 +67,8 @@
 | フェアリー | 18 ～ 510 | 640 年 | ±112 年 |
 
 - `minAge` と `maxAge` が初期年齢の範囲、`life` が平均寿命、`spread` が寿命の個体差。住民の寿命は個体を作ったときに決める。旅人は作成時に自由な年齢を指定でき、プレイヤーを操作している間は老衰死しない。
-- `heritage` は子が受け継ぐ特徴の説明。数値の元になる能力は `People` と [部位構成](../Data/Bodies.xml) を使う。
-- [Creatures.xml](../Data/Creatures.xml) の `sex` に「ランダム」「男性」「女性」「不明」を指定する。ランダムなら住民や野生個体は男女を等確率で抽選し、旅人は登録時に選べる。固定ならこの値を旅人にも適用する。子は主な血統の種族設定に従う。
+- `heritage` は子が受け継ぐ特徴の説明。数値の元になる能力は `People` と [部位構成](../Core/XML/Bodies.xml) を使う。
+- [Creatures.xml](../Core/XML/Creatures.xml) の `sex` に「ランダム」「男性」「女性」「不明」を指定する。ランダムなら住民や野生個体は男女を等確率で抽選し、旅人は登録時に選べる。固定ならこの値を旅人にも適用する。子は主な血統の種族設定に従う。
 - `Races` の `marriage` に婚姻に必要な友好度を 1 ～ 100 で設定する。
 
-[種族・遺伝](../Society/Family.cs) ／ [家族の時間経過](../Society/Households.cs) ／ [交友と王位継承](../Society/Lineage.cs) ／ [操作画面](../Interface/Family.cs) ／ [検証](../Checks/FamilyChecks.cs)
+[種族・遺伝](../Content/Races/Family.cs) ／ [家族の時間経過](../Content/Races/Households.cs) ／ [交友と王位継承](../Content/Races/Lineage.cs) ／ [操作画面](../Interface/Family.cs) ／ [検証](../Checks/FamilyChecks.cs)

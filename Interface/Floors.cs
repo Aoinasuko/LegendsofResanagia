@@ -5,10 +5,11 @@ namespace Resanagia;
 internal sealed partial class Adventure
 {
     int diagramZ, stair;
+    const int StairPage = 5;
     Ravine? Valley => g.Ravines.Find(r => Math.Abs(r.X - P.X) <= 4 && Math.Abs(r.Y - P.Y) <= 3);
     bool HasLevels => !Here.Aquatic && (Here.BuiltSteps || Here.Mine || P.Z != 0 || Local?.EndZ is < 0 or > 0 || Valley != null);
     bool PlayerStorey => P.Z > 0 && Local == null || Here.StairAbove != null && P.Z == 0;
-    string LevelSite => PlayerStorey ? "自作の建物" : Here.Mine ? "坑道" : Local?.Name ?? "渓谷";
+    string LevelSite => PlayerStorey ? Loc.T("UI.Floors.LevelSite.01") : Here.Mine ? Loc.T("UI.Floors.LevelSite.02") : Local?.Name ?? Loc.T("UI.Floors.LevelSite.03");
     (int X, int Y, int Min, int Max) Bounds3D
     {
         get
@@ -75,10 +76,10 @@ internal sealed partial class Adventure
                     if (visited.Add((x, y)) && SafeStep(g.At(x, y, P.Z)) && Charted(x, y, P.Z))
                         queue.Enqueue((x, y));
             }
-            g.Log("地表へ戻る階段が見当たらない。[B] で階段を建てよう。"); return;
+            g.Log(Loc.T("Log.Floors.TowardSurface.01")); return;
         }
         var exits = Stairs(P.Z).Where(s => s.Dz == -Math.Sign(P.Z)).OrderBy(s => P.Distance(s.X, s.Y)).ToArray();
-        if (exits.Length == 0) { g.Log("地表へ戻る階段がまだ見つかっていない。"); return; }
+        if (exits.Length == 0) { g.Log(Loc.T("Log.Floors.TowardSurface.02")); return; }
         GoToStair(exits[0]);
     }
     void GoToStair((int X, int Y, int Dz) s)
@@ -101,8 +102,16 @@ internal sealed partial class Adventure
         };
         if (dz != 0) { diagramZ = Math.Clamp(diagramZ + dz, b.Min, b.Max); stair = 0; return; }
         var steps = Stairs(diagramZ);
-        if (k == Keys.Enter && P.Z != diagramZ) { notice = "別の階を閲覧中です。Home で現在の階に戻れます。"; return; }
-        if (steps.Count == 0) { notice = "この階の階段はまだ記録されていません。"; return; }
+        if (k is >= Keys.A and <= Keys.Z)
+        {
+            int first = MenuLetters.Start(stair, StairPage);
+            int choice = MenuLetters.Index(k, Math.Min(steps.Count - first, StairPage));
+            if (choice < 0) return;
+            stair = first + choice;
+            if (P.Z == diagramZ) k = Keys.Enter;
+        }
+        if (k == Keys.Enter && P.Z != diagramZ) { notice = Loc.T("UI.Floors.FloorKey.01"); return; }
+        if (steps.Count == 0) { notice = Loc.T("UI.Floors.FloorKey.02"); return; }
         if (k is Keys.Tab or Keys.Left or Keys.Right) stair = Cycle(stair + (shift || k == Keys.Left ? -1 : 1), steps.Count);
         if (k == Keys.Enter) GoToStair(steps[stair]);
     }
@@ -112,9 +121,8 @@ internal sealed partial class Adventure
     {
         c.Clear();
         var b = Bounds3D;
-        c.Print(6, 2, "+   階 層 図     /     " + LevelSite, Gold);
-        c.Print(98, 2, "現在地   " + Game.LevelName(P.Z), Aqua);
-        c.Rule(6, 4, 124);
+        c.Print(6, 2, Grid.Cut(Loc.T("UI.Floors.DrawFloors.01") + LevelSite, 90), Gold);
+        c.Print(98, 2, Loc.T("UI.Floors.DrawFloors.02") + Game.LevelName(P.Z), Aqua);
         var steps = Stairs(diagramZ);
         for (int j = -1; j <= 1; j++)
         {
@@ -122,11 +130,10 @@ internal sealed partial class Adventure
             bool main = j == 0;
             if (z < b.Min || z > b.Max)
             {
-                c.Center(left, 16, 40, z > b.Max ? "─   最上部   ─" : "─   最深部   ─", Line);
+                c.Center(left, 16, 40, z > b.Max ? Loc.T("UI.Floors.DrawFloors.03") : Loc.T("UI.Floors.DrawFloors.04"), Dim);
                 continue;
             }
-            c.Box(left, 7, 40, 20, main ? Base : Ink.Void, main ? Aqua : Line);
-            c.Center(left + 1, 9, 38, Game.LevelName(z), main ? Aqua : Dim);
+            c.Center(left + 1, 9, 38, main ? "[" + Game.LevelName(z) + "]" : Game.LevelName(z), main ? Aqua : Dim);
             bool any = false;
             for (int dy = -5; dy <= 5; dy++) for (int dx = -6; dx <= 6; dx++)
             {
@@ -138,29 +145,33 @@ internal sealed partial class Adventure
                 if (Construction.At(g, x, y, z) is { } work) (glyph, fg) = (work.Glyph, work.Color);
                 if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
                 if (t.Trap is { Found: true }) (glyph, fg) = ('^', Coral);
-                int bg = t.Open ? 0x462334 : t.Walkable ? 0x172734 : 0x303848;
-                if (main && stair < steps.Count && steps[stair].X == x && steps[stair].Y == y) { bg = Gold; fg = Ink.Void; }
-                if (P.Distance(x, y, z) == 0) { glyph = '@'; fg = Ink.Void; bg = Aqua; }
-                c.Put(left + 19 + 2 * dx, 17 + dy, glyph, main ? fg : Mix(fg, Dim, .4), bg, 2);
+                if (main && (t.Up || t.Down))
+                    fg = stair < steps.Count && steps[stair].X == x && steps[stair].Y == y ? Sun : Dim;
+                if (P.Distance(x, y, z) == 0) { glyph = '@'; fg = Aqua; }
+                c.Put(left + 19 + 2 * dx, 17 + dy, glyph, main ? fg : Mix(fg, Dim, .4), span: 2);
             }
-            if (!any) c.Center(left + 1, 16, 38, "未探索", Faint);
-            if (z == P.Z) c.Center(left + 1, 24, 38, "@  現在の階", Aqua);
+            if (!any) c.Center(left + 1, 16, 38, Loc.T("UI.Floors.DrawFloors.05"), Faint);
+            if (z == P.Z) c.Center(left + 1, 24, 38, Loc.T("UI.Floors.DrawFloors.06"), Aqua);
         }
-        c.Center(0, 28, Grid.W, "< 上り階段      > 下り階段      ○ 吹き抜け      ▼ 崖      O 支柱      = 橋      暗い部分は未探索", Dim);
-        c.Rule(6, 30, 124);
-        if (steps.Count == 0) c.Center(0, 33, Grid.W, "この階で記録した階段はありません。", Dim);
-        int firstStep = Math.Clamp(stair - 1, 0, Math.Max(0, steps.Count - 3));
-        for (int i = firstStep; i < Math.Min(firstStep + 3, steps.Count); i++)
+        c.Center(0, 28, Grid.W, Loc.T("UI.Floors.DrawFloors.07"), Dim);
+        if (steps.Count == 0) c.Center(0, 33, Grid.W, Loc.T("UI.Floors.DrawFloors.08"), Dim);
+        int firstStep = MenuLetters.Start(stair, StairPage);
+        if (steps.Count > StairPage) c.Print(99, 31, $"{stair + 1} / {steps.Count}", Dim);
+        for (int i = firstStep; i < Math.Min(firstStep + StairPage, steps.Count); i++)
         {
             var s = steps[i];
-            string target = s.Dz > 0 ? "<  上る" : ">  下りる";
+            string target = s.Dz > 0 ? Loc.T("UI.Floors.DrawFloors.09") : Loc.T("UI.Floors.DrawFloors.10");
             string position = P.Distance(s.X, s.Y) > 0 ? Bearing(s.X, s.Y)
-                : diagramZ == P.Z ? "足元" : diagramZ > P.Z ? "真上" : "真下";
-            if (diagramZ != P.Z) position += "   閲覧中";
-            c.Center(7, 32 + (i - firstStep) * 2, 122, $"{(i == stair ? "*" : " ")}   {target}    {Game.LevelName(diagramZ + s.Dz)}へ    {position}", i == stair ? Gold : Dim);
+                : diagramZ == P.Z ? Loc.T("UI.Floors.DrawFloors.11") : diagramZ > P.Z ? Loc.T("UI.Floors.DrawFloors.12") : Loc.T("UI.Floors.DrawFloors.13");
+            if (diagramZ != P.Z) position += Loc.T("UI.Floors.DrawFloors.14");
+            int row = i - firstStep;
+            if (i == stair) c.Print(39, 31 + row, ">", Aqua);
+            c.Print(41, 31 + row, Loc.T("UI.Floors.DrawFloors.15", MenuLetters.Label(row), target,
+                Game.LevelName(diagramZ + s.Dz), position), i == stair ? Aqua : Paper);
         }
-        c.Center(0, 38, Grid.W, "[↑↓] 階の切替    [PgUp/Dn] 10階    [Home] 現在の階    [Tab] 階段を選ぶ    [Esc] 戻る", Paper);
-        c.Center(0, 40, Grid.W, "[Enter] 現在の階の階段へ歩く。足元ならその階段を使う。", Aqua);
+        c.Center(0, 38, Grid.W, Loc.T("UI.Floors.DrawFloors.16"), Paper);
+        if (steps.Count > 0)
+            c.Center(0, 40, Grid.W, Loc.T(diagramZ == P.Z ? "UI.Floors.DrawFloors.17" : "UI.Floors.FloorKey.01"), Aqua);
     }
 }
 

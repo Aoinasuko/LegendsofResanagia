@@ -1,0 +1,13 @@
+<Language>
+  <Text key="Justice.Contraband">Contraband. Offering this may cost goodwill.</Text>
+  <Text key="Justice.RefuseImport">Local law forbids buying this from travelers.</Text>
+  <Text key="Services.Empty">No services available at present.</Text>
+  <Text key="Services.Hall">Visit the local {0} branch and browse its services.</Text>
+  <Text key="Services.Lore">Pay {1} G per level to research creatures up to {2} levels above the broker. Current limit Lv {0}.</Text>
+  <Text key="Services.Appraise">Request appraisal    {0} G</Text>
+  <Text key="Services.Appraisal">Appraisal    /    {0} G per item</Text>
+  <Text key="Requests.Goal">Complete the objective and report back to the client.</Text>
+  <Text key="Requests.Report">Report success</Text>
+  <Text key="Requests.Type">Special</Text>
+  <Text key="Requests.Posting">New postings every {0} days. Check each request for the deadline.</Text>
+</Language>

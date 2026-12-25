@@ -27,8 +27,8 @@
 
 ## 生成の設定
 
-- [Items.xml](../Data/Items.xml) の `Wand` が杖の原型。標準では `materials="wood"` で [Materials.xml](../Data/Materials.xml) の木材 10 種から軸を選ぶ。材質系統と材質 ID を空白で区切って指定できる。複数の原型を追加すれば、まず原型を、次にその軸を等確率で抽選する。
-- [Wands.xml](../Data/Wands.xml) の `Catalyst` から触媒を 1 種、等確率で抽選する。標準では 10 種の宝石がある。`material` は重複しない材質 ID。触媒は使用ごとに減らない。
+- [Items.xml](../Core/XML/Items.xml) の `Wand` が杖の原型。標準では `materials="wood"` で [Materials.xml](../Core/XML/Materials.xml) の木材 10 種から軸を選ぶ。材質系統と材質 ID を空白で区切って指定できる。複数の原型を追加すれば、まず原型を、次にその軸を等確率で抽選する。
+- [Wands.xml](../Core/XML/Wands.xml) の `Catalyst` から触媒を 1 種、等確率で抽選する。標準では 10 種の宝石がある。`material` は重複しない材質 ID。触媒は使用ごとに減らない。
 - [世界の研究](Arcana.md) ですでに発見された呪文の中から、1 本ごとに 1 術を無作為に選ぶ。魔法の形態、射程、発生条件、効能と持続時間をまとめて保存する。世界の研究が後から進んでも、手元の杖の呪文は変わらない。
 
 | 項目 | 計算・範囲 |
@@ -39,4 +39,4 @@
 | 充填価格 | `fee` は 1 回分の料金（1 ～ 999 G） |
 | 入荷・宝箱 | `stock` は 1 回あたりの入荷数（1 ～ 20）、`chestChance` は宝箱に入る確率（0 ～ 100%） |
 
-[生成と充填処理](../Society/Wands.cs)　｜　[照準と発動](../Society/Arcana.cs)　｜　[操作画面](../Interface/Wands.cs)　｜　[検証](../Checks/WandChecks.cs)
+[生成と充填処理](../Content/Wands/Wands.cs)　｜　[照準と発動](../Content/Alchemy/Arcana.cs)　｜　[操作画面](../Interface/Wands.cs)　｜　[検証](../Checks/WandChecks.cs)

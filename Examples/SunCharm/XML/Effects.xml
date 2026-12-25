@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Effects>
+  <Effect id="SunCharm.Sunlight" name="陽光の恵み" class="SunCharm.Effect_Sunlight" element="神聖" harmful="false" risk="1" pool="30" description="暖かな光が MP を回復し、足元を少しの間照らす。" />
+</Effects>

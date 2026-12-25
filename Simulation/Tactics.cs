@@ -30,7 +30,7 @@ internal static class Tactics
     static bool NeedsCare(Actor a) => Poisoned(a) || a.Burning > 0 || Hurt(a) || a.Mp < 4 || a.Stone > 0 ||
         a.Air <= 3 || a.Exposure > 0 || a.Hunger <= 35 || Cursed(a) || a.Wounds.Exists(w => w.Bleeding);
     static bool Eligible(Actor a, Item i) => i.Identified && !Markets.Unpaid(i) &&
-        i.WonderId.Length == 0 && i.Effect != "白紙" && (i.Kind switch
+        i.WonderId.Length == 0 && i.Effect != "白紙" && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
         {
             Kind.Potion => !Arrows.Oil(i.Effect),
             Kind.Scroll => true,
@@ -123,7 +123,7 @@ internal static class Tactics
         if (potion && f.Offensive && (!CanStrike(g, a, foe, f.Range) || !g.At(victim.X, victim.Y, victim.Z).Walkable)) return 0;
         var encounter = !f.Spell ? f.Offensive ? Encounter.Drift : Encounter.Swallow :
             Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell;
-        bool valid(Dose d) => d.When == Trigger.滞在 ? f.Duration >= 2 && (f.Spell || f.Offensive) :
+        bool valid(Dose d) => d.When == Trigger.滞在 ? f.Duration >= SpellShapes.Delay(f) && (f.Spell || f.Offensive) :
             Exposure.Enters(g, victim, d, encounter);
         if (a.Wits == Intellect.低い) return 1;
         if (!f.Offensive)
@@ -136,9 +136,13 @@ internal static class Tactics
         var risk = new EffectRisk(g);
         if (potion)
         {
-            if (!Safe(g, a, victim, f.Radius)) return 0;
             foreach (var t in g.Actors.Append(g.Player))
-                if (t.Alive && t.Distance(victim) <= f.Radius) risk.Dose(t, f, encounter, bonus);
+            {
+                if (!t.Alive || t.Distance(victim) > f.Radius || !SpellShapes.Contains(g, f, t.X - victim.X, t.Y - victim.Y) ||
+                    !Sim.Clear(g, victim.X, victim.Y, t.X, t.Y, t.Z)) continue;
+                if (t == a || t != victim && a.Wits == Intellect.高い && (t == g.Player ? a.Companion : t.Hostile == a.Hostile)) return 0;
+                risk.Dose(t, f, encounter, bonus);
+            }
         }
         else
         {
@@ -155,6 +159,12 @@ internal static class Tactics
     static int Score(Game g, Actor a, Actor? foe, Item i)
     {
         if (!Eligible(a, i)) return 0;
+        if (ItemDefinitions.Behavior(i) is Item_Usable handler)
+        {
+            if (!ModHooks.Enabled(handler) || i.Durability <= 0) return 0;
+            try { return handler.NpcScore(g, a, foe, i); }
+            catch (Exception ex) { ModHooks.Failed(g, handler, ex); return 0; }
+        }
         if (i.Formula is { } f) return FormulaScore(g, a, foe, f, i.Kind == Kind.Potion, i);
         if (i.Effect == Wands.ChargeSpell) return a.Bag.Any(w => Wands.NeedsCharge(w) && w.Charges == 0) ? 25 : 0;
         if (i.Effect == "鑑定") return a.Bag.Any(b => !b.Identified && !Markets.Unpaid(b)) ? 5 : 0;
@@ -211,14 +221,22 @@ internal static class Tactics
             }
         }
         if (spell != null && Arcana.Cast(g, a, foe, spell)) { a.Cooldown = 3; return true; }
-        if (item == null) return false;
+        if (item == null || !UseItem(g, a, foe, item)) return false;
+        if (ModHooks.Active) ModHooks.Used(g, a, item);
+        return true;
+    }
+
+    static bool UseItem(Game g, Actor a, Actor? foe, Item item)
+    {
+        if (ItemDefinitions.Behavior(item) is Item_Usable handler)
+            return ModHooks.Use(g, a, item, handler, foe);
         bool witnessed = Sim.Witnessed(g, a, foe ?? a);
         if (item.Formula is { Spell: true } formula)
             return Arcana.Cast(g, a, foe, formula, item);
         if (item.Effect == Wands.ChargeSpell)
             return Wands.Recharge(g, a, a.Bag.First(w => Wands.NeedsCharge(w) && w.Charges == 0), item);
         if (!a.Bag.Remove(item)) return false;
-        if (witnessed) g.Log($"{a.DisplayName(g)}は{item.Name}を使った。");
+        if (witnessed) g.Log(Loc.T("Log.Tactics.Act.01", a.DisplayName(g), item.Name));
         if (item.Formula is { Spell: false } potion)
         {
             if (a.Wits >= Intellect.人間並み && potion.Offensive && foe != null)
@@ -246,6 +264,7 @@ internal static class Tactics
                     if (foe != null && Talents.AimSpell(g, a, item.Effect, witnessed))
                     {
                         string skill = item.Effect == "火矢" ? "火炎" : item.Effect;
+                        CombatVisuals.Spell(g, a, foe, item.Effect);
                         Sim.ElementHit(g, a, foe, 1, 7 + power * 2, skill, item.Name, true);
                     }
                     return true;
@@ -255,15 +274,18 @@ internal static class Tactics
         return true;
     }
 
-    internal static string? BestSkill(Game g, Actor a, Actor foe)
+    internal static string? BestSkill(Game g, Actor a, Actor foe, bool requireMp = false)
     {
-        if (a.Silenced > 0 || a.Distance(foe) > 6) return null;
+        if (a.Silenced > 0 || a.Distance(foe) > EnemySkills.MaxRange) return null;
         string? result = null;
         int best = 0;
         foreach (var name in a.Skills)
         {
             int score;
-            if (SharedEffects.Skill(name, out var trait))
+            var rule = EnemySkills.Get(name);
+            if (!EnemySkills.CanCast(g, a, foe, rule, requireMp)) continue;
+            if (rule.Custom) score = EnemySkills.Score(g, a, foe, rule);
+            else if (SharedEffects.Skill(name, out var trait))
                 score = SharedScore(g, a, foe, name, trait);
             else if (name is "治癒" or "治癒の歌") score = Benefit(g, a, Essence.Heal, true);
             else if (name == "吸血") score = Hurt(a) ? 50 : 25;

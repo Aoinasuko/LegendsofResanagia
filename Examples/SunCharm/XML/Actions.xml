@@ -1,0 +1,3 @@
+<Actions>
+  <Action id="SunCharm.Bask" group="Explore" nearby="true" name="日光浴" info="日向の魔力を覚えた後、地表の昼間に光を集めて MP を 1 回復する。" class="SunCharm.Action_Bask" />
+</Actions>

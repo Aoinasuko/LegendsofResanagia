@@ -10,9 +10,17 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 ## ディレクトリ
 
+[Content](../Content) の下に本体の XML と同名のフォルダを設け、読み込み処理と関連するゲーム内処理をまとめている。例えば [Items](../Content/Items)、[Passives](../Content/Passives)、[Effects](../Content/Effects) が対応する。これに加えて [History](../Content/History) と [ItemNames](../Content/ItemNames) がランダム生成を担当する。画面は Interface、共通状態と読込は Engine、複数の定義にまたがる処理は Simulation、Society、World に置く。
+
+起動時は言語設定を読み、[前提・競合と読込順](Modding.md)を検査してから、許可された [DLL のクラス](ModHooks.md) を読み込む。`RegisterDefinitions` で有効な MOD が独自の XML を登録した後、XML の対応表、[翻訳](Localization.md)、語彙を準備する。各定義を読み込んで検査が済むと `OnDefinitionsLoaded` を通知する。保存時は世界に関わる MOD の構成とバイオーム・構造物の識別子の並びも記録し、再開時には一致を確認してから `OnLoaded` を通知する。
+
 | 位置 | 主な責務 |
 |---|---|
 | [Program.cs](../Program.cs) | ウィンドウ、入力の振り分け、保存・再開、検証モードの起動 |
+| [ModCatalog.cs](../Engine/Modding/ModCatalog.cs) と [Mods.cs](../Interface/Mods.cs) | [MOD一覧](Modding.md)と起動時の共通検査、DLL の許可、設定の保存、再起動と復旧 |
+| [Targeting.cs](../Interface/Targeting.cs) と [武器の標的](../Content/Weapons/Targeting.cs) | 視界内の敵から[標的を指定](Controls.md#標的を選んで撃つ)、追跡、失効の判定 |
+| [CombatVisuals.cs](../Content/CombatVisuals/CombatVisuals.cs) | 射撃、術、吐息の視界内の経路と範囲を色付き文字で描画 |
+| [Fishing](../Content/Fishing) と [Fishing.cs](../Interface/Fishing.cs) | [釣り](Fishing.md)の水面の連結判定、餌の消費、魚の抽選、技能経験 |
 | [Actions.cs](../Interface/Actions.cs) と [ActionMenu.cs](../Interface/ActionMenu.cs) | [周囲の行動と全行動](Controls.md)の候補、実行条件、検索、よく使う行動の登録 |
 | [Travel.cs](../Interface/Travel.cs) と [Walking.cs](../Interface/Walking.cs) | 調査、経路探索、連続歩行と停止条件の再検査 |
 | [UseItems.cs](../Interface/UseItems.cs) と [Containers.cs](../Interface/Containers.cs) | 所持品と足元の使用候補、拾得の絞り込みと負荷予告 |
@@ -21,20 +29,20 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 | [Interface/Pause.cs](../Interface/Pause.cs) | [一時停止とオプション](Options.md)の画面と入力、設定の変更、通知音を鳴らす条件 |
 | [Engine/Preferences.cs](../Engine/Preferences.cs) と [Engine/Shortcuts.cs](../Engine/Shortcuts.cs) | 設定の保存、フィールドの追加キー、競合検査と早見表の元データ |
 | [Engine/Model.cs](../Engine/Model.cs) | 世界の状態、座標、各オブジェクトの ID と乱数列 |
-| [Data](../Data) と [Engine/XmlData.cs](../Engine/XmlData.cs) | 起動時に 31 ファイルを検査。生物・部位・材質・品物・来歴に加え、速度、属性、変異、付与と唯一品の効能、種族、矢、ギルド、技能、料理、作業台と製法、植物、発動条件、液体、バイオーム、構造物、地質、建築と家具、性格、魔法杖の触媒、共通効能と抽選率、生物の先天能力と性別の決め方を読み込む。[XML の編集方法](Data.md) |
-| [Flora.cs](../Engine/Flora.cs) と [PlantSpread.cs](../Society/PlantSpread.cs) | [品種](Flora.md) の生成、[畑と野生株](Farming.md) の成長、侵食と繁殖 |
-| [Alchemy.cs](../World/Alchemy.cs) と [Apothecary.cs](../Society/Apothecary.cs) | 年ごとの[薬と呪文の発見](Alchemy.md)、原料と製法、店頭への供給 |
-| [Arcana.cs](../Society/Arcana.cs) と [Residual.cs](../Simulation/Residual.cs) | [照準と射線](Arcana.md)、投擲、全階の罠・残留効果と滞在記録 |
-| [Exposure.cs](../Simulation/Exposure.cs) と [PlantEffects.cs](../Simulation/PlantEffects.cs) | 放出方法、発動条件、効能、確率と耐性の判定 |
+| [Core/XML](../Core/XML) と [Engine/XmlData.cs](../Engine/XmlData.cs) | 起動時に本体と MOD の定義を検査。生物・品物・世界の定義に加え、[道具の用途](../Core/XML/ToolUses.xml)、[店の在庫](../Core/XML/ShopStocks.xml)、[釣り](../Core/XML/Fishing.xml)、[戦闘演出](../Core/XML/CombatVisuals.xml)を読み込む。[XML の編集方法](Data.md) |
+| [Flora.cs](../Content/Plants/Flora.cs) と [PlantSpread.cs](../Content/Plants/PlantSpread.cs) | [品種](Flora.md) の生成、[畑と野生株](Farming.md) の成長、侵食と繁殖 |
+| [Alchemy.cs](../Content/Alchemy/Alchemy.cs) と [Apothecary.cs](../Content/Alchemy/Apothecary.cs) | 年ごとの[薬と呪文の発見](Alchemy.md)、原料と製法、店頭への供給 |
+| [Arcana.cs](../Content/Alchemy/Arcana.cs) と [Residual.cs](../Content/Alchemy/Residual.cs) | [照準と射線](Arcana.md)、投擲、全階の罠・残留効果と滞在記録 |
+| [Exposure.cs](../Content/Reactions/Exposure.cs) と [PlantEffects.cs](../Content/Reactions/PlantEffects.cs) | 放出方法、発動条件、効能、確率と耐性の判定 |
 | [Engine/Geography.cs](../Engine/Geography.cs) | 64 ビットの座標、地表の生成と変更の保持、水深、探索済みの範囲 |
 | [Bridges.cs](../World/Bridges.cs) | [橋](Bridges.md)の材質と下の地形、橋床と上の設備の破壊 |
-| [Storeys.cs](../Society/Storeys.cs) | [床と階段](Storeys.md)の配置・解体、階段の両端と踊り場、自作の上階の記録 |
-| [Stability.cs](../Simulation/Stability.cs) | [支柱と崩落](Collapse.md)の範囲、上の階への連鎖、退避先の探索と負傷 |
+| [Storeys.cs](../Content/Furniture/Storeys.cs) | [床と階段](Storeys.md)の配置・解体、階段の両端と踊り場、自作の上階の記録 |
+| [Stability.cs](../Content/Furniture/Stability.cs) | [支柱と崩落](Collapse.md)の範囲、上の階への連鎖、退避先の探索と負傷 |
 | [Flow.cs](../Simulation/Flow.cs) | [液体](Flow.md)の流入候補、浸水した床と開口部、流れに伴う生物の移動 |
 | [Engine/Grid.cs](../Engine/Grid.cs) | 文字セル、文字幅、折り返し、色合成、変更セルの差分描画 |
-| [Stats.cs](../Simulation/Stats.cs) と [Talents.cs](../Simulation/Talents.cs) | [六大能力と技能](Progression.md) の基礎値・装備・変異、部位 HP と MP の再計算、行動と呪文の成長 |
-| [SkillDefinitions.cs](../Engine/SkillDefinitions.cs) | [技能の初期値・成長率](Skills.md) と種族ごとの補正、獲得した経験の端数 |
-| [ItemLevels.cs](../Engine/ItemLevels.cs) | [品物のレベル](ItemLevels.md)、攻防と能力の補正、住民と敵の初期装備 |
+| [Stats.cs](../Content/Skills/Stats.cs) と [Talents.cs](../Content/Skills/Talents.cs) | [六大能力と技能](Progression.md) の基礎値・装備・変異、部位 HP と MP の再計算、行動と呪文の成長 |
+| [SkillDefinitions.cs](../Content/Skills/SkillDefinitions.cs) | [技能の初期値・成長率](Skills.md) と種族ごとの補正、獲得した経験の端数 |
+| [ItemLevels.cs](../Content/Items/ItemLevels.cs) | [品物のレベル](ItemLevels.md)、攻防と能力の補正、住民と敵の初期装備 |
 | [Interface](../Interface) | 登録、フィールド、地図、旅の手引き、会話と行動の一覧、世代交代 |
 | [World](../World) | 地形、街道、構造物、政治、年代記と歴史上の出来事 |
 | [Society](../Society) | 工房、現物、住民、店、物々交換、仲間、証言、[料理](Cooking.md) と [鍛冶・製作](Workshop.md) |
@@ -62,11 +70,15 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 画面は横 136 × 縦 44 セル。各セルに文字、前景色、背景色、占有幅を記録する。日本語の全角文字や地形の一マスを半角二セルで表し、フィールドは 49 × 34 マスを同時に表示する。セルのピクセル寸法はウィンドウの大きさに合わせて整数倍で変える。
 
-タイトルの月や竜、旅人の顔、地形、看板、HP バー、枠線も同じ文字バッファから描く。前回フレームと変化があるセルをオフスクリーンの画像に描き、まとめてウィンドウに転送する。名前などの入力時に限り、該当行に枠のない入力欄を置いて IME を使えるようにする。
+通常の画面は文字と色だけで構成する。タイトルや登録画面にイラストを置かず、HP は現在値と最大値を出す。[死亡時の墓](../Interface/Grave.cs)だけは文字絵を描く。前回フレームと変化があるセルをオフスクリーンの画像に描き、まとめてウィンドウに転送する。名前などの入力時に限り、該当行に枠のない入力欄を置いて IME を使えるようにする。
+
+[英字選択](../Interface/MenuLetters.cs)は表示と決定で同じページ先頭と予約キーを使う。入力待ち・文字入力・危険確認を優先する。通常の一覧は 26 行、全行動は 20 行でページを区切り、カーソル位置に応じて文字を振り直さない。項目が決まると Enter と共通の処理を呼ぶ。英字の押しっぱなしでは次の画面を決定しない。
+
+操作の参考は変愚蛮怒の[所持品表示](https://github.com/hengband/hengband/blob/4cce5d59f022c616fcd8b4387b2438ac34bc7b9e/src/view/display-inventory.cpp)と[種族選択](https://github.com/hengband/hengband/blob/4cce5d59f022c616fcd8b4387b2438ac34bc7b9e/src/birth/birth-select-race.cpp)。項目の前に英字を表示し、候補を見ながら選べるようにした。
 
 地形の既知情報と、今見えている生物・品物を区別する。壁や岩で射線が切れ、その奥の生物や品物は見えない。街にいるときは建物の案内図を暗く重ね、昼間は周辺の地形も参考として表示する。
 
-[フィールド](../Interface/Field.cs)の可視マスを描く際に生物を集め、[右欄](../Interface/Sidebar.cs)に渡す。プレイヤーを除いた同じ階の生存者を距離順、同距離では敵対優先で5体まで選ぶ。「確信的」になった生物の HP バーには、`HeadOnly` があれば `Head`、それ以外は `HasVitality` が有効なら全体 HP、無効なら `Core` の現在値と最大値を使う。右下の10目盛りは2セル幅の `■` で描く。調査や魔法の照準は同じ領域を使い、上下の端では地図をスクロールする。
+[フィールド](../Interface/Field.cs)の可視マスを描く際に生物を集め、[右欄](../Interface/Sidebar.cs)に渡す。プレイヤーを除いた同じ階の生存者を距離順、同距離では敵対優先で5体まで選ぶ。「確信的」な生物の HP 表示には、`HeadOnly` があれば `Head`、それ以外は `HasVitality` が有効なら全体 HP、無効なら `Core` の現在値と最大値を使う。知識が足りない場合は HP の代わりに知識の段階を記す。調査や魔法の照準は同じ領域を使い、上下の端では地図をスクロールする。
 
 画面では内部座標を地名、階数、方角と歩数で示す。照準や出発点を基準にする場合も `Game.BearingFrom` で八方向移動の距離を求める。ログなどの地点表記は表示時に整え、保存された記録や看板の本文を変更しない。
 
@@ -78,7 +90,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 - 地表は座標と世界の種から `WorldGen.Natural` で生成する。街道は線分として保存し、通過する区画を検索用に登録する。集落や建造物、渓谷などの変更箇所を `Game.Surface` に保持し、上下階の建造物や渓谷の底は `Game.Levels` に持つ。海と川は水面から水深分だけ水中を参照できる。存在しない階の参照は通行不能な岩壁として扱う。
 - 地表の建設では `SiteId` を設定し、区画外の恒久的な変更には `Game.Pin` を使う。`CommitTerrain` は拠点の変更を確定し、再生成できる一時データを解放する。探索時の一時データは 65,536 マスを目安に整理する。野外や水中で見た場所は 32 × 32 マスごとに 128 バイトのビット列として記録し、読み直すときに復元する。
 - `Site.MinZ` と `MaxZ` は地表を含む階の範囲。`EndZ` が塔の最上階か地下の最深部になる。ダンジョンの深さの上限は `WorldGen.MaxDungeonDepth` の 50 階で、海底などを含む世界の下限 `Game.MinZ` とは独立している。同じ階の段差に使う `Height` は別に保持する。階が異なる相手には通常の近接攻撃や会話、射撃は届かない。
-- [World/Levels.cs](../World/Levels.cs) は各階の 13 × 11 マスを掘り、四方向の歩行距離を測って次の階段を置く。上下の床に対応する `Up` と `Down` を立てる。縦穴の周囲には迂回路を作る。追加の穴や移動しない人物は、その場所を塞いでも隣接する床がつながっている場合にだけ置く。
+- [Content/Structures/Levels.cs](../Content/Structures/Levels.cs) は各階の 13 × 11 マスを掘り、四方向の歩行距離を測って次の階段を置く。上下の床に対応する `Up` と `Down` を立てる。縦穴の周囲には迂回路を作る。追加の穴や移動しない人物は、その場所を塞いでも隣接する床がつながっている場合にだけ置く。
 - [Simulation/SimVertical.cs](../Simulation/SimVertical.cs) は階段の両端、同行者と着地点を調べる。穴では同じ座標を下へたどって最初の床を探し、着地後にダメージを適用する。致死傷の場合は着地した階に遺品を置く。
 - [Interface/Floors.cs](../Interface/Floors.cs) は選択中の階とその上下を並べる。閲覧階を切り替えても生物の位置や各階の視界は変化しない。世界地図が示すのは地表の入口。証言は対象そのものの階と座標も持つ。
 
@@ -88,11 +100,11 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 [品物と魔法](ItemKnowledge.md)は二つの単位で記録する。世界の `Game.KnownItems` は品名・種類・原型・効能・処方と唯一品の ID で照合する。生成時と再開時に各アイテムから同一世界の記録を参照し、鑑定済みかどうかは現物ごとの `Item.Identified` で判断する。未試行の呪文を示す番号は各旅人の `Actor.UntriedSpells` に記録する。
 
-[詠唱の代償](Mana.md)は [Mana.cs](../Simulation/Mana.cs) で計算する。詠唱の成立時に不足量を確定し、発動後に全体HPだけを減らす。魔法でMPやHPが回復した場合も、代償は詠唱開始時の不足分を基準にする。
+[詠唱の代償](Mana.md)は [Mana.cs](../Content/Alchemy/Mana.cs) で計算する。詠唱の成立時に不足量を確定し、発動後に全体HPだけを減らす。魔法でMPやHPが回復した場合も、代償は詠唱開始時の不足分を基準にする。
 
 [生物の知識](CreatureLore.md)は `Game.CreatureRecords` に個体 ID ごとに保存する。発見時に番号を振り、視界内での交戦は同じ個体につき 1 世界ターンに 1 回だけ数える。世代交代でも地図と知識は残る。
 
-[隠し扉と罠](Traps.md)は[地形生成後](../World/Mechanisms.cs)に配置し、扉は既存の通路同士をつなぐ近道になる。[探知・解除と発動](../Simulation/Traps.cs)では仕掛けを床と容器で別に管理する。足元が同じでも選んだものだけ解除する。
+[隠し扉と罠](Traps.md)は[地形生成後](../Content/Structures/Mechanisms.cs)に配置し、扉は既存の通路同士をつなぐ近道になる。[探知・解除と発動](../Content/Structures/Traps.cs)では仕掛けを床と容器で別に管理する。足元が同じでも選んだものだけ解除する。
 
 [地域図](../Interface/Atlas.cs) は 1 マスが 100 × 100 タイル。全 1,000 × 1,000 マスのうち、照準を中心に 48 × 30 マスを描画する。地形の中心点を読み、川の流路と街道の線分が区画と交差すれば強調する。Space で見る群島全図は 60 × 30 文字。目的地と現在地は元の世界と同じタイル座標を使う。閲覧しても探索済みの地形や世界の乱数列は変わらない。
 
@@ -110,6 +122,12 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 - 連続歩行は指示時の既知範囲内を最長20歩進む。目印への移動と同じ一歩ごとの判定を使い、分岐や未探索の場所でも止まる。被弾検出用のカウンターと移動予定は保存しない。フォーカスを失うと移動予定を取り消す。
 - 危険な操作は確認画面で「戻る」を選択した状態で開く。攻撃の予告では爆発・通電・煙などの影響範囲を調べるが、命中などの乱数を振らず、視界外の相手の名前を出さない。
 
+### 射線と演出
+
+標的は主人公と敵の組で覚える。敵が視界を外れたり、死亡したり、仲間になったりすれば解除する。標的を指定したまま射程を外れても、自動で近い敵に撃ち直すことはない。射撃時には射程と遮蔽を検査する。NPC の弓兵も自分の矢を消費する。
+
+戦闘の演出は通常プレイ中だけ最大 48 コマを保持する。主人公と同じ階で見えるマスを使い、`GameWindow` のタイマーで 1 コマずつ画面に重ねる。`CombatVisuals.xml` の `stepMs` は 15～150 ミリ秒で、標準は 40。キーを改めて押すと残りの演出を飛ばし、その入力を処理する。演出だけでターンは進まない。標的と演出のデータは保存しない。
+
 ### 一時停止と入力
 
 フィールドの Esc は移動経路を消し、同じ入力で `Page.Pause` を開く。選択中の行動や一覧では取消を優先する。停止中は世界のターンを進めず、オプションとヘルプを閉じると元の選択に戻る。セーブしてタイトルに戻る場合は、保存成功後にだけ冒険を閉じる。
@@ -118,7 +136,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 ### 保存
 
-[オプション](Options.md)は世界と独立した `settings.json` に記録する。変更の都度、一時ファイルを経由して書き込み、成功後に状態を切り替える。読み込みに失敗した場合は初期値を使い、個別に無効なキーは除外して知らせる。今回の変更では冒険の形式を変更しない。
+[オプション](Options.md)は世界と独立した `settings.json` に記録する。変更の都度、一時ファイルを経由して書き込み、成功後に状態を切り替える。読み込みに失敗した場合は初期値を使い、個別に無効なキーは除外して知らせる。MOD の有効状態と実行許可は各導入先の `Mods/ModList.xml` に保存する。
 
 通常の乱数は `Game.State` に 32 ビットの状態を持つ xorshift。遠方の生物の行動には `Game.DistantState` を使う。セーブには種とこれらの乱数状態、属性効能の乱数状態 `Game.EffectState`、傷と変異、速度と行動の端数、個体ごとの能力・経験・変異補正・最大値の補正分・技能ごとの経験と端数、個体と品物のレベル、世界固有の食材と料理、植物と液体、畑と野生株の繁殖記録、薬と呪文の研究、作動前の罠、残留時間と生物ごとの滞在記録、習得済みの製法、設置した設備、各地の発明と普及年、追跡の手がかり、現物の所在や証言者の ID も含める。メニューの位置、画面用バッファ、地形の一時データ、自動移動の予定経路は保存しない。
 
@@ -130,11 +148,18 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 [部位別の身体](Anatomy.md)は個体ごとに部位の種類・名前・HP と最大 HP、外層と内層の対応・損傷確率、脳と首の位置、義肢の位置、臓器不全の原因となった攻撃者を保存する。欠損は部位 HP が 0 かどうかで判定する。
 
-版 19 は識別子 `LOR19` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-19.lor` を置き換える。直前の保存は `world-19.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-19.lor` という名前で戻す。旧版の記録はそのまま残す。
+版 22 は識別子 `LOR22` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-22.lor` を置き換える。直前の保存は `world-22.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-22.lor` という名前で戻す。旧版の記録はそのまま残す。
 
 [博物館](Museum.md) は別ファイルの `museum.json` を用いる。登録時に現物のデータと表示文を保存する。新しい世界を生成するときに発行する `Game.WorldId` と品物の ID で展示を区別し、種が同じ世界も別に扱う。
 
 ## ビルドと再現テスト
+
+- [ContentChecks](../Checks/ContentChecks.cs) で語形、銘、パック順、XML の追加・変更・置換・削除を確認する。日本語と英語の画面検査は [翻訳](Localization.md) を参照。
+- [ModManagerChecks](../Checks/ModManagerChecks.cs) は一時フォルダで前提の順序・循環・版、競合、API、DLL の許可と取消、設定の保存・再試行を検査する。再起動の呼び出しを記録し、テスト中のゲームは閉じない。
+- [ExtensionChecks](../Checks/ExtensionChecks.cs) は入荷・作業道具、独立した乱数、XML の出所と戦闘演出を検査する。
+- [FishingChecks](../Checks/FishingChecks.cs) は水域、釣果、技能と保存を確認する。[TargetChecks](../Checks/TargetChecks.cs) は軸外の敵への攻撃、遮蔽、NPC の射撃や魔法を確認する。
+- [ModHookChecks](../Checks/ModHookChecks.cs) は本体と [SunCharm](ModHooks.md) の動作、生成時の通知回数を検査する。
+- [HistoryStoryChecks](../Checks/HistoryStoryChecks.cs) は[年代記の語彙と史実](HistoryStories.md)を確認する。
 
 プロジェクト直下で実行する。
 
@@ -232,7 +257,7 @@ Get-Content -Encoding utf8 artifacts/report.txt
 
 ### Windows x64 版の再作成
 
-実行ファイルには .NET を同梱し、XML は外部に残す。配布時は `Play` 内の実行ファイルと `Data` フォルダをセットにする。
+実行ファイルには .NET を同梱し、XML は外部に残す。配布時は `Play` 内の実行ファイルと `Core`、`Mods` フォルダをセットにする。再発行時に既存の `Play/Mods/ModList.xml` は上書きしない。
 
 ```powershell
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o Play

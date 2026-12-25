@@ -14,7 +14,7 @@ public static partial class Sim
                 int range = Talents.TravelRange(a);
                 int turns = (a.Distance(tx, ty) + range - 1) / range;
                 a.PassageAt = g.Turn + 12 + turns;
-                if (CanSee(g, a)) g.Log($"{a.Name}は渡りの術の準備を始めた。");
+                if (CanSee(g, a)) g.Log(Loc.T("Log.Justice.PassageTo.01", a.Name));
                 return false;
             }
             if (g.Turn < a.PassageAt) return false;
@@ -28,7 +28,7 @@ public static partial class Sim
                     if (!Open(a, x, y, 0) || g.At(x, y).SiteId != 0) continue;
                     a.PassageAt = 0;
                     Step(a, x, y, 0, passage: true);
-                    if (a.Alive && CanSee(g, a)) g.Log($"{a.Name}が渡りの術で姿を現した。");
+                    if (a.Alive && CanSee(g, a)) g.Log(Loc.T("Log.Justice.PassageTo.02", a.Name));
                     return true;
                 }
             }

@@ -50,8 +50,8 @@ internal sealed partial class Adventure
                     water |= t.Terrain is Terrain.Water or Terrain.Sea or Terrain.Oasis or Terrain.Fall;
                     lava |= t.Terrain == Terrain.Lava;
                 }
-        return (water ? "水が流れ込み、水没する恐れがある。\n" : "") +
-            (lava ? "溶岩が流れ込む恐れがある。\n" : "");
+        return (water ? Loc.T("UI.Fieldwork.FlowRisk.01") : "") +
+            (lava ? Loc.T("UI.Fieldwork.FlowRisk.02") : "");
     }
 
     void DigAt(int dx, int dy)
@@ -65,7 +65,7 @@ internal sealed partial class Adventure
         var t = g.At(x, y, z);
         if (!down && Construction.At(g, x, y, z) is { } made)
         {
-            if (made.Plan.Kind is BuildingKind.Wall or BuildingKind.Pillar)
+            if (made.Plan.Bearing || made.Plan.Kind is BuildingKind.Wall or BuildingKind.Pillar)
             {
                 ConfirmDismantle(made, Retry);
                 return;
@@ -76,7 +76,7 @@ internal sealed partial class Adventure
         {
             if (dx != 0 && dy != 0)
             {
-                g.Log("壁を壊すには上下左右から近づこう。");
+                g.Log(Loc.T("Log.Fieldwork.DigAt.01"));
                 CloseMenu();
             }
             else ConfirmBreach(dx, dy, Retry);
@@ -85,11 +85,11 @@ internal sealed partial class Adventure
         if (!down && t.Pillar is { } material)
         {
             var tool = MaterialDefinitions.All[material].Group == "wood" ? Mining.Axe : Mining.Pick;
-            if (Mining.AvailableTool(P, tool) == null) { Dig(); return; }
-            string risk = WorkSite(x, y, z) + "支えを失った上階が崩落し、がれきが降る恐れがある。\n" + FlowRisk(x, y, z);
+            if (Mining.BestTool(g, tool, material, out _) == null) { Dig(); return; }
+            string risk = WorkSite(x, y, z) + Loc.T("UI.Fieldwork.DigAt.01") + FlowRisk(x, y, z);
             if (g.Site(t.SiteId) is { } site && (site.IsTown || site.Kind == SiteKind.Tower))
-                risk += "持ち主や衛兵が敵対する恐れがある。";
-            Confirm(Stability.PillarName(material, z) + "を撤去する", risk, Dig, Retry);
+                risk += Loc.T("UI.Fieldwork.DigAt.02");
+            Confirm(Stability.PillarName(material, z) + Loc.T("UI.Fieldwork.DigAt.03"), risk, Dig, Retry);
             return;
         }
         int face = down ? z - 1 : z;
@@ -97,11 +97,11 @@ internal sealed partial class Adventure
         if (work.Error != "") { Dig(); return; }
         string warning = face < 0 ? FlowRisk(x, y, face) : "";
         if (Stability.RisksCollapse(g, x, y, face))
-            warning += "支えを失う場所がある。上階の崩落に注意。\n";
+            warning += Loc.T("UI.Fieldwork.DigAt.04");
         if (work.Retreat is { } step)
-            warning += $"足元に穴が開き、{Game.LevelName(face)}への落下の危険がある。\n退避予定    {Bearing(x + step.Dx, y + step.Dy)}";
+            warning += Loc.T("UI.Fieldwork.DigAt.05", Game.LevelName(face), Bearing(x + step.Dx, y + step.Dy));
         if (warning == "") { Dig(); return; }
-        Confirm(down ? "足元に穴を掘る" : work.Tool == Mining.Axe ? "木を伐採する" : "岩を掘る",
+        Confirm(down ? Loc.T("UI.Fieldwork.DigAt.06") : work.Tool == Mining.Axe ? Loc.T("UI.Fieldwork.DigAt.07") : Loc.T("UI.Fieldwork.DigAt.08"),
             WorkSite(x, y, z) + warning, Dig, Retry);
     }
 }

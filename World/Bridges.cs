@@ -29,21 +29,21 @@ internal static class Bridges
     public static string Name(Tile tile)
     {
         var material = MaterialDefinitions.All[tile.BridgeMaterial!];
-        return $"{(material.Group == "stone" ? "石橋" : "木橋")}（{material.Name}）";
+        return $"{(material.Group == "stone" ? Loc.T("Text.Bridges.Name.01") : Loc.T("Text.Bridges.Name.02"))}（{material.Name}）";
     }
 
     public static string Description(Tile tile)
     {
         string under = tile.UnderBridge switch
         {
-            Terrain.Sea => $"海    水深 {tile.Depth} 層",
-            Terrain.Water => $"川    水深 {tile.Depth} 層",
-            Terrain.Fall => "滝",
-            Terrain.Lava => "溶岩",
-            Terrain.Cliff => "崖",
-            _ => "吹き抜け"
+            Terrain.Sea => Loc.T("Text.Bridges.Description.01", tile.Depth),
+            Terrain.Water => Loc.T("Text.Bridges.Description.02", tile.Depth),
+            Terrain.Fall => Loc.T("Text.Bridges.Description.03"),
+            Terrain.Lava => Loc.T("Text.Bridges.Description.04"),
+            Terrain.Cliff => Loc.T("Text.Bridges.Description.05"),
+            _ => Loc.T("Text.Bridges.Description.06")
         };
-        return $"{Name(tile)}    橋の下    {under}\n人や動物が歩ける。[B] で上に壁や家具を設置できる。";
+        return Loc.T("Text.Bridges.Description.07", Name(tile), under);
     }
 
     public static bool Break(Game g, int x, int y, int z = 0)
@@ -60,7 +60,7 @@ internal static class Bridges
         tile.Terrain = tile.UnderBridge;
         tile.UnderBridge = default;
         tile.BridgeMaterial = null;
-        g.Log(work == null ? $"{name}が壊れた。" : $"{name}が壊れ、上の{work.Name}も崩れた。");
+        g.Log(work == null ? Loc.T("Log.Bridges.Break.01", name) : Loc.T("Log.Bridges.Break.02", name, work.Name));
         Stability.Impact(g, x, y, z, material);
         Stability.Changed(g, x, y, z);
         return true;

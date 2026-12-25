@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Action.Angle">釣り</Text>
+  <Text key="Action.Angle.Help">竿と餌で広い海・川・池から魚を釣る。</Text>
+  <Text key="Action.Lock">ターゲット指定</Text>
+  <Text key="Action.Lock.Help">視界内の相手を弓や遠距離魔法で狙う。</Text>
+  <Text key="Save.Definitions">保存後にゲームの定義が変わっています。保存したときと同じ本体と MOD の定義に戻してください。</Text>
+  <Text key="Action.Unavailable">エラーのため行動停止中。</Text>
+</Language>

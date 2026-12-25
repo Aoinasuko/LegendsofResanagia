@@ -1,0 +1,5 @@
+<Requests>
+  <Request id="RiverFair.Bait" goal="釣り餌" item="fishingBait" count="3"
+           brief="祭りで子どもたちに配る釣り餌が足りません。三包みお願いします。"
+           town="Town" days="7" gold="11" goodwill="4" reward="rations"/>
+</Requests>

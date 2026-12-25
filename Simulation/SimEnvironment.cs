@@ -14,6 +14,12 @@ public static partial class Sim
     public static int Temperature(Game g, int x, int y, int z)
     {
         Tile t = g.At(x, y, z);
+        int modifier = Liquid(t) ? (t.Terrain == Terrain.Lava ? FlowRules.Lava : FlowRules.Water).Temperature : 0;
+        return modifier + Ambient(t, z, g);
+    }
+
+    static int Ambient(Tile t, int z, Game g)
+    {
         if (t.Facility != Facility.None && t.Terrain == Terrain.Floor) return 19;
         if (z < 0 && t.Aquatic) return Math.Max(3, BiomeData.Of(t.Biome).Temperature - 5 + z / 2);
         if (z < 0 && (t.SiteId != 0 || t.Mine))
@@ -105,6 +111,7 @@ public static partial class Sim
     // the next world tick, including a landing on a different floor.
     internal static void Arrive(Game g, Actor a)
     {
+        if (g.Furnishings.Count != 0) Construction.Enter(g, a);
         if (a == g.Player)
         {
             g.ChartSurroundings();
@@ -144,7 +151,7 @@ public static partial class Sim
                 g.Occupant(sx, sy, p.Z) == null && (p.Z == 0 || WaterPassage(g.At(p.X, p.Y, p.Z), g.At(sx, sy, p.Z))))
             {
                 (x, y) = (sx, sy);
-                g.Log("混乱して足が別の方向へ向いた。");
+                g.Log(Loc.T("Log.SimEnvironment.Move.01"));
             }
         }
         Tile tile = g.At(x, y, p.Z);
@@ -157,7 +164,7 @@ public static partial class Sim
             if (block.Hostile) return Attack(g, block);
             if (!block.Companion)
             {
-                g.Log($"{block.DisplayName(g)}がいる。隣から働きかけよう。");
+                g.Log(Loc.T("Log.SimEnvironment.Move.02", block.DisplayName(g)));
                 return false;
             }
             Relocate(g, block, p.X, p.Y);
@@ -178,12 +185,12 @@ public static partial class Sim
         if (g.Site(tile.SiteId) is { Discovered: false } site)
         {
             site.Discovered = true;
-            g.Log($"{site.Name}に辿り着いた。");
+            g.Log(Loc.T("Log.SimEnvironment.EnterTile.01", site.Name));
         }
         if (tile.Up || tile.Down)
-            g.Log("足元に階段。" + (tile.Up ? " [<] 上る" : "") + (tile.Down ? " [>] 下りる" : ""));
-        if (tile.ShelfId != 0) g.Log("商品棚だ。[G] で品を取り、店主と [T] で精算しよう。");
-        else if (g.Ground.Find(i => p.Distance(i.X, i.Y, i.Z) == 0) is { } item) g.Log($"足元に{item.Label}がある。");
+            g.Log(Loc.T("Log.SimEnvironment.EnterTile.02") + (tile.Up ? Loc.T("Log.SimEnvironment.EnterTile.03") : "") + (tile.Down ? Loc.T("Log.SimEnvironment.EnterTile.04") : ""));
+        if (tile.ShelfId != 0) g.Log(Loc.T("Log.SimEnvironment.EnterTile.05"));
+        else if (g.Ground.Find(i => p.Distance(i.X, i.Y, i.Z) == 0) is { } item) g.Log(Loc.T("Log.SimEnvironment.EnterTile.06", item.Label));
         Roads.Notice(g);
     }
 
@@ -214,8 +221,8 @@ public static partial class Sim
     {
         var p = g.Player;
         if (!p.Alive || p.Unconscious) return false;
-        if (p.Hunger >= 100) { g.Log("満腹だ。"); return false; }
-        if (!Edible(g, p.X, p.Y, p.Z)) { g.Log("採取できる草や木の実がない。"); return false; }
+        if (p.Hunger >= 100) { g.Log(Loc.T("Log.SimEnvironment.Forage.01")); return false; }
+        if (!Edible(g, p.X, p.Y, p.Z)) { g.Log(Loc.T("Log.SimEnvironment.Forage.02")); return false; }
         EatPlant(g, p);
         Talents.Train(g, p, Talent.採食);
         Stats.Gain(g, p, Stat.知力, 3);
@@ -245,7 +252,7 @@ public static partial class Sim
         var (cold, heat) = ThermalStress(g, a);
         if (Math.Max(cold, heat) <= 0) { a.Exposure = Math.Max(0, a.Exposure - 3); return; }
         if (a.Exposure == 0 && a == g.Player)
-            g.Log(cold > 0 ? "体が冷え始めた。明かりや防具で暖を取ろう。" : "うだるような暑さだ。建物で休もう。");
+            g.Log(cold > 0 ? Loc.T("Log.SimEnvironment.Environment.01") : Loc.T("Log.SimEnvironment.Environment.02"));
         a.Exposure += Math.Max(cold, heat) >= 15 ? 2 : 1;
         if (a.Exposure >= 16)
         {
@@ -261,7 +268,7 @@ public static partial class Sim
         if (!a.Alive) return;
         if (a.Cooldown > 0) a.Cooldown--;
         if (a.Alert > 0) a.Alert--;
-        if (a.Torch > 0 && --a.Torch == 0 && a == g.Player) g.Log("明かりが消えた。");
+        if (a.Torch > 0 && --a.Torch == 0 && a == g.Player) g.Log(Loc.T("Log.SimEnvironment.Metabolize.01"));
         if (a.Toxins is { Count: > 0 } doses)
         {
             var source = Originator(g, doses[0].Source);
@@ -274,7 +281,7 @@ public static partial class Sim
         if (g.Turn % 4 == 0 && (a.Diet != Diet.None || a == g.Player))
         {
             a.Hunger = Math.Max(0, a.Hunger - 1 - AnatomyRules.MissingPair(a, BodySlot.Stomach, BodySlot.Gut));
-            if (a.Hunger == 20 && a == g.Player) g.Log("腹が鳴った。そろそろ食事が必要だ。");
+            if (a.Hunger == 20 && a == g.Player) g.Log(Loc.T("Log.SimEnvironment.Metabolize.02"));
             if (a.Hunger == 0) Harm(g, null, a, 1, 2, "飢餓", impact: false);
             if (a != g.Player && (!a.Companion || Family.Child(a)) && a.Diet == Diet.Omnivore && a.Hunger < 40)
                 a.Hunger = a.Role == Role.Captive ? 50 : 100;
@@ -301,6 +308,7 @@ public static partial class Sim
         if (!g.Player.Alive) return;
         Farming.Observe(g);
         g.Turn++;
+        if (ModHooks.Active) ModHooks.Start(g);
         g.Minute += 5;
         if (g.Minute >= 1440)
         {
@@ -315,6 +323,7 @@ public static partial class Sim
             Markets.Day(g);
             Guilds.Advance(g);
             Errands.Refresh(g);
+            if (ModHooks.Active) ModHooks.Day(g);
             foreach (long id in g.Regrows.Where(p => p.Value <= g.Turn).Select(p => p.Key).ToArray())
                 g.Regrows.Remove(id);
             foreach (long id in g.Campfires.Where(p => p.Value <= g.Turn).Select(p => p.Key).ToArray())
@@ -335,6 +344,7 @@ public static partial class Sim
             Justice.ResolveRaids(g);
             if (g.Turn % 64 == 0) g.TrimTerrain();
         }
+        if (ModHooks.Active) ModHooks.End(g);
     }
 
     public static void Sleep(Game g, int hours)
@@ -345,7 +355,7 @@ public static partial class Sim
         long start = g.Turn;
         for (int i = 0; i < hours * 12 && p.Sleep > 0 && p.Alive; i++) Tick(g);
         if (p.Alive && !p.Unconscious)
-            g.Log(p.Sleep > 0 ? $"{(g.Turn - start) * 5} 分眠り、目を覚ました。" : "痛みで飛び起きた！");
+            g.Log(p.Sleep > 0 ? Loc.T("Log.SimEnvironment.Sleep.01", (g.Turn - start) * 5) : Loc.T("Log.SimEnvironment.Sleep.02"));
         p.Sleep = 0;
     }
 }

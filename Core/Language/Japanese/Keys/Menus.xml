@@ -1,0 +1,10 @@
+<Language>
+  <Text key="UI.Title.Subtitle">リザナギアの伝説   ver. {0}</Text>
+  <Text key="UI.Grave.Epitaph">安らかに眠れ</Text>
+  <Text key="UI.Grave.Hero">第{0}代   {1}</Text>
+  <Text key="UI.Grave.Place">{0}にて</Text>
+  <Text key="UI.Menu.Letters">[{0}] 選択</Text>
+  <Text key="UI.Menu.Accept">   [Enter] 決定</Text>
+  <Text key="UI.Menu.Pages">   [PgUp/Dn] 頁</Text>
+  <Text key="UI.Menu.Confirm">   [Y] 実行   [N] 戻る</Text>
+</Language>

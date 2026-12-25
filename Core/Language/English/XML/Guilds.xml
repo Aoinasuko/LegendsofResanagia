@@ -1,0 +1,30 @@
+<Language>
+  <Def id="fighters" name="Warriors' Guild" />
+  <Def id="mages" name="Mages' Guild" />
+  <Def id="thieves" name="Thieves' Guild" />
+  <Def id="火矢" name="Fire Arrow" />
+  <Def id="治癒" name="Healing" />
+  <Def id="守護" name="Ward" />
+  <Def id="魔力充填" name="Recharge" />
+  <Def id="鑑定" name="Identify" />
+  <Def id="灯明" name="Light" />
+  <Def id="灼熱の息" name="Searing Breath" />
+  <Def id="腐炎" name="Corrosive Flame" />
+  <Def id="氷結" name="Frost" />
+  <Def id="凍傷の息" name="Freezing Breath" />
+  <Def id="毒氷の槍" name="Toxic Ice Spear" />
+  <Def id="電撃" name="Shock" />
+  <Def id="雷光" name="Lightning" />
+  <Def id="毒" name="Poison" />
+  <Def id="革を蝕む霧" name="Hide-Eating Mist" />
+  <Def id="致死毒の呪い" name="Deadly Curse" />
+  <Def id="神経毒の霧" name="Numbing Mist" />
+  <Def id="眠れる毒煙" name="Sleep Fumes" />
+  <Def id="目眩の呪文" name="Dizzy Spell" />
+  <Def id="石化の視線" name="Petrifying Gaze" />
+  <Def id="神聖" name="Holy" />
+  <Def id="浄化の光" name="Purifying Light" />
+  <Def id="歪みの呪い" name="Warp Curse" />
+  <Def id="風切りの息" name="Gale Breath" />
+  <Def id="魔力吸収" name="Mana Drain" />
+</Language>

@@ -2,15 +2,12 @@ namespace Resanagia;
 
 public static partial class Society
 {
-    static readonly string[] NamesStart =
-        ["ア", "ル", "ラ", "リ", "エル", "ド", "グラ", "シェ", "アイ", "フェ", "ミ", "メル", "オ", "ディ", "ヤ", "エ", "サ", "ク", "レ", "テ", "ソ", "アル"];
-    static readonly string[] NamesEnd =
-        ["ナ", "リス", "ラ", "ヴァ", "シャ", "レン", "ヴィ", "ティア", "マ", "ラム", "ド", "リオ", "グ", "ルカ", "ギル", "ザ", "リオス", "ニカ", "ファ", "シュ", "ウェン"];
-    static readonly string[] ClanEnd =
-        ["ハルト", "シア", "ノス", "レン", "ガルド", "ジア", "ヴェル", "ノア", "カム", "ロス", "ベル", "ライ", "サン", "ヴァン", "ハル"];
-    static readonly string[] Skin = ["小麦色", "象牙色", "褐色", "赤銅色", "灰青色", "薄桃色"];
-    static readonly string[] Traits = ["鷲鼻", "短い三つ編み", "左頬の傷", "そばかす", "金の耳飾り", "髪を束ねた赤い紐", "太い眉", "右手の古傷", "細い銀縁眼鏡", "長い睫毛", "花の刺青", "大きな笑窪"];
-    static readonly string[] Bio = ["街道の測量をしていた", "星図を集めている", "幼い頃に竜の影を見た", "祖父は古地図の写本師だった", "冬節に故郷を失った", "泉の精霊に祈りを捧げる", "戦乱で家族と離れた", "夜は炉辺で古歌を歌う", "珍しい薬草を育てている", "旅芸人に憧れていた"];
+    static string[] NamesStart => Vocabulary.Get("SocietyTown.NamesStart");
+    static string[] NamesEnd => Vocabulary.Get("SocietyTown.NamesEnd");
+    static string[] ClanEnd => Vocabulary.Get("SocietyTown.ClanEnd");
+    static string[] Skin => Vocabulary.Get("SocietyTown.Skin");
+    static string[] Traits => Vocabulary.Get("SocietyTown.Traits");
+    static string[] Bio => Vocabulary.Get("SocietyTown.Bio");
 
     static string GivenName(Game g) => g.Pick(NamesStart) + g.Pick(NamesEnd);
 
@@ -35,8 +32,8 @@ public static partial class Society
             Facility = facility,
             Name = name,
             Age = Family.Age(g, race.Type.Name),
-            Description = $"{g.Pick(Pigments)}の瞳、{g.Pick(Skin)}の肌、{g.Pick(Pigments)}の髪、{g.Pick(Traits)}。",
-            Background = g.Pick(Bio) + "。",
+            Description = Loc.T("Gen.Person", g.Pick(Pigments), g.Pick(Skin), g.Pick(Pigments), g.Pick(Traits)),
+            Background = Loc.T("Gen.Bio", g.Pick(Bio)),
             Gold = g.Roll(3, 18),
             Affinity = g.Roll(-5, 16),
             Knowledge = g.Roll(100) switch { < 3 => 3, < 25 => 2, _ => 1 }
@@ -72,7 +69,7 @@ public static partial class Society
                 {
                     // Vary local patterns without changing the history or population random stream.
                     var choices = group.OrderBy(i => i.Price).DistinctBy(i => i.BaseId).ToArray();
-                    var item = choices[a.SiteId % choices.Length].MakeCopy(g.Id(), true);
+                    var item = choices[a.SiteId % choices.Length].MakeCopy(g, true);
                     Gear.Enchant(g, item);
                     stock.Add(item);
                 }
@@ -80,8 +77,8 @@ public static partial class Society
             case Facility.Magic:
                 foreach (string spell in ItemDefinitions.Spells)
                 {
-                    stock.Add(Copy(g, Kind.Book, effect: spell));
-                    stock.Add(Copy(g, Kind.Scroll, g.Roll(1, 4), effect: spell));
+                    if (FixedFormulas.Stock(spell, Kind.Book)) stock.Add(Copy(g, Kind.Book, effect: spell));
+                    if (FixedFormulas.Stock(spell, Kind.Scroll)) stock.Add(Copy(g, Kind.Scroll, g.Roll(1, 4), effect: spell));
                 }
                 stock.Add(Copy(g, Kind.Book, g.Roll(2, 4)));
                 stock.Add(Copy(g, Kind.Potion, effect: "魔力"));
@@ -160,7 +157,7 @@ public static partial class Society
     static bool Fail(Game g, string text) { g.Log(text); return false; }
     static bool CanSpeak(Game g, Actor npc) =>
         (!g.Player.Unconscious && npc.Alive && !npc.Hostile && !Justice.Refuses(g, npc) && npc.Sleep <= 0 && !npc.Unconscious && npc.Distance(g.Player) <= 1)
-        || Fail(g, "隣の、起きている相手に話しかけよう。");
+        || Fail(g, Loc.T("Log.SocietyTown.CanSpeak.01"));
 
     static bool Join(Game g, Actor a)
     {
@@ -170,14 +167,14 @@ public static partial class Society
         a.Facility = Facility.None;
         a.SiteId = 0;
         a.Sleep = 0;
-        g.Log($"{a.DisplayName(g)} が仲間になった。");
+        g.Log(Loc.T("Log.SocietyTown.Join.01", a.DisplayName(g)));
         return true;
     }
 
     public static bool Recruit(Game g, Actor a)
     {
         if (a.Role != Role.Recruit || a.Companion || !CanSpeak(g, a)) return false;
-        if (g.Player.Gold < 35) return Fail(g, "雇うには 35G 必要だ。");
+        if (g.Player.Gold < 35) return Fail(g, Loc.T("Log.SocietyTown.Recruit.01"));
         g.Player.Gold -= 35;
         a.Gold += 35;
         return Join(g, a);
@@ -187,7 +184,7 @@ public static partial class Society
     {
         if (a.Role != Role.Captive || a.Companion || a.Distance(g.Player) > 1 || !a.Alive) return false;
         a.Role = Role.Resident;
-        g.Log("縄を解いた。「恩に着るよ。一緒に行こう」");
+        g.Log(Loc.T("Log.SocietyTown.Rescue.01"));
         return Join(g, a);
     }
 
@@ -195,7 +192,7 @@ public static partial class Society
     {
         if (a.Role != Role.Animal || a.Companion || !a.Alive || a.Distance(g.Player) > 1) return false;
         var food = g.Player.Bag.Find(i => i.Kind == Kind.Food && !Markets.Unpaid(i));
-        if (food == null) return Fail(g, "手なずけるには食べ物が要る。");
+        if (food == null) return Fail(g, Loc.T("Log.SocietyTown.Tame.01"));
         g.Player.Bag.Remove(food);
         Nutrition.Eat(g, a, food, fill: true, source: g.Player);
         if (!a.Alive) return true;
@@ -204,7 +201,7 @@ public static partial class Society
         Stats.Gain(g, g.Player, Stat.魅力, 7);
         if (a.Affinity < Talents.TameThreshold(a))
         {
-            g.Log($"{a.DisplayName(g)}は餌を食べた。あと少しで懐きそうだ。");
+            g.Log(Loc.T("Log.SocietyTown.Tame.02", a.DisplayName(g)));
             return true;
         }
         return Join(g, a);
@@ -214,14 +211,14 @@ public static partial class Society
     {
         if (!CanSpeak(g, a)) return false;
         var food = g.Player.Bag.Find(i => i.Kind == Kind.Food && !Markets.Unpaid(i));
-        if (food == null) return Fail(g, "贈れる食べ物を持っていない。");
+        if (food == null) return Fail(g, Loc.T("Log.SocietyTown.Gift.01"));
         g.Player.Bag.Remove(food);
         Nutrition.Eat(g, a, food, fill: true, source: g.Player);
         if (!a.Alive) return true;
         int thanks = Math.Clamp(12 + Personality.Change(a, TraitEffect.Gift), 1, 30);
         a.Affinity = Math.Min(100, a.Affinity + thanks + Talents.Rapport(g.Player));
         PractiseTrade(g);
-        g.Log($"{a.DisplayName(g)}に{food.Name}を贈った。友好度 {a.Affinity}");
+        g.Log(Loc.T("Log.SocietyTown.Gift.02", a.DisplayName(g), food.Name, a.Affinity));
         return true;
     }
 
@@ -240,7 +237,7 @@ public static partial class Society
 
     public static bool Buy(Game g, Actor npc, Item item)
     {
-        if (Justice.Refuses(g, npc)) return Fail(g, "手配中のあなたには品物を売ってくれない。");
+        if (Justice.Refuses(g, npc)) return Fail(g, Loc.T("Log.SocietyTown.Buy.01"));
         if (Markets.Fixed(npc)) return Pay(g, npc, item);
         if (npc.Role != Role.Merchant || !npc.Bag.Contains(item) || Markets.Unpaid(item) || !CanSpeak(g, npc)) return false;
         Actor p = g.Player;
@@ -248,14 +245,14 @@ public static partial class Society
         if (Tribute(g, npc) is { Length: > 0 } tribute)
         {
             var payment = p.Bag.Where(i => i.Kind == Kind.Material && !Markets.Unpaid(i) && !i.Stolen && i.Name == tribute).Take(Units(item)).ToList();
-            if (payment.Count != Units(item)) return Fail(g, $"交換には{cost}が必要。");
+            if (payment.Count != Units(item)) return Fail(g, Loc.T("Log.SocietyTown.Buy.02", cost));
             if (!CanCarry(p, [item], payment)) return Fail(g, Inventory.Full);
             foreach (Item i in payment) p.Bag.Remove(i);
         }
         else
         {
             int amount = Price(g, npc, item);
-            if (p.Gold < amount) return Fail(g, "金貨が足りない。");
+            if (p.Gold < amount) return Fail(g, Loc.T("Log.SocietyTown.Buy.03"));
             if (!CanCarry(p, [item])) return Fail(g, Inventory.Full);
             p.Gold -= amount;
             npc.Gold += amount;
@@ -264,25 +261,28 @@ public static partial class Society
         PractiseTrade(g);
         p.Bag.Add(item);
         if (item.Rarity == Rarity.Unique) Archive(g, item);
-        g.Log($"{cost}で{item.Label}を手に入れた。");
+        if (ModHooks.Active) ModHooks.Traded(g, p, npc, item, TradeEvent.Purchase);
+        g.Log(Loc.T("Log.SocietyTown.Buy.04", cost, item.Label));
         return true;
     }
 
     public static bool Sell(Game g, Actor npc, Item item)
     {
-        if (Justice.Refuses(g, npc)) return Fail(g, "手配中のあなたからは品物を買い取らない。");
+        if (Justice.Refuses(g, npc)) return Fail(g, Loc.T("Log.SocietyTown.Sell.01"));
         if (npc.Role != Role.Merchant || !g.Player.Bag.Contains(item) || !CanSpeak(g, npc)) return false;
-        if (Markets.Unpaid(item)) return Fail(g, "先に商品の代金を支払おう。");
-        if (item.Stolen) return Fail(g, "盗品は買い取れない。盗賊ギルドなら引き取るかもしれない。");
-        if (item.Kind == Kind.Blood) return Fail(g, "この血は売れない。");
-        if (item.Contents.Count > 0) return Fail(g, "中身のある容器は売れない。先に品物を取り出そう。");
-        if (Tribute(g, npc).Length > 0) return Fail(g, "ここでは金貨を扱わない。");
+        if (Markets.Unpaid(item)) return Fail(g, Loc.T("Log.SocietyTown.Sell.02"));
+        if (item.Stolen) return Fail(g, Loc.T("Log.SocietyTown.Sell.03"));
+        if (item.Kind == Kind.Blood) return Fail(g, Loc.T("Log.SocietyTown.Sell.04"));
+        if (item.Contents.Count > 0) return Fail(g, Loc.T("Log.SocietyTown.Sell.05"));
+        if (Tribute(g, npc).Length > 0) return Fail(g, Loc.T("Log.SocietyTown.Sell.06"));
+        if (JusticeRules.Prohibited(g, npc, item, true)) return Fail(g, Loc.T("Justice.RefuseImport"));
         int amount = Sale(item);
         g.Player.Bag.Remove(item);
         g.Player.Gold += amount;
         PractiseTrade(g);
         Markets.Display(g, npc, item);
-        g.Log($"{item.Label}を {amount}G で売った。");
+        if (ModHooks.Active) ModHooks.Traded(g, g.Player, npc, item, TradeEvent.Sale);
+        g.Log(Loc.T("Log.SocietyTown.Sell.07", item.Label, amount));
         return true;
     }
 }

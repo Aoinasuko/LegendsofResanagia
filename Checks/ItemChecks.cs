@@ -42,9 +42,13 @@ internal static class ItemChecks
             Check(item.Kind == def.Kind && def.Materials.Contains(material) && item.Material == material.Name, "原型と材質の継承");
             if (item.Kind is not (Kind.Weapon or Kind.Armor) || item.DiscoveryId != 0) continue;
             Check(item.MaterialBonus == def.Modifier(material), "材質補正の継承");
+            if (item.Rarity == Rarity.Unique)
+            {
+                Check(item.Name.StartsWith("★" + def.FullName(material, 2) + "『") && item.Name.EndsWith("』"), "唯一品の銘 " + item.Name);
+                continue;
+            }
             Check(Enumerable.Range(0, 3).Any(style => item.Name.EndsWith(def.FullName(material, style), StringComparison.Ordinal)),
                 "生成された装備名 " + item.Name);
-            if (item.Rarity == Rarity.Unique) continue;
             int quality = (int)item.Rarity * (item.Kind == Kind.Weapon ? 2 : 1);
             int basePower = item.Power - ItemLevels.PowerBonus(item);
             Check(basePower >= Society.GearPower(def, material, quality) &&

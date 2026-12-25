@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Tide.Born">I aim to be an angler by reaching Fishing level 6.</Text>
+  <Text key="Tide.Welcome">Set out from {0}. Press Shift+G by the water and reach Fishing level 6.</Text>
+  <Text key="Tide.Title">Casting off</Text>
+  <Text key="Tide.Speech">“Your turn to teach the new hands how to cast.”</Text>
+  <Text key="Tide.End">As a full angler you received your mentor’s bag.</Text>
+  <Text key="Tide.Reward">The anglers welcomed you and handed you a bag.</Text>
+  <Text key="Tide.Event"> Voyage</Text>
+  <Text key="Tide.History">{0} joined the anglers.</Text>
+  <Text key="Tide.Learn">You learned to recognize life along the shore.</Text>
+  <Text key="Tide.Status">Fishing {0}/6   Tides Lv {1}</Text>
+</Language>

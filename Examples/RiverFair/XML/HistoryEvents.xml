@@ -1,0 +1,5 @@
+<HistoryEvents>
+  <Event id="RiverFair.Sword" site="Town" first="500" chance="100"
+         story="{year}年、{site}の川開きで、漁師たちが水難除けに{item}を奉納した。"
+         item="sword" blessEvery="24" effect="Mana" power="2"/>
+</HistoryEvents>

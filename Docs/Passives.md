@@ -14,9 +14,9 @@
 
 ## XML での指定
 
-[Creatures.xml](../Data/Creatures.xml) の `passives="Regenerate Unbound"` は高速自然回復と再生阻害無効を必ず与える。固定種の性別は同じ生物の `sex` で決める。[生物目録と設定例](Bestiary.md)を参照。
+[Creatures.xml](../Core/XML/Creatures.xml) の `passives="Regenerate Unbound"` は高速自然回復と再生阻害無効を必ず与える。固定種の性別は同じ生物の `sex` で決める。[生物目録と設定例](Bestiary.md)を参照。
 
-[Passives.xml](../Data/Passives.xml) から各能力を読み込む。次の例は、毒牙を持つ個体が攻撃で傷を与えるたび、26％ で威力 3 の毒を相手に与える設定。
+[Passives.xml](../Core/XML/Passives.xml) から各能力を読み込む。次の例は、毒牙を持つ個体が攻撃で傷を与えるたび、26％ で威力 3 の毒を相手に与える設定。
 
 ```xml
 <Passive id="Venom" name="毒牙" type="Hit" random="true" chance="1" target="Poison" amount="3" proc="26" />
@@ -298,4 +298,4 @@
 | `Watchdog` | 罠嗅ぎ | 1％ | 12 ターンごとに透視 2（100％） |
 | `Hoarder` | 磁石の髭 | 固定 | 48 ターンごとに引き寄せの磁石 2（100％） |
 
-[XML の読み込みと付与判定](../Engine/Passives.cs)　｜　[発動処理](../Simulation/PassiveActions.cs)　｜　[検証](../Checks/PassiveChecks.cs)
+[XML の読み込みと付与判定](../Content/Passives/Passives.cs)　｜　[発動処理](../Content/Passives/PassiveActions.cs)　｜　[検証](../Checks/PassiveChecks.cs)

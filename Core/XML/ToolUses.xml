@@ -1,0 +1,5 @@
+<ToolUses>
+  <Tool id="loggingAxe" uses="Fell" efficiency="100" wear="0"/>
+  <Tool id="shovel" uses="Dig" efficiency="100" wear="0"/>
+  <Tool id="pickaxe" uses="Mine" efficiency="100" wear="0"/>
+</ToolUses>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mods>
+  <!-- XML のみの MOD は Mod.xml で有効にできます。ここで順序と有効状態を変更できます。 -->
+  <!-- DLL は信頼した MOD にのみ code="true" を指定してください。ゲームと同じ権限で実行されます。 -->
+  <!-- <Mod id="SunCharm" enabled="true" order="100" code="true" /> -->
+</Mods>

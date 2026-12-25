@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="SunCharm.Use">You used {0}. Warm light fills your hands.</Text>
+  <Text key="SunCharm.Gift">You received a parting gift, {0}.</Text>
+  <Text key="SunCharm.Learn">You can now recover mana in the sun.</Text>
+  <Text key="SunCharm.BaskUnavailable">Requires Sun Touched, missing MP and daylight on the surface.</Text>
+</Language>

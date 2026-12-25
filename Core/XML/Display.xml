@@ -1,0 +1,37 @@
+<Display nearby="5">
+  <Facility id="Home" glyph="H" color="CCB69D"/>
+  <Facility id="Tavern" glyph="T" color="FFDE91"/>
+  <Facility id="Smith" glyph="S" color="FF8656"/>
+  <Facility id="Magic" glyph="M" color="CDA1FB"/>
+  <Facility id="Market" glyph="$" color="FFDB80"/>
+  <Facility id="Inn" glyph="I" color="9ED280"/>
+  <Facility id="Hall" glyph="C" color="6CE6D2"/>
+  <Facility id="Barracks" glyph="G" color="75C5F4"/>
+  <Facility id="Temple" glyph="P" color="FFF2DA"/>
+  <Facility id="Church" glyph="R" color="8EF5C7"/>
+  <Rarity id="Common" color="F3F3EF"/>
+  <Rarity id="Uncommon" color="69DA80"/>
+  <Rarity id="Rare" color="579BFF"/>
+  <Rarity id="Epic" color="C479FA"/>
+  <Rarity id="Legendary" color="FF9A38"/>
+  <Rarity id="Unique" color="FF5058"/>
+  <Kind id="Weapon" glyph=")"/>
+  <Kind id="Armor" glyph="]"/>
+  <Kind id="Potion" glyph="!"/>
+  <Kind id="Blood" glyph="!"/>
+  <Kind id="Book" glyph="?"/>
+  <Kind id="Scroll" glyph="~"/>
+  <Kind id="Food" glyph="%"/>
+  <Kind id="Torch" glyph="i"/>
+  <Kind id="Material" glyph="*"/>
+  <Kind id="Container" glyph="="/>
+  <Kind id="Arrow" glyph="{"/>
+  <Kind id="Sign" glyph="|"/>
+  <Kind id="Cage" glyph="&amp;"/>
+  <Kind id="Corpse" glyph="X"/>
+  <Kind id="Ingredient" glyph="k"/>
+  <Kind id="Tool" glyph=":"/>
+  <Kind id="Resource" glyph="r"/>
+  <Kind id="Seed" glyph="s"/>
+  <Kind id="Wand" glyph="/"/>
+</Display>

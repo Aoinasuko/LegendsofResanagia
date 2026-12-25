@@ -1,0 +1,9 @@
+<Language>
+  <Def id="001" ruler="King"/>
+  <Def id="002" ruler="Grand Duke"/>
+  <Def id="003" ruler="Chair"/>
+  <Def id="004" ruler="Lord"/>
+  <Def id="005" ruler="Emperor"/>
+  <Def id="006" ruler="Consul"/>
+  <Def id="007" ruler="Alliance leader"/>
+</Language>

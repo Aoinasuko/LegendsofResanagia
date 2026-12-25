@@ -39,7 +39,7 @@ internal sealed partial class Adventure
         Capture("VitalDanger");
         var urgent = AnatomyRules.Urgent(p).ToArray();
         Check(urgent.SequenceEqual([heart, 2, eye, 4]), "臓器不全、出血、残りHPの割合で並ぶ");
-        Check(Side(15).Contains("臓器不全") && Side(15).Contains($"−{AnatomyRules.LossPerTurn(p)}/ターン")
+        Check(Side(13).Contains("臓器不全") && Side(13).Contains($"−{AnatomyRules.LossPerTurn(p)}/ターン")
             && Side(16).Contains("欠損"), "臓器不全と欠損の警告");
         for (int j = 0; j < 3; j++)
         {

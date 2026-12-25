@@ -1,0 +1,28 @@
+<Language>
+  <Text key="Items.Smith">{0}作。{1}年「{2}」の製法を{3}に応用</Text>
+  <Text key="Research.Cold">低温抽出</Text>
+  <Text key="Research.Double">二段蒸留</Text>
+  <Text key="Research.Layer">薄層加工</Text>
+  <Text key="Research.Weight">荷重分散</Text>
+  <Text key="Research.Model">{0}〈{1}型〉</Text>
+  <Text key="Research.Recipe">{0}式。「{1}」に{2}を応用</Text>
+  <Text key="Research.Seal">{0}の刻印入りの{1}</Text>
+  <Text key="Research.Bottle">薬瓶</Text>
+  <Text key="Research.Dose">{0}の効能が{1}から{2}に上がった</Text>
+  <Text key="Research.Defense">防御を高め、重量を{0}g減らした</Text>
+  <Text key="Window.Title">Legends of Resanagia   /   リザナギアの伝説</Text>
+  <Text key="Window.FocusLost">画面から離れた。</Text>
+  <Text key="Save.WrongVersion">旧版の記録です。新しい世界を作成してください。</Text>
+  <Text key="Save.InvalidPosition">現在地を復元できません。</Text>
+  <Text key="Items.Gear">{0}の{1}</Text>
+  <Text key="Items.MadeOf">{0}製の{1}</Text>
+  <Text key="Items.Kana">{0}{1}</Text>
+  <Text key="Items.Formula.Book">魔法書</Text>
+  <Text key="Items.Formula.Scroll">巻物</Text>
+  <Text key="Items.Formula.Potion">ポーション</Text>
+  <Text key="Items.Unique">★{0}『{1}』</Text>
+  <Text key="Items.Named">{0}・{1}</Text>
+  <Text key="Settings.Language">言語 / Language</Text>
+  <Text key="Settings.Restart">言語の変更は再起動後に反映。</Text>
+  <Text key="Save.ContentOrder">冒険の MOD 構成が異なります。保存時 [{0}] 現在 [{1}]</Text>
+</Language>

@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Extension.NeedSkill">Required skill  {0} Lv {1}</Text>
+  <Text key="Extension.Light">Light radius  {0} steps</Text>
+  <Text key="Extension.WallLight">Mount on a wall you built to light up to {0} steps on that side.</Text>
+  <Text key="Extension.NoSupport">A decorative pillar. Walkable, with no load bearing capacity.</Text>
+</Language>

@@ -1,0 +1,4 @@
+<Flow>
+  <Liquid id="Water" interval="1" sweep="100" temperature="0" />
+  <Liquid id="Lava" interval="1" sweep="100" temperature="0" />
+</Flow>

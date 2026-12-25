@@ -1,0 +1,50 @@
+<Language>
+  <Def id="fishing" name="Fishing" />
+  <Def id="格闘" name="Unarmed Combat" />
+  <Def id="回避" name="Dodge" />
+  <Def id="交渉" name="Negotiation" />
+  <Def id="調教" name="Taming" />
+  <Def id="採食" name="Foraging" />
+  <Def id="調合" name="Mixing" />
+  <Def id="制圧" name="Subdual" />
+  <Def id="水泳" name="Swimming" />
+  <Def id="受け身" name="Breakfall" />
+  <Def id="料理" name="Cooking" />
+  <Def id="武器鍛冶" name="Weaponsmithing" />
+  <Def id="防具鍛冶" name="Armorsmithing" />
+  <Def id="製薬" name="Brewing" />
+  <Def id="道具製作" name="Toolmaking" />
+  <Def id="製本" name="Bookbinding" />
+  <Def id="農業" name="Farming" />
+  <Def id="伐採" name="Logging" />
+  <Def id="採掘" name="Mining" />
+  <Def id="探知" name="Detection" />
+  <Def id="読書" name="Reading" />
+  <Def id="火矢" name="Fire Arrow" />
+  <Def id="治癒" name="Healing" />
+  <Def id="守護" name="Ward" />
+  <Def id="魔力充填" name="Recharge" />
+  <Def id="鑑定" name="Identify" />
+  <Def id="灯明" name="Light" />
+  <Def id="渡りの術" name="Passage" />
+  <Def id="灼熱の息" name="Searing Breath" />
+  <Def id="腐炎" name="Corrosive Flame" />
+  <Def id="氷結" name="Frost" />
+  <Def id="凍傷の息" name="Freezing Breath" />
+  <Def id="毒氷の槍" name="Toxic Ice Spear" />
+  <Def id="電撃" name="Shock" />
+  <Def id="雷光" name="Lightning" />
+  <Def id="毒" name="Poison" />
+  <Def id="革を蝕む霧" name="Hide-Eating Mist" />
+  <Def id="致死毒の呪い" name="Deadly Curse" />
+  <Def id="神経毒の霧" name="Numbing Mist" />
+  <Def id="眠れる毒煙" name="Sleep Fumes" />
+  <Def id="目眩の呪文" name="Dizzy Spell" />
+  <Def id="石化の視線" name="Petrifying Gaze" />
+  <Def id="神聖" name="Holy" />
+  <Def id="浄化の光" name="Purifying Light" />
+  <Def id="歪みの呪い" name="Warp Curse" />
+  <Def id="風切りの息" name="Gale Breath" />
+  <Def id="魔力吸収" name="Mana Drain" />
+  <Def id="calligraphy" name="Calligraphy" />
+</Language>

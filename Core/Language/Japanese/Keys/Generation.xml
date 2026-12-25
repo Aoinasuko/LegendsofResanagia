@@ -1,0 +1,23 @@
+<Language>
+  <Text key="Gen.Gear.Look">{0}の{1}</Text>
+  <Text key="Gen.Gear.Recipe">{0}で{1}{2}</Text>
+  <Text key="Gen.Potion.Look">{0}の薬瓶</Text>
+  <Text key="Gen.Potion.Recipe">{0}と{1}を{2}刻煮る</Text>
+  <Text key="Gen.Scroll.Recipe">{0}の墨で{1}の印を描く</Text>
+  <Text key="Gen.School">{0}峠</Text>
+  <Text key="Gen.Maker">{0}式・{1}</Text>
+  <Text key="Gen.Workshop">（第{0}工房）</Text>
+  <Text key="Gen.Design">{0}の{1}工房が「{2}」など五つの製法を伝えた。</Text>
+  <Text key="Gen.Wizard">この塔で竜の行方を調べている。</Text>
+  <Text key="Gen.Dragon">魔術師{0}が{1}の{2}で竜の研究を始めた。</Text>
+  <Text key="Gen.Person">{0}の瞳、{1}の肌、{2}の髪、{3}。</Text>
+  <Text key="Gen.Guild">{0}の肌、{1}。</Text>
+  <Text key="Gen.Bio">{0}。</Text>
+  <Text key="Gen.Ruler">君主</Text>
+  <Text key="Gen.ExRuler">最後の君主</Text>
+  <Text key="Gen.Crown">&#10;{0}  第{1}代 {2}（{3}）&#10;{4}年に即位</Text>
+  <Text key="Gen.Consort">   配偶者 {0}</Text>
+  <Text key="Gen.Heir">&#10;跡継ぎ  {0}（{1}年生）</Text>
+  <Text key="Gen.Heritage">、</Text>
+  <Text key="Gen.Stop">。</Text>
+</Language>

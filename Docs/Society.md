@@ -107,8 +107,8 @@
 ## 実装の入口
 
 - `SocietyCatalog.cs` で工房、年代、品の原型、遺跡への配置を決める。
-- [ItemLevels.cs](../Engine/ItemLevels.cs) で個体と装備のレベル、威力と能力の補正を計算する。
-- [Smithing.cs](../Society/Smithing.cs) と [Cooking.cs](../Society/Cooking.cs) で材料と作業環境を確認し、製作を行う。
+- [ItemLevels.cs](../Content/Items/ItemLevels.cs) で個体と装備のレベル、威力と能力の補正を計算する。
+- [Smithing.cs](../Content/Workshop/Smithing.cs) と [Cooking.cs](../Content/Cooking/Cooking.cs) で材料と作業環境を確認し、製作を行う。
 - `SocietyTown.cs` で人物生成、在庫、取引、雇用、救出、餌付けを扱う。
 - `SocietyEquipment.cs` で所有権の移動、鑑定、装備補正、魔法、戦利品を扱う。
 - `SocietyRumors.cs` で話題、証言者、確度、終了済みの情報を扱う。

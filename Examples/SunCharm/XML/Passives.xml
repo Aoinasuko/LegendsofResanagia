@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Passives>
+  <Passive id="SunCharm.SunTouched" name="日向の魔力" type="Special" class="SunCharm.Passive_SunTouched" random="false" chance="0" description="昼間に地表の屋外にいると 12 ターンごとに MP が 1 戻る。">
+    <ModSettings interval="12" />
+  </Passive>
+</Passives>

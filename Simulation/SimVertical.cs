@@ -34,28 +34,28 @@ public static partial class Sim
         Tile there = g.At(p.X, p.Y, destZ);
         if (!(dz > 0 ? here.Up && there.Down : here.Down && there.Up) || !there.Walkable)
         {
-            g.Log(dz > 0 ? "ここに上り階段はない。" : "ここに下り階段はない。");
+            g.Log(dz > 0 ? Loc.T("Log.SimVertical.Climb.01") : Loc.T("Log.SimVertical.Climb.02"));
             return false;
         }
         var slots = LandingArea(g, p.X, p.Y, destZ, 4)
             .Where(cell => g.Occupant(cell.X, cell.Y, destZ) == null).ToArray();
         if (slots.Length == 0)
         {
-            g.Log("階段の先が塞がっている。");
+            g.Log(Loc.T("Log.SimVertical.Climb.03"));
             return false;
         }
         var nearStair = LandingArea(g, p.X, p.Y, p.Z, 4).ToHashSet();
         int origin = p.Z, x = p.X, y = p.Y;
         (p.X, p.Y, p.Z) = (slots[0].X, slots[0].Y, destZ);
         WitnessTransition(g, x, y, origin);
-        g.Log($"階段を{(dz > 0 ? "上り" : "下り")}、{Game.LevelName(destZ)}に着いた。");
-        if (p.Distance(x, y) > 0) g.Log("踊り場に先客がいたため、脇に身を寄せた。");
+        g.Log(Loc.T("Log.SimVertical.Climb.06", (dz > 0 ? Loc.T("Log.SimVertical.Climb.04") : Loc.T("Log.SimVertical.Climb.05")), Game.LevelName(destZ)));
+        if (p.Distance(x, y) > 0) g.Log(Loc.T("Log.SimVertical.Climb.07"));
         int next = 1;
         foreach (var ally in g.Actors.Where(a => a.Alive && a.Companion && a.Z == origin))
         {
             if (ally.Unconscious || next == slots.Length || !nearStair.Contains((ally.X, ally.Y)))
             {
-                g.Log($"{ally.DisplayName(g)}は{Game.LevelName(origin)}に残った。");
+                g.Log(Loc.T("Log.SimVertical.Climb.08", ally.DisplayName(g), Game.LevelName(origin)));
                 continue;
             }
             (ally.X, ally.Y, ally.Z) = (slots[next].X, slots[next].Y, destZ);
@@ -77,7 +77,7 @@ public static partial class Sim
         int z = p.Z - levels;
         if (!g.At(x, y, z).Walkable)
         {
-            g.Log("着地点が見当たらない。");
+            g.Log(Loc.T("Log.SimVertical.Fall.01"));
             return false;
         }
         if (g.Occupant(x, y, z) != null)
@@ -86,7 +86,7 @@ public static partial class Sim
                 .FirstOrDefault(cell => g.Occupant(cell.X, cell.Y, z) == null, (X: -1, Y: -1));
             if (space.X < 0)
             {
-                g.Log("下の階が塞がっている。");
+                g.Log(Loc.T("Log.SimVertical.Fall.02"));
                 return false;
             }
             (x, y) = space;
@@ -95,7 +95,7 @@ public static partial class Sim
         // lethal impact dropping the player's belongings exactly once there.
         (p.X, p.Y, p.Z) = (x, y, z);
         WitnessTransition(g, edgeX, edgeY, origin);
-        g.Log($"{edge}から{levels}階分落下し、{Game.LevelName(z)}に着地した！");
+        g.Log(Loc.T("Log.SimVertical.Fall.03", edge, levels, Game.LevelName(z)));
         FallDamage(g, p, levels * 4 - 2);
         Arrive(g, p);
         if (p.Alive) EnterTile(g);

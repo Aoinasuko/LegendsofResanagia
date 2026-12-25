@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemNames>
+  <Form id="verb" groups="people being" joins=" " pattern="{0}{1}{2}" />
+  <Form id="adjective" groups="dream object people being" joins=" " pattern="{0}{1}{2}" />
+  <Form id="of" groups="people being dream object" joins=" of " pattern="{2}{1}{0}" />
+  <Form id="sentence" groups="people being" joins=" Perhaps | Surely | " pattern="{0}{1}{2}" />
+  <Form id="kana" groups="kanaEnd" joins=" " pattern="{0}{1}{2}" />
+  <Form id="the" groups="kanaEnd" joins=" " pattern="{0}{1}{2}" />
+  <First id="f001" group="verb" text="Gasping" />
+  <First id="f002" group="verb" text="Yawning" />
+  <First id="f003" group="verb" text="Drowsing" />
+  <First id="f004" group="verb" text="Whispering" />
+  <First id="f005" group="verb" text="Singing" />
+  <First id="f006" group="verb" text="Rolling" />
+  <First id="f007" group="verb" text="Sky-Swimming" />
+  <First id="f008" group="verb" text="Smiling" />
+  <First id="f009" group="verb" text="Moon-Biting" />
+  <First id="f010" group="verb" text="Dreaming" />
+  <First id="f011" group="verb" text="Blushing" />
+  <First id="f012" group="verb" text="Sobbing" />
+  <First id="f013" group="verb" text="Floating" />
+  <First id="f014" group="verb" text="Wandering" />
+  <First id="f015" group="verb" text="Shivering" />
+  <First id="f016" group="verb" text="Fleeing" />
+  <First id="f017" group="verb" text="Leaping" />
+  <First id="f018" group="verb" text="Star-Selling" />
+  <First id="f019" group="verb" text="Sulking" />
+  <First id="f020" group="verb" text="Lying" />
+  <First id="f021" group="verb" text="Snoring" />
+  <First id="f022" group="verb" text="Songless" />
+  <First id="f023" group="verb" text="Rainbow-Walking" />
+  <First id="f024" group="verb" text="Rain-Bringing" />
+  <First id="f025" group="verb" text="Tail-Wagging" />
+  <First id="f026" group="verb" text="Night-Stitching" />
+  <First id="f027" group="verb" text="Fire-Breathing" />
+  <First id="f028" group="verb" text="Dance-Weary" />
+  <First id="f029" group="verb" text="Flower-Stealing" />
+  <First id="f030" group="verb" text="Stranded" />
+  <First id="f031" group="verb" text="Piping" />
+  <First id="f032" group="verb" text="Lost" />
+  <First id="f033" group="verb" text="Dawn-Watching" />
+  <First id="f034" group="verb" text="Preening" />
+  <First id="f035" group="verb" text="Nameless" />
+  <First id="f036" group="verb" text="Flustered" />
+  <First id="f037" group="verb" text="Giggling" />
+  <First id="f038" group="verb" text="Sea-Dreaming" />
+  <First id="f039" group="verb" text="Grumpy" />
+  <First id="f040" group="verb" text="Lovestruck" />
+  <First id="f041" group="adjective" text="Wonderful" />
+  <First id="f042" group="adjective" text="Familiar" />
+  <First id="f043" group="adjective" text="Extraordinary" />
+  <First id="f044" group="adjective" text="Scarlet" />
+  <First id="f045" group="adjective" text="Hollow" />
+  <First id="f046" group="adjective" text="Beloved" />
+  <First id="f047" group="adjective" text="Tiny" />
+  <First id="f048" group="adjective" text="Ordinary" />
+  <First id="f049" group="adjective" text="Happy" />
+  <First id="f050" group="adjective" text="Tender" />
+  <First id="f051" group="adjective" text="Secret" />
+  <First id="f052" group="adjective" text="Wicked" />
+  <First id="f053" group="adjective" text="Bittersweet" />
+  <First id="f054" group="adjective" text="Strange" />
+  <First id="f055" group="adjective" text="Warm" />
+  <First id="f056" group="adjective" text="Fleeting" />
+  <First id="f057" group="adjective" text="Mysterious" />
+  <First id="f058" group="adjective" text="Invisible" />
+  <First id="f059" group="adjective" text="Incorrigible" />
+  <First id="f060" group="adjective" text="Final" />
+  <First id="f061" group="adjective" text="Radiant" />
+  <First id="f062" group="adjective" text="Brand New" />
+  <First id="f063" group="adjective" text="Outlandish" />
+  <First id="f064" group="adjective" text="Golden" />
+  <First id="f065" group="adjective" text="Gentle" />
+  <First id="f066" group="adjective" text="Broken" />
+  <First id="f067" group="adjective" text="Lonely" />
+  <First id="f068" group="adjective" text="Endless" />
+  <First id="f069" group="adjective" text="Lovely" />
+  <First id="f070" group="adjective" text="Missing" />
+  <First id="f071" group="adjective" text="Hazy" />
+  <First id="f072" group="adjective" text="Impossible" />
+  <First id="f073" group="adjective" text="Fickle" />
+  <First id="f074" group="adjective" text="Kind" />
+  <First id="f075" group="adjective" text="Belated" />
+  <First id="f076" group="adjective" text="Flawed" />
+  <First id="f077" group="adjective" text="Weary" />
+  <First id="f078" group="adjective" text="Tearful" />
+  <First id="f079" group="adjective" text="Cool" />
+  <First id="f080" group="adjective" text="Eccentric" />
+  <First id="f081" group="of" text="Oblivion" />
+  <First id="f082" group="of" text="Stardust" />
+  <First id="f083" group="of" text="Sunlight" />
+  <First id="f084" group="of" text="Dawn" />
+  <First id="f085" group="of" text="the Hourglass" />
+  <First id="f086" group="of" text="Dappled Light" />
+  <First id="f087" group="of" text="Illusion" />
+  <First id="f088" group="of" text="Innocence" />
+  <First id="f089" group="of" text="Lies" />
+  <First id="f090" group="of" text="the Far Shore" />
+  <First id="f091" group="of" text="the Deep Woods" />
+  <First id="f092" group="of" text="Clouds" />
+  <First id="f093" group="of" text="the Labyrinth" />
+  <First id="f094" group="of" text="That Day" />
+  <First id="f095" group="of" text="the Mirage" />
+  <First id="f096" group="of" text="the Little Isle" />
+  <First id="f097" group="of" text="Midnight" />
+  <First id="f098" group="of" text="Sunrise" />
+  <First id="f099" group="of" text="Dusk" />
+  <First id="f100" group="of" text="Sighs" />
+  <First id="f101" group="of" text="the Storm" />
+  <First id="f102" group="of" text="Moonlight" />
+  <First id="f103" group="of" text="the Heat Haze" />
+  <First id="f104" group="of" text="Tears" />
+  <First id="f105" group="of" text="Bubbles" />
+  <First id="f106" group="of" text="One Summer" />
+  <First id="f107" group="of" text="Silence" />
+  <First id="f108" group="of" text="Secrets" />
+  <First id="f109" group="of" text="the Backstreets" />
+  <First id="f110" group="of" text="the Festival" />
+  <First id="f111" group="of" text="a Distant Land" />
+  <First id="f112" group="of" text="First Love" />
+  <First id="f113" group="of" text="Slumber" />
+  <First id="f114" group="of" text="Failure" />
+  <First id="f115" group="of" text="the Cat Kingdom" />
+  <First id="f116" group="of" text="the Tides" />
+  <First id="f117" group="of" text="Promises" />
+  <First id="f118" group="of" text="the Dragon's Back" />
+  <First id="f119" group="of" text="the Long Winter" />
+  <First id="f120" group="of" text="Someone" />
+  <First id="f121" group="sentence" text="Today" />
+  <First id="f122" group="sentence" text="Tomorrow" />
+  <First id="f123" group="sentence" text="Next Time" />
+  <First id="f124" group="sentence" text="That One" />
+  <First id="f125" group="sentence" text="I Am" />
+  <First id="f126" group="sentence" text="Tonight" />
+  <First id="f127" group="sentence" text="Next Life" />
+  <First id="f128" group="sentence" text="In Truth" />
+  <First id="f129" group="sentence" text="You Are" />
+  <First id="f130" group="sentence" text="Here" />
+  <First id="f131" group="sentence" text="She Is" />
+  <First id="f132" group="sentence" text="Once" />
+  <First id="f133" group="sentence" text="At Birth" />
+  <First id="f134" group="sentence" text="When It Rains" />
+  <First id="f135" group="sentence" text="After Victory" />
+  <First id="f136" group="sentence" text="Looking Back" />
+  <First id="f137" group="sentence" text="Upon Waking" />
+  <First id="f138" group="sentence" text="Back Home" />
+  <First id="f139" group="sentence" text="In Dreams" />
+  <First id="f140" group="sentence" text="Up Ahead" />
+  <First id="f141" group="sentence" text="Until Yesterday" />
+  <First id="f142" group="sentence" text="Even So" />
+  <First id="f143" group="sentence" text="One Day" />
+  <First id="f144" group="sentence" text="By Sunset" />
+  <First id="f145" group="sentence" text="Someday" />
+  <First id="f146" group="sentence" text="Before I Knew It" />
+  <First id="f147" group="sentence" text="Behind the Mask" />
+  <First id="f148" group="sentence" text="After a Sneeze" />
+  <First id="f149" group="sentence" text="Come Spring" />
+  <First id="f150" group="sentence" text="Reborn" />
+  <First id="f151" group="sentence" text="Alone" />
+  <First id="f152" group="sentence" text="Together" />
+  <First id="f153" group="sentence" text="From Afar" />
+  <First id="f154" group="sentence" text="On Arrival" />
+  <First id="f155" group="sentence" text="In the End" />
+  <First id="f156" group="sentence" text="At First Sight" />
+  <First id="f157" group="sentence" text="By Morning" />
+  <First id="f158" group="sentence" text="Between Us" />
+  <First id="f159" group="sentence" text="Everyone Is" />
+  <First id="f160" group="sentence" text="With Luck" />
+  <First id="f161" group="kana" text="Bushi" />
+  <First id="f162" group="the" text="The" />
+  <First id="f163" group="kana" text="Misty" />
+  <First id="f164" group="kana" text="Lucky" />
+  <First id="f165" group="kana" text="Brave" />
+  <First id="f166" group="kana" text="Snow" />
+  <First id="f167" group="kana" text="Ever" />
+  <First id="f168" group="kana" text="Silent" />
+  <First id="f169" group="kana" text="Night" />
+  <First id="f170" group="kana" text="Shadow" />
+  <First id="f171" group="kana" text="Aqua" />
+  <First id="f172" group="kana" text="Sweet" />
+  <First id="f173" group="kana" text="Astral" />
+  <First id="f174" group="kana" text="Grand" />
+  <First id="f175" group="kana" text="Sky" />
+  <First id="f176" group="kana" text="Blue" />
+  <First id="f177" group="kana" text="Sugar" />
+  <First id="f178" group="kana" text="Half" />
+  <First id="f179" group="kana" text="Chrome" />
+  <First id="f180" group="kana" text="Mad" />
+  <First id="f181" group="kana" text="Phantom" />
+  <First id="f182" group="kana" text="Wind" />
+  <First id="f183" group="kana" text="Little" />
+  <First id="f184" group="kana" text="River" />
+  <First id="f185" group="kana" text="Magic" />
+  <First id="f186" group="kana" text="Rose" />
+  <First id="f187" group="kana" text="Soul" />
+  <First id="f188" group="kana" text="Double" />
+  <First id="f189" group="kana" text="Thunder" />
+  <First id="f190" group="kana" text="Raging" />
+  <First id="f191" group="kana" text="Dark" />
+  <First id="f192" group="kana" text="Feather" />
+  <First id="f193" group="kana" text="Luna" />
+  <First id="f194" group="kana" text="Quick" />
+  <First id="f195" group="kana" text="Ghost" />
+  <First id="f196" group="kana" text="Wild" />
+  <First id="f197" group="kana" text="Last" />
+  <First id="f198" group="kana" text="Honey" />
+  <First id="f199" group="kana" text="Silver" />
+  <First id="f200" group="kana" text="Noble" />
+  <Second id="s001" group="people" text="Fairy" />
+  <Second id="s002" group="people" text="Hunter" />
+  <Second id="s003" group="people" text="Raider" />
+  <Second id="s004" group="people" text="Traveler" />
+  <Second id="s005" group="people" text="Princess" />
+  <Second id="s006" group="people" text="Wizard" />
+  <Second id="s007" group="people" text="Scarecrow" />
+  <Second id="s008" group="people" text="Jester" />
+  <Second id="s009" group="people" text="Alchemist" />
+  <Second id="s010" group="people" text="Angler" />
+  <Second id="s011" group="people" text="Dancer" />
+  <Second id="s012" group="people" text="Bard" />
+  <Second id="s013" group="people" text="Prophet" />
+  <Second id="s014" group="people" text="Barmaid" />
+  <Second id="s015" group="people" text="Guard" />
+  <Second id="s016" group="people" text="Swordsman" />
+  <Second id="s017" group="people" text="Pirate" />
+  <Second id="s018" group="people" text="Coachman" />
+  <Second id="s019" group="people" text="Thief" />
+  <Second id="s020" group="people" text="Minstrel" />
+  <Second id="s021" group="people" text="Gardener" />
+  <Second id="s022" group="people" text="King" />
+  <Second id="s023" group="people" text="Seamstress" />
+  <Second id="s024" group="people" text="Master Thief" />
+  <Second id="s025" group="people" text="Twins" />
+  <Second id="s026" group="people" text="Baker" />
+  <Second id="s027" group="people" text="Actor" />
+  <Second id="s028" group="people" text="Seraph" />
+  <Second id="s029" group="people" text="Outlaw" />
+  <Second id="s030" group="people" text="Florist" />
+  <Second id="s031" group="people" text="Shepherd" />
+  <Second id="s032" group="people" text="Cook" />
+  <Second id="s033" group="people" text="Sailor" />
+  <Second id="s034" group="people" text="Cobbler" />
+  <Second id="s035" group="people" text="Puppeteer" />
+  <Second id="s036" group="people" text="Squire" />
+  <Second id="s037" group="people" text="Apprentice" />
+  <Second id="s038" group="people" text="Innkeeper" />
+  <Second id="s039" group="people" text="Inventor" />
+  <Second id="s040" group="people" text="Detective" />
+  <Second id="s041" group="being" text="White Rabbit" />
+  <Second id="s042" group="being" text="Fox Cub" />
+  <Second id="s043" group="being" text="Raven" />
+  <Second id="s044" group="being" text="Thorn Princess" />
+  <Second id="s045" group="being" text="Wyrmling" />
+  <Second id="s046" group="being" text="Lucky Cat" />
+  <Second id="s047" group="being" text="Owl" />
+  <Second id="s048" group="being" text="Unicorn" />
+  <Second id="s049" group="being" text="Cat Spirit" />
+  <Second id="s050" group="being" text="Bluebird" />
+  <Second id="s051" group="being" text="Rocking Horse" />
+  <Second id="s052" group="being" text="Mouse" />
+  <Second id="s053" group="being" text="Ghost" />
+  <Second id="s054" group="being" text="Silver Wolf" />
+  <Second id="s055" group="being" text="Lamb" />
+  <Second id="s056" group="being" text="Ladybird" />
+  <Second id="s057" group="being" text="Red Hood" />
+  <Second id="s058" group="being" text="Slime" />
+  <Second id="s059" group="being" text="Mountain Goat" />
+  <Second id="s060" group="being" text="Snowman" />
+  <Second id="s061" group="being" text="Mermaid" />
+  <Second id="s062" group="being" text="Goldfish" />
+  <Second id="s063" group="being" text="Woodpecker" />
+  <Second id="s064" group="being" text="Witch" />
+  <Second id="s065" group="being" text="Werewolf" />
+  <Second id="s066" group="being" text="Snail" />
+  <Second id="s067" group="being" text="Salamander" />
+  <Second id="s068" group="being" text="Watchdog" />
+  <Second id="s069" group="being" text="Devil" />
+  <Second id="s070" group="being" text="Phoenix" />
+  <Second id="s071" group="being" text="Tabby" />
+  <Second id="s072" group="being" text="Phantom Thief" />
+  <Second id="s073" group="being" text="Rogue" />
+  <Second id="s074" group="being" text="Peacock" />
+  <Second id="s075" group="being" text="Hedgehog" />
+  <Second id="s076" group="being" text="Tengu" />
+  <Second id="s077" group="being" text="Wraith" />
+  <Second id="s078" group="being" text="Doll" />
+  <Second id="s079" group="being" text="Antiquarian" />
+  <Second id="s080" group="being" text="Piglet" />
+  <Second id="s081" group="dream" text="Tomorrow" />
+  <Second id="s082" group="dream" text="Memory" />
+  <Second id="s083" group="dream" text="Lie" />
+  <Second id="s084" group="dream" text="Reverie" />
+  <Second id="s085" group="dream" text="Caress" />
+  <Second id="s086" group="dream" text="Gift" />
+  <Second id="s087" group="dream" text="Miracle" />
+  <Second id="s088" group="dream" text="Charm" />
+  <Second id="s089" group="dream" text="Moment" />
+  <Second id="s090" group="dream" text="Farewell" />
+  <Second id="s091" group="dream" text="Keepsake" />
+  <Second id="s092" group="dream" text="Bouquet" />
+  <Second id="s093" group="dream" text="Haven" />
+  <Second id="s094" group="dream" text="Beginning" />
+  <Second id="s095" group="dream" text="Premonition" />
+  <Second id="s096" group="dream" text="Melody" />
+  <Second id="s097" group="dream" text="Daystar" />
+  <Second id="s098" group="dream" text="Profile" />
+  <Second id="s099" group="dream" text="Lullaby" />
+  <Second id="s100" group="dream" text="Door" />
+  <Second id="s101" group="dream" text="Glimpse" />
+  <Second id="s102" group="dream" text="Departure" />
+  <Second id="s103" group="dream" text="Vigil" />
+  <Second id="s104" group="dream" text="Scheme" />
+  <Second id="s105" group="dream" text="Laughter" />
+  <Second id="s106" group="dream" text="Goodnight" />
+  <Second id="s107" group="dream" text="Lost Thing" />
+  <Second id="s108" group="dream" text="Secret" />
+  <Second id="s109" group="dream" text="Inspiration" />
+  <Second id="s110" group="dream" text="Letter" />
+  <Second id="s111" group="dream" text="Ending" />
+  <Second id="s112" group="dream" text="Anniversary" />
+  <Second id="s113" group="dream" text="Prayer" />
+  <Second id="s114" group="dream" text="Tailwind" />
+  <Second id="s115" group="dream" text="Way Home" />
+  <Second id="s116" group="dream" text="Prank" />
+  <Second id="s117" group="dream" text="Detour" />
+  <Second id="s118" group="dream" text="Doodle" />
+  <Second id="s119" group="dream" text="Excuse" />
+  <Second id="s120" group="dream" text="Crush" />
+  <Second id="s121" group="object" text="Clock" />
+  <Second id="s122" group="object" text="Amulet" />
+  <Second id="s123" group="object" text="Apple" />
+  <Second id="s124" group="object" text="Lantern" />
+  <Second id="s125" group="object" text="Glass Slipper" />
+  <Second id="s126" group="object" text="Blue Moon" />
+  <Second id="s127" group="object" text="Treasure Chest" />
+  <Second id="s128" group="object" text="Boots" />
+  <Second id="s129" group="object" text="Cloak" />
+  <Second id="s130" group="object" text="Quill" />
+  <Second id="s131" group="object" text="Vial" />
+  <Second id="s132" group="object" text="Empty Box" />
+  <Second id="s133" group="object" text="Diadem" />
+  <Second id="s134" group="object" text="Seashell" />
+  <Second id="s135" group="object" text="Feather Pillow" />
+  <Second id="s136" group="object" text="Teacup" />
+  <Second id="s137" group="object" text="Bookmark" />
+  <Second id="s138" group="object" text="Weathercock" />
+  <Second id="s139" group="object" text="Silver Spoon" />
+  <Second id="s140" group="object" text="Rainbow" />
+  <Second id="s141" group="object" text="Music Box" />
+  <Second id="s142" group="object" text="Snowflake" />
+  <Second id="s143" group="object" text="Moon Shard" />
+  <Second id="s144" group="object" text="Key" />
+  <Second id="s145" group="object" text="Compass" />
+  <Second id="s146" group="object" text="Shooting Star" />
+  <Second id="s147" group="object" text="Mirror" />
+  <Second id="s148" group="object" text="Ancient Map" />
+  <Second id="s149" group="object" text="Gold Coin" />
+  <Second id="s150" group="object" text="Hat" />
+  <Second id="s151" group="object" text="Light" />
+  <Second id="s152" group="object" text="Flute" />
+  <Second id="s153" group="object" text="Scales" />
+  <Second id="s154" group="object" text="Doorbell" />
+  <Second id="s155" group="object" text="Pocket Watch" />
+  <Second id="s156" group="object" text="Pearl" />
+  <Second id="s157" group="object" text="Balloon" />
+  <Second id="s158" group="object" text="Cradle" />
+  <Second id="s159" group="object" text="Diary" />
+  <Second id="s160" group="object" text="Sandcastle" />
+  <Second id="s161" group="kanaEnd" text="Flame" />
+  <Second id="s162" group="kanaEnd" text="Sun" />
+  <Second id="s163" group="kanaEnd" text="Moon" />
+  <Second id="s164" group="kanaEnd" text="Star" />
+  <Second id="s165" group="kanaEnd" text="Heart" />
+  <Second id="s166" group="kanaEnd" text="Kiss" />
+  <Second id="s167" group="kanaEnd" text="Blade" />
+  <Second id="s168" group="kanaEnd" text="Storm" />
+  <Second id="s169" group="kanaEnd" text="Beat" />
+  <Second id="s170" group="kanaEnd" text="March" />
+  <Second id="s171" group="kanaEnd" text="Rain" />
+  <Second id="s172" group="kanaEnd" text="Dream" />
+  <Second id="s173" group="kanaEnd" text="Song" />
+  <Second id="s174" group="kanaEnd" text="Strike" />
+  <Second id="s175" group="kanaEnd" text="Step" />
+  <Second id="s176" group="kanaEnd" text="Claw" />
+  <Second id="s177" group="kanaEnd" text="Thorn" />
+  <Second id="s178" group="kanaEnd" text="Hound" />
+  <Second id="s179" group="kanaEnd" text="Face" />
+  <Second id="s180" group="kanaEnd" text="Breeze" />
+  <Second id="s181" group="kanaEnd" text="Crown" />
+  <Second id="s182" group="kanaEnd" text="Bell" />
+  <Second id="s183" group="kanaEnd" text="Spear" />
+  <Second id="s184" group="kanaEnd" text="Fall" />
+  <Second id="s185" group="kanaEnd" text="Tracker" />
+  <Second id="s186" group="kanaEnd" text="Spark" />
+  <Second id="s187" group="kanaEnd" text="Angel" />
+  <Second id="s188" group="kanaEnd" text="Sign" />
+  <Second id="s189" group="kanaEnd" text="Wing" />
+  <Second id="s190" group="kanaEnd" text="Fang" />
+  <Second id="s191" group="kanaEnd" text="Chain" />
+  <Second id="s192" group="kanaEnd" text="Bolt" />
+  <Second id="s193" group="kanaEnd" text="Spirit" />
+  <Second id="s194" group="kanaEnd" text="Lance" />
+  <Second id="s195" group="kanaEnd" text="Edge" />
+  <Second id="s196" group="kanaEnd" text="Blossom" />
+  <Second id="s197" group="kanaEnd" text="Cross" />
+  <Second id="s198" group="kanaEnd" text="Shell" />
+  <Second id="s199" group="kanaEnd" text="Dance" />
+  <Second id="s200" group="kanaEnd" text="Tail" />
+</ItemNames>

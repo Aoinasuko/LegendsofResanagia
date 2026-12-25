@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="SunCharm.SunTouched" name="Sun Touched" description="Recover 1 MP every 12 turns outdoors in daylight." />
+</Language>

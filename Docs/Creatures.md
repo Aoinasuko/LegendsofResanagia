@@ -1,6 +1,6 @@
 # 生物と部位の XML 定義
 
-開発中は [Creatures.xml](../Data/Creatures.xml) と [Bodies.xml](../Data/Bodies.xml) を編集し、ビルドして起動する。配布版では実行ファイルと同じ場所にある `Data` フォルダのファイルを編集し、ゲームを再起動する。いずれも UTF-8 で保存する。
+開発中は [Creatures.xml](../Core/XML/Creatures.xml) と [Bodies.xml](../Core/XML/Bodies.xml) を編集し、ビルドして起動する。配布版では実行ファイルと同じ場所にある `Core/XML` フォルダのファイルを編集し、ゲームを再起動する。いずれも UTF-8 で保存する。
 
 設定は個体を作るときに読み取る。すでに存在する個体の種族、能力、負傷、体型はセーブに記録される。編集した設定で全種を生成し直すには新しい世界を作る。
 
@@ -65,7 +65,7 @@
 - 内層には同じ体型にある外層の `slot` と、1〜100 の整数の確率を両方指定する。内層を別の内層の親にはできない。飛行種にだけ追加する翼も親にはできない。
 - この例では頭に攻撃を受けると 12% の確率で脳に損傷が届く。左目を攻撃されても脳に損傷は伝わらない。`percent` は部位の最大 HP の計算に使い、内傷の量は[外傷の 50%](Anatomy.md)で共通。
 
-全部位の ID は [BodySlot](../Engine/CreatureDefinitions.cs)、欠損の影響・対処は[身体の仕組み](Anatomy.md)、画面での確認方法は[負傷と欠損の見方](AnatomyUI.md)を参照。
+全部位の ID は [BodySlot](../Content/Creatures/CreatureDefinitions.cs)、欠損の影響・対処は[身体の仕組み](Anatomy.md)、画面での確認方法は[負傷と欠損の見方](AnatomyUI.md)を参照。
 
 ## 生物の種類と出現条件
 
@@ -80,22 +80,22 @@
 
 ### 共通項目
 
-- [生物目録](Bestiary.md)で記号、速度、六大能力、生得能力を確認できる。`passives` に [Passives.xml](../Data/Passives.xml) の能力 ID を空白区切りで指定できる。`coldBlooded="true"` の冷血種は通常時、赤外線では看破できない。
+- [生物目録](Bestiary.md)で記号、速度、六大能力、生得能力を確認できる。`passives` に [Passives.xml](../Core/XML/Passives.xml) の能力 ID を空白区切りで指定できる。`coldBlooded="true"` の冷血種は通常時、赤外線では看破できない。
 - `sex` は「ランダム」「男性」「女性」「不明」から選ぶ。固定指定は、新しく生成される住民や子にも適用される。
-- `stats` は筋力・耐久・器用・知力・魔力・魅力の初期値（各 1～99）。`People` だけは [Races.xml](../Data/Races.xml) で設定する。
+- `stats` は筋力・耐久・器用・知力・魔力・魅力の初期値（各 1～99）。`People` だけは [Races.xml](../Core/XML/Races.xml) で設定する。
 
 - `name` は種族名、`body` は体型 ID、`glyph` は画面上の半角英数記号 1 文字。悪魔の `&` は XML 内で `&amp;` と書く。表示色は `75E5FF` のように赤・緑・青の順で 6 桁の 16 進数にする。
 - `hp` は部位 HP の基準値。`attack` と `defense` は装備を除いた攻撃力と防御力。`mp` は最大 MP と初期 MP で、省略時は 20。
 - `minTemp` と `maxTemp` は適温の下限と上限。省略時は −100℃ と 150℃。`maxTemp` が 100 以上の生物は溶岩と外気温による負傷を受けない。
 - `flies="true"` の生物は飛行中に水面を渡れ、段差や吹き抜けで落下ダメージを受けない。翼で飛ぶ種族は両翼が必要。翼の部位がない精霊などは翼の欠損による制限を受けない。
 - `affinity` は生まれつきの属性耐性。例として骸骨の `affinity="毒:20 神聖:-12"` は毒を無効化し、神聖の被害を 60% 増やす。同じ属性の重複は不可。通常敵とボスの `resist` は指定した属性に +13 段階を与える。「氷雪」は氷結を指す。
-- 通常敵とボスの `skill` は [Elements.xml](../Data/Elements.xml) にある `Attack` の名前、[共通の効能](SharedEffects.md)を表す `効能・ID`、または「不死のブレス」「吸血」「治癒の歌」「地響き」のいずれかを指定する。
+- 通常敵とボスの `skill` は [Elements.xml](../Core/XML/Elements.xml) にある `Attack` の名前、[共通の効能](SharedEffects.md)を表す `効能・ID`、または「不死のブレス」「吸血」「治癒の歌」「地響き」のいずれかを指定する。
 
 ### 旅人と住民
 
 `People` の `gift` がキャラクター作成画面の説明、`longEars` が長耳の表示、`goldBonus` が旅人の初期資金への加算。能力を編集したら説明も合わせる。プレイヤーはどの種族でも `@` で、住民は種族の `glyph` を使う。
 
-住民は `weight` の比率で種族を抽選し、年齢は [Races.xml](../Data/Races.xml) の `minAge` ～ `maxAge` 歳になる。体型、基礎 MP、食性、飛行、適温は種族に従う。[六大能力](Progression.md) を基に、部位 HP と MP の上限や攻防を補正する。攻撃力は職業の `attack` ～ `maxAttack`、防御力は `defense`。色は `colors` に半角スペースで並べた候補から選ぶ。寿命・性別・血統と世代交代は [種族と家族](Family.md) を参照。
+住民は `weight` の比率で種族を抽選し、年齢は [Races.xml](../Core/XML/Races.xml) の `minAge` ～ `maxAge` 歳になる。体型、基礎 MP、食性、飛行、適温は種族に従う。[六大能力](Progression.md) を基に、部位 HP と MP の上限や攻防を補正する。攻撃力は職業の `attack` ～ `maxAttack`、防御力は `defense`。色は `colors` に半角スペースで並べた候補から選ぶ。寿命・性別・血統と世代交代は [種族と家族](Family.md) を参照。
 
 ### 野生動物と固有個体
 

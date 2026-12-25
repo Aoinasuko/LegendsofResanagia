@@ -56,14 +56,14 @@
 
 - `Touch` と `Inhale` は [共通表の 204 種](SharedEffects.md) を `effect` に指定できる。例として `<Touch effect="Confuse" amount="3" chance="15" />` は接触時に基礎確率 15％ で混乱させる。従来の `op` と併記はできない。
 
-- `Data/Elements.xml` に 9 属性と 25 種の標準攻撃・派生技を収録。`Element` の `name` が属性名、`wound` が基本の傷名。同名の標準 `Attack` が各属性に必要になる。派生技には一意の `name` を付け、呪文に `magic="true"` を設定する。
+- `Core/XML/Elements.xml` に 9 属性と 25 種の標準攻撃・派生技を収録。`Element` の `name` が属性名、`wound` が基本の傷名。同名の標準 `Attack` が各属性に必要になる。派生技には一意の `name` を付け、呪文に `magic="true"` を設定する。
 - `Touch` は接触、`Inhale` は吸入で処理する。`op` は処理の種類、`threshold` は軽減前の必要威力、`amount` は量・倍率・継続時間、`chance` は基礎発生率（%）。`unguarded="true"` は当該属性の耐性が 0 以下のときに限る。吸入を設定する場合は技に `cloud`、`radius`（0〜8）、`turns`（1〜24）を指定する。`evaporate` には蒸発を始める気温を指定できる。
-- `Data/Creatures.xml` の `affinity="毒:20 神聖:-12"` のように属性名と段階を空白区切りで指定する。自動生成の幻獣、悪魔、巨人にはランダムな耐性と弱点も付く。
-- [Mutations.xml](../Data/Mutations.xml) の `Mutation` に体の説明となる `name`、補正先 `stat`、符号付き補正値 `amount` を指定する。`stat="HP"` では `slot`（0〜5）で部位を絞れる。`stat="Resist"` では `element` が必要になる。`stat="Ability"` では `target` に六つの能力のどれかを指定する。
+- `Core/XML/Creatures.xml` の `affinity="毒:20 神聖:-12"` のように属性名と段階を空白区切りで指定する。自動生成の幻獣、悪魔、巨人にはランダムな耐性と弱点も付く。
+- [Mutations.xml](../Core/XML/Mutations.xml) の `Mutation` に体の説明となる `name`、補正先 `stat`、符号付き補正値 `amount` を指定する。`stat="HP"` では `slot`（0〜5）で部位を絞れる。`stat="Resist"` では `element` が必要になる。`stat="Ability"` では `target` に六つの能力のどれかを指定する。
 
 ```xml
 <Mutation name="指先の感覚が鋭い" stat="Ability" target="器用" amount="2" />
 <Mutation name="小刻みに震えている" stat="Ability" target="器用" amount="-2" />
 ```
 
-読み込みと検証は `Engine/ElementData.cs`、戦闘・状態更新は `Simulation/SimCombat.cs`、`SimElements.cs`、`SimHealth.cs`、`SimEnvironment.cs`、画面は `Interface/Healing.cs` を参照。回帰テストは `Checks/ElementChecks.cs` にあり、`dotnet run -c Release -- --check --preview` で実行できる。
+読み込みと検証は `Content/Elements/ElementData.cs`、戦闘・状態更新は `Simulation/SimCombat.cs`、`SimElements.cs`、`SimHealth.cs`、`SimEnvironment.cs`、画面は `Interface/Healing.cs` を参照。回帰テストは `Checks/ElementChecks.cs` にあり、`dotnet run -c Release -- --check --preview` で実行できる。

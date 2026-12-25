@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Tool id="fishingRod" name="釣り竿" appearance="細長い竿" power="3" price="12" material="oak" weight="650" effect="海・川・池の岸で釣り餌を付けて魚を釣る。" />
+  <Tool id="fishingBait" name="釣り餌" appearance="餌の小包" power="1" price="1" material="raw" weight="10" effect="釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。" />
+  <!-- 薬と魔法は工房で世界ごとの製法に発展する。effect は実際の行動に対応する。 -->
+  <Potion id="healing" weight="250" name="治癒薬"   effect="治癒" power="6" price="7" material="water" />
+  <Potion id="mana" weight="250"    name="魔力薬"   effect="魔力" power="6" price="7" material="water" />
+  <Potion id="antidote" weight="250" name="解毒薬"  effect="解毒" power="6" price="7" material="water" />
+  <Potion id="balm" weight="250"    name="滋養の霊薬" effect="治癒" power="9" price="9" material="water" />
+  <Potion id="mutation" weight="250" name="変異薬" effect="変異" power="1" price="16" material="water" />
+
+  <Book id="fireBook" weight="450"  name="火矢の魔法書" effect="火矢" power="1" price="28" material="paper" />
+  <Book id="healBook" weight="450"  name="治癒の魔法書" effect="治癒" power="1" price="28" material="paper" />
+  <Book id="lightBook" weight="450" name="灯明の魔法書" effect="灯明" power="1" price="28" material="paper" />
+  <Book id="loreBook" weight="450"  name="鑑定の魔法書" effect="鑑定" power="1" price="28" material="paper" />
+  <Book id="wardBook" weight="450" name="守護の魔法書" effect="守護" power="1" price="32" material="paper" />
+  <Book id="chargeBook" weight="450" name="魔力充填の魔法書" effect="魔力充填" power="1" price="26" material="paper" />
+  <Scroll id="fireScroll" weight="80"  name="火矢の巻物" effect="火矢" power="1" price="14" material="paper" />
+  <Scroll id="healScroll" weight="80"  name="治癒の巻物" effect="治癒" power="1" price="14" material="paper" />
+  <Scroll id="lightScroll" weight="80" name="灯明の巻物" effect="灯明" power="1" price="14" material="paper" />
+  <Scroll id="loreScroll" weight="80"  name="鑑定の巻物" effect="鑑定" power="1" price="14" material="paper" />
+  <Scroll id="wardScroll" weight="80" name="守護の巻物" effect="守護" power="1" price="16" material="paper" />
+  <Scroll id="chargeScroll" weight="80" name="魔力充填の巻物" effect="魔力充填" power="1" price="11" material="paper" />
+  <!-- 魔法杖の軸の材質。触媒の設定は Wands.xml。 -->
+  <Wand id="wand" name="魔法杖" weight="340" power="1" price="23" materials="wood" />
+
+  <Sign id="sign" name="木の看板" power="1" price="3" material="cedar" weight="340" />
+  <!-- 地形を加工する道具。power は一度に回収できる基礎個数。 -->
+  <Tool id="loggingAxe" name="伐採斧" appearance="幅広の斧" power="2" price="10" material="iron" weight="1200" effect="[D] 隣の木を切り倒し、木材を手に入れる。跡地は種をまける大地になる。" />
+  <Tool id="butcherKnife" name="と殺用ナイフ" appearance="柄の短いナイフ" power="1" price="18" material="steel" weight="350" effect="[A] で隣にいる意識不明の相手を解体する。人肉・獣肉・切り身のいずれか 1 点と残った内臓を得る。相手は死亡する。" />
+  <Tool id="shovel" name="ショベル" appearance="平たい掘り具" power="1" price="8" material="iron" weight="1000" effect="[D] 野外の足元に竪穴を掘り、帰りのはしごを掛ける。[PgDn] で地下へ。" />
+  <Tool id="pickaxe" name="つるはし" appearance="尖った掘り具" power="1" price="13" material="steel" weight="1550" effect="[D] 隣の岩や鉱脈を削る。坑道ではさらに下の階まで掘れる。鉱石は金床で地金にする。" />
+  <Tool id="prosthetic-arm" name="義手" appearance="樫の義手" power="1" price="48" material="oak" weight="1200" effect="[I] または [A] から選び、失った腕・手を補う。左右どちらにも装着できる。装着時に 1 本を使う。" />
+  <Tool id="prosthetic-leg" name="義足" appearance="樫の義足" power="1" price="56" material="oak" weight="2100" effect="[I] または [A] から選び、失った脚・足を補う。左右どちらにも装着できる。装着時に 1 本を使う。" />
+  <Cage id="cage" name="鉄の檻" power="1" price="24" material="iron" weight="6800" />
+  <Arrow id="arrow" name="矢" power="2" price="1" weight="40" materials="wood metal obsidian dragonScale" />
+  <Potion id="fireOil" name="焔の火油" effect="火油" power="10" price="12" weight="120" material="water" />
+  <Potion id="stormOil" name="嵐の雷油" effect="雷油" power="9" price="15" weight="120" material="water" />
+  <Potion id="nerveOil" name="神経毒の小瓶" effect="神経毒" power="4" price="16" weight="120" material="water" />
+
+  <!-- weight はグラム、容器の power は収納できる個数。 -->
+  <Container id="bag" name="旅鞄" power="10" price="10" weight="650" material="leather" />
+  <Container id="dryBag" name="耐水鞄" power="8" price="23" weight="850" material="sharkSkin" waterproof="true" />
+  <Container id="box" name="木箱" power="16" price="12" weight="2500" material="cedar" />
+  <Container id="chest" name="宝箱" power="28" price="28" weight="12000" material="oak" />
+
+  <!-- rations は旅立ちの糧食。meat は動物から得られる。ほかは市場・酒場で扱う。 -->
+  <!-- nutrition は 1 食分の経験値。満腹度の空きが少ないときは回復できた割合だけ得る。 -->
+  <Food id="rations" weight="350" name="旅の糧食" power="48" price="4" material="grain" nutrition="耐久:14 器用:10" />
+  <Food id="bread" weight="280"   name="黒麦パン" power="36" price="3" material="grain" nutrition="耐久:12 筋力:8" />
+  <Food id="pear" weight="140"    name="山梨"     power="18" price="2" material="raw" nutrition="魅力:10 魔力:6" />
+  <Food id="fish" weight="240"    name="川魚の串焼き" power="42" price="4" material="raw" nutrition="知力:16 器用:12" />
+  <Food id="porridge" weight="400" name="蜂蜜の麦粥"  power="58" price="5" material="grain" nutrition="魔力:20 知力:10 魅力:8" />
+  <Food id="stew" weight="500"    name="猟師の煮込み" power="72" price="6" material="raw" nutrition="筋力:20 耐久:14 魅力:10" />
+  <Food id="meat" weight="320"    name="獣肉"     power="32" price="3" material="raw" nutrition="筋力:14 器用:6" />
+  <Torch id="torch" class="Resanagia.Item_Torch" weight="400" name="松明" power="120" price="6" material="wax" />
+
+  <!-- すべての交換品が部族の取引候補になる。 -->
+  <Material id="moonSalt" weight="120" name="月塩"   power="1" price="15" material="salt" />
+  <Material id="redCoral" weight="120" name="赤珊瑚" power="1" price="15" material="coral" />
+  <Material id="amber" weight="120"    name="琥珀"   power="1" price="15" material="amber" />
+  <Material id="ring" weight="120"     name="青銅環" power="1" price="15" material="bronze" />
+  <Blood id="immortal" weight="50" name="不老不死の血" appearance="水色の雫" power="1" price="0" material="blood" />
+</Items>

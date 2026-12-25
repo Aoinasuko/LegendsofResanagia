@@ -1,0 +1,8 @@
+<Loot chestEvery="9" chest="chest" provision="rations" tradeEvery="4" enemyTradeEvery="3" monsterEvery="2" knownEvery="4" dangerBonus="4" maxDanger="6" thresholds="60 85 104 116">
+  <!-- 同じ抽選表を各階と敵の追加戦利品に使用。source は Both / Floor / Chest / Enemy。 -->
+  <Drop id="weapon" kind="Weapon" weight="1"/>
+  <Drop id="armor" kind="Armor" weight="1"/>
+  <Drop id="potion" kind="Potion" weight="1"/>
+  <Drop id="book" kind="Book" weight="1"/>
+  <Drop id="scroll" kind="Scroll" weight="1"/>
+</Loot>

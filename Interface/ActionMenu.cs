@@ -51,7 +51,15 @@ internal sealed partial class Adventure
         if (key == Keys.End) cursor = shownActions.Count - 1;
         if (key is Keys.PageUp or Keys.PageDown)
             cursor = Math.Clamp(cursor + (key == Keys.PageUp ? -ActionRows : ActionRows), 0, shownActions.Count - 1);
-        cursor = Cycle(cursor + Direction(key).Y, shownActions.Count);
+        if (key is >= Keys.A and <= Keys.Z && !(key == Keys.F && allActions))
+        {
+            int first = MenuLetters.Start(cursor, ActionRows);
+            int index = MenuLetters.Index(key, Math.Min(ActionRows, shownActions.Count - first), ActionReserved);
+            if (index < 0) return;
+            cursor = first + index;
+            key = Keys.Enter;
+        }
+        else cursor = Cycle(cursor + Direction(key).Y, shownActions.Count);
         var choice = shownActions[cursor];
         if (allActions && key == Keys.F)
         {
@@ -66,73 +74,63 @@ internal sealed partial class Adventure
         choice.Run();
     }
 
+    string ActionReserved => allActions ? "F" : "";
+
     void DrawActions(Grid c)
     {
-        c.Shade();
-        c.Box(6, 2, 124, 40, Base);
-        c.Print(10, 4, allActions ? "+  全行動" : "+  ここでできること", Gold);
-        c.Print(40, 4, actionQuery == "" ? Grid.Cut(Location, 50) : "検索   " + Grid.Cut(actionQuery, 52), Aqua);
-        c.Print(104, 4, $"{(shownActions.Count == 0 ? 0 : cursor + 1),3} / {shownActions.Count} 件", Dim);
-        c.Rule(9, 6, 118);
+        if (Editing)
+        {
+            c.Print(27, 17, Loc.T("UI.ActionMenu.DrawActions.19"), Gold);
+            c.Print(27, 19, Loc.T("UI.ActionMenu.DrawActions.20"), Dim);
+            c.Print(27, 24, Loc.T("UI.ActionMenu.DrawActions.21"), Aqua);
+            return;
+        }
+        int first = MenuLetters.Start(cursor, ActionRows);
+        int count = Math.Min(ActionRows, shownActions.Count - first);
+        c.Print(6, 3, allActions ? Loc.T("UI.ActionMenu.DrawActions.01") : Loc.T("UI.ActionMenu.DrawActions.02"), Gold);
+        c.Print(40, 3, actionQuery == "" ? Grid.Cut(Location, 50) : Loc.T("UI.ActionMenu.DrawActions.03") + Grid.Cut(actionQuery, 52), Aqua);
+        c.Print(106, 3, Loc.T("UI.ActionMenu.DrawActions.04", shownActions.Count == 0 ? 0 : cursor + 1, shownActions.Count), Dim);
         if (allActions)
         {
-            int x = 10;
+            int x = 6;
             for (int i = 0; i < Groups.Length; i++)
             {
-                int w = Grid.Width(Groups[i]) + 4;
-                if (actionGroup == i) c.Fill(x, 8, w, 1, Focus);
-                c.Center(x, 8, w, Groups[i], actionGroup == i ? Aqua : Dim);
-                x += w + 1;
+                c.Print(x, 6, (actionGroup == i ? "> " : "  ") + Groups[i], actionGroup == i ? Aqua : Dim);
+                x += Grid.Width(Groups[i]) + 5;
             }
         }
-        else c.Print(11, 8, "足元と隣のマス   /   対象を選んでから行動します。", Paper);
-        c.Print(14, 10, "行動・対象", Dim);
-        c.Print(60, 10, "入口", Dim);
-        c.Print(77, 10, "詳細", Dim);
-        c.Rule(9, 11, 118);
-        int first = Math.Clamp(cursor - ActionRows / 2, 0, Math.Max(0, shownActions.Count - ActionRows));
-        for (int i = first; i < Math.Min(shownActions.Count, first + ActionRows); i++)
+        else c.Print(6, 6, Loc.T("UI.ActionMenu.DrawActions.05"), Dim);
+
+        c.Print(13, 9, Loc.T("UI.ActionMenu.DrawActions.06"), Dim);
+        c.Print(59, 9, Loc.T("UI.ActionMenu.DrawActions.07"), Dim);
+        c.Print(76, 9, Loc.T("UI.ActionMenu.DrawActions.08"), Dim);
+        for (int j = 0; j < count; j++)
         {
-            int y = 13 + i - first;
+            int y = 11 + j, i = first + j;
             var action = shownActions[i];
-            if (i == cursor)
-            {
-                c.Fill(9, y, 63, 1, Focus);
-                c.Print(10, y, ">", Aqua);
-            }
-            if (allActions && Settings.Favorites.Contains(action.Id)) c.Print(12, y, "*", Gold);
-            c.Print(14, y, Grid.Cut(action.Name, 44), action.Reason != "" ? Dim : i == cursor ? Aqua : Paper);
-            c.Print(60, y, action.Key, i == cursor ? Sun : Dim);
+            MenuLetters.Mark(c, 6, y, j, i == cursor, ActionReserved);
+            if (allActions && Settings.Favorites.Contains(action.Id)) c.Print(11, y, "*", Gold);
+            c.Print(13, y, Grid.Cut(action.Name, 44), action.Reason != "" ? Dim : i == cursor ? Aqua : Paper);
+            c.Print(59, y, Grid.Cut(action.Key, 15), i == cursor ? Sun : Dim);
         }
-        for (int y = 12; y <= 33; y++) c.Put(73, y, '│', Line);
         if (shownActions.Count == 0)
         {
-            c.Print(12, 15, "該当する行動がありません。", Dim);
-            c.Paragraph(77, 13, 46, actionGroup == Groups.Length - 1 ?
-                "全行動で [F] を押すと、よく使う行動を登録できます。" : "別の分類を選ぶか、検索する言葉を変えてみましょう。", Paper);
+            c.Print(13, 11, Loc.T("UI.ActionMenu.DrawActions.09"), Dim);
+            c.Paragraph(76, 11, 53, actionGroup == Groups.Length - 1 ?
+                Loc.T("UI.ActionMenu.DrawActions.10") : Loc.T("UI.ActionMenu.DrawActions.11"), Paper);
         }
         else
         {
             var current = shownActions[cursor];
-            int next = c.Paragraph(77, 13, 47, current.Name, Sun, 3);
-            if (current.Reason != "") next = c.Paragraph(77, next + 1, 47, current.Reason, Coral, 3);
-            c.Paragraph(77, next + 1, 47, current.Info, Paper, 32 - next);
-            if (allActions) c.Print(77, 33, Settings.Favorites.Contains(current.Id) ?
-                "* お気に入り   [F] 解除" : "[F] お気に入りに登録", Gold);
+            int next = c.Paragraph(76, 11, 53, current.Name, Sun, 3);
+            if (current.Reason != "") next = c.Paragraph(76, next + 1, 53, current.Reason, Coral, 3);
+            c.Paragraph(76, next + 1, 53, current.Info, Paper, 30 - next);
+            if (allActions) c.Print(76, 32, Settings.Favorites.Contains(current.Id) ?
+                Loc.T("UI.ActionMenu.DrawActions.12") : Loc.T("UI.ActionMenu.DrawActions.13"), Gold);
         }
-        c.Rule(9, 35, 118);
-        c.Center(7, 37, 122, allActions ?
-            "[Tab] 周囲の行動    [←→] 分類    [/] 検索    [F] お気に入り    [PgUp/Dn] 頁" :
-            "[Tab] 全行動とお気に入り    [/] 行動を検索", Aqua);
-        c.Center(7, 39, 122, "[↑↓] 選択    [Enter] 決定    [Esc] " + (actionQuery == "" ? "閉じる" : "検索を解除"), Dim);
-        if (Editing)
-        {
-            c.Shade();
-            c.Box(22, 15, 92, 13, Base);
-            c.Print(27, 17, "行動を検索", Gold);
-            c.Print(27, 19, "行動名や説明を検索。例   看板、書く、道標、鍛冶", Dim);
-            c.Fill(27, 21, 80, 1, Focus);
-            c.Print(27, 24, "[Enter] 検索    [Esc] 取り消す", Aqua);
-        }
+        c.Print(6, 36, allActions ? Loc.T("UI.ActionMenu.DrawActions.14") : Loc.T("UI.ActionMenu.DrawActions.15"), Aqua);
+        string letters = count == 0 ? "" : Loc.T("UI.Menu.Letters", MenuLetters.Range(count, ActionReserved)) + "    ";
+        c.Print(6, 38, letters + Loc.T("UI.ActionMenu.DrawActions.16") + (actionQuery == "" ?
+            Loc.T("UI.ActionMenu.DrawActions.17") : Loc.T("UI.ActionMenu.DrawActions.18")), Dim);
     }
 }

@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Vocabulary>
+  <List key="SocietyTown.NamesStart">
+    <Word id="001" text="ア" />
+    <Word id="002" text="ル" />
+    <Word id="003" text="ラ" />
+    <Word id="004" text="リ" />
+    <Word id="005" text="エル" />
+    <Word id="006" text="ド" />
+    <Word id="007" text="グラ" />
+    <Word id="008" text="シェ" />
+    <Word id="009" text="アイ" />
+    <Word id="010" text="フェ" />
+    <Word id="011" text="ミ" />
+    <Word id="012" text="メル" />
+    <Word id="013" text="オ" />
+    <Word id="014" text="ディ" />
+    <Word id="015" text="ヤ" />
+    <Word id="016" text="エ" />
+    <Word id="017" text="サ" />
+    <Word id="018" text="ク" />
+    <Word id="019" text="レ" />
+    <Word id="020" text="テ" />
+    <Word id="021" text="ソ" />
+    <Word id="022" text="アル" />
+  </List>
+  <List key="SocietyTown.NamesEnd">
+    <Word id="001" text="ナ" />
+    <Word id="002" text="リス" />
+    <Word id="003" text="ラ" />
+    <Word id="004" text="ヴァ" />
+    <Word id="005" text="シャ" />
+    <Word id="006" text="レン" />
+    <Word id="007" text="ヴィ" />
+    <Word id="008" text="ティア" />
+    <Word id="009" text="マ" />
+    <Word id="010" text="ラム" />
+    <Word id="011" text="ド" />
+    <Word id="012" text="リオ" />
+    <Word id="013" text="グ" />
+    <Word id="014" text="ルカ" />
+    <Word id="015" text="ギル" />
+    <Word id="016" text="ザ" />
+    <Word id="017" text="リオス" />
+    <Word id="018" text="ニカ" />
+    <Word id="019" text="ファ" />
+    <Word id="020" text="シュ" />
+    <Word id="021" text="ウェン" />
+  </List>
+  <List key="SocietyTown.ClanEnd">
+    <Word id="001" text="ハルト" />
+    <Word id="002" text="シア" />
+    <Word id="003" text="ノス" />
+    <Word id="004" text="レン" />
+    <Word id="005" text="ガルド" />
+    <Word id="006" text="ジア" />
+    <Word id="007" text="ヴェル" />
+    <Word id="008" text="ノア" />
+    <Word id="009" text="カム" />
+    <Word id="010" text="ロス" />
+    <Word id="011" text="ベル" />
+    <Word id="012" text="ライ" />
+    <Word id="013" text="サン" />
+    <Word id="014" text="ヴァン" />
+    <Word id="015" text="ハル" />
+  </List>
+  <List key="SocietyTown.Skin">
+    <Word id="001" text="小麦色" />
+    <Word id="002" text="象牙色" />
+    <Word id="003" text="褐色" />
+    <Word id="004" text="赤銅色" />
+    <Word id="005" text="灰青色" />
+    <Word id="006" text="薄桃色" />
+  </List>
+  <List key="SocietyTown.Traits">
+    <Word id="001" text="鷲鼻" />
+    <Word id="002" text="短い三つ編み" />
+    <Word id="003" text="左頬の傷" />
+    <Word id="004" text="そばかす" />
+    <Word id="005" text="金の耳飾り" />
+    <Word id="006" text="髪を束ねた赤い紐" />
+    <Word id="007" text="太い眉" />
+    <Word id="008" text="右手の古傷" />
+    <Word id="009" text="細い銀縁眼鏡" />
+    <Word id="010" text="長い睫毛" />
+    <Word id="011" text="花の刺青" />
+    <Word id="012" text="大きな笑窪" />
+  </List>
+  <List key="SocietyTown.Bio">
+    <Word id="001" text="街道の測量をしていた" />
+    <Word id="002" text="星図を集めている" />
+    <Word id="003" text="幼い頃に竜の影を見た" />
+    <Word id="004" text="祖父は古地図の写本師だった" />
+    <Word id="005" text="冬節に故郷を失った" />
+    <Word id="006" text="泉の精霊に祈りを捧げる" />
+    <Word id="007" text="戦乱で家族と離れた" />
+    <Word id="008" text="夜は炉辺で古歌を歌う" />
+    <Word id="009" text="珍しい薬草を育てている" />
+    <Word id="010" text="旅芸人に憧れていた" />
+  </List>
+  <List key="WorldHistory.First">
+    <Word id="001" text="ア" />
+    <Word id="002" text="イル" />
+    <Word id="003" text="エル" />
+    <Word id="004" text="オル" />
+    <Word id="005" text="カ" />
+    <Word id="006" text="クレ" />
+    <Word id="007" text="グ" />
+    <Word id="008" text="ゲル" />
+    <Word id="009" text="サ" />
+    <Word id="010" text="シア" />
+    <Word id="011" text="シャ" />
+    <Word id="012" text="セ" />
+    <Word id="013" text="タ" />
+    <Word id="014" text="ダ" />
+    <Word id="015" text="ディ" />
+    <Word id="016" text="ド" />
+    <Word id="017" text="ナ" />
+    <Word id="018" text="ネ" />
+    <Word id="019" text="ハ" />
+    <Word id="020" text="バル" />
+    <Word id="021" text="ファ" />
+    <Word id="022" text="フ" />
+    <Word id="023" text="ヘ" />
+    <Word id="024" text="マ" />
+    <Word id="025" text="ミ" />
+    <Word id="026" text="ヤ" />
+    <Word id="027" text="ラ" />
+    <Word id="028" text="リ" />
+    <Word id="029" text="ル" />
+    <Word id="030" text="ワ" />
+  </List>
+  <List key="WorldHistory.Middle">
+    <Word id="001" text="ラ" />
+    <Word id="002" text="リ" />
+    <Word id="003" text="レ" />
+    <Word id="004" text="ノ" />
+    <Word id="005" text="ビ" />
+    <Word id="006" text="ア" />
+    <Word id="007" text="ド" />
+    <Word id="008" text="ス" />
+    <Word id="009" text="シ" />
+    <Word id="010" text="カ" />
+    <Word id="011" text="ナ" />
+    <Word id="012" text="ロ" />
+    <Word id="013" text="セ" />
+    <Word id="014" text="テ" />
+    <Word id="015" text="フィ" />
+    <Word id="016" text="ディ" />
+    <Word id="017" text="メ" />
+    <Word id="018" text="ヴァ" />
+  </List>
+  <List key="WorldHistory.End">
+    <Word id="001" text="ナ" />
+    <Word id="002" text="ル" />
+    <Word id="003" text="ン" />
+    <Word id="004" text="リア" />
+    <Word id="005" text="ド" />
+    <Word id="006" text="ロン" />
+    <Word id="007" text="ム" />
+    <Word id="008" text="ール" />
+    <Word id="009" text="ス" />
+    <Word id="010" text="ルタ" />
+    <Word id="011" text="ロア" />
+    <Word id="012" text="ティア" />
+    <Word id="013" text="ザ" />
+    <Word id="014" text="ツ" />
+    <Word id="015" text="リス" />
+    <Word id="016" text="ノア" />
+    <Word id="017" text="スカ" />
+    <Word id="018" text="ト" />
+    <Word id="019" text="レア" />
+    <Word id="020" text="セム" />
+  </List>
+  <List key="WorldHistory.Polities">
+    <Word id="001" text="王国" />
+    <Word id="002" text="公国" />
+    <Word id="003" text="連邦" />
+    <Word id="004" text="諸侯領" />
+    <Word id="005" text="帝国" />
+    <Word id="006" text="共和国" />
+    <Word id="007" text="同盟" />
+  </List>
+  <List key="WorldHistory.Omens">
+    <Word id="001" text="薄明" />
+    <Word id="002" text="黄金" />
+    <Word id="003" text="琥珀" />
+    <Word id="004" text="夕凪" />
+    <Word id="005" text="白銀" />
+    <Word id="006" text="紺碧" />
+    <Word id="007" text="黎明" />
+    <Word id="008" text="真紅" />
+    <Word id="009" text="群青" />
+    <Word id="010" text="朱" />
+    <Word id="011" text="七色" />
+    <Word id="012" text="翡翠" />
+    <Word id="013" text="蒼天" />
+    <Word id="014" text="雷鳴" />
+    <Word id="015" text="宵闇" />
+    <Word id="016" text="茨" />
+    <Word id="017" text="黒曜" />
+    <Word id="018" text="春暁" />
+  </List>
+  <List key="WorldHistory.Tokens">
+    <Word id="001" text="旗" />
+    <Word id="002" text="笛" />
+    <Word id="003" text="剣" />
+    <Word id="004" text="月" />
+    <Word id="005" text="星" />
+    <Word id="006" text="棘" />
+    <Word id="007" text="盾" />
+    <Word id="008" text="雨" />
+    <Word id="009" text="灯" />
+    <Word id="010" text="梟" />
+    <Word id="011" text="橋" />
+    <Word id="012" text="帆" />
+    <Word id="013" text="鷹" />
+    <Word id="014" text="槍" />
+    <Word id="015" text="冠" />
+    <Word id="016" text="風" />
+    <Word id="017" text="百合" />
+    <Word id="018" text="環" />
+    <Word id="019" text="翼" />
+    <Word id="020" text="矢" />
+    <Word id="021" text="盃" />
+  </List>
+  <List key="TradeRoutes.Inscriptions">
+    <Word id="001" text="次の宿の蜂蜜酒は絶品。樽を忘れるな。" />
+    <Word id="002" text="帰ろう。故郷の灯が消える前に。" />
+    <Word id="003" text="南風の吹く日には遠くの鐘が聞こえる。" />
+    <Word id="004" text="星が出るまで、ここで会おう。" />
+    <Word id="005" text="竜に挑む者へ。松明と包帯は多めに。" />
+    <Word id="006" text="盗賊に注意。足音が三つ聞こえたら振り返れ。" />
+    <Word id="007" text="旅人よ、荷物を置いたまま眠るな。" />
+    <Word id="008" text="この道を千歩。まだ千歩。" />
+  </List>
+  <List key="Lineage.First">
+    <Word id="001" text="シル" />
+    <Word id="002" text="ソ" />
+    <Word id="003" text="ルカ" />
+    <Word id="004" text="エ" />
+    <Word id="005" text="クラ" />
+    <Word id="006" text="ナ" />
+    <Word id="007" text="ア" />
+    <Word id="008" text="ティ" />
+    <Word id="009" text="レ" />
+    <Word id="010" text="リリ" />
+    <Word id="011" text="ノ" />
+    <Word id="012" text="サ" />
+    <Word id="013" text="セラ" />
+    <Word id="014" text="ディ" />
+    <Word id="015" text="フィ" />
+    <Word id="016" text="ゼ" />
+  </List>
+  <List key="Lineage.Last">
+    <Word id="001" text="ラ" />
+    <Word id="002" text="ル" />
+    <Word id="003" text="ミア" />
+    <Word id="004" text="ルド" />
+    <Word id="005" text="ザ" />
+    <Word id="006" text="リ" />
+    <Word id="007" text="リア" />
+    <Word id="008" text="ン" />
+    <Word id="009" text="ネ" />
+    <Word id="010" text="ロス" />
+    <Word id="011" text="ヴィ" />
+    <Word id="012" text="ナ" />
+    <Word id="013" text="ト" />
+    <Word id="014" text="シア" />
+    <Word id="015" text="ス" />
+    <Word id="016" text="リオ" />
+  </List>
+  <List key="Alchemy.Colours">
+    <Word id="001" text="月白" />
+    <Word id="002" text="緋色" />
+    <Word id="003" text="翡翠" />
+    <Word id="004" text="琥珀" />
+    <Word id="005" text="紫紺" />
+    <Word id="006" text="瑠璃" />
+    <Word id="007" text="曙" />
+    <Word id="008" text="銀" />
+    <Word id="009" text="藍" />
+    <Word id="010" text="灰" />
+    <Word id="011" text="青磁" />
+    <Word id="012" text="朱" />
+  </List>
+  <List key="Alchemy.Omens">
+    <Word id="001" text="霜夜" />
+    <Word id="002" text="遠雷" />
+    <Word id="003" text="白狼" />
+    <Word id="004" text="薄明" />
+    <Word id="005" text="星屑" />
+    <Word id="006" text="金環" />
+    <Word id="007" text="玉兎" />
+    <Word id="008" text="朝凪" />
+    <Word id="009" text="北斗" />
+    <Word id="010" text="飛燕" />
+    <Word id="011" text="蒼天" />
+    <Word id="012" text="月蝕" />
+    <Word id="013" text="黄昏" />
+    <Word id="014" text="黒曜" />
+    <Word id="015" text="龍牙" />
+    <Word id="016" text="夕霧" />
+  </List>
+  <List key="Alchemy.Methods">
+    <Word id="001" text="冷浸" />
+    <Word id="002" text="蒸留" />
+    <Word id="003" text="濃縮" />
+    <Word id="004" text="煎出" />
+    <Word id="005" text="発酵" />
+    <Word id="006" text="抽出" />
+  </List>
+  <List key="Alchemy.Forms">
+    <Word id="001" text="霊薬" />
+    <Word id="002" text="秘薬" />
+    <Word id="003" text="滴剤" />
+    <Word id="004" text="煎じ薬" />
+    <Word id="005" text="薬酒" />
+    <Word id="006" text="濃縮液" />
+  </List>
+  <List key="Alchemy.Blessings">
+    <Word id="001" text="の祝福" />
+    <Word id="002" text="の歌" />
+    <Word id="003" text="の抱擁" />
+    <Word id="004" text="の祈り" />
+    <Word id="005" text="の輝き" />
+    <Word id="006" text="の帳" />
+  </List>
+  <List key="Alchemy.Curses">
+    <Word id="001" text="の棘" />
+    <Word id="002" text="の呪縛" />
+    <Word id="003" text="の息吹" />
+    <Word id="004" text="の咆哮" />
+    <Word id="005" text="の烙印" />
+    <Word id="006" text="の槍" />
+  </List>
+  <List key="Heritage.Patterns">
+    <Word id="001" text="双月" />
+    <Word id="002" text="飛び燕" />
+    <Word id="003" text="枝垂れ柳" />
+    <Word id="004" text="七つ星" />
+    <Word id="005" text="波千鳥" />
+    <Word id="006" text="結び蔦" />
+    <Word id="007" text="三つ葉" />
+    <Word id="008" text="八重菱" />
+    <Word id="009" text="対の鹿" />
+    <Word id="010" text="朝霧" />
+  </List>
+  <List key="SocietyCatalog.Motifs">
+    <Word id="001" text="茨" />
+    <Word id="002" text="南風" />
+    <Word id="003" text="七星" />
+    <Word id="004" text="薄明" />
+    <Word id="005" text="白鷺" />
+    <Word id="006" text="夕凪" />
+    <Word id="007" text="真珠" />
+    <Word id="008" text="焔" />
+    <Word id="009" text="北辰" />
+    <Word id="010" text="追憶" />
+    <Word id="011" text="蒼天" />
+    <Word id="012" text="斑雪" />
+    <Word id="013" text="月影" />
+    <Word id="014" text="霜" />
+    <Word id="015" text="銀雨" />
+    <Word id="016" text="咎人" />
+    <Word id="017" text="灯火" />
+    <Word id="018" text="朱雀" />
+    <Word id="019" text="残響" />
+    <Word id="020" text="潮騒" />
+    <Word id="021" text="沈黙" />
+    <Word id="022" text="孤狼" />
+    <Word id="023" text="雲雀" />
+    <Word id="024" text="黄金樹" />
+  </List>
+  <List key="SocietyCatalog.Materia">
+    <Word id="001" text="赤百合" />
+    <Word id="002" text="黒麦" />
+    <Word id="003" text="硫黄" />
+    <Word id="004" text="月晶石" />
+    <Word id="005" text="朽木" />
+    <Word id="006" text="水晶粉" />
+    <Word id="007" text="藍苔" />
+    <Word id="008" text="珊瑚砂" />
+    <Word id="009" text="緑青" />
+    <Word id="010" text="竜胆" />
+    <Word id="011" text="灰茸" />
+    <Word id="012" text="蜂蜜" />
+  </List>
+  <List key="SocietyCatalog.Pigments">
+    <Word id="001" text="真紅" />
+    <Word id="002" text="桃色" />
+    <Word id="003" text="群青" />
+    <Word id="004" text="乳白色" />
+    <Word id="005" text="琥珀色" />
+    <Word id="006" text="緋色" />
+    <Word id="007" text="藍色" />
+    <Word id="008" text="金色" />
+    <Word id="009" text="銀色" />
+    <Word id="010" text="草色" />
+    <Word id="011" text="紫紺" />
+    <Word id="012" text="柿色" />
+  </List>
+  <List key="SocietyCatalog.Craft">
+    <Word id="001" text="燻した" />
+    <Word id="002" text="磨いた" />
+    <Word id="003" text="重ねた" />
+    <Word id="004" text="編んだ" />
+    <Word id="005" text="焼いた" />
+    <Word id="006" text="刻んだ" />
+  </List>
+  <List key="Flora.roots">
+    <Word id="001" text="薄明" />
+    <Word id="002" text="黄昏" />
+    <Word id="003" text="落星" />
+    <Word id="004" text="緋" />
+    <Word id="005" text="琥珀" />
+    <Word id="006" text="蒼" />
+    <Word id="007" text="月影" />
+    <Word id="008" text="竜骨" />
+    <Word id="009" text="胡蝶" />
+    <Word id="010" text="霧" />
+    <Word id="011" text="迷い" />
+    <Word id="012" text="夜明け" />
+    <Word id="013" text="金糸" />
+    <Word id="014" text="霞" />
+    <Word id="015" text="漆黒" />
+    <Word id="016" text="紅玉" />
+    <Word id="017" text="真珠" />
+    <Word id="018" text="霜" />
+    <Word id="019" text="風鳴り" />
+    <Word id="020" text="鈴" />
+    <Word id="021" text="小鬼" />
+    <Word id="022" text="翡翠" />
+    <Word id="023" text="雪灯り" />
+    <Word id="024" text="銀" />
+    <Word id="025" text="雨音" />
+    <Word id="026" text="夜露" />
+    <Word id="027" text="山猫" />
+    <Word id="028" text="鬼灯" />
+    <Word id="029" text="白夜" />
+    <Word id="030" text="白羽" />
+    <Word id="031" text="蛇" />
+    <Word id="032" text="春待ち" />
+    <Word id="033" text="狐火" />
+    <Word id="034" text="針" />
+    <Word id="035" text="青磁" />
+    <Word id="036" text="水鏡" />
+    <Word id="037" text="蛍" />
+    <Word id="038" text="常闇" />
+    <Word id="039" text="砂" />
+    <Word id="040" text="花嫁" />
+  </List>
+  <List key="Flora.Crops">
+    <Word id="001" text="豆" />
+    <Word id="002" text="麦" />
+    <Word id="003" text="茄子" />
+    <Word id="004" text="瓜" />
+    <Word id="005" text="菜" />
+    <Word id="006" text="芋" />
+    <Word id="007" text="黍" />
+    <Word id="008" text="蓮根" />
+    <Word id="009" text="葡萄" />
+    <Word id="010" text="葱" />
+    <Word id="011" text="蕪" />
+    <Word id="012" text="米" />
+  </List>
+  <List key="Flora.Herbs">
+    <Word id="001" text="草" />
+    <Word id="002" text="百合" />
+    <Word id="003" text="香" />
+    <Word id="004" text="苔" />
+    <Word id="005" text="菊" />
+    <Word id="006" text="蘭" />
+    <Word id="007" text="桔梗" />
+    <Word id="008" text="薄荷" />
+    <Word id="009" text="葉" />
+    <Word id="010" text="薊" />
+    <Word id="011" text="蔓" />
+    <Word id="012" text="葛" />
+  </List>
+  <List key="Flora.Fungi">
+    <Word id="001" text="茸" />
+    <Word id="002" text="ヒラタケ" />
+    <Word id="003" text="ヒトヨタケ" />
+    <Word id="004" text="シメジ" />
+    <Word id="005" text="ツチグリ" />
+    <Word id="006" text="サルノコシカケ" />
+    <Word id="007" text="カラカサタケ" />
+    <Word id="008" text="ホコリタケ" />
+    <Word id="009" text="キクラゲ" />
+    <Word id="010" text="イグチ" />
+    <Word id="011" text="タマゴタケ" />
+    <Word id="012" text="アミガサタケ" />
+  </List>
+</Vocabulary>

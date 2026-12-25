@@ -1,0 +1,288 @@
+namespace Resanagia;
+
+public partial class Actor
+{
+    public bool Territorial, Nocturnal, Marine, Flies, WingFlight;
+    public int Exposure, Cooldown, Alert;
+    public string[]? Anatomy;
+}
+
+public partial class Game
+{
+    // Surface wildlife is placed once when a region is approached.
+    public HashSet<long> WildlifeRegions = [];
+    public bool WildWorld;
+}
+
+public static partial class Sim
+{
+    internal static CreatureDefinition[][] Wildlife => CreatureDefinitions.Wildlife;
+    internal static CreatureDefinition[] Enemies => CreatureDefinitions.Enemies;
+    public static string BodyPart(Actor a, int slot) =>
+        (a.Anatomy ?? CreatureDefinitions.Playable[0].Type.Body.Names)[slot];
+
+    public static bool CanFly(Actor a) => (a.Flies || a.WingFlight) && AnatomyRules.Wings(a);
+
+    internal static Actor Create(Game g, CreatureDefinition s, int x, int y, int site = 0, int z = 0)
+    {
+        int vital = s.Hp == s.MaxHp ? s.Hp : g.Roll(s.Hp, s.MaxHp + 1);
+        Actor a = new()
+        {
+            Id = g.Id(),
+            Role = s.Role,
+            Name = s.Title,
+            Description = s.Description,
+            Color = s.Color,
+            X = x,
+            HomeX = x,
+            Y = y,
+            HomeY = y,
+            Z = z,
+            HomeZ = z,
+            SiteId = site,
+            Hostile = s.Role != Role.Animal,
+            Hunger = g.Roll(64, 101)
+        };
+        s.Apply(a, vital);
+        Speeds.Assign(g, a);
+        Family.Wild(g, a, s);
+        if (s.Role == Role.Animal)
+            a.Description = (s.Diet == Diet.Carnivore ? "肉食" : "草食") + (s.Territorial ? "・縄張りを守る" : "");
+        if (s.Role is Role.Beast or Role.Giant or Role.Demon)
+        {
+            var front = g.Pick(CreatureDefinitions.Front);
+            var rear = g.Pick(CreatureDefinitions.Rear);
+            var mutation = CreatureDefinitions.Mutations;
+            a.Wits = WorldGen.Sample(g.Seed ^ 0x51C3, a.Id, (int)a.Role) % 2 == 0 ? Intellect.人間並み : Intellect.高い;
+            if (WorldGen.Sample(g.Seed ^ 38701, a.Id, (int)a.Role) % 100 < mutation.NoVitalityChance)
+                a.HasVitality = false;
+            var anatomy = a.Anatomy!;
+            anatomy[2] = "左" + front.Name;
+            anatomy[3] = "右" + front.Name;
+            anatomy[4] = "左" + rear.Name;
+            anatomy[5] = "右" + rear.Name;
+            a.WingFlight = front.Wings;
+            if (front.Wings) { a.Parts![2] = BodySlot.LeftWing; a.Parts[3] = BodySlot.RightWing; }
+            for (int i = 0; i < anatomy.Length; i++)
+                a.Hp[i] = a.MaxHp[i] = Math.Max(1, a.MaxHp[i] * (i < 6 ? g.Roll(mutation.MinPercent, mutation.MaxPercent + 1) :
+                    mutation.MinPercent + (int)(WorldGen.Sample(g.Seed, a.Id, i) % (uint)(mutation.MaxPercent - mutation.MinPercent + 1))) / 100);
+            a.Resist = g.Pick(mutation.Wards);
+            // Vary resistance strengths without perturbing the procedural anatomy sequence.
+            var random = new Random(unchecked(g.Seed * 65537 + a.Id));
+            a.Innate[a.Resist] = random.Next(4, 15);
+            var weak = ElementData.Names.Where(e => e != a.Resist).ToArray();
+            a.Innate[weak[random.Next(weak.Length)]] = -random.Next(2, 11);
+            // A world may also lack consciousness across a whole morphology,
+            // independent of the separate per-individual roll above.
+            int form = g.Roll(mutation.Forms.Length);
+            if (WorldGen.Sample(g.Seed ^ 20917, form, (int)a.Role) % 100 < mutation.NoVitalityFormChance)
+                a.HasVitality = false;
+            a.Description = $"{mutation.Forms[form]}{g.Pick(mutation.Hides)}。一対の{front.Name}と{rear.Name}。";
+            a.Attack = g.Roll(s.Attack, s.MaxAttack + 1) + front.Bonus;
+            a.Defense += rear.Bonus;
+            int count = g.Roll(mutation.MinSkills, mutation.MaxSkills + 1);
+            bool usesPool = mutation.Skills.Any(s => SharedEffects.Skill(s, out _));
+            while (a.Skills.Count < count)
+            {
+                // XML may mix named attacks and shared effects. Rebuild the
+                // table for each free slot, excluding already learned skills.
+                string skill = usesPool ? SharedEffects.PickSkill(random, mutation.Skills, a.Skills) : g.Pick(mutation.Skills);
+                if (!a.Skills.Contains(skill)) a.Skills.Add(skill);
+            }
+            // Keep the 2–3 move limit and leave the anatomy RNG untouched.
+            if (random.Next(100) < 55 && SharedEffects.Draw(random, SharedEffects.Pool) is { } effect &&
+                !a.Skills.Contains($"効能・{SharedEffects.Key(effect)}"))
+            {
+                a.Skills[^1] = $"効能・{SharedEffects.Key(effect)}";
+            }
+            if (s.Role == Role.Beast)
+            {
+                a.Nocturnal = g.Roll(2) == 0;
+                a.Territorial = g.Roll(2) == 0;
+                a.Diet = g.Roll(2) == 0 ? Diet.Herbivore : Diet.Carnivore;
+                a.Hostile = false;
+                a.Description += (a.Nocturnal ? "夜行" : "昼行") + (a.Diet == Diet.Carnivore ? "・肉食" : "・草食")
+                    + (a.Territorial ? "・縄張りを守る" : "");
+            }
+        }
+        foreach (string skill in a.Skills)
+            if (SharedEffects.Skill(skill, out var trait))
+                Sim.Payload(g, trait, SharedEffects.Seed(g, skill, a.Id));
+        if (s.InitialStats.Length == 0) Stats.Wild(a);
+        Passives.Roll(g, a);
+        ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && s.Body.Armed, s);
+        if (g.WildWorld) Tactics.Supply(g, a);
+        g.Actors.Add(a);
+        return a;
+    }
+
+    static string UniqueName(Game g, HashSet<string> names)
+    {
+        const string syllables = "アウエオカキクケコサシスセソタチツテトナニヌネノフミムメモヤユヨラリルレロワガギグゼゾダデドバビブ";
+        string name;
+        do
+        {
+            int n = g.Roll(3, 6);
+            name = "";
+            for (int i = 0; i < n; i++) name += syllables[g.Roll(syllables.Length)];
+        }
+        while (!names.Add(name));
+        return name;
+    }
+
+    static bool Habitat(Tile t) =>
+        t.Walkable && !t.Up && !t.Down && t.SiteId == 0 &&
+        (t.Biome == Biome.Ocean ? t.Terrain == Terrain.Sea && t.Aquatic :
+            t.Terrain is not (Terrain.Road or Terrain.Bridge or Terrain.Water or Terrain.Lava or Terrain.Stairs));
+
+    static void WildCreature(Game g, HashSet<string> names, int x, int y, int i, int species)
+    {
+        var a = Create(g, species < 0 ? CreatureDefinitions.Special[Role.Beast] : Wildlife[i][species], x, y);
+        a.Name = UniqueName(g, names);
+        a.Marine = i == (int)Biome.Ocean;
+    }
+
+    public static void Spawn(Game g)
+    {
+        var used = g.Actors.Where(a => a.Alive && a.Z == 0).Select(a => (a.X, a.Y)).ToHashSet();
+        var names = g.Actors.Select(a => a.Name).ToHashSet();
+        // One founder per species plus each biome's legendary beast. Seed
+        // neighboring prey and predators together, without scanning the world.
+        int[] count = new int[Wildlife.Length];
+        for (int sample = 0, finished = 0; sample < 20_000 && finished < Wildlife.Length; sample++)
+        {
+            int cx = g.Roll(Game.W), cy = g.Roll(Game.H);
+            int i = (int)WorldGen.Natural(g, cx, cy).Biome;
+            if (count[i] > Wildlife[i].Length) continue;
+            for (int attempt = 0; attempt < 40; attempt++)
+            {
+                int x = cx + g.Roll(-4, 5), y = cy + g.Roll(-4, 5);
+                if (!g.Inside(x, y) || used.Contains((x, y))) continue;
+                Tile t = g.At(x, y);
+                if ((int)t.Biome != i || !Habitat(t)) continue;
+                used.Add((x, y));
+                int species = count[i]++;
+                WildCreature(g, names, x, y, i, species == Wildlife[i].Length ? -1 : species);
+                if (count[i] > Wildlife[i].Length) { finished++; break; }
+            }
+        }
+        Populate(g, g.Sites.Where(s => !s.IsTown));
+        if (!g.WildWorld)
+            foreach (var actor in g.Actors) Tactics.Supply(g, actor);
+        g.WildWorld = true;
+    }
+
+    static void VisitHabitat(Game g)
+    {
+        Actor p = g.Player;
+        if (!g.WildWorld || p.Z != 0) return;
+        const int size = 40;
+        HashSet<string>? names = null;
+        uint original = g.State;
+        for (int row = p.Y / size - 1; row <= p.Y / size + 1; row++)
+            for (int col = p.X / size - 1; col <= p.X / size + 1; col++)
+            {
+                int sx = col * size, sy = row * size;
+                if (!g.Inside(sx, sy) || !g.WildlifeRegions.Add(Game.Index(sx, sy, 0))) continue;
+                names ??= g.Actors.Select(a => a.Name).ToHashSet();
+                g.State = unchecked((uint)g.Seed ^ (uint)col * 73856093u ^ (uint)row * 19349663u) | 1u;
+                int remaining = g.Roll(3, 7);
+                for (int j = 0; j < 32 && remaining > 0; j++)
+                {
+                    int x = sx + g.Roll(size), y = sy + g.Roll(size);
+                    if (!g.Inside(x, y) || p.Distance(x, y) <= 10) continue;
+                    var t = g.At(x, y);
+                    if (!Habitat(t) || g.Occupant(x, y) != null) continue;
+                    int i = (int)t.Biome;
+                    WildCreature(g, names, x, y, i, g.Roll(Wildlife[i].Length));
+                    remaining--;
+                }
+            }
+        g.State = original;
+    }
+
+    public static void SpawnLandmark(Game g, Site site) => Populate(g, [site]);
+
+    static void Populate(Game g, IEnumerable<Site> sites)
+    {
+        var occupied = g.Actors.Where(a => a.Alive).Select(a => (a.X, a.Y, a.Z)).ToHashSet();
+        occupied.Add((g.Player.X, g.Player.Y, g.Player.Z));
+        var names = g.Actors.Select(a => a.Name).ToHashSet();
+        int cave = g.Actors.Count(a => a.Role is Role.Demon or Role.Giant);
+        var random = new Random(unchecked(g.Seed * 17341 + g.Actors.Count));
+        var decks = CreatureDefinitions.Tiers.Select(_ => new Queue<CreatureDefinition>()).ToArray();
+        foreach (var site in sites)
+        {
+            if (site.IsTown || site.Kind == SiteKind.Tower && site.Wizard) continue;
+            bool lair = site.Kind == SiteKind.Lair;
+            bool unique = site.Kind == SiteKind.Dungeon && StructureCatalog.At(site.Type).Layout == 3 && cave < SpawnRules.CaveGuardians;
+            for (int z = site.MinZ; z <= site.MaxZ; z++)
+            {
+                if (lair && z != site.EndZ || z == 0 && site.EndZ != 0) continue;
+                var cells = g.Cells(site, z).ToArray();
+                var stairs = cells.Where(c => c.Tile.Up || c.Tile.Down).ToArray();
+                var choices = cells.Where(c => c.Tile.Walkable && !c.Tile.Up && !c.Tile.Down &&
+                    c.Tile.Terrain is not (Terrain.Lava or Terrain.Door or Terrain.Stairs)
+                    && !occupied.Contains((c.X, c.Y, z))).ToArray();
+                if (choices.Length == 0) continue;
+                // Give arrivals a landing zone. If a very small level is crowded,
+                // keep the most distant remaining cell for its guardian.
+                int Clearance((int X, int Y, Tile Tile) c) => stairs.Length == 0 ? 3 :
+                    stairs.Min(s => Math.Max(Math.Abs(s.X - c.X), Math.Abs(s.Y - c.Y)));
+                var safe = choices.Where(c => Clearance(c) >= 3 && !g.At(c.X, c.Y, z + 1).Open).ToArray();
+                var (x, y, _) = safe.Length == 0 ? choices.MaxBy(Clearance) : g.Pick(safe);
+                occupied.Add((x, y, z));
+                if (lair) Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
+                else if (unique && z == site.EndZ)
+                {
+                    bool giant = cave++ % 2 == 1;
+                    var a = Create(g, CreatureDefinitions.Special[giant ? Role.Giant : Role.Demon], x, y, site.Id, z);
+                    a.Name = UniqueName(g, names);
+                }
+                else
+                {
+                    // Enter near the site's base danger and increase the
+                    // challenge every four floors in either direction.
+                    int tier = Math.Clamp(site.Difficulty + Math.Max(0, Math.Abs(z) - 1) / SpawnRules.FloorsPerTier, 1, 5) - 1;
+                    var (rule, context, count) = SpawnRules.Pick(g, site, x, y, z, tier + 1);
+                    if (rule != null)
+                    {
+                        var group = new List<Actor>();
+                        void Add(int gx, int gy)
+                        {
+                            var member = Create(g, rule.Type, gx, gy, site.Id, z);
+                            member.Name = UniqueName(g, names);
+                            group.Add(member);
+                        }
+                        Add(x, y);
+                        if (count > 1)
+                        {
+                            foreach (var cell in safe.OrderBy(c => Math.Max(Math.Abs(c.X - x), Math.Abs(c.Y - y))))
+                            {
+                                if (group.Count >= count) break;
+                                if (!Clear(g, x, y, cell.X, cell.Y, z) || !occupied.Add((cell.X, cell.Y, z))) continue;
+                                Add(cell.X, cell.Y);
+                            }
+                        }
+                        if (rule.Handler is { } handler && ModHooks.Enabled(handler))
+                        {
+                            try { handler.Placed(g, context, group.AsReadOnly()); }
+                            catch (Exception ex) { ModHooks.Failed(g, handler, ex); }
+                        }
+                        continue;
+                    }
+                    var deck = decks[tier];
+                    if (deck.Count == 0)
+                    {
+                        var kinds = CreatureDefinitions.Tiers[tier].ToArray();
+                        random.Shuffle(kinds);
+                        foreach (var kind in kinds) if (!SpawnRules.Managed.Contains(kind)) deck.Enqueue(kind);
+                        if (deck.Count == 0) continue;
+                    }
+                    var a = Create(g, deck.Dequeue(), x, y, site.Id, z);
+                    a.Name = UniqueName(g, names);
+                }
+            }
+        }
+    }
+}

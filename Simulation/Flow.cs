@@ -75,8 +75,8 @@ public static partial class Sim
     internal static string FlowHint(Game g, int x, int y, int z)
     {
         if (!g.FlowFront.TryGetValue(Game.Index(x, y, z), out var head) || Outlet(g, head) is not { } to) return "";
-        string way = to.Z < z ? "下の階" : to.X > x ? "東" : to.X < x ? "西" : to.Y > y ? "南" : "北";
-        return $"{(g.At(x, y, z).Terrain == Terrain.Lava ? "溶岩" : "水流")}が{way}へ流れる！";
+        string way = to.Z < z ? Loc.T("Text.Flow.FlowHint.01") : to.X > x ? Loc.T("Text.Flow.FlowHint.02") : to.X < x ? Loc.T("Text.Flow.FlowHint.03") : to.Y > y ? Loc.T("Text.Flow.FlowHint.04") : Loc.T("Text.Flow.FlowHint.05");
+        return Loc.T("Text.Flow.FlowHint.08", (g.At(x, y, z).Terrain == Terrain.Lava ? Loc.T("Text.Flow.FlowHint.06") : Loc.T("Text.Flow.FlowHint.07")), way);
     }
 
     // Carving an opening can expose an adjacent pool or the bed of one
@@ -104,12 +104,13 @@ public static partial class Sim
         }
     }
 
-    static void Carry(Game g, FlowHead from, FlowHead to, bool lava)
+    static void Carry(Game g, FlowHead from, FlowHead to, bool lava, FlowRule rule)
     {
         var p = g.Player;
         var a = p.Distance(from.X, from.Y, from.Z) == 0 ? p : g.Occupant(from.X, from.Y, from.Z);
         if (a == null || !a.Alive || a.SweptAt == g.Turn || CanFly(a) && !Immobilized(a) && a.Z >= 0 ||
-            p.Distance(to.X, to.Y, to.Z) == 0 || g.Occupant(to.X, to.Y, to.Z) != null) return;
+            p.Distance(to.X, to.Y, to.Z) == 0 || g.Occupant(to.X, to.Y, to.Z) != null ||
+            !rule.Carries(g, from, to, a)) return;
         bool visible = Witnessed(g, null, a);
         (a.X, a.Y, a.Z) = (to.X, to.Y, to.Z);
         a.SweptAt = g.Turn;
@@ -118,12 +119,38 @@ public static partial class Sim
         if (!lava) Extinguish(g, a);
         if (a == p && to.Z != from.Z) WitnessTransition(g, from.X, from.Y, from.Z);
         if (visible || Witnessed(g, null, a))
-            g.Log($"{Who(g, a)}は{(lava ? "溶岩" : "水流")}に押し流された！ {Game.LevelName(a.Z)}");
+            g.Log(Loc.T("Log.Flow.Carry.03", Who(g, a), (lava ? Loc.T("Log.Flow.Carry.01") : Loc.T("Log.Flow.Carry.02")), Game.LevelName(a.Z)));
         Arrive(g, a);
         if (a == p && p.Alive) EnterTile(g);
     }
 
-    static void AdvanceFlow(Game g)
+    // Resolve a contact once at the newly flooded cell. Each pair of different
+    // liquids reacts when the later one arrives, never on every stable tick.
+    static void FlowReaction(Game g, FlowHead from, FlowHead to, bool lava, FlowRule rule)
+    {
+        void Apply(FlowHead cell, Essence effect, int power)
+        {
+            var a = g.Player.Distance(cell.X, cell.Y, cell.Z) == 0 ? g.Player : g.Occupant(cell.X, cell.Y, cell.Z);
+            if (a is { Alive: true }) Flora.Apply(g, a, effect, power, Originator(g, from.Owner));
+        }
+        if (rule.Contact is { } effect) Apply(to, effect, rule.Power);
+        if (rule.Handler is { } handler) WorldMod.Notify(g, handler, () => handler.OnAdvanced(g, from, to));
+        if (rule.Mix == null && rule.Handler == null) return;
+        foreach (var (dx, dy) in Cardinal)
+        {
+            var t = g.At(to.X + dx, to.Y + dy, to.Z);
+            if (!Liquid(t) || (t.Terrain == Terrain.Lava) == lava) continue;
+            FlowHead other = new(to.X + dx, to.Y + dy, to.Z, t.Flood?.Owner);
+            if (rule.Mix is { } mix)
+            {
+                Apply(to, mix, rule.MixPower);
+                Apply(other, mix, rule.MixPower);
+            }
+            if (rule.Handler is { } h) WorldMod.Notify(g, h, () => h.OnMixed(g, to, other));
+        }
+    }
+
+    internal static void AdvanceFlow(Game g)
     {
         if (g.FlowFront.Count == 0) return;
         var active = g.FlowFront;
@@ -135,20 +162,28 @@ public static partial class Sim
             if (Outlet(g, from) is not { } to) continue;
             var source = g.At(from.X, from.Y, from.Z);
             bool lava = source.Terrain == Terrain.Lava;
+            var rule = lava ? FlowRules.Lava : FlowRules.Water;
+            if (g.Turn % rule.Interval != 0)
+            {
+                g.FlowFront.TryAdd(from.Key, from);
+                continue;
+            }
             var t = to.Z == 0 ? g.Pin(to.X, to.Y) : g.At(to.X, to.Y, to.Z);
             t.Flood = new(t.Terrain, from.Owner);
             t.Terrain = lava ? Terrain.Lava : Terrain.Water;
             t.Depth = lava || to.Z > 0 ? 0 : Math.Max(1, -to.Z);
             g.Campfires.Remove(to.Key);
             if (CanSee(g, to.X, to.Y, to.Z))
-                g.Log(lava ? "赤い溶岩が流れ込んできた！" : "水が勢いよく流れ込んできた！");
+                g.Log(lava ? Loc.T("Log.Flow.AdvanceFlow.01") : Loc.T("Log.Flow.AdvanceFlow.02"));
             foreach (var field in g.Fields)
             {
                 if (field.Formula.Spell || field.X != from.X || field.Y != from.Y || field.Z != from.Z) continue;
                 (field.X, field.Y, field.Z) = (to.X, to.Y, to.Z);
                 field.SweptAt = g.Turn;
             }
-            Carry(g, from, to, lava);
+            Carry(g, from, to, lava, rule);
+            if (rule.Handler != null || rule.Contact != null || rule.Mix != null)
+                FlowReaction(g, from, to, lava, rule);
             QueueFlow(g, to);
             QueueFlow(g, from);
         }

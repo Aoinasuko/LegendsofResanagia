@@ -1,0 +1,8 @@
+<Language>
+  <Text key="UI.Stat.Strength">筋力</Text>
+  <Text key="UI.Stat.Endurance">耐久</Text>
+  <Text key="UI.Stat.Dexterity">器用</Text>
+  <Text key="UI.Stat.Intellect">知力</Text>
+  <Text key="UI.Stat.Magic">魔力</Text>
+  <Text key="UI.Stat.Charisma">魅力</Text>
+</Language>

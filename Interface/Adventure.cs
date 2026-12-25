@@ -11,7 +11,7 @@ public partial class Game
 
 internal sealed partial class Adventure
 {
-    enum Page { Title, Create, Play, Pause, Options, RunDirection, DigDirection, BuildDirection, List, Atlas, Aim, Inspect, Actions, Log, Floors, Dead, End, Museum }
+    enum Page { Title, Create, Play, Pause, Options, RunDirection, DigDirection, BuildDirection, List, Atlas, Aim, Inspect, Actions, Log, Floors, Dead, End, Museum, Mods }
     Page page;
     readonly Store store;
     Game g = null!;
@@ -28,6 +28,8 @@ internal sealed partial class Adventure
         store = storage;
         cursor = store.Exists ? 0 : 1;
         Settings = Preferences.Load(store.PreferencesPath, out notice);
+        DisplayRules.Use(Settings);
+        if (ContentPacks.RecoveryError != null) OpenMods();
     }
     static int Cycle(int i, int length) => (i % length + length) % length;
     static (int X, int Y) Direction(Keys k) => k switch
@@ -50,15 +52,21 @@ internal sealed partial class Adventure
         notice = "";
         if (Walking)
         {
-            StopWalking("キー入力で中断。");
+            StopWalking(Loc.T("UI.Adventure.Key.01"));
             if (k != Keys.Escape) return;
         }
         if (page == Page.Options && captureKey) { CaptureShortcut(k, shift); return; }
+        // Both A and Shift+A select the printed row. Direction and binding modes own their keys.
+        if (k is >= Keys.A and <= Keys.Z &&
+            (page is Page.Title or Page.List or Page.Actions or Page.Pause or Page.Create or Page.Mods or Page.Museum
+                or Page.Dead or Page.End or Page.Floors || page == Page.Options && k != Keys.R ||
+             page == Page.Atlas && MenuLetters.Index(k, AtlasSiteLimit, AtlasReserved) >= 0)) shift = false;
         if (shift && page != Page.Play && k != Keys.Tab &&
             !(page == Page.Create && k == Keys.Enter) && !(page == Page.Options && k == Keys.R) &&
             !(page == Page.List && k is Keys.PageUp or Keys.PageDown) &&
             !(page is Page.Aim or Page.Inspect or Page.Atlas && Direction(k) != (0, 0))) return;
-        if (page == Page.List && inspectingDetails && !shift && InspectKey(k)) { CloseMenu(); return; }
+        if (page == Page.List && inspectingDetails && InspectKey(k) &&
+            (k != Keys.X || LetterRow(k) < 0)) { CloseMenu(); return; }
         if (page == Page.Play && Settings.Bindings.Count != 0)
         {
             var key = Shortcuts.Resolve(Settings.Bindings, k | (shift ? Keys.Shift : Keys.None));
@@ -72,31 +80,36 @@ internal sealed partial class Adventure
             case Page.Title:
                 if (k is Keys.Up or Keys.Down or Keys.NumPad2 or Keys.NumPad8)
                     cursor = Cycle(cursor + Direction(k).Y, TitleItems.Length);
+                int option = MenuLetters.Index(k, TitleItems.Length);
+                if (option >= 0) { cursor = option; k = Keys.Enter; }
                 if (k == Keys.N) { cursor = 1; k = Keys.Enter; }
                 if (k == Keys.M) { cursor = 2; k = Keys.Enter; }
+
                 if (k != Keys.Enter) break;
                 switch (cursor)
                 {
                     case 0:
-                        if (!store.Exists) { notice = "旅の記録がありません。"; break; }
+                        if (!store.Exists) { notice = Loc.T("UI.Adventure.Key.02"); break; }
                         try
                         {
                             g = store.Load(); active = true;
                             if (g.AwaitingHeir) SelectHeir();
                             else if (!P.Alive) page = Page.Dead;
-                            else { page = Page.Play; g.Log("記録から旅を再開した。"); }
+                            else { page = Page.Play; g.Log(Loc.T("Log.Adventure.Key.01")); }
                         }
-                        catch (Exception ex) { notice = "読込失敗  " + ex.Message; active = false; }
+                        catch (Exception ex) { notice = Loc.T("UI.Adventure.Key.03") + ex.Message; active = false; }
                         break;
                     case 1: Registration(false); break;
                     case 2: VisitMuseum(); break;
-                    case 3: Help(); break;
+                    case 3: OpenMods(); break;
                     case 4: page = Page.Options; break;
-                    case 5: Exit = true; break;
+                    case 5: Help(); break;
+                    case 6: Exit = true; break;
                 }
                 break;
             case Page.Create: CreateKey(k, shift); break;
             case Page.Museum: MuseumKey(k); break;
+            case Page.Mods: ModsKey(k); break;
             case Page.Play: PlayKey(k, shift); break;
             case Page.Pause: PauseKey(k); break;
             case Page.Options: OptionsKey(k, shift); break;
@@ -115,12 +128,12 @@ internal sealed partial class Adventure
             case Page.Actions: ActionKey(k, shift); break;
             case Page.Log: ScrollLog(k); break;
             case Page.Dead:
-                if (k == Keys.Enter) NextGeneration();
-                if (k == Keys.Escape) ToTitle();
+                if (k is Keys.Enter or Keys.A) NextGeneration();
+                if (k is Keys.Escape or Keys.B) ToTitle();
                 break;
             case Page.End:
-                if (k == Keys.Enter) page = Page.Play;
-                if (k == Keys.Escape) ToTitle();
+                if (k is Keys.Enter or Keys.A) page = Page.Play;
+                if (k is Keys.Escape or Keys.B) ToTitle();
                 break;
         }
     }
@@ -133,60 +146,65 @@ internal sealed partial class Adventure
     {
         if (!active) return true;
         bool saved;
-        try { store.Save(g); notice = "旅の記録を保存しました。"; saved = true; }
-        catch (Exception e) { notice = "保存失敗  " + e.Message; saved = false; }
+        try { store.Save(g); notice = Loc.T("UI.Adventure.SaveAtExit.01"); saved = true; }
+        catch (Exception e) { notice = Loc.T("UI.Adventure.SaveAtExit.02") + e.Message; saved = false; }
         if (Settings.SaveSound) Signal?.Invoke(!saved);
         return saved;
     }
-    internal static Game Generate(int seed)
+    internal static Game Generate(int seed, string? scenario = null)
     {
-        var game = new Game { Seed = seed };
+        var game = new Game { Seed = seed, ScenarioId = scenario ?? Scenarios.Default };
         WorldGen.Generate(game);
         Society.Generate(game);
         Sim.Spawn(game);
         Society.SeedRumors(game);
         game.History = game.History.OrderBy(e => e.Year).ToList();
+        ModHooks.WorldCreated(game);
         return game;
     }
     CreatureDefinitions.People SelectedRace => CreatureDefinitions.Playable[choices[2]];
-    static readonly string[] Fields = ["名前", "年齢", "種族", "瞳の色", "肌の色", "髪の色", "特徴", "経緯", "世界の種", "性別"];
+    static readonly string[] Fields = [Loc.T("UI.Adventure.Fields.Name"), Loc.T("UI.Adventure.Fields.Age"), Loc.T("UI.Adventure.Fields.Race"), Loc.T("UI.Adventure.Fields.Eyes"), Loc.T("UI.Adventure.Fields.Skin"), Loc.T("UI.Adventure.Fields.Hair"), Loc.T("UI.Adventure.Fields.Features"), Loc.T("UI.Adventure.Fields.Background"), Loc.T("UI.Adventure.Fields.Seed"), Loc.T("UI.Adventure.Fields.Sex")];
     readonly string[][] options = [
-        ["セリア"],["22"],CreatureDefinitions.Playable.Select(r => r.Type.Name).ToArray(),
-        ["翡翠","琥珀","空色","鳶色","菫色","紅玉"],
-        ["小麦色","象牙色","褐色","赤銅色","灰青色","薄桃色"],
-        ["黒髪","金髪","白銀","栗色","青藍","赤毛"],
-        ["なし","頬の傷","銀の耳飾り","そばかす","眼帯","角","長い髭","星の刺青"],
-        ["故郷で病に伏す家族のため、不老不死の血を探している。"],
-        ["1"], ["女性", "男性"]
+        [Loc.T("UI.Adventure.DefaultName")],["22"],CreatureDefinitions.Playable.Select(r => r.Type.Name).ToArray(),
+        [Loc.T("UI.Adventure.options.01"),Loc.T("UI.Adventure.options.02"),Loc.T("UI.Adventure.options.03"),Loc.T("UI.Adventure.options.04"),Loc.T("UI.Adventure.options.05"),Loc.T("UI.Adventure.options.06")],
+        [Loc.T("UI.Adventure.options.07"),Loc.T("UI.Adventure.options.08"),Loc.T("UI.Adventure.options.09"),Loc.T("UI.Adventure.options.10"),Loc.T("UI.Adventure.options.11"),Loc.T("UI.Adventure.options.12")],
+        [Loc.T("UI.Adventure.options.13"),Loc.T("UI.Adventure.options.14"),Loc.T("UI.Adventure.options.15"),Loc.T("UI.Adventure.options.16"),Loc.T("UI.Adventure.options.17"),Loc.T("UI.Adventure.options.18")],
+        [Loc.T("UI.Adventure.options.19"),Loc.T("UI.Adventure.options.20"),Loc.T("UI.Adventure.options.21"),Loc.T("UI.Adventure.options.22"),Loc.T("UI.Adventure.options.23"),Loc.T("UI.Adventure.options.24"),Loc.T("UI.Adventure.options.25"),Loc.T("UI.Adventure.options.26")],
+        [Loc.T("UI.Adventure.options.27")],
+        ["1"], [Loc.T("UI.Adventure.options.28"), Loc.T("UI.Adventure.options.29")]
     ];
     readonly int[] choices = new int[10];
     string Value(int n) => n == 9 && SelectedRace.Type.FixedSex is { } sex
-        ? Family.SexName(sex) + "（種族固定）" : options[n][choices[n]];
-    int Last => Fields.Length;
+        ? Family.SexName(sex) + Loc.T("UI.Adventure.Value.01") : options[n][choices[n]];
+    int storyIndex;
+    bool PickStory => !succession && Scenarios.All.Count > 1;
+    int Last => Fields.Length + (PickStory ? 1 : 0);
     public (int X, int Y, int Width, int Max, string Value, bool Numeric) InputBox =>
         page == Page.Actions ? (27, 21, 80, 40, actionQuery, false) :
         signEditor != null ? (26, 23, 82, 40, signEditor.Inscription, false) :
-        (29, 6 + cursor * 3, 49, cursor switch { 0 => 16, 1 => 48, 7 => 120, _ => 10 }, Value(cursor), cursor is 1 or 8);
+        (CreateValueX, CreateY(cursor), 49, cursor switch { 0 => 16, 1 => 48, 7 => 120, _ => 10 }, Value(cursor), cursor is 1 or 8);
     public void CommitText(string input)
     {
         if (page == Page.Actions) { SubmitQuery(input); return; }
         if (signEditor != null) { CommitInscription(input); return; }
         string s = new(input.Where(c => !char.IsControl(c) && !char.IsSurrogate(c)).ToArray());
         s = s.Trim();
-        if (s.Length == 0) { notice = "文字を入力してください。"; return; }
+        if (s.Length == 0) { notice = Loc.T("UI.Adventure.CommitText.01"); return; }
         if (cursor is 1 or 8)
         {
             s = s.Normalize(System.Text.NormalizationForm.FormKC);
             if (!s.All(char.IsAsciiDigit) || cursor == 8 && (!int.TryParse(s, out _) || int.Parse(s) < 1))
-            { notice = cursor == 8 ? "世界の種は 1 ～ 2147483647 の整数です。" : "年齢は数字で入力してください。"; return; }
+            { notice = cursor == 8 ? Loc.T("UI.Adventure.CommitText.02") : Loc.T("UI.Adventure.CommitText.03"); return; }
         }
         options[cursor][0] = s;
     }
     void Registration(bool heir)
     {
         page = Page.Create; cursor = 0; succession = heir;
+        storyIndex = 0;
+        if (!heir) options[7][0] = Loc.T(Scenarios.All[storyIndex].Background);
         options[8][0] = (heir ? g.Seed : Random.Shared.Next(1, int.MaxValue)).ToString();
-        if (heir) { options[0][0] = "ノア"; options[7][0] = $"{P.Name}の遺志を継ぎ、旅に出た。"; }
+        if (heir) { options[0][0] = Loc.T("UI.Adventure.DefaultHeir"); options[7][0] = Loc.T("UI.Adventure.Registration.01", P.Name); }
     }
     void CreateKey(Keys k, bool shift)
     {
@@ -196,6 +214,13 @@ internal sealed partial class Adventure
             for (int i = 2; i <= 6; i++) choices[i] = Random.Shared.Next(options[i].Length);
             choices[9] = Random.Shared.Next(2);
             return;
+        }
+        if (k is >= Keys.A and <= Keys.Z)
+        {
+            int field = MenuLetters.Index(k, Last + 1);
+            if (field < 0 || FixedField(field)) return;
+            cursor = field;
+            k = Keys.Enter;
         }
         if (k == Keys.Enter && shift) { cursor = Last; k = Keys.Enter; }
         var (dx, dy) = Direction(k);
@@ -211,20 +236,31 @@ internal sealed partial class Adventure
             if (k == Keys.Enter)
             {
                 if (!succession && store.Exists)
-                    Confirm("新しい世界を始める", "現在の旅の記録を新しい世界で置き換えます。", Start, () => { page = Page.Create; cursor = Last; });
+                    Confirm(Loc.T("UI.Adventure.CreateKey.01"), Loc.T("UI.Adventure.CreateKey.02"), Start, () => { page = Page.Create; cursor = Last; });
                 else Start();
             }
             return;
         }
-        if (cursor == 9 && SelectedRace.Type.FixedSex != null) return;
+        if (FixedField(cursor)) return;
+        if (k == Keys.Enter && (cursor == Fields.Length || options[cursor].Length > 1))
+        {
+            ChooseField(cursor);
+            return;
+        }
+        if (cursor == Fields.Length && PickStory)
+        {
+            if (dx != 0) SetStory(Cycle(storyIndex + dx, Scenarios.All.Count));
+            return;
+        }
+
         if (options[cursor].Length == 1) { if (k == Keys.Enter) Editing = true; }
-        else if (dx != 0 || k == Keys.Enter) choices[cursor] = Cycle(choices[cursor] + (dx == 0 ? 1 : dx), options[cursor].Length);
+        else if (dx != 0) choices[cursor] = Cycle(choices[cursor] + dx, options[cursor].Length);
     }
     void Start()
     {
-        if (!succession) g = Generate(int.Parse(Value(8)));
-        Site home = g.Sites.FirstOrDefault(s => s.IsTown && !g.Actors.Any(a => a.Alive && a.Hostile && a.Distance(s.X, s.Y, 0) <= 8))
-            ?? g.Sites.First(s => s.IsTown);
+        if (!succession) g = Generate(int.Parse(Value(8)), Scenarios.All[storyIndex].Id);
+        var kit = StartingKits.Select(g, SelectedRace.Type.Name, Value(7));
+        Site home = StartingKits.Home(g, kit);
         var p = new Actor
         {
             Id = g.Id(),
@@ -248,17 +284,19 @@ internal sealed partial class Adventure
         Speeds.Assign(g, p);
         g.PendingTime = 0;
         g.Player = p;
-        Society.StartingKit(g);
+        Society.StartingKit(g, kit);
+        ModHooks.HeroStarted(g);
         p.Gold += SelectedRace.GoldBonus;
+        if (ModHooks.Active) ModHooks.Journey(g, kit.Id);
         home.Discovered = true; g.AwaitingHeir = false; active = true;
         g.ChartSurroundings();
         CreatureLore.ObserveVisible(g);
         g.History.Add(new(g.Year, $"{home.Name}で第{g.Generation}代の旅人、{p.Name}の旅が始まった。"));
-        g.Log($"ようこそ、{home.Name}へ。 [T] で近くの人に話し、竜の噂を集めよう。");
-        g.Log("迷ったら [Enter] で今できることを見てみよう。");
+        g.Log(Loc.T(Scenarios.Current(g).Welcome, home.Name));
+        g.Log(Loc.T("Log.Adventure.Start.02"));
         page = Page.Play; SaveAtExit();
     }
-    string Appearance => $"{Value(3)}の瞳、{Value(4)}の肌、{Value(5)}。" + (choices[6] > 0 ? Value(6) : "");
+    string Appearance => Loc.T("UI.Adventure.Appearance.01", Value(3), Value(4), Value(5)) + (choices[6] > 0 ? Value(6) : "");
     void NextGeneration()
     {
         Family.OnDeath(g, P);
@@ -281,7 +319,7 @@ internal sealed partial class Adventure
             a.Hostile = false; a.Alert = 0;
             a.Affinity = a.Role is Role.Animal or Role.Beast ? 0 : Personality.FirstContact(a, g.Roll(-5, 16));
         }
-        g.Messages.Clear(); g.Log($"二年が過ぎた。今は{g.Year}年、かつての旅人の足跡は歴史に残っている。");
+        g.Messages.Clear(); g.Log(Loc.T("Log.Adventure.NextGeneration.01", g.Year));
         SaveAtExit(); SelectHeir();
     }
 }

@@ -17,8 +17,8 @@ internal static class ErrandChecks
             g.At(t.BoardX, t.BoardY).Walkable && g.Errands.Any(q => q.TownId == t.Id)), "集落ごとの掲示板");
         var jobs = g.Errands.ToArray();
         Check(jobs.DistinctBy(q => q.ClientId).Count() == jobs.Length &&
-            jobs.All(q => Errands.Valid(g, q)) && Enum.GetValues<ErrandKind>().All(k => jobs.Any(q => q.Kind == k)),
-            "重複のない依頼人と4種類の依頼");
+            jobs.All(q => Errands.Valid(g, q)) && Enum.GetValues<ErrandKind>().Where(k => k != ErrandKind.Assignment).All(k => jobs.Any(q => q.Kind == k)),
+            "重複のない依頼人と5種類の依頼");
         int next = g.NextId;
         uint state = g.State;
         Errands.Refresh(g);

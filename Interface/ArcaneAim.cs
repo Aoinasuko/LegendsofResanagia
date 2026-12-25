@@ -12,6 +12,7 @@ internal sealed partial class Adventure
 
     void AimSpell(Formula f, Item? item, Action cancel)
     {
+        targetChoices = null;
         aiming = new(f, item, cancel);
         page = Page.Aim;
         var first = Arcana.Nearest(g, f) ?? P;
@@ -21,6 +22,7 @@ internal sealed partial class Adventure
 
     void AimKey(Keys k, bool shift)
     {
+        if (targetChoices != null) { TargetKey(k, shift); return; }
         var (f, item, cancel) = aiming;
         if (k == Keys.Escape) { cancel(); return; }
         if (k is Keys.Enter or Keys.Space)
@@ -43,7 +45,7 @@ internal sealed partial class Adventure
                 if (f.Offensive) risk.Direct(target);
                 risk.Dose(target, f, Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell, bonus);
             }
-            string title = concealed ? SpellKnowledge.Label(P, f.Name) + "を唱える" : f.Name + (f.Spell ? "を放つ" : "を投げる");
+            string title = concealed ? SpellKnowledge.Label(P, f.Name) + Loc.T("UI.ArcaneAim.AimKey.01") : f.Name + (f.Spell ? Loc.T("UI.ArcaneAim.AimKey.02") : Loc.T("UI.ArcaneAim.AimKey.03"));
             risk.Resolve(this, title, Prepare, Back, !f.Spell && f.Effects.Any(d => Discipline.Harmful(d.Effect)), concealed);
             return;
         }
@@ -69,37 +71,38 @@ internal sealed partial class Adventure
 
     void DrawAim(Grid c)
     {
+        if (targetChoices != null) { DrawTarget(c); return; }
         var (f, item, _) = aiming;
         bool concealed = item == null && SpellKnowledge.Unknown(P, f.Name);
-        string mode = !f.Spell ? "投擲" : item?.Kind == Kind.Wand ? $"魔法杖  {item.Charges}/{item.MaxCharges}" :
-            item != null ? "巻物" : $"詠唱  {CastPrice(f.Cost)}";
-        string action = concealed ? "詠唱" : !f.Spell ? "投げる" : f.Form == Shape.罠 ? "設置" : "発動";
+        string mode = !f.Spell ? Loc.T("UI.ArcaneAim.DrawAim.01") : item?.Kind == Kind.Wand ? Loc.T("UI.ArcaneAim.DrawAim.02", item.Charges, item.MaxCharges) :
+            item != null ? Loc.T("UI.ArcaneAim.DrawAim.03") : Loc.T("UI.ArcaneAim.DrawAim.04", CastPrice(f.Cost));
+        string action = concealed ? Loc.T("UI.ArcaneAim.DrawAim.05") : !f.Spell ? Loc.T("UI.ArcaneAim.DrawAim.06") : f.Form == Shape.罠 ? Loc.T("UI.ArcaneAim.DrawAim.07") : Loc.T("UI.ArcaneAim.DrawAim.08");
         int color = trace.Error.Length != 0 ? Coral : Aqua;
         c.Print(103, 20, Grid.Cut(concealed ? mode : $"{mode}   /   {f.Form}", 30), Gold);
         c.Print(103, 21, Grid.Cut(concealed ? SpellKnowledge.Label(P, f.Name) : f.Name, 30), White);
-        if (item == null && f.Spell) c.Print(103, 22, "ストック  " + StockLabel(f.Name), Sky);
-        c.Print(103, 23, $"距離 {P.Distance(lookX, lookY)} / {f.Range}    半径 {f.Radius}", Paper);
-        string hint = !concealed ? Arcana.AimHint(f) : Arcana.Centered(f) ? "自分の位置で唱える。" :
-            Arcana.Ground(f) ? "地点を選ぶ。" : "対象を選ぶ。";
+        if (item == null && f.Spell) c.Print(103, 22, Loc.T("UI.ArcaneAim.DrawAim.09") + StockLabel(f.Name), Sky);
+        c.Print(103, 23, Loc.T("UI.ArcaneAim.DrawAim.10", P.Distance(lookX, lookY), f.Range, f.Radius), Paper);
+        string hint = !concealed ? Arcana.AimHint(f) : Arcana.Centered(f) ? Loc.T("UI.ArcaneAim.DrawAim.11") :
+            Arcana.Ground(f) ? Loc.T("UI.ArcaneAim.DrawAim.12") : Loc.T("UI.ArcaneAim.DrawAim.13");
         c.Paragraph(103, 24, 30, hint, Dim, 2);
         if (trace.Error.Length != 0) c.Paragraph(103, 27, 30, trace.Error, Coral, 3);
         else
         {
             var seen = trace.Targets.Where(a => Sim.CanSee(g, a)).ToArray();
-            c.Print(103, 27, $"範囲内の対象    {seen.Length} 体", Aqua);
+            c.Print(103, 27, Loc.T("UI.ArcaneAim.DrawAim.14", seen.Length), Aqua);
             int y = 28;
             foreach (var a in seen.Take(5))
             {
-                string who = a == P ? "あなた" : (a.Companion ? "仲間  " : "") + a.Name;
+                string who = a == P ? Loc.T("UI.ArcaneAim.DrawAim.15") : (a.Companion ? Loc.T("UI.ArcaneAim.DrawAim.16") : "") + a.Name;
                 c.Print(103, y++, Grid.Cut(who, 30), a.Hostile ? Coral : Paper);
             }
         }
-        string move = Arcana.Centered(f) ? "" : "[方向] 照準    [Tab] 標的切替    [Home] 足元    ";
-        c.Print(3, 41, $"{move}[Enter] {action}    [Esc] 取り消し", color);
+        string move = Arcana.Centered(f) ? "" : Loc.T("UI.ArcaneAim.DrawAim.17");
+        c.Print(3, 41, Loc.T("UI.ArcaneAim.DrawAim.18", move, action), color);
         if (concealed)
         {
-            c.Print(3, 35, "初めて唱えるまで、魔法の名前と効果は分からない。", Gold);
-            c.Print(3, 42, "範囲内にいる相手を確かめてから唱えよう。", Paper);
+            c.Print(3, 35, Loc.T("UI.ArcaneAim.DrawAim.19"), Gold);
+            c.Print(3, 42, Loc.T("UI.ArcaneAim.DrawAim.20"), Paper);
             return;
         }
         int line = 35;
@@ -107,12 +110,12 @@ internal sealed partial class Adventure
         int power = f.Spell ? Math.Max(1, rank + Talents.SpellBonus(P, Arcana.Skill(f))) : Discipline.Bonus(item!);
         foreach (var dose in f.Effects.Take(5))
             c.Print(3, line++, Grid.Cut(Exposure.Description(dose, power), 128), Discipline.Harmful(dose.Effect) ? Coral : Moss);
-        string chance = Arcana.Aimed(f) ? $"命中率 {Talents.SpellChance(P, Arcana.Skill(f))}%    " : "";
-        string linger = f.Duration > 0 ? $"持続 {f.Duration} ターン    " : "";
-        c.Print(3, 42, chance + linger + "着弾点と効果範囲を色で表示。", Paper);
+        string chance = Arcana.Aimed(f) ? Loc.T("UI.ArcaneAim.DrawAim.21", Talents.SpellChance(P, Arcana.Skill(f))) : "";
+        string linger = f.Duration > 0 ? Loc.T("UI.ArcaneAim.DrawAim.22", f.Duration) : "";
+        c.Print(3, 42, chance + linger + Loc.T("UI.ArcaneAim.DrawAim.23"), Paper);
         if (f.Effects.Any(d => d.Effect == Essence.Blast))
-            c.Print(3, 43, "爆発は着弾した相手の隣にも届き、味方を巻き込む。", Coral);
+            c.Print(3, 43, Loc.T("UI.ArcaneAim.DrawAim.24"), Coral);
         else if (f.Effects.Any(d => d.When == Trigger.滞在))
-            c.Print(3, 43, "滞在効果は範囲内で 2 ターン過ごすと発動。", Gold);
+            c.Print(3, 43, Loc.T("UI.ArcaneAim.DrawAim.25"), Gold);
     }
 }

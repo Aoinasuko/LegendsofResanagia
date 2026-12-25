@@ -49,6 +49,30 @@ internal sealed partial class Adventure
             a.Key(Keys.U);
             Check(!a.Walking && !g.MarkGuided && g.MarkName == "未踏の地" && a.page == Page.Play &&
                 (p.X, p.Y, g.Turn, g.State, p.Mp) == start && g.ChartedCount == 9, "未知の目印が案内に化けない");
+            a.Atlas(p.X, p.Y);
+            a.Key(Keys.H);
+            Check((a.lookX, a.lookY) == (p.X, p.Y), "未表示の地点キーは無効");
+            var extra = g.Sites.Where(s => !s.Discovered && !g.ChartedAt(s.X, s.Y)).Take(6).ToArray();
+            foreach (var site in extra) site.Discovered = true;
+            var expected = a.Known().OrderBy(s => Math.Max(Math.Abs(s.X - p.X), Math.Abs(s.Y - p.Y))).Take(6).ToArray();
+            foreach (var (key, index) in new[] { (Keys.A, 0), (Keys.B, 1), (Keys.C, 2), (Keys.D, 3), (Keys.F, 4), (Keys.H, 5) })
+            {
+                a.Key(Keys.Home);
+                Check(Panel().Contains($"{key})"), "地点の英字表示 " + key);
+                a.Key(key);
+                Check((a.lookX, a.lookY) == (expected[index].X, expected[index].Y) && a.page == Page.Atlas &&
+                    (p.X, p.Y, g.Turn, g.State, p.Mp) == start && g.ChartedCount == 9 && !g.MarkGuided, "既知の地点に照準だけを移す " + key);
+            }
+            a.Key(Keys.Home);
+            a.Key(Keys.Shift | Keys.H);
+            Check(a.lookX == expected[5].X && a.lookY == expected[5].Y, "Shift と英字で同じ拠点を選択");
+            a.Key(Keys.Home);
+            a.Key(Keys.Shift | Keys.E);
+            Check(a.lookX == p.X + 1 && a.lookY == p.Y - 1, "Shift+E は北東へ1歩");
+            a.Key(Keys.Home);
+            a.Key(Keys.E);
+            Check(a.lookX == p.X + AtlasScale && a.lookY == p.Y - AtlasScale, "E は北東移動");
+            foreach (var site in extra) site.Discovered = false;
             a.Atlas(far.X, far.Y, "旅の仲間");
             Check(Panel().Contains("旅の仲間") && !Panel().Contains(far.Name), "仲間の居場所から周辺の土地を明かさない");
             a.Key(Keys.Enter);

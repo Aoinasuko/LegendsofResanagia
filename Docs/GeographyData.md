@@ -1,10 +1,10 @@
 # バイオームと構造物の XML
 
-世界を作るときに [Biomes.xml](../Data/Biomes.xml) の地形候補を使い、500 年の歴史を進めながら [Structures.xml](../Data/Structures.xml) の設計に従って建造物や遺跡を配置する。設計の変更は新しい世界で確かめる。バイオームや設計の番号は定義の順序で変わるため、開発中のデータ変更後に以前のセーブを読み直す運用は想定しない。
+世界を作るときに [Biomes.xml](../Core/XML/Biomes.xml) の地形候補を使い、500 年の歴史を進めながら [Structures.xml](../Core/XML/Structures.xml) の設計に従って建造物や遺跡を配置する。設計の変更は新しい世界で確かめる。バイオームや設計の番号は定義の順序で変わるため、開発中のデータ変更後に以前のセーブを読み直す運用は想定しない。
 
 ## 湿地を追加する
 
-[Biomes.xml](../Data/Biomes.xml) の `<Biomes>` 内に次の定義を追加する。`Marsh` は新しい ID。C# の列挙型への追記は不要。
+[Biomes.xml](../Core/XML/Biomes.xml) の `<Biomes>` 内に次の定義を追加する。`Marsh` は新しい ID。C# の列挙型への追記は不要。
 
 ```xml
 <Biome id="Marsh" name="湿地" zone="4" weight="30" glyph="%" color="71C398"
@@ -30,12 +30,12 @@
 
 ### 動植物と資源
 
-- `wildlife="Forest"` は森林と同じ動物を出す指定。独自に用意するときは [Creatures.xml](../Data/Creatures.xml) に `<Wildlife biome="Marsh" color="71C398">` を追加し、ほかの地域と同じ形式で `Animal` を 10 ～ 15 種書く。独自の `Wildlife` があればそちらを使う。
-- 生成される植物には追加した地域も選ばれる。固定の植物を育てたい場合は [Plants.xml](../Data/Plants.xml) の `biomes` に `Marsh` を加える。鉱石や樹種の産地は [Geology.xml](../Data/Geology.xml) の `biomes` で指定できる。
+- `wildlife="Forest"` は森林と同じ動物を出す指定。独自に用意するときは [Creatures.xml](../Core/XML/Creatures.xml) に `<Wildlife biome="Marsh" color="71C398">` を追加し、ほかの地域と同じ形式で `Animal` を 10 ～ 15 種書く。独自の `Wildlife` があればそちらを使う。
+- 生成される植物には追加した地域も選ばれる。固定の植物を育てたい場合は [Plants.xml](../Core/XML/Plants.xml) の `biomes` に `Marsh` を加える。鉱石や樹種の産地は [Geology.xml](../Core/XML/Geology.xml) の `biomes` で指定できる。
 
 ## 湿地に生まれる迷宮を追加する
 
-上の湿地を追加した後、[Structures.xml](../Data/Structures.xml) の `<Structures>` 内に次を追加する。`Generator` は各階の作り方、`Depth` は階数の抽選、`Family` は設計の共通条件、`Form` は個別の基礎形を表す。
+上の湿地を追加した後、[Structures.xml](../Core/XML/Structures.xml) の `<Structures>` 内に次を追加する。`Generator` は各階の作り方、`Depth` は階数の抽選、`Family` は設計の共通条件、`Form` は個別の基礎形を表す。
 
 ```xml
 <Generator id="reedGallery">

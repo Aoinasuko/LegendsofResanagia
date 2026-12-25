@@ -5,6 +5,7 @@ namespace Resanagia;
 internal sealed partial class Adventure
 {
     List<Exhibit> exhibits = [];
+    const int ExhibitPage = 9;
     int exhibitScroll;
     bool showOrigin, removing;
 
@@ -13,15 +14,15 @@ internal sealed partial class Adventure
         try
         {
             notice = store.Museum.Register(g, item, Symbol(item), ItemText(item, true))
-                ? "博物館に記録しました。現物は手元に残ります。" : "この品はすでに博物館に登録されています。";
+                ? Loc.T("UI.Museum.RegisterItem.01") : Loc.T("UI.Museum.RegisterItem.02");
         }
-        catch (Exception ex) { notice = "登録失敗  " + ex.Message; }
+        catch (Exception ex) { notice = Loc.T("UI.Museum.RegisterItem.03") + ex.Message; }
     }
 
     void VisitMuseum(int index = 0)
     {
         try { exhibits = store.Museum.Read(); }
-        catch (Exception ex) { notice = "博物館の読込失敗  " + ex.Message; return; }
+        catch (Exception ex) { notice = Loc.T("UI.Museum.VisitMuseum.01") + ex.Message; return; }
         page = Page.Museum;
         cursor = Math.Clamp(index, 0, Math.Max(0, exhibits.Count - 1));
         showOrigin = removing = false;
@@ -38,7 +39,7 @@ internal sealed partial class Adventure
             if (k == Keys.Y)
             {
                 try { store.Museum.Remove(exhibits[cursor]); VisitMuseum(cursor); }
-                catch (Exception ex) { notice = "削除失敗  " + ex.Message; }
+                catch (Exception ex) { notice = Loc.T("UI.Museum.MuseumKey.01") + ex.Message; }
             }
             return;
         }
@@ -50,7 +51,17 @@ internal sealed partial class Adventure
             exhibitScroll = Math.Clamp(exhibitScroll + (k == Keys.PageDown ? 20 : -20), 0, Math.Max(0, ExhibitLines().Length - 21));
             return;
         }
+        if (k is >= Keys.A and <= Keys.Z)
+        {
+            int first = MenuLetters.Start(cursor, ExhibitPage);
+            int choice = MenuLetters.Index(k, Math.Min(exhibits.Count - first, ExhibitPage));
+            if (choice < 0) return;
+            cursor = first + choice;
+            k = Keys.Enter;
+        }
         if (k is Keys.Tab or Keys.Enter or Keys.Left or Keys.Right) showOrigin = !showOrigin;
+        else if (k is Keys.NumPad4 or Keys.NumPad6)
+            cursor = Math.Clamp(cursor + (k == Keys.NumPad4 ? -ExhibitPage : ExhibitPage), 0, exhibits.Count - 1);
         else if (k == Keys.Home) cursor = 0;
         else if (k == Keys.End) cursor = exhibits.Count - 1;
         else cursor = Cycle(cursor + Direction(k).Y, exhibits.Count);
@@ -60,45 +71,40 @@ internal sealed partial class Adventure
     void DrawMuseum(Grid c)
     {
         c.Clear();
-        c.Box(3, 1, 130, 41, Base);
-        c.Print(8, 3, "+   リ ザ ナ ギ ア 博 物 館", Gold);
-        c.Print(65, 3, "R E S A N A G I A    /    C O L L E C T I O N", Faint);
-        c.Print(117, 3, $"{exhibits.Count,6} 点", Dim);
-        c.Rule(6, 5, 124);
+        c.Print(8, 3, Loc.T("UI.Museum.DrawMuseum.01"), Gold);
+        c.Print(110, 3, Loc.T("UI.Museum.DrawMuseum.02", exhibits.Count), Dim);
         if (exhibits.Count == 0)
         {
-            c.Center(5, 16, 126, "─   ◇   ─", Gold);
-            c.Center(5, 20, 126, "まだ展示品がありません", Paper);
-            c.Center(5, 23, 126, "旅で出会った唯一品を鑑定し、持ち物から「博物館に登録」を選びましょう。", Dim);
-            c.Center(5, 25, 126, "新しい世界を紡いでも、ここに記録した品は残ります。", Dim);
+            c.Print(8, 8, Loc.T("UI.Museum.DrawMuseum.03"), Paper);
+            c.Print(8, 11, Loc.T("UI.Museum.DrawMuseum.04"), Dim);
+            c.Print(8, 13, Loc.T("UI.Museum.DrawMuseum.05"), Dim);
         }
         else
         {
-            for (int y = 6; y < 38; y++) c.Put(55, y, '│', Line);
-            c.Print(8, 7, $"収蔵目録    {cursor + 1} / {exhibits.Count}", Gold);
-            int first = Math.Clamp(cursor - 4, 0, Math.Max(0, exhibits.Count - 9));
-            for (int j = first; j < Math.Min(first + 9, exhibits.Count); j++)
+            c.Print(8, 7, Loc.T("UI.Museum.DrawMuseum.06", cursor + 1, exhibits.Count), Gold);
+            int first = MenuLetters.Start(cursor, ExhibitPage);
+            for (int j = first; j < Math.Min(first + ExhibitPage, exhibits.Count); j++)
             {
                 var record = exhibits[j];
                 int y = 10 + (j - first) * 3;
                 bool selected = j == cursor;
-                if (selected) c.Fill(6, y, 48, 2, Focus);
-                c.Print(8, y, $"{(selected ? '>' : ' ')} {record.Glyph} ", selected ? Aqua : Gold);
-                c.Print(12, y, Grid.Cut(record.Name, 41), selected ? Sun : Paper);
-                c.Print(12, y + 1, Grid.Cut($"{record.World}   第{record.Generation}代   {record.Owner}", 41), Dim);
+                if (!removing) MenuLetters.Mark(c, 6, y, j - first, selected);
+                else if (selected) c.Print(6, y, ">", Aqua);
+                c.Put(12, y, record.Glyph, Coral);
+                c.Print(14, y, Grid.Cut(record.Name, 41), selected ? Aqua : Paper);
+                c.Print(14, y + 1, Grid.Cut(Loc.T("UI.Museum.DrawMuseum.07", record.World, record.Generation, record.Owner), 41), Dim);
             }
             var entry = exhibits[cursor];
             c.Print(60, 7, Grid.Cut(entry.Name, 68), Coral);
-            c.Print(60, 9, Grid.Cut($"{entry.World}   種 {entry.Seed}   {entry.Year}年   第{entry.Generation}代  {entry.Owner}", 68), Dim);
-            c.Rule(60, 11, 68);
-            c.Print(60, 11, showOrigin ? "  品物の記録      ◆ 製作の歴史  " : "  ◆ 品物の記録      製作の歴史  ", Aqua, Base);
+            c.Print(60, 9, Grid.Cut(Loc.T("UI.Museum.DrawMuseum.08", entry.World, entry.Seed, entry.Year, entry.Generation, entry.Owner), 68), Dim);
+            c.Print(60, 11, showOrigin ? Loc.T("UI.Museum.DrawMuseum.09") : Loc.T("UI.Museum.DrawMuseum.10"), Aqua);
             var lines = ExhibitLines();
             for (int i = 0; i < 21 && i + exhibitScroll < lines.Length; i++)
                 c.Print(60, 13 + i, lines[i + exhibitScroll], i == 0 && exhibitScroll == 0 ? Sun : Paper);
-            if (lines.Length > 21) c.Print(60, 35, $"[PgUp/Dn] 本文   {exhibitScroll + 1} ～ {Math.Min(exhibitScroll + 21, lines.Length)} / {lines.Length}", Dim);
+            if (lines.Length > 21) c.Print(60, 35, Loc.T("UI.Museum.DrawMuseum.11", exhibitScroll + 1, Math.Min(exhibitScroll + 21, lines.Length), lines.Length), Dim);
         }
-        c.Rule(6, 38, 124);
-        c.Center(5, 40, 126, removing ? "展示記録だけを削除しますか？   [Y] 削除    [Esc] 戻る" :
-            exhibits.Count == 0 ? "[Esc]  タイトルへ" : "[↑↓] 展示を選択    [Tab] 記録と歴史    [Del] 登録を外す    [Esc] タイトルへ", removing ? Coral : Aqua);
+        if (!removing && exhibits.Count > ExhibitPage) c.Print(8, 38, Loc.T("UI.Museum.Pages"), Dim);
+        c.Print(8, 40, removing ? Loc.T("UI.Museum.DrawMuseum.12") :
+            exhibits.Count == 0 ? Loc.T("UI.Museum.DrawMuseum.13") : Loc.T("UI.Museum.DrawMuseum.14"), removing ? Coral : Aqua);
     }
 }

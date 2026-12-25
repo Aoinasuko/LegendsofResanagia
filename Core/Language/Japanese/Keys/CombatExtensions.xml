@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Traps.Arrow">{0}に矢が飛んできた！</Text>
+  <Text key="Traps.Stone">{0}に石が飛んできた！</Text>
+  <Text key="Traps.Acid">{0}の足元で小瓶が割れ、腐食液が広がった！</Text>
+  <Text key="Traps.Bolt">{0}に魔法弾が飛んできた！</Text>
+  <Text key="Traps.Trigger">{0}に罠が作動した！</Text>
+  <Text key="Combat.Charging">{0}は「{1}」の構えを取った。</Text>
+</Language>

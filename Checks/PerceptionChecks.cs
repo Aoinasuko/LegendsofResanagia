@@ -137,7 +137,7 @@ internal sealed partial class Adventure
         int mapY = MapHeight / 2 + subject.Y - world.Player.Y;
         bool visible = Sim.CanSee(world, subject);
         PerceptionChecks.Check((grid.Cells[mapY * Grid.W + mapX].Glyph == subject.Glyph) == visible &&
-            (grid.Cells[23 * Grid.W + SidebarX + 2].Glyph == subject.Glyph) == visible,
+            (grid.Cells[NearbyRow * Grid.W + SidebarX + 2].Glyph == subject.Glyph) == visible,
             "地図と付近のHP表示は同じ看破条件を使う");
         ui.StartInspect(subject.X, subject.Y);
         if (!Sim.CanSee(world, subject))

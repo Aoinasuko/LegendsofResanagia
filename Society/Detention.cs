@@ -39,9 +39,9 @@ internal static class Detention
             Sim.KnockOut(a);
             if (Sim.OrganDeath(g, a, g.Player)) return true;
             if (a.Role == Role.Guard) Justice.ResolveRaids(g);
-            g.Log(a.DisplayName(g) + "は意識を失った。隣で [P → 捕虜と待遇] を押すと拘束できる。");
+            g.Log(a.DisplayName(g) + Loc.T("Log.Detention.Subdue.01"));
         }
-        else g.Log(a.DisplayName(g) + "に抵抗された。");
+        else g.Log(a.DisplayName(g) + Loc.T("Log.Detention.Subdue.02"));
         return true;
     }
 
@@ -49,8 +49,8 @@ internal static class Detention
     public static bool Capture(Game g, Actor a)
     {
         if (!Near(g, a) || !Eligible(a) || a.Detained || a.Companion || !Vulnerable(a))
-            return Fail(g, "隣接する麻痺・意識不明の相手のみ拘束できる。");
-        if (g.Actors.Any(b => b.Alive && b.CustodyState == Custody.Escort)) return Fail(g, "連行は一人ずつだ。");
+            return Fail(g, Loc.T("Log.Detention.Capture.01"));
+        if (g.Actors.Any(b => b.Alive && b.CustodyState == Custody.Escort)) return Fail(g, Loc.T("Log.Detention.Capture.02"));
         Sim.Provoke(g, a);
         if (a.Shop != null) Markets.OnDeath(g, a);
         a.CustodyState = Custody.Escort;
@@ -66,7 +66,7 @@ internal static class Detention
         a.NextAudience = g.Turn;
         a.ReviewAt = g.Turn + 36;
         (g.EscortX, g.EscortY, g.EscortZ) = (g.Player.X, g.Player.Y, g.Player.Z);
-        g.Log($"{a.DisplayName(g)}を連行する。檻を地面に置くか独房へ移動し、[P → 捕虜と待遇] で収容しよう。");
+        g.Log(Loc.T("Log.Detention.Capture.03", a.DisplayName(g)));
         return true;
     }
 
@@ -102,26 +102,26 @@ internal static class Detention
         if (!Near(g, a) || a.CustodyState != Custody.Escort) return false;
         if (cage != null)
         {
-            if (!Cages(g).Contains(cage)) return Fail(g, "空の檻が必要だ。");
+            if (!Cages(g).Contains(cage)) return Fail(g, Loc.T("Log.Detention.Confine.01"));
             if (g.Player.Distance(cage.X, cage.Y, cage.Z) == 0)
             {
                 (g.Player.X, g.Player.Y) = (a.X, a.Y);
                 g.ChartSurroundings();
             }
             else if (g.Occupant(cage.X, cage.Y, cage.Z) is { } other && other != a)
-                return Fail(g, "檻の上に別の人がいる。");
+                return Fail(g, Loc.T("Log.Detention.Confine.02"));
             a.X = cage.X; a.Y = cage.Y;
             a.CageId = cage.Id;
             a.CustodyState = Custody.Cage;
         }
         else
         {
-            if (!Enclosed(g, a)) return Fail(g, "独房には壁と扉で囲んだ小部屋が必要だ。中まで連行しよう。");
+            if (!Enclosed(g, a)) return Fail(g, Loc.T("Log.Detention.Confine.03"));
             a.CustodyState = Custody.Cell;
         }
         // Moving an unconscious person into custody never restores their HP.
         a.NextAudience = g.Turn;
-        g.Log($"{a.DisplayName(g)}を{(cage == null ? "独房" : "檻")}に収容した。");
+        g.Log(Loc.T("Log.Detention.Confine.06", a.DisplayName(g), (cage == null ? Loc.T("Log.Detention.Confine.04") : Loc.T("Log.Detention.Confine.05"))));
         return true;
     }
 
@@ -135,19 +135,19 @@ internal static class Detention
         a.Unrest = Math.Max(15, a.Unrest);
         a.ReviewAt = g.Turn + 36;
         a.CaredUntil = 0;
-        g.Log($"{a.DisplayName(g)}が奴隷として同行する。反乱度 {a.Unrest}/100。待遇は [P → 捕虜と待遇] で見直せる。");
+        g.Log(Loc.T("Log.Detention.Bind.01", a.DisplayName(g), a.Unrest));
     }
 
     public static bool Speak(Game g, Actor a, bool force)
     {
         if (!Near(g, a) || a.CustodyState is not (Custody.Cage or Custody.Cell)) return false;
-        if (a.Unconscious) return Fail(g, "意識を取り戻すまで面会できない。");
-        if (g.Turn < a.NextAudience) return Fail(g, "まだ話せない。次の面会まで待とう。");
-        if (a.Will <= 0) return Fail(g, "すでに抵抗をやめている。");
+        if (a.Unconscious) return Fail(g, Loc.T("Log.Detention.Speak.01"));
+        if (g.Turn < a.NextAudience) return Fail(g, Loc.T("Log.Detention.Speak.02"));
+        if (a.Will <= 0) return Fail(g, Loc.T("Log.Detention.Speak.03"));
         a.NextAudience = g.Turn + 12;
         a.Will = Math.Max(0, a.Will - (force ? 35 : 15));
         a.Unrest = Math.Clamp(a.Unrest + (force ? 19 : -3), 0, 100);
-        g.Log($"{a.DisplayName(g)}の意志 {a.Will}、反乱度 {a.Unrest}。" + (a.Will == 0 ? "処遇を選べる。" : "次の面会は 1 時間後。"));
+        g.Log(Loc.T("Log.Detention.Speak.04", a.DisplayName(g), a.Will, a.Unrest) + (a.Will == 0 ? Loc.T("Log.Detention.Speak.05") : Loc.T("Log.Detention.Speak.06")));
         return true;
     }
 
@@ -163,7 +163,7 @@ internal static class Detention
         if (!Near(g, a) || !a.Detained) return false;
         if (gold)
         {
-            if (g.Player.Gold < 5) return Fail(g, "待遇改善には 5 G が必要だ。");
+            if (g.Player.Gold < 5) return Fail(g, Loc.T("Log.Detention.Care.01"));
             g.Player.Gold -= 5;
             a.CaredUntil = Math.Max(g.Turn, a.CaredUntil) + 144;
             a.Unrest = Math.Max(0, a.Unrest - 20);
@@ -171,13 +171,13 @@ internal static class Detention
         else
         {
             var food = g.Player.Bag.Find(i => i.Kind == Kind.Food && !Markets.Unpaid(i));
-            if (food == null) return Fail(g, "食べ物が必要だ。");
+            if (food == null) return Fail(g, Loc.T("Log.Detention.Care.02"));
             g.Player.Bag.Remove(food);
             Nutrition.Eat(g, a, food, source: g.Player);
             if (!a.Alive) return true;
             a.Unrest = Math.Max(0, a.Unrest - 12);
         }
-        g.Log($"{a.DisplayName(g)}の反乱度は {a.Unrest}。");
+        g.Log(Loc.T("Log.Detention.Care.03", a.DisplayName(g), a.Unrest));
         return true;
     }
 
@@ -195,10 +195,10 @@ internal static class Detention
             a.Alert = 48;
             var p = g.Player;
             a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
-            g.Log($"【反乱】{a.DisplayName(g)}が拘束を破り、あなたを狙っている！");
+            g.Log(Loc.T("Log.Detention.Free.01", a.DisplayName(g)));
             WorldGen.Record(g, "の蜂起", $"{a.DisplayName(g)}が{p.Name}に反旗を翻した。");
         }
-        else g.Log(a.DisplayName(g) + "を解放した。");
+        else g.Log(a.DisplayName(g) + Loc.T("Log.Detention.Free.02"));
     }
 
     public static bool Release(Game g, Actor a)
@@ -238,7 +238,7 @@ internal static class Detention
             a.Unrest = Math.Clamp(a.Unrest + (a.CaredUntil >= g.Turn ? -3 : 9) +
                 (a.Hunger <= 25 ? 12 : 0) + (a.Wounds.Count > 0 ? 4 : 0), 0, 100);
             if (a.Unrest >= 100) Free(g, a, true);
-            else if (a.Unrest >= 70) g.Log($"【警戒】{a.DisplayName(g)}の反乱度 {a.Unrest}。待遇を改めよう。");
+            else if (a.Unrest >= 70) g.Log(Loc.T("Log.Detention.Tick.01", a.DisplayName(g), a.Unrest));
         }
     }
 
@@ -254,15 +254,15 @@ internal static class Detention
     }
 
     public static string Profile(Actor a) => a.Detained
-        ? $"\n{Label(a)}    意志 {a.Will}    反乱度 {a.Unrest}/100"
-        : a.Rebel ? "\n反乱中" : "";
+        ? Loc.T("Text.Detention.Profile.01", Label(a), a.Will, a.Unrest)
+        : a.Rebel ? Loc.T("Text.Detention.Profile.02") : "";
 
     public static string Label(Actor a) => a.CustodyState switch
     {
-        Custody.Escort => "連行中",
-        Custody.Cage => "檻",
-        Custody.Cell => "独房",
-        Custody.Bound => "奴隷",
-        _ => "自由"
+        Custody.Escort => Loc.T("Text.Detention.Label.01"),
+        Custody.Cage => Loc.T("Text.Detention.Label.02"),
+        Custody.Cell => Loc.T("Text.Detention.Label.03"),
+        Custody.Bound => Loc.T("Text.Detention.Label.04"),
+        _ => Loc.T("Text.Detention.Label.05")
     };
 }

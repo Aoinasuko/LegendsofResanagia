@@ -11,13 +11,13 @@ internal sealed partial class Adventure
 
             var visible = exposed.Where(a => a == game.Player || Sim.CanSee(game, a))
                 .OrderByDescending(Friendly).ThenBy(a => a.Distance(game.Player)).ToArray();
-            string Name(Actor a) => a == game.Player ? $"あなた（{a.Name}）" : (a.Companion ? "仲間 " : "") + a.Name;
-            string text = visible.Length == 0 ? "有害な効果が生じる恐れがある。" :
-                "巻き込む可能性がある相手\n" + string.Join("、", visible.Select(Name));
-            if (concealed) text += "\n\nどんな効果が出るかはまだ分からない。";
-            else if (causes.Count != 0) text += "\n\n" + string.Join("・", causes);
+            string Name(Actor a) => a == game.Player ? Loc.T("UI.Danger.Name.01", a.Name) : (a.Companion ? Loc.T("UI.Danger.Name.02") : "") + a.Name;
+            string text = visible.Length == 0 ? Loc.T("UI.Danger.Resolve.01") :
+                Loc.T("UI.Danger.Resolve.02") + string.Join("、", visible.Select(Name));
+            if (concealed) text += Loc.T("UI.Danger.Resolve.03");
+            else if (causes.Count != 0) text += "\n\n" + string.Join(Loc.T("UI.Danger.Resolve.04"), causes);
             if (always || exposed.Any(a => a != game.Player && Friendly(a)))
-                text += "\n\n仲間や住民を傷つけると敵対し、街では衛兵に追われる恐れがある。";
+                text += Loc.T("UI.Danger.Resolve.05");
             ui.Confirm(title, text, perform, back);
         }
     }
@@ -26,18 +26,18 @@ internal sealed partial class Adventure
     {
         var risk = new AttackRisk(g);
         risk.Direct(target);
-        string verb = "を攻撃する";
+        string verb = Loc.T("UI.Danger.CheckStrike.01");
         if (spell != null)
         {
             risk.Element(target, spell == "火矢" ? "火炎" : spell);
-            verb = concealed ? $"に{SpellKnowledge.Label(P, spell)}を唱える" : $"に{spell}を放つ";
+            verb = concealed ? Loc.T("UI.Danger.CheckStrike.02", SpellKnowledge.Label(P, spell)) : Loc.T("UI.Danger.CheckStrike.03", spell);
         }
         else
         {
             if (Gear.Range(P.Weapon) > 1)
             {
                 if (Arrows.Ready(P) is not { } arrow) { Quiver(); return; }
-                verb = "を撃つ";
+                verb = Loc.T("UI.Danger.CheckStrike.04");
                 if (arrow.Formula is { Spell: false } dose)
                     risk.Dose(target, dose, Encounter.Arrow, arrow.CoatPower - dose.Effects[0].Power);
                 else if (arrow.Coating != "") risk.Element(target, arrow.Coating, arrow.CoatPower, arrow.Id);
@@ -56,7 +56,7 @@ internal sealed partial class Adventure
         if (item.WonderId.Length == 0)
         {
             if (item.Kind == Kind.Scroll && (item.Effect == "火矢" || Spellcraft.Attack(item.Effect)) &&
-                Visible(8).FirstOrDefault(a => a.Hostile && (item.Effect != "火矢" || !a.Companion)) is { } target)
+                g.PreferredEnemy(8) is { } target)
             {
                 CheckStrike(target, perform, cancel, item.Effect);
                 return;
@@ -65,7 +65,7 @@ internal sealed partial class Adventure
             {
                 var risk = new AttackRisk(g);
                 risk.Dose(P, dose, Encounter.Swallow, Discipline.Bonus(item));
-                risk.Resolve(this, item.Name + "を飲む", perform, cancel);
+                risk.Resolve(this, item.Name + Loc.T("UI.Danger.CheckItemRisk.01"), perform, cancel);
                 return;
             }
         }

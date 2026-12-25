@@ -1,0 +1,3 @@
+<Spawns floorsPerTier="4" caveGuardians="6" defaultWeight="100">
+  <!-- 出現条件を個別に制御する敵は Monster 名で指定。Spawns 登録済みの種は共通抽選から外れる。 -->
+</Spawns>

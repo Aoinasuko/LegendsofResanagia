@@ -33,7 +33,7 @@
 
 ## XML で支部を追加する
 
-[Data/Guilds.xml](../Data/Guilds.xml) の `Guilds` 内に `Guild` を追加する。新しい世界で配置を確認できる。次の例では、ほかの戦士ギルドと同じ武器種を扱う半日コースの支部を追加する。
+[Core/XML/Guilds.xml](../Core/XML/Guilds.xml) の `Guilds` 内に `Guild` を追加する。新しい世界で配置を確認できる。次の例では、ほかの戦士ギルドと同じ武器種を扱う半日コースの支部を追加する。
 
 ```xml
 <Guild id="militia" name="自警団訓練所" service="Training"
@@ -50,6 +50,6 @@
 | `turns` | `Training` で必須。指導の有効期間 1～34560 ターン |
 | `stock` | `Magic` で必須。1～100 種類かつ術の候補数以下 |
 
-出店確率は戦士 72%、魔術師 60%、盗賊 38%。魔術師の基本術の候補は同じ XML の `Spells` に `<Spell name="治癒" />` のように並べる。基本の術か [Elements.xml](../Data/Elements.xml) にある攻撃名を使う。重複や未定義の術は読み込み時に検出する。
+出店確率は戦士 72%、魔術師 60%、盗賊 38%。魔術師の基本術の候補は同じ XML の `Spells` に `<Spell name="治癒" />` のように並べる。基本の術か [Elements.xml](../Core/XML/Elements.xml) にある攻撃名を使う。重複や未定義の術は読み込み時に検出する。
 
-[支部の生成と取引](../Society/Guilds.cs) が在庫、注文、指導の期限を保持し、[支部画面](../Interface/GuildMenu.cs) がサービス別に表示する。[検証](../Checks/GuildChecks.cs) では指導の重複と期限、注文品の入荷・購入・習得、盗品の査定、成人 NPC の取引を確認する。
+[支部の生成と取引](../Content/Guilds/Guilds.cs) が在庫、注文、指導の期限を保持し、[支部画面](../Interface/GuildMenu.cs) がサービス別に表示する。[検証](../Checks/GuildChecks.cs) では指導の重複と期限、注文品の入荷・購入・習得、盗品の査定、成人 NPC の取引を確認する。

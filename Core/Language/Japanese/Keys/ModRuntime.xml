@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Core.Torch.Lit">松明に火をつけた。残り {0} ターン。</Text>
+  <Text key="Core.Regrow.Part">【欠損再生】{0}の{1}が再生した。</Text>
+  <Text key="Core.Regrow.None">再生する部位はない。</Text>
+  <Text key="Mod.Handler.Disabled">MOD の処理 {0} を停止しました。{1}</Text>
+</Language>

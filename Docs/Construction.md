@@ -64,7 +64,7 @@
 
 ## XML で追加する
 
-[Data/Furniture.xml](../Data/Furniture.xml) の `Furniture` に `Plan` を追加する。各工法には重複しない `id`、表示名 `name`、半角英数字・記号１文字の `glyph`、RGB ６桁の `color` を指定する。
+[Core/XML/Furniture.xml](../Core/XML/Furniture.xml) の `Furniture` に `Plan` を追加する。各工法には重複しない `id`、表示名 `name`、半角英数字・記号１文字の `glyph`、RGB ６桁の `color` を指定する。
 
 ```xml
 <Plan id="starwell" name="星の井戸" kind="Mana" glyph="*" color="A9CDFF"
@@ -74,8 +74,8 @@
 
 - `kind` は `Wall`、`Door`、`Pillar`、`Bridge`、`Floor`、`Stairs`、`Bed`、`Sconce`、`Rack`、`Mana`、`Antidote`、`Ward` のいずれか。同じ仕組みの別の工法は XML だけで追加できる。新しい動作の種類にはコードの追加が必要。
 - `Floor` と `Stairs` は新規作成時も子供への引き継ぎ時も習得済み。上り階段の `<` は XML で `glyph="&lt;"` と書く。
-- `groups` には [Workshop.xml](../Data/Workshop.xml) と [Materials.xml](../Data/Materials.xml) にある主材料の系統を空白区切りで書く。`units` は 1 ～ 99。任意の `parts` は追加材料の ID と必要数を組にして並べる。主材料との重複は不可。
+- `groups` には [Workshop.xml](../Core/XML/Workshop.xml) と [Materials.xml](../Core/XML/Materials.xml) にある主材料の系統を空白区切りで書く。`units` は 1 ～ 99。任意の `parts` は追加材料の ID と必要数を組にして並べる。主材料との重複は不可。
 - `teachers` は `Market`、`Smith`、`Magic` のうち教える店を空白区切りで指定する。
 - `Mana`、`Antidote`、`Ward` には `power` を 1 ～ 35、`interval` を 1 ～ 34560 ターンで指定する。`Ward` の持続時間は `power` の４倍。
 
-[設置と効果](../Society/Construction.cs) ／ [床と階段の接続・解体](../Society/Storeys.cs) ／ [画面と操作](../Interface/Construction.cs) ／ [建築、保存・再開、キーボード操作の検証](../Checks/ConstructionChecks.cs)
+[設置と効果](../Content/Furniture/Construction.cs) ／ [床と階段の接続・解体](../Content/Furniture/Storeys.cs) ／ [画面と操作](../Interface/Construction.cs) ／ [建築、保存・再開、キーボード操作の検証](../Checks/ConstructionChecks.cs)

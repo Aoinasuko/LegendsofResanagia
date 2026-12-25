@@ -1,0 +1,10 @@
+<Traps floorChance="60" boxChance="55" doorChance="45" firstFloor="true" radius="2" doorDifficulty="7">
+  <Trap id="Arrow" weight="1" kind="Cut" message="Traps.Arrow"/>
+  <Trap id="Stone" weight="1" kind="Impact" message="Traps.Stone"/>
+  <Trap id="Acid" weight="1" kind="Acid" message="Traps.Acid"/>
+  <Trap id="PoisonDart" weight="1" attack="麻痺毒の矢" message="Traps.Arrow"/>
+  <Trap id="Firebolt" weight="1" attack="火炎" magic="true" message="Traps.Bolt"/>
+  <Trap id="Frostbolt" weight="1" attack="氷結" magic="true" message="Traps.Bolt"/>
+  <Trap id="Lightning" weight="1" attack="雷光" magic="true" message="Traps.Bolt"/>
+  <Trap id="Drain" weight="1" attack="魔力吸収" magic="true" message="Traps.Bolt"/>
+</Traps>

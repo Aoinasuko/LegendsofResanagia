@@ -24,7 +24,7 @@
 
 最初の 500 年に実際に完成した事業から、区分ごとに一件ずつ選ぶ。残りはまだ選ばれていない事業から抽選し、合計十点を別々の建物に置く。開戦の事業では王国が築いた砦を優先する。竜の住処は対象外。武器と防具の比率は歴史と抽選に応じて変わる。[専用効果の抽選と耐性](Equipment.md)
 
-さらに別の三つの建物に、尽きない霊薬、品を生む巻物、荷を軽くする鞄を一点ずつ配置する。合計十三点にそれぞれ年代記と噂がある。開拓や採掘の事業で新たな品が生まれることもある。効能は [Wonders.xml](../Data/Wonders.xml) から選び、同じ世界で一度発生した組み合わせは再使用しない。[装備以外の唯一品](Inventory.md)
+さらに別の三つの建物に、尽きない霊薬、品を生む巻物、荷を軽くする鞄を一点ずつ配置する。合計十三点にそれぞれ年代記と噂がある。開拓や採掘の事業で新たな品が生まれることもある。効能は [Wonders.xml](../Core/XML/Wonders.xml) から選び、同じ世界で一度発生した組み合わせは再使用しない。[装備以外の唯一品](Inventory.md)
 
 | 事業の区分 | きっかけ | 初期設定の品物 |
 | --- | --- | --- |
@@ -40,7 +40,7 @@
 
 ## XML の編集
 
-[Relics.xml](../Data/Relics.xml) の各 `Event` に一つ以上の `Relic` を置く。例えば、開戦時に出陣用の剣と近衛隊の槍を等確率で選ぶには `Frontier` の項目を次の内容に置き換える。
+[Relics.xml](../Core/XML/Relics.xml) の各 `Event` に一つ以上の `Relic` を置く。例えば、開戦時に出陣用の剣と近衛隊の槍を等確率で選ぶには `Frontier` の項目を次の内容に置き換える。
 
 ```xml
 <Event project="Frontier" laterChance="100">
@@ -50,7 +50,7 @@
 ```
 
 - `project` は上表の七区分を一回ずつ指定する。`laterChance` は 501 年以降の製作確率で、0 ～ 100 の整数。値を 0 にしても最初の 500 年の抽選には参加する。
-- `base` は [Weapons.xml](../Data/Weapons.xml) または [Armor.xml](../Data/Armor.xml) にある装備の ID を参照する。使える材質と呼び名は各ベースの定義に従う。
+- `base` は [Weapons.xml](../Core/XML/Weapons.xml) または [Armor.xml](../Core/XML/Armor.xml) にある装備の ID を参照する。使える材質と呼び名は各ベースの定義に従う。
 - `origin` は品名に続けて表示する文。`{name}` は人物名、`{nation}` は事業当時の国名、`{ruler}` は国王、大公、皇帝、執政官など、その国に合う役職名に置き換わる。歴史上の人名は記録として残り、現代の住民とは別に扱う。
 
-[事業の生成](../World/WorldStructures.cs) ／ [装備の製作と来歴](../Society/SocietyRelics.cs) ／ [証言](../Society/SocietyRumors.cs) ／ [動作検証](../Checks/RelicChecks.cs)
+[事業の生成](../Content/Structures/WorldStructures.cs) ／ [装備の製作と来歴](../Content/Relics/SocietyRelics.cs) ／ [証言](../Society/SocietyRumors.cs) ／ [動作検証](../Checks/RelicChecks.cs)

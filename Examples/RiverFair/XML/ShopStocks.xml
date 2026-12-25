@@ -1,0 +1,3 @@
+<ShopStocks>
+  <Stock id="RiverFair.Basket" shops="Tavern" town="Town" minYear="500" item="fishingBait" count="3" chance="100"/>
+</ShopStocks>

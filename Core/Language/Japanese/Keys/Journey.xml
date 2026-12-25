@@ -1,0 +1,11 @@
+<Language>
+  <Text key="Scenario.Label">物語</Text>
+  <Text key="Scenario.Oath">{0}が竜リザナギアに認められ、不老不死の血を授かった。</Text>
+  <Text key="Scenario.OathName">の誓い</Text>
+  <Text key="Scenario.Missing">選択した物語が見つかりません。導入した MOD の設定を確認してください。</Text>
+  <Text key="Action.Confirm">{0}を実行しますか？</Text>
+  <Text key="Action.Target">対象を選ぶ</Text>
+  <Text key="Action.NoTarget">実行できる対象がいません。</Text>
+  <Text key="Action.Skill">必要な技能　{0} Lv {1}</Text>
+  <Text key="Action.Locked">この技能の習得条件を満たしていません。</Text>
+</Language>

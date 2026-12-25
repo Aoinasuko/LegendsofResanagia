@@ -1,0 +1,7 @@
+<Structures>
+  <Command id="GroveAnnex" class="StoneGrove.Annex"/>
+  <Generator op="replace" id="gallery">
+    <Floor code="Maze; GalleryWing; GroveAnnex 2"/>
+    <Floor code="Cavern; GroveAnnex 1"/>
+  </Generator>
+</Structures>

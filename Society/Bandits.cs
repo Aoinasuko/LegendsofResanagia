@@ -205,7 +205,7 @@ internal static partial class Roads
             robber.Bag.Add(item);
         }
         if (gear.Length > 0 && (body.Hero || Sim.CanSee(g, body.X, body.Y, body.Z)))
-            g.Log($"{robber.DisplayName(g)}が{body.Name}の遺体から装備を持ち去った。");
+            g.Log(Loc.T("Log.Bandits.Recover.01", robber.DisplayName(g), body.Name));
         return gear.Length > 0;
     }
 
@@ -217,7 +217,7 @@ internal static partial class Roads
             robber.Bag.Remove(item);
             camp.Spoils.Add(item);
         }
-        if (Sim.CanSee(g, camp.X, camp.Y, 0)) g.Log($"{robber.DisplayName(g)}は旗の下に装備を埋めた。");
+        if (Sim.CanSee(g, camp.X, camp.Y, 0)) g.Log(Loc.T("Log.Bandits.Bury.01", robber.DisplayName(g)));
     }
 
     public static bool Destroy(Game g, BandCamp camp)
@@ -225,7 +225,7 @@ internal static partial class Roads
         if (camp.Destroyed || g.Player.Distance(camp.X, camp.Y, 0) > 1) return false;
         if (g.Actors.Any(a => a.Alive && !a.Detained && a.BandId == camp.Id && a.Distance(camp.X, camp.Y, 0) <= 12))
         {
-            g.Log("賊が根城を守っている。先に周囲の賊を倒そう。");
+            g.Log(Loc.T("Log.Bandits.Destroy.01"));
             return false;
         }
         camp.Destroyed = true;
@@ -259,7 +259,7 @@ internal static partial class Roads
             survivor.HomeY = survivor.Y;
         }
         WorldGen.Record(g, "掃討戦", $"{g.Player.Name}が{camp.Name}の根城を壊し、街道に平穏が戻った。");
-        g.Log($"{camp.Name}の根城を崩した。旗の跡で [G] を押すと隠し財宝を拾える。");
+        g.Log(Loc.T("Log.Bandits.Destroy.02", camp.Name));
         return true;
     }
 }

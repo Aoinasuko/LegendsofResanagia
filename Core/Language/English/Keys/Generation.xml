@@ -1,0 +1,23 @@
+<Language>
+  <Text key="Gen.Gear.Look">{0} {1}</Text>
+  <Text key="Gen.Gear.Recipe">{2}, {1} with {0}</Text>
+  <Text key="Gen.Potion.Look">{0} vial</Text>
+  <Text key="Gen.Potion.Recipe">Simmer {0} with {1} for {2} hours.</Text>
+  <Text key="Gen.Scroll.Recipe">Trace the sigil of {1} in {0} ink.</Text>
+  <Text key="Gen.School">{0} Pass</Text>
+  <Text key="Gen.Maker">{0}'s {1}</Text>
+  <Text key="Gen.Workshop"> (Workshop {0})</Text>
+  <Text key="Gen.Design">The workshop of {1} in {0} shared five designs, including {2}.</Text>
+  <Text key="Gen.Wizard">Studies the whereabouts of the dragon in this tower.</Text>
+  <Text key="Gen.Dragon">The wizard {0} began studying dragons at {1} ({2}).</Text>
+  <Text key="Gen.Person">{0} eyes, {1} skin, {2} hair, {3}.</Text>
+  <Text key="Gen.Guild">{0} skin, {1}.</Text>
+  <Text key="Gen.Bio">{0}.</Text>
+  <Text key="Gen.Ruler">Ruler</Text>
+  <Text key="Gen.ExRuler">Last ruler</Text>
+  <Text key="Gen.Crown">&#10;{0} #{1}  {2} ({3})&#10;Acceded in year {4}</Text>
+  <Text key="Gen.Consort">   Spouse {0}</Text>
+  <Text key="Gen.Heir">&#10;Heir  {0} (born {1})</Text>
+  <Text key="Gen.Heritage">, </Text>
+  <Text key="Gen.Stop">.</Text>
+</Language>

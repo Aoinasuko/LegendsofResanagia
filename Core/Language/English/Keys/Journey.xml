@@ -1,0 +1,11 @@
+<Language>
+  <Text key="Scenario.Label">Story</Text>
+  <Text key="Scenario.Oath">Resanagia recognized {0} and granted the Blood of Immortality.</Text>
+  <Text key="Scenario.OathName"> Oath</Text>
+  <Text key="Scenario.Missing">The saved story is missing. Check your enabled mods.</Text>
+  <Text key="Action.Confirm">Perform {0}?</Text>
+  <Text key="Action.Target">Choose a target</Text>
+  <Text key="Action.NoTarget">No valid target.</Text>
+  <Text key="Action.Skill">Requires {0} Lv {1}</Text>
+  <Text key="Action.Locked">You cannot train this skill yet.</Text>
+</Language>

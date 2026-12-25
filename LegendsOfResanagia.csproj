@@ -10,7 +10,12 @@
     <AssemblyName>LegendsOfResanagia</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <None Update="Data/**/*.xml" CopyToOutputDirectory="PreserveNewest"
+    <Compile Remove="Examples/**/*.cs;Mods/**/*.cs;Core/**/*.cs;Play/**/*.cs;artifacts/**/*.cs" />
+    <None Update="Core/**/*.xml" CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
+  <Target Name="PrepareMods" AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir)Mods" />
+    <Copy Condition="!Exists('$(PublishDir)Mods/ModList.xml')" SourceFiles="Mods/ModList.xml" DestinationFolder="$(PublishDir)Mods" />
+  </Target>
 </Project>

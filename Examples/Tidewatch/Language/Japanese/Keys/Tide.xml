@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Tide.Born">釣りを Lv 6 まで磨き、一人前の漁師になりたい。</Text>
+  <Text key="Tide.Welcome">{0}から始めよう。水辺で Shift+G、釣り Lv 6 が目標だ。</Text>
+  <Text key="Tide.Title">船出の日</Text>
+  <Text key="Tide.Speech">「今度はあんたが、新人に竿の振り方を教える番だよ」</Text>
+  <Text key="Tide.End">一人前の漁師となり、師匠の鞄を受け取った。</Text>
+  <Text key="Tide.Reward">漁師たちから認められ、鞄を手渡された。</Text>
+  <Text key="Tide.Event">の船出</Text>
+  <Text key="Tide.History">{0}は漁師の仲間に迎えられた。</Text>
+  <Text key="Tide.Learn">水辺の生き物の見分け方を教わった。</Text>
+  <Text key="Tide.Status">釣り {0}/6    潮読み Lv {1}</Text>
+</Language>

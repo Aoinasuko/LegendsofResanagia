@@ -1,0 +1,3 @@
+<Difficulty active="standard">
+  <Preset id="standard" slots="27" freeGrams="30000" penalty="200" skillRate="100" statRate="100" actionTime="100"/>
+</Difficulty>

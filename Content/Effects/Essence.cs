@@ -1,0 +1,33 @@
+namespace Resanagia;
+
+public enum Essence
+{
+    Heal, Mana, Antidote, Light, Ward, Food, Poison, Paralysis,
+    Pain, Fire, Frost, Shock, Mutation, Sleep, Ignite, Blast,
+    Drowsy, Air, Repair, Map, Rescue, Shelter, Scorch, BurnPaper,
+    Acid, Choke, Soak, Taint, Frostbite, Conduct, Shatter, Stun,
+    SlowPoison, Dizzy, HolyBurn, Cut, Drain, Quake, Vampire, DragonBreath,
+    Identify, Charge, Douse, Pillar, Spill, Nova, Briar, Rime,
+    Miasma, Mine, Spring, Refuge, Glitter, Blink, Exchange, Shove,
+    Reel, Vortex, Scatter, Rally, Escape, StairCall, Ambush, Chain,
+    Cinder, Steam, Thunder, Solar, Lunar, Avalanche, Caltrops, Aftershock,
+    Lure, Ripen, Blight, SeedRain, WildGift, Thaw, StillAir, WashAway,
+    Feast, Famine, FloodLungs, Foresight, DispelTraps, Magnet, Alarm, Silence,
+    Confuse, Veil, Echo, MirrorPool, Offering, ShatterGear, InstantHeal, InstantDeath,
+    DeathClock, EraseSpecies, BreakCurse, Staunch, PurgeStone, DeepScar, LifeDrain, ShareWounds,
+    VitalSurge, LastBreath, ManaBurn, ManaSiphon, BloodPrice, Dispel, ToxicBloom, Petrify,
+    Vertigo, Lacerate, Knockout, SnuffLight, Disarm, MendGear, InvertAffix, StripRune,
+    Appraise, BlankPage, Dilute, SealBag, ScatterPack, RechargeWand, DrainWand, Fletching,
+    SpoilFood, HoneBlade, TemperArmor, Salvage, NullPoison, Awaken, Haste, Wither,
+    Fever, StillBlood, TrainTalent, Amnesia, Growth, Reforge, ManaShield,
+    Infrared, Telepathy, Invisibility, SensoryShock, Survey, Dowsing,
+    TreasureHunt, TrapSense, Heritage, Trail, Anchor, Tripwire,
+    Snare, FaminePact, Deadeye, EvasionDance, BorrowedTime, ManaDebt,
+    Sanctuary, Nightmare, Reprieve, BurningWill, Crystallize, Molt,
+    Panic, TransmutePain, MindOverBody, Catalysis, Shiver, Afterglow,
+    Execution, Mercy, Shackle, MirrorStrike, CoinShot, DreamFeast,
+    NullStrike, PackStrike, WallPin, FrostShock, Rescribe, SpellTrade,
+    Unbind, Temper, Featherweight, BrittleWand, CollectTithe, DryRation,
+    Germinate, Distill, TreasureTax, Kindling, Fumigate, Pollinate,
+    Mildew, FallFruit, Prolong, Inversion, Discharge, Deflection, Regrow,
+}

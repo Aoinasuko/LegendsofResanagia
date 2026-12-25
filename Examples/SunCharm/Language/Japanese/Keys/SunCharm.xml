@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="SunCharm.Use">{0}を使った。暖かな光が手に宿った。</Text>
+  <Text key="SunCharm.Gift">旅立ちの贈り物として{0}を受け取った。</Text>
+  <Text key="SunCharm.Learn">日向で魔力を得られるようになった。</Text>
+  <Text key="SunCharm.BaskUnavailable">日向の魔力を覚え、MP が減った状態で昼間に地表に出てください。</Text>
+</Language>

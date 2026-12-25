@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Fishing skill="fishing" minTiles="12" perLevel="2" perDexterity="2" minChance="5" maxChance="95">
+  <Rod id="fishingRod" />
+  <Bait id="fishingBait" />
+  <!-- 対象バイオームの128×128区画ごとに池の候補を置く。 -->
+  <Ponds biomes="Grass Forest Jungle" chance="40" radius="6" />
+  <!-- 15 日ごとの掲示更新時、依頼枠に余裕のある集落で魚を注文する。 -->
+  <Delivery chance="60" minCount="1" maxCount="2" goldPerFish="18" goodwill="12" />
+  <!-- この世界にいる魚だけを抽選する。指定のない魚の重みは defaultWeight。 -->
+  <Water id="Sea" chance="36" defaultWeight="1">
+    <Fish name="トビウオ" weight="5" />
+    <Fish name="サーディン" weight="6" />
+    <Fish name="コーラルタイ" weight="4" />
+    <Fish name="シルバーシャーク" weight="2" />
+    <Fish name="クリスタルキス" weight="4" />
+    <Fish name="スターマカレル" weight="5" />
+  </Water>
+  <Water id="River" chance="42" defaultWeight="1">
+    <Fish name="ムーントラウト" weight="6" />
+    <Fish name="ミストアユ" weight="7" />
+    <Fish name="レッドカープ" weight="3" />
+    <Fish name="ベルバス" weight="2" />
+  </Water>
+  <Water id="Pond" chance="48" defaultWeight="1">
+    <Fish name="レッドカープ" weight="8" />
+    <Fish name="ベルバス" weight="7" />
+    <Fish name="ミストアユ" weight="3" />
+  </Water>
+</Fishing>

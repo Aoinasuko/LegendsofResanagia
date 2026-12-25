@@ -1,0 +1,5 @@
+<Actions>
+  <Action id="Tidewatch.Observe" name="水辺の話を聞く" group="Society" key="Shift+V" target="Friendly" range="2"
+          nearby="true" confirm="true" cost="2" skill="tideWatch" level="2" training="2"
+          info="近くの住民と水辺の生き物について話し、潮読みの経験を得る。2 行動分の時間を使う。" class="Tidewatch.Observe"/>
+</Actions>

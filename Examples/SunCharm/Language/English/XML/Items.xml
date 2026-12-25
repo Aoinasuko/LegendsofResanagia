@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="sunCharm" name="Sun Charm" appearance="Small carving" effect="Restores MP and grants Sun Touched. Single use." />
+</Language>

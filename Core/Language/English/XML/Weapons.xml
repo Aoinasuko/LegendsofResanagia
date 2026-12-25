@@ -1,0 +1,18 @@
+<Language>
+  <Def id="sword" name="Sword" />
+  <Def id="dagger" name="Dagger" />
+  <Def id="greatsword" name="Greatsword" />
+  <Def id="mace" name="Mace" />
+  <Def id="staff" name="Staff" />
+  <Def id="spear" name="Spear" />
+  <Def id="axe" name="Hatchet" />
+  <Def id="hammer" name="Warhammer" />
+  <Def id="longsword" name="Longsword" />
+  <Def id="rapier" name="Rapier" />
+  <Def id="greataxe" name="Greataxe" />
+  <Def id="cleaver" name="Machete" />
+  <Def id="katana" name="Katana" />
+  <Def id="scythe" name="Scythe" />
+  <Def id="halberd" name="Halberd" />
+  <Def id="bow" name="Bow" />
+</Language>

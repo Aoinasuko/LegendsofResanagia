@@ -37,10 +37,11 @@ public partial class Site
 public partial class Nation
 {
     public int Id, Founded, Ruined;
+    public string PolityId = "";
     public string Name = "";
     public List<int> Wars = [];
 }
-public record Chronicle(int Year, string Text, int SiteId = 0, int ItemId = 0, int DecorId = 0);
+public record Chronicle(int Year, string Text, int SiteId = 0, int ItemId = 0, int DecorId = 0, bool IsRuin = false);
 public partial class Actor
 {
     public int Id, X, Y, Z, HomeX, HomeY, HomeZ, SiteId;
@@ -58,7 +59,8 @@ public partial class Actor
     public Item? Weapon, Armor;
     public List<Item> Bag = [];
     public bool Alive => !Dead && Hp[0] > 0 &&
-        (Hp[1] > 0 && (BrainSlot < 0 || Hp[BrainSlot] > 0) && (NeckSlot < 0 || Hp[NeckSlot] > 0) || HeadOnly);
+        (Hp[1] > 0 && (BrainSlot < 0 || Hp[BrainSlot] > 0) && (NeckSlot < 0 || Hp[NeckSlot] > 0) &&
+            PartRules.Survives(this) || HeadOnly);
     public int Distance(int x, int y) => Math.Max(Math.Abs(X - x), Math.Abs(Y - y));
     public int Distance(int x, int y, int z) => z == Z ? Distance(x, y) : int.MaxValue;
     public int Distance(Actor other) => Distance(other.X, other.Y, other.Z);
@@ -71,7 +73,7 @@ public partial class Item
     public Kind Kind;
     public Rarity Rarity;
     public bool Identified;
-    public string Label => NameKnown ? Name : Appearance;
+    public string Label => Loc.ItemLabel(this, NameKnown);
 }
 public partial class Rumor
 {
@@ -82,13 +84,14 @@ public partial class Rumor
 }
 public partial class Game
 {
+    public string[] ContentOrder = [];
     public const int W = 100_000, H = 100_000, MinZ = -100, MaxZ = 100;
     public int Seed, Year = 1, Day = 0, Minute = 480, Generation = 1; // Day 0..119, minute of day
     public long Turn;
     public string Name = "";
     public int NextId = 1;
     public int Id() => NextId++;
-    public static string LevelName(int z) => z == 0 ? "地表" : z < 0 ? $"地下{-z}階" : $"地上{z + 1}階";
+    public static string LevelName(int z) => z == 0 ? Loc.T("Text.Model.LevelName.01") : z < 0 ? Loc.T("Text.Model.LevelName.02", -z) : Loc.T("Text.Model.LevelName.03", z + 1);
     public List<Site> Sites = [];
     public List<Chronicle> History = [];
     public List<Nation> Nations = [];

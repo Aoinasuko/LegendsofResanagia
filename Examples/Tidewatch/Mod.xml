@@ -1,0 +1,3 @@
+<Mod id="Tidewatch" name="潮読みの旅" version="1" order="70" apiVersion="1">
+  <Requires id="Core" minVersion="22"/>
+</Mod>

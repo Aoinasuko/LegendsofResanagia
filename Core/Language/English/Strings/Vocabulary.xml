@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Vocabulary>
+  <List key="SocietyTown.Skin">
+    <Word id="001" text="tan" />
+    <Word id="002" text="ivory" />
+    <Word id="003" text="brown" />
+    <Word id="004" text="copper" />
+    <Word id="005" text="blue-grey" />
+    <Word id="006" text="rosy" />
+  </List>
+  <List key="SocietyTown.Traits">
+    <Word id="001" text="an aquiline nose" />
+    <Word id="002" text="a short braid" />
+    <Word id="003" text="a scar on the left cheek" />
+    <Word id="004" text="freckles" />
+    <Word id="005" text="a gold earring" />
+    <Word id="006" text="a red hair ribbon" />
+    <Word id="007" text="bushy eyebrows" />
+    <Word id="008" text="an old scar on the right hand" />
+    <Word id="009" text="thin silver spectacles" />
+    <Word id="010" text="long eyelashes" />
+    <Word id="011" text="a floral tattoo" />
+    <Word id="012" text="deep dimples" />
+  </List>
+  <List key="SocietyTown.Bio">
+    <Word id="001" text="Once surveyed the highways" />
+    <Word id="002" text="Collects star charts" />
+    <Word id="003" text="Saw the shadow of a dragon as a child" />
+    <Word id="004" text="Had a grandfather who copied ancient maps" />
+    <Word id="005" text="Lost a home one winter" />
+    <Word id="006" text="Prays to the spirit of a spring" />
+    <Word id="007" text="Was separated from family by war" />
+    <Word id="008" text="Sings old songs by the fire at night" />
+    <Word id="009" text="Grows rare medicinal herbs" />
+    <Word id="010" text="Dreamed of joining a travelling troupe" />
+  </List>
+  <List key="TradeRoutes.Inscriptions">
+    <Word id="001" text="Try the mead at the next inn. Bring a barrel!" />
+    <Word id="002" text="Let us go home before the last lights go out." />
+    <Word id="003" text="When the south wind blows you can hear distant bells." />
+    <Word id="004" text="Meet me here before the stars come out." />
+    <Word id="005" text="Going after the dragon? Pack extra torches and bandages." />
+    <Word id="006" text="Beware of robbers. Turn around if you hear three steps." />
+    <Word id="007" text="Traveller, keep your pack close when you sleep." />
+    <Word id="008" text="A thousand steps down this road. A thousand more." />
+  </List>
+  <List key="SocietyCatalog.Motifs">
+    <Word id="001" text="Briar" />
+    <Word id="002" text="South Wind" />
+    <Word id="003" text="Seven Stars" />
+    <Word id="004" text="Dusk" />
+    <Word id="005" text="Egret" />
+    <Word id="006" text="Evening Calm" />
+    <Word id="007" text="Pearl" />
+    <Word id="008" text="Flame" />
+    <Word id="009" text="Polaris" />
+    <Word id="010" text="Memory" />
+    <Word id="011" text="Azure" />
+    <Word id="012" text="Snowdrift" />
+    <Word id="013" text="Moonlight" />
+    <Word id="014" text="Frost" />
+    <Word id="015" text="Silver Rain" />
+    <Word id="016" text="Sinner" />
+    <Word id="017" text="Lamplight" />
+    <Word id="018" text="Vermilion Bird" />
+    <Word id="019" text="Echo" />
+    <Word id="020" text="Surf" />
+    <Word id="021" text="Silence" />
+    <Word id="022" text="Lone Wolf" />
+    <Word id="023" text="Skylark" />
+    <Word id="024" text="Golden Tree" />
+  </List>
+  <List key="SocietyCatalog.Materia">
+    <Word id="001" text="red lily" />
+    <Word id="002" text="rye" />
+    <Word id="003" text="brimstone" />
+    <Word id="004" text="moonstone" />
+    <Word id="005" text="driftwood" />
+    <Word id="006" text="crystal dust" />
+    <Word id="007" text="indigo moss" />
+    <Word id="008" text="coral sand" />
+    <Word id="009" text="verdigris" />
+    <Word id="010" text="gentian" />
+    <Word id="011" text="ash mushroom" />
+    <Word id="012" text="honey" />
+  </List>
+  <List key="SocietyCatalog.Pigments">
+    <Word id="001" text="Crimson" />
+    <Word id="002" text="Pink" />
+    <Word id="003" text="Ultramarine" />
+    <Word id="004" text="Milky White" />
+    <Word id="005" text="Amber" />
+    <Word id="006" text="Scarlet" />
+    <Word id="007" text="Indigo" />
+    <Word id="008" text="Gold" />
+    <Word id="009" text="Silver" />
+    <Word id="010" text="Green" />
+    <Word id="011" text="Violet" />
+    <Word id="012" text="Persimmon" />
+  </List>
+  <List key="SocietyCatalog.Craft">
+    <Word id="001" text="smoked" />
+    <Word id="002" text="polished" />
+    <Word id="003" text="layered" />
+    <Word id="004" text="woven" />
+    <Word id="005" text="fired" />
+    <Word id="006" text="engraved" />
+  </List>
+</Vocabulary>

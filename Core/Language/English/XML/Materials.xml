@@ -1,0 +1,70 @@
+<Language>
+  <Def id="pine" name="Pine" />
+  <Def id="cedar" name="Cedar" />
+  <Def id="birch" name="Birch" />
+  <Def id="ash" name="Ash" />
+  <Def id="oak" name="Oak" />
+  <Def id="yew" name="Yew" />
+  <Def id="ebony" name="Ebony" />
+  <Def id="ironwood" name="Ironwood" />
+  <Def id="laurel" name="Laurel" />
+  <Def id="worldTree" name="World Tree" />
+  <Def id="hemp" name="Hemp" />
+  <Def id="cotton" name="Cotton" />
+  <Def id="linen" name="Linen" />
+  <Def id="wool" name="Wool" />
+  <Def id="felt" name="Felt" />
+  <Def id="silk" name="Silk" />
+  <Def id="velvet" name="Velvet" />
+  <Def id="spiderSilk" name="Spider Silk" />
+  <Def id="silverWeave" name="Silver Cloth" />
+  <Def id="flameWeave" name="Fire Rat Cloth" />
+  <Def id="leather" name="Cowhide" />
+  <Def id="deerhide" name="Deerskin" />
+  <Def id="boarhide" name="Boar Hide" />
+  <Def id="wolfPelt" name="Wolf Pelt" />
+  <Def id="bearPelt" name="Bear Pelt" />
+  <Def id="snakeSkin" name="Snakeskin" />
+  <Def id="crocHide" name="Crocodile Hide" />
+  <Def id="sharkSkin" name="Sharkskin" />
+  <Def id="wyvernScale" name="Wyvern Scale" />
+  <Def id="dragonScale" name="Dragon Scale" />
+  <Def id="slate" name="Slate" />
+  <Def id="limestone" name="Limestone" />
+  <Def id="sandstone" name="Sandstone" />
+  <Def id="pumice" name="Pumice" />
+  <Def id="granite" name="Granite" />
+  <Def id="marble" name="Marble" />
+  <Def id="flint" name="Flint" />
+  <Def id="basalt" name="Basalt" />
+  <Def id="obsidian" name="Obsidian" />
+  <Def id="moonstone" name="Moonstone" />
+  <Def id="amber" name="Amber" />
+  <Def id="quartz" name="Quartz" />
+  <Def id="amethyst" name="Amethyst" />
+  <Def id="garnet" name="Garnet" />
+  <Def id="opal" name="Opal" />
+  <Def id="jade" name="Jade" />
+  <Def id="emerald" name="Emerald" />
+  <Def id="ruby" name="Ruby" />
+  <Def id="sapphire" name="Sapphire" />
+  <Def id="diamond" name="Diamond" />
+  <Def id="copper" name="Copper" />
+  <Def id="bronze" name="Bronze" />
+  <Def id="iron" name="Iron" />
+  <Def id="steel" name="Steel" />
+  <Def id="silver" name="Silver" />
+  <Def id="gold" name="Gold" />
+  <Def id="seaSilver" name="Sea Silver" />
+  <Def id="starIron" name="Star Iron" />
+  <Def id="mithril" name="Mithril" />
+  <Def id="adamant" name="Adamantite" />
+  <Def id="water" name="Water" />
+  <Def id="paper" name="Paper" />
+  <Def id="raw" name="Raw Flesh" />
+  <Def id="grain" name="Grain" />
+  <Def id="wax" name="Wax" />
+  <Def id="salt" name="Salt" />
+  <Def id="coral" name="Coral" />
+  <Def id="blood" name="Blood" />
+</Language>

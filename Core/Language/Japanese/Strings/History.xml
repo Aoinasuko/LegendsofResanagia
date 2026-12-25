@@ -1,0 +1,2275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Stories>
+  <Group id="layout">
+    <Part id="p001" text="{fact}{place}で{actor}が{what}を{act}。" />
+    <Part id="p002" text="{fact}「{voice}」と{actor}は言った。{aside}。" />
+    <Part id="p003" text="{fact}{aside}。" />
+    <Part id="p004" text="{fact}{actor}が{what}を{act}。" />
+    <Part id="p005" text="{fact}{place}で「{voice}」という声が上がった。" />
+    <Part id="p006" text="{fact}{aside}という。" />
+    <Part id="p007" text="{fact}{when}、{place}で{actor}が{what}を{act}。" />
+    <Part id="p008" text="{fact}{weather}、{actor}が{what}を{act}。" />
+    <Part id="p009" text="{fact}{trait}{actor}が{what}を{how}{act}。" />
+    <Part id="p010" text="{fact}{actor}は{what}を{act}。{trace}。" />
+    <Part id="p011" text="{fact}{actor}が{how}{what}を{act}という。" />
+    <Part id="p012" text="{fact}{note}、{place}で{actor}が{what}を{act}。" />
+    <Part id="p013" text="{fact}{note}、{aside}。" />
+    <Part id="p014" text="{fact}{aside}。{trace}。" />
+    <Part id="p015" text="{fact}{source}に「{aside}」とある。" />
+    <Part id="p016" text="{fact}{feature}{source}に「{voice}」とある。" />
+    <Part id="p017" text="{fact}{feature}{source}に「{aside}」との一節がある。" />
+    <Part id="p018" text="{fact}{sound}に交じって「{voice}」という声がした。" />
+    <Part id="p019" text="{fact}{place}で{actor}が「{voice}」と{say}。" />
+    <Part id="p020" text="{fact}「{voice}」と{trait}{actor}が{say}。" />
+    <Part id="p021" text="{fact}{when}、{actor}は「{voice}」と{say}。" />
+    <Part id="p022" text="{fact}{actor}は「{voice}」と{say}。{trace}。" />
+    <Part id="p023" text="{fact}「{voice}」と{actor}が言うと、{reaction}。" />
+    <Part id="p024" text="{fact}{trait}{actor}の言葉が残る。「{voice}」" />
+    <Part id="p025" text="{fact}{actor}が{listener}語ったのは、{aside}という話だ。" />
+    <Part id="p026" text="{fact}「{voice}」。{actor}が{listener}語った言葉だ。" />
+    <Part id="p027" text="{fact}「{aside}」。{actor}が{listener}伝えたという。" />
+    <Part id="p028" text="{fact}{weather}、{sound}が響いた。{aside}。" />
+    <Part id="p029" text="{fact}{when}、{actor}が{what}を{act}。{aside}。" />
+    <Part id="p030" text="{fact}「{voice}」。{place}でこの言葉を聞いた者がいた。" />
+    <Part id="p031" text="{fact}{what}を{act}のは、{trait}{actor}だった。" />
+    <Part id="p032" text="{fact}{actor}が{what}を{act}とき、{sound}がした。" />
+    <Part id="p033" text="{fact}{sound}がすると、{reaction}。{aside}。" />
+    <Part id="p034" text="{fact}{actor}が{what}を{act}という記述が、{source}に残る。" />
+    <Part id="p035" text="{fact}{note}、{actor}が「{voice}」と{say}。" />
+    <Part id="p036" text="{fact}{place}で{actor}が{what}を{how}{act}。" />
+    <Part id="p037" text="{fact}{source}は、{actor}が{what}を{act}と伝える。" />
+    <Part id="p038" text="{fact}{source}によれば、{aside}。" />
+    <Part id="p039" text="{fact}{feature}{source}には、{actor}が{what}を{act}と記されている。" />
+    <Part id="p040" text="{fact}{trait}{actor}の記録には「{aside}」とある。" />
+    <Part id="p041" text="{fact}{actor}は{listener}当時をこう語った。「{aside}」" />
+    <Part id="p042" text="{fact}{when}、{trait}{actor}が{what}を{act}。" />
+    <Part id="p043" text="{fact}「{voice}」と叫ぶ声がした。{reaction}。" />
+    <Part id="p044" text="{fact}{actor}が{place}で{what}を{act}。" />
+    <Part id="p045" text="{fact}{actor}の証言は短い。「{aside}」" />
+    <Part id="p046" text="{fact}{place}で{what}を{act}のは{actor}だという。" />
+    <Part id="p047" text="{when}、{fact}{actor}が{what}を{act}。" />
+    <Part id="p048" text="{note}、{fact}{aside}。" />
+    <Part id="p049" text="{weather}、{actor}が{what}を{act}。{fact}" />
+    <Part id="p050" text="{when}、{fact}{aside}。" />
+    <Part id="p051" text="「{voice}」と{actor}は言った。{fact}" />
+    <Part id="p052" text="{aside}。{fact}" />
+    <Part id="p053" text="{place}で{actor}が{what}を{act}日、{fact}" />
+    <Part id="p054" text="{fact}「{voice}」。{trace}。" />
+    <Part id="p055" text="{fact}{actor}が{listener}「{voice}」と伝えた。" />
+    <Part id="p056" text="{fact}{aside}。そう{source}は伝えている。" />
+  </Group>
+  <Group id="event.Capital" theme="Realm">
+    <Part id="p001" text="{0}を都として{1}が興った。" />
+    <Part id="p002" text="{1}の建国にあたり、都は{0}に置かれた。" />
+    <Part id="p003" text="{0}に新しい国が生まれた。国の名は{1}。" />
+    <Part id="p004" text="{1}の歩みは都となった{0}から始まる。" />
+  </Group>
+  <Group id="event.Found" theme="Realm">
+    <Part id="p001" text="{0}が{1}を築き、{2}を興した。" />
+    <Part id="p002" text="{2}の建国者は{0}。最初に築いた村が{1}だ。" />
+    <Part id="p003" text="{0}の手で築かれた{1}が、新国家{2}の礎となった。" />
+  </Group>
+  <Group id="event.Village" theme="Village">
+    <Part id="p001" text="{0}の開拓者が{1}を築いた。" />
+    <Part id="p002" text="{1}が地図に載ったのはこの年。土地を開いたのは{0}の民だった。" />
+    <Part id="p003" text="{0}から移り住んだ人々は新天地を{1}と呼んだ。" />
+    <Part id="p004" text="{1}の草創期を支えたのは{0}の開拓者たちだった。" />
+  </Group>
+  <Group id="event.Pact" theme="Pact">
+    <Part id="p001" text="{0}では偽金による飢饉を恐れ、{1}のみを交易の証と定めた。" />
+    <Part id="p002" text="贋金が飢えを招くことを恐れた{0}の人々は、交易に{1}だけを認めた。" />
+    <Part id="p003" text="{0}で貨幣に代わる唯一の品に選ばれたのは{1}。偽金による飢饉を避けるためだった。" />
+  </Group>
+  <Group id="event.Abandon" theme="Ruins">
+    <Part id="p001" text="【{0}】{1}からの補給が絶え、守備隊が砦を放棄した。" />
+    <Part id="p002" text="{1}の補給が途絶えると、{0}を守っていた兵も持ち場を去った。" />
+    <Part id="p003" text="{0}を養う糧はもう{1}から届かない。守備隊は撤収を決めた。" />
+  </Group>
+  <Group id="event.Fall" theme="Ruins">
+    <Part id="p001" text="{0}は最後の領土を失い、滅亡した。" />
+    <Part id="p002" text="最後の領地とともに、{0}の歴史も幕を閉じた。" />
+    <Part id="p003" text="{0}の領土は一つも残らず、国は滅亡した。" />
+  </Group>
+  <Group id="event.Ruin" theme="Ruins">
+    <Part id="p001" text="{0}が{1}で滅びた。" />
+    <Part id="p002" text="{1}に見舞われ、{0}は滅びた。" />
+    <Part id="p003" text="{0}が滅びたのはこの年。原因は{1}と伝わる。" />
+  </Group>
+  <Group id="event.War" theme="War">
+    <Part id="p001" text="{0}を機に{1}と{2}が開戦した。" />
+    <Part id="p002" text="{1}と{2}の戦端を開いたのは{0}だった。" />
+    <Part id="p003" text="{0}をめぐる争いは、{1}と{2}の戦争に発展した。" />
+    <Part id="p004" text="{1}と{2}が兵を挙げた。事の発端は{0}とされる。" />
+  </Group>
+  <Group id="event.Treaty" theme="Treaty">
+    <Part id="p001" text="{0}が勝利し、{1}から{2}を割譲された。" />
+    <Part id="p002" text="戦に敗れた{1}は、{2}を勝者{0}に譲り渡した。" />
+    <Part id="p003" text="{2}を治める旗が変わった。勝利した{0}への割譲を{1}が受け入れたためだ。" />
+  </Group>
+  <Group id="event.Revolt" theme="Revolt">
+    <Part id="p001" text="{0}が分裂し、{1}に{2}が誕生した。" />
+    <Part id="p002" text="{1}が{0}から独立し、{2}を名乗った。" />
+    <Part id="p003" text="{0}から離れた{1}を中心に新国家{2}が興った。" />
+  </Group>
+  <Group id="event.Mayor" theme="Village">
+    <Part id="p001" text="{0}が{1}に腰を据え、初代村長になった。" />
+    <Part id="p002" text="{1}の最初の村長として、この地に居を定めた{0}の名が残る。" />
+    <Part id="p003" text="{0}は旅を終え、{1}の初代村長となった。" />
+  </Group>
+  <Group id="event.Refuge" theme="Village">
+    <Part id="p001" text="{0}の難民を受け入れるため、{1}に避難所ができた。" />
+    <Part id="p002" text="{1}に設けられた避難所が、{0}から逃れる人の行き先となった。" />
+    <Part id="p003" text="{0}を離れる人々のために{1}で避難所が開かれた。" />
+  </Group>
+  <Group id="event.Building" theme="Build">
+    <Part id="p001" text="【{0}】{1}" />
+    <Part id="p002" text="{0}の由来が記された。{1}" />
+    <Part id="p003" text="{0}の始まりを伝える記録がある。{1}" />
+  </Group>
+  <Group id="event.Memorial" theme="Memory">
+    <Part id="p001" text="【{0}の記憶】{1}" />
+    <Part id="p002" text="{0}の由来を碑文が伝える。{1}" />
+    <Part id="p003" text="{0}にまつわる言い伝えがある。{1}" />
+  </Group>
+  <Group id="event.Dragon" theme="Dragon">
+    <Part id="p001" text="【{0}の伝承】{1}" />
+    <Part id="p002" text="古い伝承に{0}の名が初めて現れる。{1}" />
+    <Part id="p003" text="{0}の伝説はこう始まる。{1}" />
+  </Group>
+  <Group id="event.Road" theme="Road">
+    <Part id="p001" text="〈{0}の開通〉全長 {1} 歩。両地を結ぶ街道に道標が立った。" />
+    <Part id="p002" text="全長 {1} 歩の{0}が開通し、分かれ道に標が立った。" />
+    <Part id="p003" text="{0}を行き交う旅人のために道標が立った。開通時の記録は全長 {1} 歩。" />
+  </Group>
+  <Group id="event.Learn" theme="Craft">
+    <Part id="p001" text="{0}の職人が{1}発祥の「{2}」を作り始めた。" />
+    <Part id="p002" text="{1}で生まれた「{2}」の製法が{0}に伝わった。" />
+    <Part id="p003" text="{0}で「{2}」が作られるようになった。技の故郷は{1}だ。" />
+  </Group>
+  <Group id="event.Discover" theme="Craft">
+    <Part id="p001" text="{0}の{1}が「{2}」を開発。{3}。" />
+    <Part id="p002" text="「{2}」が{0}の{1}で生まれた。{3}。" />
+    <Part id="p003" text="{1}から{0}へ新製品「{2}」の報告が届いた。{3}。" />
+  </Group>
+  <Group id="event.Recipe" theme="Kitchen">
+    <Part id="p001" text="{0}の料理人が「{1}」を考案した。{2}。栄養 +{3}％。" />
+    <Part id="p002" text="「{1}」の最初の献立が{0}で記された。{2}。栄養 +{3}％。" />
+    <Part id="p003" text="{0}の台所から新たな一皿「{1}」が生まれた。{2}。栄養 +{3}％。" />
+  </Group>
+  <Group id="event.Improve" theme="Kitchen">
+    <Part id="p001" text="{0}の料理人が「{1}」を改良した。{2}。栄養 +{3}％。" />
+    <Part id="p002" text="「{1}」の作り方に{0}で工夫が加わった。{2}。栄養 +{3}％。" />
+    <Part id="p003" text="{0}で「{1}」の新しい仕立てが評判になった。{2}。栄養 +{3}％。" />
+  </Group>
+  <Group id="event.Founder" theme="Crown">
+    <Part id="p001" text="{0}では{1}が初代の君主となった。" />
+    <Part id="p002" text="{0}で最初に玉座についたのは{1}だった。" />
+    <Part id="p003" text="初代君主{1}のもとで{0}の政が始まった。" />
+  </Group>
+  <Group id="event.Council" theme="Crown">
+    <Part id="p001" text="{0}では跡継ぎを失ったため、評議会が{1}を君主に選んだ。" />
+    <Part id="p002" text="跡継ぎのいない{0}で、評議会の推薦により{1}が即位した。" />
+    <Part id="p003" text="{0}の玉座に{1}が迎えられた。継承者を欠いた評議会の決定だった。" />
+  </Group>
+  <Group id="event.Crown" theme="Crown">
+    <Part id="p001" text="{0}では先代{1}の子、{2}が王位を継承した。" />
+    <Part id="p002" text="{0}の{1}に代わり、その子{2}が王位を継承した。" />
+    <Part id="p003" text="{2}が親である{1}の跡を継ぎ、{0}の王位を継承した。" />
+  </Group>
+  <Group id="event.Wedding" theme="Wedding">
+    <Part id="p001" text="{0}の君主{1}と{2}が婚姻を結んだ。" />
+    <Part id="p002" text="{0}の宮廷で{1}と{2}の婚礼が行われた。" />
+    <Part id="p003" text="{1}と{2}が夫婦の契りを交わし、{0}に婚姻が告げられた。" />
+  </Group>
+  <Group id="event.Loss" theme="Memory">
+    <Part id="p001" text="{0}の跡継ぎ{1}が先立ち、継承者の席が空いた。" />
+    <Part id="p002" text="{0}では後継ぎの{1}が即位を待たず世を去った。" />
+    <Part id="p003" text="玉座に就くはずだった{1}が亡くなり、{0}は継承者を失った。" />
+  </Group>
+  <Group id="event.Heir" theme="Birth">
+    <Part id="p001" text="{0}の{1}と{2}の間に、跡継ぎ{3}が生まれた。" />
+    <Part id="p002" text="{0}で後継者の誕生が告げられた。{1}と{2}の子、{3}である。" />
+    <Part id="p003" text="{1}と{2}に子が生まれ、{0}の継承者として{3}の名が記された。" />
+  </Group>
+  <Group id="event.Birth" theme="Birth">
+    <Part id="p001" text="{0}で{1}と{2}の子、{3}が誕生した。" />
+    <Part id="p002" text="{1}と{2}の子が{0}で生まれ、{3}と名付けられた。" />
+    <Part id="p003" text="{0}に新しい命が加わった。{1}と{2}の子、{3}だ。" />
+  </Group>
+  <Group id="Realm.actor">
+    <Part id="p001" text="旗手" />
+    <Part id="p002" text="建国の使者" />
+    <Part id="p003" text="盟主の従者" />
+    <Part id="p004" text="印章師" />
+    <Part id="p005" text="御旗の織り手" />
+    <Part id="p006" text="法の読み手" />
+    <Part id="p007" text="国境の測量士" />
+    <Part id="p008" text="国庫の番人" />
+    <Part id="p009" text="諸侯の代理" />
+    <Part id="p010" text="宣誓の証人" />
+    <Part id="p011" text="初代の書記" />
+    <Part id="p012" text="紋章師" />
+    <Part id="p013" text="開国の功臣" />
+    <Part id="p014" text="祈祷師" />
+    <Part id="p015" text="伝令官" />
+  </Group>
+  <Group id="Realm.place">
+    <Part id="p001" text="壇の脇" />
+    <Part id="p002" text="評議の幕屋" />
+    <Part id="p003" text="玉座の前" />
+    <Part id="p004" text="誓約の丘" />
+    <Part id="p005" text="新都の広場" />
+    <Part id="p006" text="大旗の下" />
+    <Part id="p007" text="諸侯の席" />
+    <Part id="p008" text="石段の上" />
+    <Part id="p009" text="国の礎石の前" />
+    <Part id="p010" text="祭壇の脇" />
+    <Part id="p011" text="仮の宮殿" />
+    <Part id="p012" text="王道の起点" />
+    <Part id="p013" text="朝議の庭" />
+    <Part id="p014" text="天幕の入口" />
+  </Group>
+  <Group id="Realm.what">
+    <Part id="p001" text="建国の印" />
+    <Part id="p002" text="国璽の鋳型" />
+    <Part id="p003" text="最初の法典" />
+    <Part id="p004" text="誓約書" />
+    <Part id="p005" text="王都の絵図" />
+    <Part id="p006" text="土地の台帳" />
+    <Part id="p007" text="盟主の短剣" />
+    <Part id="p008" text="条文の草稿" />
+    <Part id="p009" text="旗竿の飾り" />
+    <Part id="p010" text="署名の原本" />
+    <Part id="p011" text="白紙の系図" />
+    <Part id="p012" text="使節の手紙" />
+    <Part id="p013" text="祝詞の巻物" />
+    <Part id="p014" text="戴冠の帯" />
+    <Part id="p015" text="首都の紋章" />
+    <Part id="p016" text="銀の天秤" />
+    <Part id="p017" text="国の公印" />
+    <Part id="p018" text="納税の木札" />
+    <Part id="p019" text="正式な布告" />
+    <Part id="p020" text="参列者の名簿" />
+    <Part id="p021" text="竜の彫刻" />
+    <Part id="p022" text="建国詩の写し" />
+    <Part id="p023" text="祝祭の杯" />
+    <Part id="p024" text="黒塗りの箱" />
+  </Group>
+  <Group id="Realm.act">
+    <Part id="p001" text="捧げ持った" />
+    <Part id="p002" text="皆に示した" />
+    <Part id="p003" text="高々と掲げた" />
+    <Part id="p004" text="議場に届けた" />
+    <Part id="p005" text="新都に運んだ" />
+    <Part id="p006" text="祭壇に供えた" />
+    <Part id="p007" text="式の列に加えた" />
+    <Part id="p008" text="布で包んだ" />
+    <Part id="p009" text="後世に残した" />
+    <Part id="p010" text="使者に託した" />
+    <Part id="p011" text="番兵に預けた" />
+    <Part id="p012" text="金庫に納めた" />
+  </Group>
+  <Group id="Realm.voice">
+    <Part id="p001" text="民がいてこそ国だ" />
+    <Part id="p002" text="土の色は旗で変わらぬ" />
+    <Part id="p003" text="国より先に井戸を掘れ" />
+    <Part id="p004" text="ここから暦を数えよう" />
+    <Part id="p005" text="法は弱い者にも読めるように" />
+    <Part id="p006" text="名だけの国にするな" />
+    <Part id="p007" text="旗を縫ったのは誰だ" />
+  </Group>
+  <Group id="Realm.aside">
+    <Part id="p001" text="国の印はまだ乾いていなかった" />
+    <Part id="p002" text="皺だらけの旗が初めて風を受けた" />
+    <Part id="p003" text="祝詞の途中で赤子が泣いた" />
+    <Part id="p004" text="最初の勅令に日付はなかった" />
+    <Part id="p005" text="地図の端には余白が残された" />
+    <Part id="p006" text="井戸の番から先に決まった" />
+    <Part id="p007" text="大地に刻まれたのは国名より先に畝だった" />
+    <Part id="p008" text="門の名を巡って夜まで議論が続いた" />
+  </Group>
+  <Group id="Village.actor">
+    <Part id="p001" text="開拓団の長" />
+    <Part id="p002" text="開墾隊の若者" />
+    <Part id="p003" text="流れの鍛冶屋" />
+    <Part id="p004" text="木挽き" />
+    <Part id="p005" text="井戸掘り" />
+    <Part id="p006" text="境界を測る役人" />
+    <Part id="p007" text="移住者の代表" />
+    <Part id="p008" text="旅を終えた猟師" />
+    <Part id="p009" text="家大工" />
+    <Part id="p010" text="屋根葺き" />
+    <Part id="p011" text="最初の農夫" />
+    <Part id="p012" text="小屋を建てた兄弟" />
+    <Part id="p013" text="新入りの職人" />
+    <Part id="p014" text="羊飼い" />
+    <Part id="p015" text="道案内" />
+  </Group>
+  <Group id="Village.place">
+    <Part id="p001" text="最初の井戸端" />
+    <Part id="p002" text="耕地の境目" />
+    <Part id="p003" text="丸太小屋の陰" />
+    <Part id="p004" text="竈のそば" />
+    <Part id="p005" text="古い切り株の前" />
+    <Part id="p006" text="取水場" />
+    <Part id="p007" text="仮住まいの前" />
+    <Part id="p008" text="畑の畦" />
+    <Part id="p009" text="引っ越し荷の山の脇" />
+    <Part id="p010" text="広場の予定地" />
+    <Part id="p011" text="水桶の前" />
+    <Part id="p012" text="柵の内側" />
+    <Part id="p013" text="共同の納屋" />
+    <Part id="p014" text="旅人の焚火のそば" />
+  </Group>
+  <Group id="Village.what">
+    <Part id="p001" text="地割りの縄" />
+    <Part id="p002" text="水場の見取図" />
+    <Part id="p003" text="錆びた鉈" />
+    <Part id="p004" text="種籾の袋" />
+    <Part id="p005" text="釘の束" />
+    <Part id="p006" text="移住の証文" />
+    <Part id="p007" text="集会の木札" />
+    <Part id="p008" text="鉄の鍬" />
+    <Part id="p009" text="小屋の鍵" />
+    <Part id="p010" text="斧の柄" />
+    <Part id="p011" text="梁の模型" />
+    <Part id="p012" text="地境の杭" />
+    <Part id="p013" text="開墾の記録" />
+    <Part id="p014" text="井戸縄" />
+    <Part id="p015" text="測り竿" />
+    <Part id="p016" text="仮宿の看板" />
+    <Part id="p017" text="地ならしの道具" />
+    <Part id="p018" text="山羊の鈴" />
+    <Part id="p019" text="新しい鎌" />
+    <Part id="p020" text="木の苗" />
+    <Part id="p021" text="農具の包み" />
+    <Part id="p022" text="土地の図面" />
+    <Part id="p023" text="土を入れた小壺" />
+    <Part id="p024" text="旅支度の袋" />
+  </Group>
+  <Group id="Village.act">
+    <Part id="p001" text="地面に置いた" />
+    <Part id="p002" text="荷車に積んだ" />
+    <Part id="p003" text="土間に運んだ" />
+    <Part id="p004" text="皆で使えるようにした" />
+    <Part id="p005" text="村の子に見せた" />
+    <Part id="p006" text="年長者に渡した" />
+    <Part id="p007" text="納屋にしまった" />
+    <Part id="p008" text="自分の家から持ち寄った" />
+    <Part id="p009" text="手入れした" />
+    <Part id="p010" text="朝一番に運んだ" />
+    <Part id="p011" text="木陰に移した" />
+    <Part id="p012" text="広場に並べた" />
+  </Group>
+  <Group id="Village.voice">
+    <Part id="p001" text="まず雨をしのごう" />
+    <Part id="p002" text="井戸の水は皆のものだ" />
+    <Part id="p003" text="もう旅の支度は要らない" />
+    <Part id="p004" text="来年には家を増やそう" />
+    <Part id="p005" text="ここで骨を埋める" />
+    <Part id="p006" text="どの家も道に面するように" />
+    <Part id="p007" text="名前があれば手紙が届く" />
+  </Group>
+  <Group id="Village.aside">
+    <Part id="p001" text="一本の綱が最初の地境になった" />
+    <Part id="p002" text="新しい竈に火が入った" />
+    <Part id="p003" text="帰り道を記した紙で火を起こした" />
+    <Part id="p004" text="子供が広場の名を決めた" />
+    <Part id="p005" text="水汲みの順番が最初の決まりだった" />
+    <Part id="p006" text="門の代わりに二本の棒を立てた" />
+    <Part id="p007" text="最初の一軒は皆の寝床になった" />
+    <Part id="p008" text="その夜は荷車の下まで寝床になった" />
+  </Group>
+  <Group id="Pact.actor">
+    <Part id="p001" text="古参の物売り" />
+    <Part id="p002" text="秤の番人" />
+    <Part id="p003" text="取引の立会人" />
+    <Part id="p004" text="長老の使い" />
+    <Part id="p005" text="贋金を見破った両替商" />
+    <Part id="p006" text="証人のひとり" />
+    <Part id="p007" text="塩商人" />
+    <Part id="p008" text="市場の世話役" />
+    <Part id="p009" text="行商の親方" />
+    <Part id="p010" text="露店の主人" />
+    <Part id="p011" text="交易の仲立ち" />
+    <Part id="p012" text="荷の検め役" />
+    <Part id="p013" text="算盤の名手" />
+    <Part id="p014" text="値を記す係" />
+    <Part id="p015" text="番小屋の主" />
+  </Group>
+  <Group id="Pact.place">
+    <Part id="p001" text="交易の幕" />
+    <Part id="p002" text="市の入口" />
+    <Part id="p003" text="値札の並ぶ軒先" />
+    <Part id="p004" text="長老の家" />
+    <Part id="p005" text="取引台の前" />
+    <Part id="p006" text="両替所の跡" />
+    <Part id="p007" text="荷下ろし場" />
+    <Part id="p008" text="市場の片隅" />
+    <Part id="p009" text="競り場" />
+    <Part id="p010" text="計量所" />
+    <Part id="p011" text="露店の間" />
+    <Part id="p012" text="荷馬の脇" />
+    <Part id="p013" text="巡回商人の宿" />
+    <Part id="p014" text="物々交換の輪の中" />
+  </Group>
+  <Group id="Pact.what">
+    <Part id="p001" text="取引の帳面" />
+    <Part id="p002" text="古い銅貨" />
+    <Part id="p003" text="細工された銀貨" />
+    <Part id="p004" text="ひび割れた分銅" />
+    <Part id="p005" text="貸借の覚え書き" />
+    <Part id="p006" text="量目の札" />
+    <Part id="p007" text="公認の重り" />
+    <Part id="p008" text="誓いの木片" />
+    <Part id="p009" text="同意の印" />
+    <Part id="p010" text="担保の首飾り" />
+    <Part id="p011" text="商人の割符" />
+    <Part id="p012" text="空の財布" />
+    <Part id="p013" text="取決めの写し" />
+    <Part id="p014" text="約束の品" />
+    <Part id="p015" text="贋金の見本" />
+    <Part id="p016" text="計算板" />
+    <Part id="p017" text="磨いた秤皿" />
+    <Part id="p018" text="封のある小箱" />
+    <Part id="p019" text="価格の一覧" />
+    <Part id="p020" text="交易の古文書" />
+    <Part id="p021" text="寄り合いの記録" />
+    <Part id="p022" text="代替品の目録" />
+    <Part id="p023" text="重さの標準器" />
+    <Part id="p024" text="検印済みの札" />
+  </Group>
+  <Group id="Pact.act">
+    <Part id="p001" text="卓に置いた" />
+    <Part id="p002" text="市の者に回した" />
+    <Part id="p003" text="皆で調べた" />
+    <Part id="p004" text="取り出した" />
+    <Part id="p005" text="子供たちに見せた" />
+    <Part id="p006" text="取引相手に差し出した" />
+    <Part id="p007" text="窓辺に並べた" />
+    <Part id="p008" text="商隊に見せた" />
+    <Part id="p009" text="長老に手渡した" />
+    <Part id="p010" text="立会いの席に出した" />
+    <Part id="p011" text="帳場に保管した" />
+    <Part id="p012" text="見本として残した" />
+  </Group>
+  <Group id="Pact.voice">
+    <Part id="p001" text="金で腹は膨れない" />
+    <Part id="p002" text="重さだけなら鉛でもいい" />
+    <Part id="p003" text="信用こそ値打ちだ" />
+    <Part id="p004" text="畑の収穫を忘れるな" />
+    <Part id="p005" text="空腹に戻るのはごめんだ" />
+    <Part id="p006" text="秤の目をごまかすな" />
+    <Part id="p007" text="何と取り替えるか先に聞け" />
+  </Group>
+  <Group id="Pact.aside">
+    <Part id="p001" text="市の値札から貨幣の字が消えた" />
+    <Part id="p002" text="穀物の値を覚える歌ができた" />
+    <Part id="p003" text="空の財布が軒先に吊された" />
+    <Part id="p004" text="一枚の贋金を皆で回して見た" />
+    <Part id="p005" text="計量台の前で取引の作法を教え始めた" />
+    <Part id="p006" text="子供たちは金貨を弾いて遊んだ" />
+    <Part id="p007" text="古い貸借の帳面には線が引かれた" />
+    <Part id="p008" text="旅商人たちは新しい決まりを手帳に写した" />
+  </Group>
+  <Group id="War.actor">
+    <Part id="p001" text="先陣の斥候" />
+    <Part id="p002" text="太鼓打ち" />
+    <Part id="p003" text="訓練帰りの弓兵" />
+    <Part id="p004" text="若い軍使" />
+    <Part id="p005" text="軍馬の世話役" />
+    <Part id="p006" text="召集を受けた農夫" />
+    <Part id="p007" text="衛生兵" />
+    <Part id="p008" text="旗印を縫う職人" />
+    <Part id="p009" text="兵站の係" />
+    <Part id="p010" text="国境警備の隊長" />
+    <Part id="p011" text="軍靴の修繕屋" />
+    <Part id="p012" text="馬上の将校" />
+    <Part id="p013" text="予備隊の兵士" />
+    <Part id="p014" text="見習いの槍兵" />
+    <Part id="p015" text="輜重隊の御者" />
+  </Group>
+  <Group id="War.place">
+    <Part id="p001" text="前線への道" />
+    <Part id="p002" text="練兵場の端" />
+    <Part id="p003" text="軍議の天幕" />
+    <Part id="p004" text="宿営地" />
+    <Part id="p005" text="陣太鼓の後ろ" />
+    <Part id="p006" text="物見台の下" />
+    <Part id="p007" text="弓隊の列" />
+    <Part id="p008" text="集結地" />
+    <Part id="p009" text="野戦の竈" />
+    <Part id="p010" text="馬繋ぎの杭の前" />
+    <Part id="p011" text="巡察路" />
+    <Part id="p012" text="行軍の先頭" />
+    <Part id="p013" text="兵糧庫の裏" />
+    <Part id="p014" text="砦へ続く坂" />
+  </Group>
+  <Group id="War.what">
+    <Part id="p001" text="革の手甲" />
+    <Part id="p002" text="赤い伝令筒" />
+    <Part id="p003" text="軍用の毛布" />
+    <Part id="p004" text="予備の矢筒" />
+    <Part id="p005" text="行軍地図" />
+    <Part id="p006" text="糧食の袋" />
+    <Part id="p007" text="刃こぼれした剣" />
+    <Part id="p008" text="父の槍" />
+    <Part id="p009" text="馬の手綱" />
+    <Part id="p010" text="戦場の略図" />
+    <Part id="p011" text="兵の名札" />
+    <Part id="p012" text="斥候の報告書" />
+    <Part id="p013" text="傷薬の箱" />
+    <Part id="p014" text="軍旗の房" />
+    <Part id="p015" text="鉄の兜" />
+    <Part id="p016" text="包帯の束" />
+    <Part id="p017" text="軍用の笛" />
+    <Part id="p018" text="短弓" />
+    <Part id="p019" text="盾の覆い" />
+    <Part id="p020" text="戦支度の手引き" />
+    <Part id="p021" text="砥石" />
+    <Part id="p022" text="防水の外套" />
+    <Part id="p023" text="戦友の手紙" />
+    <Part id="p024" text="古い軍靴" />
+  </Group>
+  <Group id="War.act">
+    <Part id="p001" text="荷に加えた" />
+    <Part id="p002" text="戦友に渡した" />
+    <Part id="p003" text="後方から取り寄せた" />
+    <Part id="p004" text="出立前に確かめた" />
+    <Part id="p005" text="徴募兵に渡した" />
+    <Part id="p006" text="大事に抱えた" />
+    <Part id="p007" text="兵舎に運んだ" />
+    <Part id="p008" text="手元に引き寄せた" />
+    <Part id="p009" text="袋から出した" />
+    <Part id="p010" text="指揮官に届けた" />
+    <Part id="p011" text="兵の前に並べた" />
+    <Part id="p012" text="雨から守った" />
+  </Group>
+  <Group id="War.voice">
+    <Part id="p001" text="明日もここで会おう" />
+    <Part id="p002" text="先に橋を守れ" />
+    <Part id="p003" text="冬までには帰れるか" />
+    <Part id="p004" text="敵にも家族がいる" />
+    <Part id="p005" text="遠乗りのつもりで行け" />
+    <Part id="p006" text="兵糧は何日もつ" />
+    <Part id="p007" text="水を忘れるな" />
+  </Group>
+  <Group id="War.aside">
+    <Part id="p001" text="馬の値段が一晩で変わった" />
+    <Part id="p002" text="兵を送る家では髪を一房ずつ切った" />
+    <Part id="p003" text="いつもの市が兵の列で二つに割れた" />
+    <Part id="p004" text="鐘の鳴らし方が変わった" />
+    <Part id="p005" text="矢羽にする羽根が買い集められた" />
+    <Part id="p006" text="地図の端まで兵の印が並んだ" />
+    <Part id="p007" text="軍靴の注文が冬まで埋まった" />
+    <Part id="p008" text="子供たちまで行軍の歩調をまねた" />
+  </Group>
+  <Group id="Ruins.actor">
+    <Part id="p001" text="逃げ延びた旅人" />
+    <Part id="p002" text="最後の門番" />
+    <Part id="p003" text="被災者の一人" />
+    <Part id="p004" text="聞き取りに来た書記" />
+    <Part id="p005" text="焼き物の行商人" />
+    <Part id="p006" text="旅の僧" />
+    <Part id="p007" text="立ち去る職人" />
+    <Part id="p008" text="片足を引きずる老人" />
+    <Part id="p009" text="荷車を引く難民" />
+    <Part id="p010" text="迷子を連れた女" />
+    <Part id="p011" text="土地を追われた一家" />
+    <Part id="p012" text="荷造りを手伝う若者" />
+    <Part id="p013" text="道を尋ねた旅商人" />
+    <Part id="p014" text="故郷を離れた姉妹" />
+    <Part id="p015" text="帰り道を失った少年" />
+  </Group>
+  <Group id="Ruins.place">
+    <Part id="p001" text="門の跡" />
+    <Part id="p002" text="道の途中" />
+    <Part id="p003" text="崩れた石垣の影" />
+    <Part id="p004" text="旧街道の端" />
+    <Part id="p005" text="野営地" />
+    <Part id="p006" text="閉ざされた戸口" />
+    <Part id="p007" text="祭りの跡地" />
+    <Part id="p008" text="道祖神のそば" />
+    <Part id="p009" text="使われなくなった井戸端" />
+    <Part id="p010" text="風よけの裏" />
+    <Part id="p011" text="砂利道の曲がり角" />
+    <Part id="p012" text="誰もいない広場" />
+    <Part id="p013" text="空き家の軒下" />
+    <Part id="p014" text="避難の列" />
+  </Group>
+  <Group id="Ruins.what">
+    <Part id="p001" text="家族の肖像" />
+    <Part id="p002" text="割れた茶碗" />
+    <Part id="p003" text="古い看板の欠片" />
+    <Part id="p004" text="町の紋のある瓦" />
+    <Part id="p005" text="小さな靴" />
+    <Part id="p006" text="家の鍵" />
+    <Part id="p007" text="錆びた釘" />
+    <Part id="p008" text="思い出の布切れ" />
+    <Part id="p009" text="井戸の釣瓶" />
+    <Part id="p010" text="郷里の地図" />
+    <Part id="p011" text="潰れた水筒" />
+    <Part id="p012" text="煤けた手紙" />
+    <Part id="p013" text="小さな祈祷書" />
+    <Part id="p014" text="針箱" />
+    <Part id="p015" text="祖先の指輪" />
+    <Part id="p016" text="古い道標の一部" />
+    <Part id="p017" text="握り飯の包み" />
+    <Part id="p018" text="祖母の櫛" />
+    <Part id="p019" text="竈の灰" />
+    <Part id="p020" text="路地の石ころ" />
+    <Part id="p021" text="故郷の土" />
+    <Part id="p022" text="店の帳簿" />
+    <Part id="p023" text="折れた銀匙" />
+    <Part id="p024" text="玩具の木馬" />
+  </Group>
+  <Group id="Ruins.act">
+    <Part id="p001" text="拾い上げた" />
+    <Part id="p002" text="そっと持ち去った" />
+    <Part id="p003" text="風呂敷に包んだ" />
+    <Part id="p004" text="形見にした" />
+    <Part id="p005" text="抱いて歩いた" />
+    <Part id="p006" text="荷車の隅に隠した" />
+    <Part id="p007" text="人に預けた" />
+    <Part id="p008" text="最後の荷にした" />
+    <Part id="p009" text="旅の道連れに見せた" />
+    <Part id="p010" text="足元に置いた" />
+    <Part id="p011" text="大切にしまった" />
+    <Part id="p012" text="服で覆った" />
+  </Group>
+  <Group id="Ruins.voice">
+    <Part id="p001" text="また帰ってこられるか" />
+    <Part id="p002" text="あの角に家があった" />
+    <Part id="p003" text="名前だけは残してくれ" />
+    <Part id="p004" text="振り向くな" />
+    <Part id="p005" text="生きている者を先に" />
+    <Part id="p006" text="数えるのはもうよそう" />
+    <Part id="p007" text="あの日までは賑やかだった" />
+  </Group>
+  <Group id="Ruins.aside">
+    <Part id="p001" text="道には片方だけの靴がいくつも残った" />
+    <Part id="p002" text="日暮れに灯る家の明かりはなかった" />
+    <Part id="p003" text="行き先を変えた行商人が増えた" />
+    <Part id="p004" text="荷車の轍だけが町を出ていった" />
+    <Part id="p005" text="空の戸口に風が通った" />
+    <Part id="p006" text="旧い地名は歌の中に残った" />
+    <Part id="p007" text="避難の荷から子供の玩具がこぼれた" />
+    <Part id="p008" text="失われた通りの数え歌が記された" />
+  </Group>
+  <Group id="Treaty.actor">
+    <Part id="p001" text="和議の使節" />
+    <Part id="p002" text="境界の測量役" />
+    <Part id="p003" text="仲介人" />
+    <Part id="p004" text="和睦の証人" />
+    <Part id="p005" text="停戦の伝令" />
+    <Part id="p006" text="外交官" />
+    <Part id="p007" text="交渉役" />
+    <Part id="p008" text="旧領の代官" />
+    <Part id="p009" text="署名を待つ書記" />
+    <Part id="p010" text="印璽を預かる官吏" />
+    <Part id="p011" text="翻訳官" />
+    <Part id="p012" text="使節団長" />
+    <Part id="p013" text="農民の代表" />
+    <Part id="p014" text="通詞" />
+    <Part id="p015" text="講和の使者" />
+  </Group>
+  <Group id="Treaty.place">
+    <Part id="p001" text="両陣の間" />
+    <Part id="p002" text="和議の卓" />
+    <Part id="p003" text="石の橋" />
+    <Part id="p004" text="中立の宿舎" />
+    <Part id="p005" text="交渉の間" />
+    <Part id="p006" text="条約の掲示板の前" />
+    <Part id="p007" text="境界の目印" />
+    <Part id="p008" text="交代の詰所" />
+    <Part id="p009" text="臨時の関所" />
+    <Part id="p010" text="仮設の会堂" />
+    <Part id="p011" text="幕僚の席" />
+    <Part id="p012" text="測量地" />
+    <Part id="p013" text="和平の宴" />
+    <Part id="p014" text="仲裁人の館" />
+  </Group>
+  <Group id="Treaty.what">
+    <Part id="p001" text="停戦の符牒" />
+    <Part id="p002" text="講和の草案" />
+    <Part id="p003" text="条約の副本" />
+    <Part id="p004" text="新しい境界図" />
+    <Part id="p005" text="使者の信任状" />
+    <Part id="p006" text="捕虜の名簿" />
+    <Part id="p007" text="相互の誓書" />
+    <Part id="p008" text="国境の絵図" />
+    <Part id="p009" text="引渡しの文書" />
+    <Part id="p010" text="降伏の証" />
+    <Part id="p011" text="新領主の通達" />
+    <Part id="p012" text="税の記録" />
+    <Part id="p013" text="宿場の一覧" />
+    <Part id="p014" text="駐屯地の地図" />
+    <Part id="p015" text="交渉の筆記" />
+    <Part id="p016" text="代官の署名" />
+    <Part id="p017" text="道路の図" />
+    <Part id="p018" text="移管の目録" />
+    <Part id="p019" text="封書" />
+    <Part id="p020" text="双方の印影" />
+    <Part id="p021" text="係争地の記録" />
+    <Part id="p022" text="国書" />
+    <Part id="p023" text="決議の要約" />
+    <Part id="p024" text="異議申立書" />
+  </Group>
+  <Group id="Treaty.act">
+    <Part id="p001" text="両国に示した" />
+    <Part id="p002" text="検めた" />
+    <Part id="p003" text="机上に広げた" />
+    <Part id="p004" text="使節と交換した" />
+    <Part id="p005" text="両陣に持ち回った" />
+    <Part id="p006" text="控えと照合した" />
+    <Part id="p007" text="記録官に託した" />
+    <Part id="p008" text="丁寧に写した" />
+    <Part id="p009" text="通詞に見せた" />
+    <Part id="p010" text="差し出した" />
+    <Part id="p011" text="保管庫に移した" />
+    <Part id="p012" text="両手で受け取った" />
+  </Group>
+  <Group id="Treaty.voice">
+    <Part id="p001" text="畑を真ん中で切るな" />
+    <Part id="p002" text="印は二つそろったか" />
+    <Part id="p003" text="これで家に帰れる" />
+    <Part id="p004" text="明日は敵と同じ卓を囲もう" />
+    <Part id="p005" text="地図の線より道が先だ" />
+    <Part id="p006" text="約束を子にも伝えよ" />
+    <Part id="p007" text="税は誰に納めるのか" />
+  </Group>
+  <Group id="Treaty.aside">
+    <Part id="p001" text="国境を示す縄が張り直された" />
+    <Part id="p002" text="翌朝には通行証の色が変わった" />
+    <Part id="p003" text="地図の継ぎ目に新しい線が引かれた" />
+    <Part id="p004" text="帰郷の許しを待つ兵が列をなした" />
+    <Part id="p005" text="国の印を彫り直す仕事が増えた" />
+    <Part id="p006" text="木札の片面だけが削られた" />
+    <Part id="p007" text="国境を挟んで歌声が重なった" />
+    <Part id="p008" text="昔の証文にも新しい印が押された" />
+  </Group>
+  <Group id="Revolt.actor">
+    <Part id="p001" text="分離派の書生" />
+    <Part id="p002" text="独立派の代表" />
+    <Part id="p003" text="自警団の頭" />
+    <Part id="p004" text="密使" />
+    <Part id="p005" text="街頭の弁士" />
+    <Part id="p006" text="檄文の書き手" />
+    <Part id="p007" text="寄合の世話人" />
+    <Part id="p008" text="旧政府の役人" />
+    <Part id="p009" text="派閥の長" />
+    <Part id="p010" text="反乱の目撃者" />
+    <Part id="p011" text="夜警の若者" />
+    <Part id="p012" text="新政の使い" />
+    <Part id="p013" text="学び舎の師" />
+    <Part id="p014" text="匿名の職人" />
+    <Part id="p015" text="使走りの少女" />
+  </Group>
+  <Group id="Revolt.place">
+    <Part id="p001" text="蜂起の広場" />
+    <Part id="p002" text="石塀の陰" />
+    <Part id="p003" text="新政府の戸口" />
+    <Part id="p004" text="会議の席" />
+    <Part id="p005" text="封鎖された路地" />
+    <Part id="p006" text="町会の庭" />
+    <Part id="p007" text="張り紙の前" />
+    <Part id="p008" text="役所の裏門" />
+    <Part id="p009" text="旧官舎" />
+    <Part id="p010" text="学び舎の階段" />
+    <Part id="p011" text="広場の端" />
+    <Part id="p012" text="締め切った酒蔵" />
+    <Part id="p013" text="鐘楼の下" />
+    <Part id="p014" text="人垣の外" />
+  </Group>
+  <Group id="Revolt.what">
+    <Part id="p001" text="独立の声明" />
+    <Part id="p002" text="誓約の連判状" />
+    <Part id="p003" text="代表者の名簿" />
+    <Part id="p004" text="決起文" />
+    <Part id="p005" text="封蝋の手紙" />
+    <Part id="p006" text="新政府の掟" />
+    <Part id="p007" text="抗議の文" />
+    <Part id="p008" text="新しい国名の案" />
+    <Part id="p009" text="税の請願書" />
+    <Part id="p010" text="自治の誓い" />
+    <Part id="p011" text="市民の署名" />
+    <Part id="p012" text="守備隊への書簡" />
+    <Part id="p013" text="密議の記録" />
+    <Part id="p014" text="非難の書状" />
+    <Part id="p015" text="投票の結果" />
+    <Part id="p016" text="独立の知らせ" />
+    <Part id="p017" text="自治規約" />
+    <Part id="p018" text="新国の綱領" />
+    <Part id="p019" text="旧支配の記録" />
+    <Part id="p020" text="委任状" />
+    <Part id="p021" text="志願者の名簿" />
+    <Part id="p022" text="市門の布告" />
+    <Part id="p023" text="新体制の声明" />
+    <Part id="p024" text="指導者の返書" />
+  </Group>
+  <Group id="Revolt.act">
+    <Part id="p001" text="読み上げた" />
+    <Part id="p002" text="大声で叫んだ" />
+    <Part id="p003" text="貼り出した" />
+    <Part id="p004" text="懐に忍ばせた" />
+    <Part id="p005" text="仲間に廻した" />
+    <Part id="p006" text="人々に配った" />
+    <Part id="p007" text="素早く書き写した" />
+    <Part id="p008" text="筒に納めた" />
+    <Part id="p009" text="集会で披露した" />
+    <Part id="p010" text="皆の前で確かめた" />
+    <Part id="p011" text="次の村へ送った" />
+    <Part id="p012" text="若者に託した" />
+  </Group>
+  <Group id="Revolt.voice">
+    <Part id="p001" text="自分たちで決めよう" />
+    <Part id="p002" text="国とは誰のことだ" />
+    <Part id="p003" text="もう後には引けない" />
+    <Part id="p004" text="その印は使えない" />
+    <Part id="p005" text="道を開けてくれ" />
+    <Part id="p006" text="声を合わせろ" />
+    <Part id="p007" text="新しい名を聞かせろ" />
+  </Group>
+  <Group id="Revolt.aside">
+    <Part id="p001" text="古い紋章が布で覆われた" />
+    <Part id="p002" text="大通りのあちこちで演説が始まった" />
+    <Part id="p003" text="夜明けの合図は三度と決まった" />
+    <Part id="p004" text="新しい合言葉が路地に広がった" />
+    <Part id="p005" text="人々は戸口に自分の色の布を結んだ" />
+    <Part id="p006" text="門番が初めて旗を取り替えた" />
+    <Part id="p007" text="国名の読み方を子供が尋ねた" />
+    <Part id="p008" text="朝まで集会の灯が消えなかった" />
+  </Group>
+  <Group id="Build.actor">
+    <Part id="p001" text="石工の棟梁" />
+    <Part id="p002" text="坑道の案内役" />
+    <Part id="p003" text="煉瓦職人" />
+    <Part id="p004" text="足場を組む男" />
+    <Part id="p005" text="槌打ち" />
+    <Part id="p006" text="石運びの若者" />
+    <Part id="p007" text="目利きの鉱夫" />
+    <Part id="p008" text="施工の監督" />
+    <Part id="p009" text="構造を記す学者" />
+    <Part id="p010" text="現場の見張り" />
+    <Part id="p011" text="図面引き" />
+    <Part id="p012" text="石切りの職人" />
+    <Part id="p013" text="人夫の頭" />
+    <Part id="p014" text="普請役" />
+    <Part id="p015" text="荷運びの女" />
+  </Group>
+  <Group id="Build.place">
+    <Part id="p001" text="作業場の隅" />
+    <Part id="p002" text="現場の入口" />
+    <Part id="p003" text="仮囲いの前" />
+    <Part id="p004" text="石材置き場" />
+    <Part id="p005" text="運搬路" />
+    <Part id="p006" text="測量の起点" />
+    <Part id="p007" text="作業小屋" />
+    <Part id="p008" text="石の段差" />
+    <Part id="p009" text="足場の陰" />
+    <Part id="p010" text="大岩のそば" />
+    <Part id="p011" text="地面の割れ目" />
+    <Part id="p012" text="案内板の下" />
+    <Part id="p013" text="外れの斜面" />
+    <Part id="p014" text="荷運びの道" />
+  </Group>
+  <Group id="Build.what">
+    <Part id="p001" text="測量の糸" />
+    <Part id="p002" text="鉄の楔" />
+    <Part id="p003" text="石工の槌" />
+    <Part id="p004" text="真鍮の下げ振り" />
+    <Part id="p005" text="石の見本" />
+    <Part id="p006" text="水準器" />
+    <Part id="p007" text="丈夫な綱" />
+    <Part id="p008" text="墨壺" />
+    <Part id="p009" text="掘削の覚書" />
+    <Part id="p010" text="支柱の模型" />
+    <Part id="p011" text="現場の略図" />
+    <Part id="p012" text="道具袋" />
+    <Part id="p013" text="古い鑿" />
+    <Part id="p014" text="木の定規" />
+    <Part id="p015" text="滑車の軸" />
+    <Part id="p016" text="目印の杭" />
+    <Part id="p017" text="予備の松明" />
+    <Part id="p018" text="試しに割った石" />
+    <Part id="p019" text="工程表" />
+    <Part id="p020" text="安全祈願の札" />
+    <Part id="p021" text="断面図" />
+    <Part id="p022" text="小さな天秤" />
+    <Part id="p023" text="幅を測る物差し" />
+    <Part id="p024" text="木のくさび" />
+  </Group>
+  <Group id="Build.act">
+    <Part id="p001" text="念入りに調べた" />
+    <Part id="p002" text="職人に手渡した" />
+    <Part id="p003" text="作業台に戻した" />
+    <Part id="p004" text="背負い袋から出した" />
+    <Part id="p005" text="担いで行った" />
+    <Part id="p006" text="日陰に置いた" />
+    <Part id="p007" text="弟子に持たせた" />
+    <Part id="p008" text="現場に残した" />
+    <Part id="p009" text="人夫たちに見せた" />
+    <Part id="p010" text="作り直した" />
+    <Part id="p011" text="ひとつ失くした" />
+    <Part id="p012" text="石の上に並べた" />
+  </Group>
+  <Group id="Build.voice">
+    <Part id="p001" text="足元を見て進め" />
+    <Part id="p002" text="丈夫な綱をもう一本" />
+    <Part id="p003" text="まず水の通り道を見ろ" />
+    <Part id="p004" text="石に耳を当ててみろ" />
+    <Part id="p005" text="墨を引く前に測り直せ" />
+    <Part id="p006" text="この跡は何だ" />
+    <Part id="p007" text="一人では行くな" />
+  </Group>
+  <Group id="Build.aside">
+    <Part id="p001" text="道具に持ち主の印が刻まれた" />
+    <Part id="p002" text="帰り道の目印に石を積んだ" />
+    <Part id="p003" text="作業の合図に笛が使われた" />
+    <Part id="p004" text="最初の略図には上下の印がなかった" />
+    <Part id="p005" text="雨を避けるため図面を油布にくるんだ" />
+    <Part id="p006" text="人夫の弁当を届ける商売が始まった" />
+    <Part id="p007" text="記録には石の硬さまで書き込まれた" />
+    <Part id="p008" text="靴底の傷みが話の種になった" />
+  </Group>
+  <Group id="Dragon.actor">
+    <Part id="p001" text="竜を追う学者" />
+    <Part id="p002" text="迷い込んだ旅人" />
+    <Part id="p003" text="竜の夢を見た子" />
+    <Part id="p004" text="老いた語り部" />
+    <Part id="p005" text="風を読む占い師" />
+    <Part id="p006" text="鱗を探す商人" />
+    <Part id="p007" text="巡礼者" />
+    <Part id="p008" text="伝承を集める青年" />
+    <Part id="p009" text="旅の楽師" />
+    <Part id="p010" text="青い霧を見た猟師" />
+    <Part id="p011" text="不死を求める術師" />
+    <Part id="p012" text="巻物を運ぶ僧" />
+    <Part id="p013" text="霊獣の研究家" />
+    <Part id="p014" text="年老いた探検家" />
+    <Part id="p015" text="竜語の解読者" />
+  </Group>
+  <Group id="Dragon.place">
+    <Part id="p001" text="人里の外れ" />
+    <Part id="p002" text="夢告げの祠" />
+    <Part id="p003" text="夜の炉端" />
+    <Part id="p004" text="占星台" />
+    <Part id="p005" text="街道筋の宿" />
+    <Part id="p006" text="うわさ話の輪の中" />
+    <Part id="p007" text="荷馬車の陰" />
+    <Part id="p008" text="遠見の丘" />
+    <Part id="p009" text="予言者の前" />
+    <Part id="p010" text="村の寄合" />
+    <Part id="p011" text="白い岩の上" />
+    <Part id="p012" text="雨宿りの洞" />
+    <Part id="p013" text="地図屋の軒先" />
+    <Part id="p014" text="古い書庫" />
+  </Group>
+  <Group id="Dragon.what">
+    <Part id="p001" text="青い鱗の絵" />
+    <Part id="p002" text="竜の伝承" />
+    <Part id="p003" text="古文書の断片" />
+    <Part id="p004" text="霧の記録" />
+    <Part id="p005" text="不死の寓話" />
+    <Part id="p006" text="竜の異名" />
+    <Part id="p007" text="祖先の口伝" />
+    <Part id="p008" text="翼の影の素描" />
+    <Part id="p009" text="旅の覚え書き" />
+    <Part id="p010" text="竜語の写し" />
+    <Part id="p011" text="星の巡りの記録" />
+    <Part id="p012" text="巨大な爪痕の絵" />
+    <Part id="p013" text="眠る竜の伝説" />
+    <Part id="p014" text="探索者の遺書" />
+    <Part id="p015" text="海を渡る竜の話" />
+    <Part id="p016" text="竜の血の伝承" />
+    <Part id="p017" text="失われた道の図" />
+    <Part id="p018" text="夜空の観測記録" />
+    <Part id="p019" text="霧に消えた者の話" />
+    <Part id="p020" text="石板の模写" />
+    <Part id="p021" text="予言の一節" />
+    <Part id="p022" text="古詩の末尾" />
+    <Part id="p023" text="竜の紋様" />
+    <Part id="p024" text="竜の目撃談" />
+  </Group>
+  <Group id="Dragon.act">
+    <Part id="p001" text="書き留めた" />
+    <Part id="p002" text="巻物に写した" />
+    <Part id="p003" text="史書と比べた" />
+    <Part id="p004" text="探し求めた" />
+    <Part id="p005" text="宝として守った" />
+    <Part id="p006" text="後継者に伝えた" />
+    <Part id="p007" text="記憶に刻んだ" />
+    <Part id="p008" text="各地で集めた" />
+    <Part id="p009" text="調べ始めた" />
+    <Part id="p010" text="日記に残した" />
+    <Part id="p011" text="密かに持ち帰った" />
+    <Part id="p012" text="旅の記に加えた" />
+  </Group>
+  <Group id="Dragon.voice">
+    <Part id="p001" text="年を取らぬとはどんなことか" />
+    <Part id="p002" text="霧に惑わされるな" />
+    <Part id="p003" text="竜には竜の掟がある" />
+    <Part id="p004" text="不死の代償は何だ" />
+    <Part id="p005" text="夢で見た色だ" />
+    <Part id="p006" text="老いを恐れぬ者こそ竜を探せ" />
+    <Part id="p007" text="翼の影を忘れるな" />
+  </Group>
+  <Group id="Dragon.aside">
+    <Part id="p001" text="竜の名を口にしない夜ができた" />
+    <Part id="p002" text="何枚もの地図が机を埋めた" />
+    <Part id="p003" text="青い石が旅の護符になった" />
+    <Part id="p004" text="寝物語に大きな翼が現れた" />
+    <Part id="p005" text="竜の年齢を巡って学者が争った" />
+    <Part id="p006" text="詩の最後の行には空白がある" />
+    <Part id="p007" text="水色の糸を旅装に結ぶ者がいた" />
+    <Part id="p008" text="霧の出る方角を占う者が増えた" />
+  </Group>
+  <Group id="Road.actor">
+    <Part id="p001" text="馬方" />
+    <Part id="p002" text="旅籠の女将" />
+    <Part id="p003" text="道普請の親方" />
+    <Part id="p004" text="地図売り" />
+    <Part id="p005" text="野宿の旅人" />
+    <Part id="p006" text="行脚の僧" />
+    <Part id="p007" text="商隊の先頭を行く者" />
+    <Part id="p008" text="早馬の使い" />
+    <Part id="p009" text="旅装の少年" />
+    <Part id="p010" text="車輪職人" />
+    <Part id="p011" text="道標を彫る男" />
+    <Part id="p012" text="旅の薬師" />
+    <Part id="p013" text="飛脚" />
+    <Part id="p014" text="行商の姉妹" />
+    <Part id="p015" text="道案内の老人" />
+  </Group>
+  <Group id="Road.place">
+    <Part id="p001" text="道の曲がり角" />
+    <Part id="p002" text="並木の入口" />
+    <Part id="p003" text="道標のたもと" />
+    <Part id="p004" text="宿場の庭" />
+    <Part id="p005" text="街道の起点" />
+    <Part id="p006" text="分岐路" />
+    <Part id="p007" text="荷馬車の列" />
+    <Part id="p008" text="旅籠の土間" />
+    <Part id="p009" text="里程標の前" />
+    <Part id="p010" text="旅人の休み場" />
+    <Part id="p011" text="遠回りの道" />
+    <Part id="p012" text="馬留めの脇" />
+    <Part id="p013" text="大道の真ん中" />
+    <Part id="p014" text="道端の岩" />
+    <Part id="p015" text="陽の当たる路肩" />
+  </Group>
+  <Group id="Road.what">
+    <Part id="p001" text="革の水袋" />
+    <Part id="p002" text="旅の杖" />
+    <Part id="p003" text="替えの草鞋" />
+    <Part id="p004" text="荷紐" />
+    <Part id="p005" text="道中の地図" />
+    <Part id="p006" text="馬の飼葉" />
+    <Part id="p007" text="路銀の袋" />
+    <Part id="p008" text="旅の許可証" />
+    <Part id="p009" text="市の暦" />
+    <Part id="p010" text="馬具の一式" />
+    <Part id="p011" text="土地の案内書" />
+    <Part id="p012" text="乾パン" />
+    <Part id="p013" text="予備の車輪" />
+    <Part id="p014" text="旅日記" />
+    <Part id="p015" text="馬の蹄鉄" />
+    <Part id="p016" text="新しい道標の下絵" />
+    <Part id="p017" text="馬鈴" />
+    <Part id="p018" text="旅荷の札" />
+    <Part id="p019" text="宿の割引札" />
+    <Part id="p020" text="行程表" />
+    <Part id="p021" text="旅人の手紙" />
+    <Part id="p022" text="交易品の見本" />
+    <Part id="p023" text="野営道具" />
+    <Part id="p024" text="道中の護符" />
+  </Group>
+  <Group id="Road.act">
+    <Part id="p001" text="荷台に載せた" />
+    <Part id="p002" text="馬の鞍に結んだ" />
+    <Part id="p003" text="旅の仲間に渡した" />
+    <Part id="p004" text="もう一度点検した" />
+    <Part id="p005" text="宿に置き忘れた" />
+    <Part id="p006" text="袋から取り出した" />
+    <Part id="p007" text="荷札と照らし合わせた" />
+    <Part id="p008" text="旅立つ子に与えた" />
+    <Part id="p009" text="先頭の馬車に運んだ" />
+    <Part id="p010" text="日の当たる場所に干した" />
+    <Part id="p011" text="路肩に落とした" />
+    <Part id="p012" text="出発まで預かった" />
+  </Group>
+  <Group id="Road.voice">
+    <Part id="p001" text="この先は何歩だ" />
+    <Part id="p002" text="次の宿で会おう" />
+    <Part id="p003" text="道を譲り合え" />
+    <Part id="p004" text="日暮れまでに着くか" />
+    <Part id="p005" text="帰りに土産を買おう" />
+    <Part id="p006" text="馬にも休みを" />
+    <Part id="p007" text="荷は軽い方がいい" />
+  </Group>
+  <Group id="Road.aside">
+    <Part id="p001" text="道標の文字をなぞる旅人が続いた" />
+    <Part id="p002" text="最初の轍に雨水がたまった" />
+    <Part id="p003" text="歩数を数える歌が生まれた" />
+    <Part id="p004" text="便りに書かれた到着予定が早まった" />
+    <Part id="p005" text="旅の噂が荷物より早く届いた" />
+    <Part id="p006" text="どちらの端が起点かを巡って冗談が交わされた" />
+    <Part id="p007" text="道の名を宿の看板に使う者がいた" />
+    <Part id="p008" text="車軸の油がよく売れた" />
+  </Group>
+  <Group id="Craft.actor">
+    <Part id="p001" text="工房主" />
+    <Part id="p002" text="細工師" />
+    <Part id="p003" text="若い弟子" />
+    <Part id="p004" text="見習い職人" />
+    <Part id="p005" text="工房の番頭" />
+    <Part id="p006" text="実験の助手" />
+    <Part id="p007" text="研究者" />
+    <Part id="p008" text="仲買人" />
+    <Part id="p009" text="特許の記録官" />
+    <Part id="p010" text="道具屋の娘" />
+    <Part id="p011" text="技を継ぐ息子" />
+    <Part id="p012" text="試作品の買い手" />
+    <Part id="p013" text="陳列所の主人" />
+    <Part id="p014" text="納品係" />
+    <Part id="p015" text="同業の親方" />
+  </Group>
+  <Group id="Craft.place">
+    <Part id="p001" text="工房の窓辺" />
+    <Part id="p002" text="作業卓" />
+    <Part id="p003" text="検査場" />
+    <Part id="p004" text="親方の部屋" />
+    <Part id="p005" text="見本市の一角" />
+    <Part id="p006" text="試作室の隅" />
+    <Part id="p007" text="技師の集会所" />
+    <Part id="p008" text="工房の中庭" />
+    <Part id="p009" text="貯蔵室" />
+    <Part id="p010" text="仕入れ先の店" />
+    <Part id="p011" text="露店の一角" />
+    <Part id="p012" text="注文の窓口" />
+    <Part id="p013" text="天窓の下" />
+    <Part id="p014" text="実演の席" />
+  </Group>
+  <Group id="Craft.what">
+    <Part id="p001" text="初期の見本" />
+    <Part id="p002" text="計量器" />
+    <Part id="p003" text="試作の記録" />
+    <Part id="p004" text="二番目の試作品" />
+    <Part id="p005" text="作業台の道具" />
+    <Part id="p006" text="品質の見本" />
+    <Part id="p007" text="工夫の覚え書き" />
+    <Part id="p008" text="古い試作品" />
+    <Part id="p009" text="別の工房の品" />
+    <Part id="p010" text="ひとつ前の型" />
+    <Part id="p011" text="規格表" />
+    <Part id="p012" text="品評の記録" />
+    <Part id="p013" text="工程の図解" />
+    <Part id="p014" text="品質証" />
+    <Part id="p015" text="原価の計算書" />
+    <Part id="p016" text="失敗の記録" />
+    <Part id="p017" text="教本の写し" />
+    <Part id="p018" text="注文書" />
+    <Part id="p019" text="祖父の手帳" />
+    <Part id="p020" text="仕入れの控え" />
+    <Part id="p021" text="成功の証" />
+    <Part id="p022" text="製法書" />
+    <Part id="p023" text="試験の結果" />
+    <Part id="p024" text="材料の目録" />
+  </Group>
+  <Group id="Craft.act">
+    <Part id="p001" text="親方に見せた" />
+    <Part id="p002" text="作業場に残した" />
+    <Part id="p003" text="元の品と見比べた" />
+    <Part id="p004" text="弟子に渡した" />
+    <Part id="p005" text="研究仲間に貸した" />
+    <Part id="p006" text="検査役に持ち込んだ" />
+    <Part id="p007" text="戸棚の奥にしまった" />
+    <Part id="p008" text="手元に置いた" />
+    <Part id="p009" text="皆の前に出した" />
+    <Part id="p010" text="知人に送った" />
+    <Part id="p011" text="じっくり眺めた" />
+    <Part id="p012" text="何度も確かめた" />
+  </Group>
+  <Group id="Craft.voice">
+    <Part id="p001" text="これなら役に立つ" />
+    <Part id="p002" text="もう一度確かめよう" />
+    <Part id="p003" text="秘訣は順番だ" />
+    <Part id="p004" text="値を下げられないか" />
+    <Part id="p005" text="失敗にも名をつけろ" />
+    <Part id="p006" text="弟子にも教えよう" />
+    <Part id="p007" text="他所でも作れるか" />
+  </Group>
+  <Group id="Craft.aside">
+    <Part id="p001" text="試作の数は帳面の端まで続いた" />
+    <Part id="p002" text="弟子入りを望む書状が届いた" />
+    <Part id="p003" text="作業の手順が絵に描かれた" />
+    <Part id="p004" text="不出来な品も教本に載った" />
+    <Part id="p005" text="井戸端でも値段が話題になった" />
+    <Part id="p006" text="古い型と見比べる人が列を作った" />
+    <Part id="p007" text="地名をどう刻むかで議論が続いた" />
+    <Part id="p008" text="実演の日には窓辺にも人が集まった" />
+  </Group>
+  <Group id="Kitchen.actor">
+    <Part id="p001" text="下働きの少年" />
+    <Part id="p002" text="料理長" />
+    <Part id="p003" text="粉ひき" />
+    <Part id="p004" text="まかない係" />
+    <Part id="p005" text="竈番" />
+    <Part id="p006" text="食いしん坊の客" />
+    <Part id="p007" text="給仕" />
+    <Part id="p008" text="手伝いの娘" />
+    <Part id="p009" text="見習いの料理人" />
+    <Part id="p010" text="旅の食通" />
+    <Part id="p011" text="屋台の主" />
+    <Part id="p012" text="香辛料売り" />
+    <Part id="p013" text="食堂の主人" />
+    <Part id="p014" text="宿の料理番" />
+    <Part id="p015" text="皿洗い" />
+  </Group>
+  <Group id="Kitchen.place">
+    <Part id="p001" text="台所の奥" />
+    <Part id="p002" text="食堂の長卓" />
+    <Part id="p003" text="調理場の裏口" />
+    <Part id="p004" text="窯の近く" />
+    <Part id="p005" text="味見の席" />
+    <Part id="p006" text="夕飯の膳" />
+    <Part id="p007" text="市場の屋台" />
+    <Part id="p008" text="大鍋の前" />
+    <Part id="p009" text="裏庭の竈" />
+    <Part id="p010" text="水場" />
+    <Part id="p011" text="棚の前" />
+    <Part id="p012" text="厨房の片隅" />
+    <Part id="p013" text="井戸水の桶の脇" />
+    <Part id="p014" text="共同の炊事場" />
+  </Group>
+  <Group id="Kitchen.what">
+    <Part id="p001" text="木の皿" />
+    <Part id="p002" text="使い込んだ匙" />
+    <Part id="p003" text="小さな飯碗" />
+    <Part id="p004" text="味見の小皿" />
+    <Part id="p005" text="素焼きの壺" />
+    <Part id="p006" text="木の鉢" />
+    <Part id="p007" text="真鍮の匙" />
+    <Part id="p008" text="陶器の椀" />
+    <Part id="p009" text="底の深い鍋" />
+    <Part id="p010" text="持ち手つきの器" />
+    <Part id="p011" text="竹箸" />
+    <Part id="p012" text="塩壺" />
+    <Part id="p013" text="調味料入れ" />
+    <Part id="p014" text="銀の器" />
+    <Part id="p015" text="古いすり鉢" />
+    <Part id="p016" text="香草の籠" />
+    <Part id="p017" text="広口の瓶" />
+    <Part id="p018" text="大きな杓子" />
+    <Part id="p019" text="小ぶりの鍋" />
+    <Part id="p020" text="旅用の食器" />
+    <Part id="p021" text="赤い盆" />
+    <Part id="p022" text="鉄の平鍋" />
+    <Part id="p023" text="量り匙" />
+    <Part id="p024" text="粉ふるい" />
+  </Group>
+  <Group id="Kitchen.act">
+    <Part id="p001" text="卓に並べた" />
+    <Part id="p002" text="磨き上げた" />
+    <Part id="p003" text="片手で持ち上げた" />
+    <Part id="p004" text="何度も洗い直した" />
+    <Part id="p005" text="棚から出した" />
+    <Part id="p006" text="台所に返した" />
+    <Part id="p007" text="弟子に洗わせた" />
+    <Part id="p008" text="食卓に運んだ" />
+    <Part id="p009" text="井戸水で洗った" />
+    <Part id="p010" text="乾いた布で拭いた" />
+    <Part id="p011" text="火のそばに置いた" />
+    <Part id="p012" text="木箱にしまった" />
+  </Group>
+  <Group id="Kitchen.voice">
+    <Part id="p001" text="もう一皿あれば" />
+    <Part id="p002" text="焦がしては台無しだ" />
+    <Part id="p003" text="少しずつ味を見ろ" />
+    <Part id="p004" text="香りで腹が減った" />
+    <Part id="p005" text="明日もこれにしよう" />
+    <Part id="p006" text="冷めないうちに" />
+    <Part id="p007" text="食べ方から教えてくれ" />
+  </Group>
+  <Group id="Kitchen.aside">
+    <Part id="p001" text="味見の順番を争う声がした" />
+    <Part id="p002" text="最後のひと口まで皿が回った" />
+    <Part id="p003" text="香りにつられて通行人が集まった" />
+    <Part id="p004" text="汚れた指の跡が献立に残った" />
+    <Part id="p005" text="味を覚えるために口数が減った" />
+    <Part id="p006" text="竈の前は日暮れまで賑わった" />
+    <Part id="p007" text="子供たちが器を抱えて待った" />
+    <Part id="p008" text="献立には調理のこつも書き添えられた" />
+  </Group>
+  <Group id="Crown.actor">
+    <Part id="p001" text="宮廷書記" />
+    <Part id="p002" text="侍従長" />
+    <Part id="p003" text="玉座の番人" />
+    <Part id="p004" text="儀式の進行役" />
+    <Part id="p005" text="老臣" />
+    <Part id="p006" text="近衛の隊長" />
+    <Part id="p007" text="宮廷詩人" />
+    <Part id="p008" text="布告係" />
+    <Part id="p009" text="大臣の使者" />
+    <Part id="p010" text="評議会の代表" />
+    <Part id="p011" text="召使い" />
+    <Part id="p012" text="儀仗兵" />
+    <Part id="p013" text="衣装係" />
+    <Part id="p014" text="主君の従者" />
+    <Part id="p015" text="新任の官吏" />
+  </Group>
+  <Group id="Crown.place">
+    <Part id="p001" text="玉座の間" />
+    <Part id="p002" text="宮廷の回廊" />
+    <Part id="p003" text="臣下の列の先頭" />
+    <Part id="p004" text="宮門の下" />
+    <Part id="p005" text="高座の脇" />
+    <Part id="p006" text="儀礼の席" />
+    <Part id="p007" text="宮殿の中庭" />
+    <Part id="p008" text="政庁の表口" />
+    <Part id="p009" text="大広間の扉の前" />
+    <Part id="p010" text="王座の段下" />
+    <Part id="p011" text="磨いた石床の上" />
+    <Part id="p012" text="接見の間" />
+    <Part id="p013" text="宮中の書庫" />
+    <Part id="p014" text="会議場の隅" />
+  </Group>
+  <Group id="Crown.what">
+    <Part id="p001" text="式次第の巻物" />
+    <Part id="p002" text="宮廷の鍵" />
+    <Part id="p003" text="儀礼の杖" />
+    <Part id="p004" text="継承の書" />
+    <Part id="p005" text="国の紋章" />
+    <Part id="p006" text="即位の衣" />
+    <Part id="p007" text="宮廷の名簿" />
+    <Part id="p008" text="謁見の許可証" />
+    <Part id="p009" text="法令集" />
+    <Part id="p010" text="献上の器" />
+    <Part id="p011" text="白い手袋" />
+    <Part id="p012" text="絹の帯" />
+    <Part id="p013" text="任命状" />
+    <Part id="p014" text="伝令の鈴" />
+    <Part id="p015" text="御前の筆" />
+    <Part id="p016" text="朝議の記録" />
+    <Part id="p017" text="新しい年表" />
+    <Part id="p018" text="権威の印" />
+    <Part id="p019" text="王笏の飾り" />
+    <Part id="p020" text="諸侯の手紙" />
+    <Part id="p021" text="祝賀の詩" />
+    <Part id="p022" text="家系の巻物" />
+    <Part id="p023" text="式服の留め具" />
+    <Part id="p024" text="儀礼用の小刀" />
+  </Group>
+  <Group id="Crown.act">
+    <Part id="p001" text="恭しく差し出した" />
+    <Part id="p002" text="膝の上に置いた" />
+    <Part id="p003" text="次の列に回した" />
+    <Part id="p004" text="式場に持ち込んだ" />
+    <Part id="p005" text="手にして一礼した" />
+    <Part id="p006" text="壇上に運んだ" />
+    <Part id="p007" text="高座に置いた" />
+    <Part id="p008" text="両手で支えた" />
+    <Part id="p009" text="汚れから守った" />
+    <Part id="p010" text="奥の間に戻した" />
+    <Part id="p011" text="失くさぬよう見守った" />
+    <Part id="p012" text="厚い布で覆った" />
+  </Group>
+  <Group id="Crown.voice">
+    <Part id="p001" text="御名を聞け" />
+    <Part id="p002" text="家名を汚すな" />
+    <Part id="p003" text="先例はあるか" />
+    <Part id="p004" text="民の声が届くように" />
+    <Part id="p005" text="順番を間違えるな" />
+    <Part id="p006" text="これで国が動く" />
+    <Part id="p007" text="礼を尽くせ" />
+  </Group>
+  <Group id="Crown.aside">
+    <Part id="p001" text="宮門の番が交代した" />
+    <Part id="p002" text="書記は新たな頁を開いた" />
+    <Part id="p003" text="行列の順を決めるだけで半日を費やした" />
+    <Part id="p004" text="祝いの言葉が城外まで響いた" />
+    <Part id="p005" text="古い作法の読み合わせがあった" />
+    <Part id="p006" text="子供たちが式のまねをした" />
+    <Part id="p007" text="家系図を広げるために卓をつないだ" />
+    <Part id="p008" text="新しい印章の下絵が届いた" />
+  </Group>
+  <Group id="Wedding.actor">
+    <Part id="p001" text="仲人" />
+    <Part id="p002" text="介添え役" />
+    <Part id="p003" text="式服を縫った針子" />
+    <Part id="p004" text="花売り" />
+    <Part id="p005" text="宴の給仕" />
+    <Part id="p006" text="祝辞を読む使者" />
+    <Part id="p007" text="祝いに来た親類" />
+    <Part id="p008" text="祝宴の客" />
+    <Part id="p009" text="花を運ぶ子" />
+    <Part id="p010" text="仕立て屋" />
+    <Part id="p011" text="遠方からの招待客" />
+    <Part id="p012" text="婚礼の証人" />
+    <Part id="p013" text="踊り手" />
+    <Part id="p014" text="祝歌の詩人" />
+    <Part id="p015" text="贈り物の係" />
+  </Group>
+  <Group id="Wedding.place">
+    <Part id="p001" text="花の門" />
+    <Part id="p002" text="祝宴の席" />
+    <Part id="p003" text="婚礼の庭" />
+    <Part id="p004" text="二人の席の前" />
+    <Part id="p005" text="祝祭の通り" />
+    <Part id="p006" text="宴席の片隅" />
+    <Part id="p007" text="誓いの壇" />
+    <Part id="p008" text="装いの間" />
+    <Part id="p009" text="招待客の列" />
+    <Part id="p010" text="庭先の長椅子" />
+    <Part id="p011" text="燭台の横" />
+    <Part id="p012" text="客間の戸口" />
+    <Part id="p013" text="飾り幕の陰" />
+    <Part id="p014" text="贈答の卓" />
+  </Group>
+  <Group id="Wedding.what">
+    <Part id="p001" text="結び紐" />
+    <Part id="p002" text="刺繍の布" />
+    <Part id="p003" text="祝いの花束" />
+    <Part id="p004" text="二つの杯" />
+    <Part id="p005" text="小さな花輪" />
+    <Part id="p006" text="手編みの敷物" />
+    <Part id="p007" text="青いリボン" />
+    <Part id="p008" text="飾り櫛" />
+    <Part id="p009" text="絹の手巾" />
+    <Part id="p010" text="縁起物の鈴" />
+    <Part id="p011" text="祝詞の短冊" />
+    <Part id="p012" text="客からの手紙" />
+    <Part id="p013" text="新しい靴" />
+    <Part id="p014" text="銀の髪留め" />
+    <Part id="p015" text="織り上げた帯" />
+    <Part id="p016" text="木彫りの鳩" />
+    <Part id="p017" text="手縫いの袋" />
+    <Part id="p018" text="花嫁衣装の端切れ" />
+    <Part id="p019" text="祝宴の献立" />
+    <Part id="p020" text="そろいの匙" />
+    <Part id="p021" text="贈答の包み" />
+    <Part id="p022" text="親類の贈り物" />
+    <Part id="p023" text="旅先の土産" />
+    <Part id="p024" text="祝いの刺繍" />
+  </Group>
+  <Group id="Wedding.act">
+    <Part id="p001" text="二人に贈った" />
+    <Part id="p002" text="宴の席に置いた" />
+    <Part id="p003" text="祝いの品に添えた" />
+    <Part id="p004" text="赤い糸で結んだ" />
+    <Part id="p005" text="来客に見せた" />
+    <Part id="p006" text="大切に包んだ" />
+    <Part id="p007" text="そっと飾った" />
+    <Part id="p008" text="二人の前に運んだ" />
+    <Part id="p009" text="真新しい籠に入れた" />
+    <Part id="p010" text="客席から運んだ" />
+    <Part id="p011" text="祝いの卓に並べた" />
+    <Part id="p012" text="白布の上に置いた" />
+  </Group>
+  <Group id="Wedding.voice">
+    <Part id="p001" text="二人で長い旅を" />
+    <Part id="p002" text="いつまでも手を離すな" />
+    <Part id="p003" text="家と家に橋が架かる" />
+    <Part id="p004" text="同じ卓で歳をとれ" />
+    <Part id="p005" text="祝杯をもう一度" />
+    <Part id="p006" text="幸せを分けておくれ" />
+    <Part id="p007" text="この日の花を覚えていよう" />
+  </Group>
+  <Group id="Wedding.aside">
+    <Part id="p001" text="祝いの席は灯が尽きるまで続いた" />
+    <Part id="p002" text="子供たちが花びらを集めて回った" />
+    <Part id="p003" text="織物には二人の名が並んだ" />
+    <Part id="p004" text="祝辞の途中で誰かが笑い出した" />
+    <Part id="p005" text="席順の札まで土産になった" />
+    <Part id="p006" text="翌朝まで通りに花が残った" />
+    <Part id="p007" text="祝杯を交わす手が重なった" />
+    <Part id="p008" text="遠方の祝い客が訛りを披露した" />
+  </Group>
+  <Group id="Memory.actor">
+    <Part id="p001" text="墓守" />
+    <Part id="p002" text="弔問の客" />
+    <Part id="p003" text="泣き腫らした侍女" />
+    <Part id="p004" text="冥福を祈る老人" />
+    <Part id="p005" text="喪服の子" />
+    <Part id="p006" text="祈りの列の先頭の人" />
+    <Part id="p007" text="弔いの僧" />
+    <Part id="p008" text="古くからの友" />
+    <Part id="p009" text="喪主の使い" />
+    <Part id="p010" text="記録を守る者" />
+    <Part id="p011" text="弔辞を書いた詩人" />
+    <Part id="p012" text="親類の若者" />
+    <Part id="p013" text="花を手向けた人" />
+    <Part id="p014" text="名を刻む石工" />
+    <Part id="p015" text="付き添いの婦人" />
+  </Group>
+  <Group id="Memory.place">
+    <Part id="p001" text="供物台の脇" />
+    <Part id="p002" text="弔いの列" />
+    <Part id="p003" text="祈りの席" />
+    <Part id="p004" text="花を供えた庭" />
+    <Part id="p005" text="墓地の入口" />
+    <Part id="p006" text="喪の幕の奥" />
+    <Part id="p007" text="燭火の前" />
+    <Part id="p008" text="喪服の列" />
+    <Part id="p009" text="慰霊の場所" />
+    <Part id="p010" text="静かな小道" />
+    <Part id="p011" text="祭具の前" />
+    <Part id="p012" text="石を並べた一角" />
+    <Part id="p013" text="ろうそくの陰" />
+    <Part id="p014" text="追悼の集まり" />
+  </Group>
+  <Group id="Memory.what">
+    <Part id="p001" text="白百合" />
+    <Part id="p002" text="弔辞の紙" />
+    <Part id="p003" text="燭台" />
+    <Part id="p004" text="祈りの小石" />
+    <Part id="p005" text="形見の腕輪" />
+    <Part id="p006" text="古びた筆" />
+    <Part id="p007" text="しおれた花束" />
+    <Part id="p008" text="香の包み" />
+    <Part id="p009" text="名を記した札" />
+    <Part id="p010" text="白絹の端切れ" />
+    <Part id="p011" text="弔いの花輪" />
+    <Part id="p012" text="追悼の詩" />
+    <Part id="p013" text="忘れ草" />
+    <Part id="p014" text="香炉" />
+    <Part id="p015" text="祈りの鈴" />
+    <Part id="p016" text="黒い飾り紐" />
+    <Part id="p017" text="木彫りの護符" />
+    <Part id="p018" text="花の枝" />
+    <Part id="p019" text="小さな灯籠" />
+    <Part id="p020" text="思い出の絵" />
+    <Part id="p021" text="祈祷の巻物" />
+    <Part id="p022" text="縁の品" />
+    <Part id="p023" text="故人の名札" />
+    <Part id="p024" text="最後の手紙" />
+  </Group>
+  <Group id="Memory.act">
+    <Part id="p001" text="供えた" />
+    <Part id="p002" text="祈りの場に置いた" />
+    <Part id="p003" text="白布に載せた" />
+    <Part id="p004" text="涙ながらに差し出した" />
+    <Part id="p005" text="丁重にしまった" />
+    <Part id="p006" text="心を込めて捧げた" />
+    <Part id="p007" text="胸に抱いた" />
+    <Part id="p008" text="無言で運んだ" />
+    <Part id="p009" text="そばに残した" />
+    <Part id="p010" text="祈る人に渡した" />
+    <Part id="p011" text="人目を避けて置いた" />
+    <Part id="p012" text="そっと持ち帰った" />
+  </Group>
+  <Group id="Memory.voice">
+    <Part id="p001" text="名を忘れないで" />
+    <Part id="p002" text="どうか安らかに" />
+    <Part id="p003" text="思い出を分けてほしい" />
+    <Part id="p004" text="泣いていい日は今日だ" />
+    <Part id="p005" text="道の向こうで会おう" />
+    <Part id="p006" text="灯を絶やすな" />
+    <Part id="p007" text="静かに送ろう" />
+  </Group>
+  <Group id="Memory.aside">
+    <Part id="p001" text="花の数だけ手が合わされた" />
+    <Part id="p002" text="話し声が次第に小さくなった" />
+    <Part id="p003" text="祈る人が絶えなかった" />
+    <Part id="p004" text="一脚の椅子が空けられた" />
+    <Part id="p005" text="灯籠の火を交代で守った" />
+    <Part id="p006" text="石に名を彫る音が響いた" />
+    <Part id="p007" text="読み上げる声が何度も詰まった" />
+    <Part id="p008" text="嘆きの言葉が一冊に綴られた" />
+  </Group>
+  <Group id="Birth.actor">
+    <Part id="p001" text="産婆" />
+    <Part id="p002" text="子守役" />
+    <Part id="p003" text="祝いに来た隣人" />
+    <Part id="p004" text="乳母の助手" />
+    <Part id="p005" text="親戚の子" />
+    <Part id="p006" text="寝具を縫う女" />
+    <Part id="p007" text="ゆりかご職人" />
+    <Part id="p008" text="名付けの相談役" />
+    <Part id="p009" text="家譜の係" />
+    <Part id="p010" text="湯を沸かす老人" />
+    <Part id="p011" text="愛想のよい訪問客" />
+    <Part id="p012" text="赤子を見に来た親戚" />
+    <Part id="p013" text="使いに走る少年" />
+    <Part id="p014" text="健やかな成長を祈る客" />
+    <Part id="p015" text="祈願に来た老人" />
+  </Group>
+  <Group id="Birth.place">
+    <Part id="p001" text="産室の隣" />
+    <Part id="p002" text="ゆりかごの横" />
+    <Part id="p003" text="産着を干す庭" />
+    <Part id="p004" text="枕元" />
+    <Part id="p005" text="静かな寝室の前" />
+    <Part id="p006" text="命名の席" />
+    <Part id="p007" text="戸口の奥" />
+    <Part id="p008" text="新しい寝床のそば" />
+    <Part id="p009" text="客を迎える間" />
+    <Part id="p010" text="祝福の輪の中" />
+    <Part id="p011" text="赤子の部屋の前" />
+    <Part id="p012" text="湯気の立つ台所" />
+    <Part id="p013" text="揺り椅子のそば" />
+    <Part id="p014" text="寝台の脇" />
+  </Group>
+  <Group id="Birth.what">
+    <Part id="p001" text="真新しい産着" />
+    <Part id="p002" text="小さな毛布" />
+    <Part id="p003" text="木の玩具" />
+    <Part id="p004" text="刺繍入りの涎掛け" />
+    <Part id="p005" text="小さな帽子" />
+    <Part id="p006" text="布の人形" />
+    <Part id="p007" text="祝いの包み" />
+    <Part id="p008" text="柔らかな敷布" />
+    <Part id="p009" text="魔除けの組紐" />
+    <Part id="p010" text="木彫りの兎" />
+    <Part id="p011" text="成長を願う札" />
+    <Part id="p012" text="赤子の枕" />
+    <Part id="p013" text="産湯の桶" />
+    <Part id="p014" text="おくるみ" />
+    <Part id="p015" text="一対の靴下" />
+    <Part id="p016" text="乳飲みの器" />
+    <Part id="p017" text="手のひらほどの服" />
+    <Part id="p018" text="赤い紐のお守り" />
+    <Part id="p019" text="木製のがらがら" />
+    <Part id="p020" text="小さな鏡" />
+    <Part id="p021" text="命名の紙" />
+    <Part id="p022" text="子守歌の冊子" />
+    <Part id="p023" text="祈りの結び紐" />
+    <Part id="p024" text="家族の贈り物" />
+  </Group>
+  <Group id="Birth.act">
+    <Part id="p001" text="新しい家族に届けた" />
+    <Part id="p002" text="手縫いの布でくるんだ" />
+    <Part id="p003" text="枕元に添えた" />
+    <Part id="p004" text="赤子に贈った" />
+    <Part id="p005" text="両親に手渡した" />
+    <Part id="p006" text="大切に預かった" />
+    <Part id="p007" text="陽の当たる場所に置いた" />
+    <Part id="p008" text="寝台の横に並べた" />
+    <Part id="p009" text="やさしく撫でた" />
+    <Part id="p010" text="念を込めて渡した" />
+    <Part id="p011" text="祝いの席に持参した" />
+    <Part id="p012" text="祝い客に見せた" />
+  </Group>
+  <Group id="Birth.voice">
+    <Part id="p001" text="よく通る声だ" />
+    <Part id="p002" text="丈夫に育て" />
+    <Part id="p003" text="寝顔を見せてくれ" />
+    <Part id="p004" text="そっと戸を閉めて" />
+    <Part id="p005" text="いい名前だ" />
+    <Part id="p006" text="どちらに似るだろう" />
+    <Part id="p007" text="この手に何をつかむだろう" />
+  </Group>
+  <Group id="Birth.aside">
+    <Part id="p001" text="生まれた時刻を柱に記した" />
+    <Part id="p002" text="赤子の最初のあくびが話題になった" />
+    <Part id="p003" text="名前を呼ぶ声が途切れなかった" />
+    <Part id="p004" text="お祝いの湯が沸いた" />
+    <Part id="p005" text="小さな手を紙になぞった" />
+    <Part id="p006" text="家の記録に一行が加わった" />
+    <Part id="p007" text="足音を忍ばせる客が続いた" />
+    <Part id="p008" text="戸口に魔除けの紐が結ばれた" />
+  </Group>
+  <Group id="when">
+    <Part id="p001" text="薄明かりの中" />
+    <Part id="p002" text="夜明けを待って" />
+    <Part id="p003" text="一番鶏が鳴くと" />
+    <Part id="p004" text="東が白み始めたころ" />
+    <Part id="p005" text="朝日が差すと" />
+    <Part id="p006" text="影が短くなるころ" />
+    <Part id="p007" text="朝の炊事が済むと" />
+    <Part id="p008" text="正午を待たず" />
+    <Part id="p009" text="昼の鐘が響くころ" />
+    <Part id="p010" text="昼餉の前" />
+    <Part id="p011" text="昼下がり" />
+    <Part id="p012" text="朝霧が晴れたころ" />
+    <Part id="p013" text="太陽が傾くと" />
+    <Part id="p014" text="光が橙色を帯びるころ" />
+    <Part id="p015" text="日が沈む前に" />
+    <Part id="p016" text="夕餉の支度が始まるころ" />
+    <Part id="p017" text="黄昏の中" />
+    <Part id="p018" text="宵の口に" />
+    <Part id="p019" text="遠くの灯がともると" />
+    <Part id="p020" text="日がとっぷり暮れるころ" />
+    <Part id="p021" text="日暮れを待って" />
+    <Part id="p022" text="夜が更けると" />
+    <Part id="p023" text="皆が床に就いたあと" />
+    <Part id="p024" text="夜明け前の短い間" />
+    <Part id="p025" text="明くる朝" />
+    <Part id="p026" text="翌日の昼" />
+    <Part id="p027" text="翌日の夕方" />
+    <Part id="p028" text="三日目の朝" />
+    <Part id="p029" text="四日目の夜" />
+    <Part id="p030" text="その週の終わり" />
+    <Part id="p031" text="数日後" />
+    <Part id="p032" text="この知らせが届くと" />
+    <Part id="p033" text="噂が広まる前に" />
+    <Part id="p034" text="誰もが寝静まった時" />
+    <Part id="p035" text="まだ月が出ているうちに" />
+    <Part id="p036" text="空に星が残るころ" />
+    <Part id="p037" text="家々が起き出すころ" />
+    <Part id="p038" text="明けの明星が消えると" />
+    <Part id="p039" text="夕闇が迫る中" />
+    <Part id="p040" text="長い一日の終わり" />
+    <Part id="p041" text="陽が高く昇るころ" />
+    <Part id="p042" text="街の喧騒が静まるころ" />
+    <Part id="p043" text="仕事を終えるころ" />
+    <Part id="p044" text="華やかな夕焼けの下" />
+    <Part id="p045" text="日差しが戻ったころ" />
+    <Part id="p046" text="最後の灯が消える前に" />
+    <Part id="p047" text="明かりが必要になるころ" />
+    <Part id="p048" text="旅人が朝食を済ませたころ" />
+    <Part id="p049" text="灯火の揺れる宵" />
+    <Part id="p050" text="朝の祈りのあと" />
+    <Part id="p051" text="昼寝から覚めるころ" />
+    <Part id="p052" text="夕暮れが近づくと" />
+    <Part id="p053" text="早朝の薄闇の中" />
+    <Part id="p054" text="久しぶりに晴れた朝" />
+    <Part id="p055" text="月が傾くころ" />
+    <Part id="p056" text="赤い朝焼けの下" />
+    <Part id="p057" text="夜の風がやむと" />
+  </Group>
+  <Group id="weather">
+    <Part id="p001" text="雲が切れ" />
+    <Part id="p002" text="風がやみ" />
+    <Part id="p003" text="星が瞬き" />
+    <Part id="p004" text="月が雲に隠れ" />
+    <Part id="p005" text="晴れ間が広がり" />
+    <Part id="p006" text="薄い霧が降り" />
+    <Part id="p007" text="雲の影が通り過ぎ" />
+    <Part id="p008" text="風向きが変わり" />
+    <Part id="p009" text="冷たい空気が流れ込み" />
+    <Part id="p010" text="空が茜色に染まり" />
+    <Part id="p011" text="雨が上がり" />
+    <Part id="p012" text="水たまりが光り" />
+    <Part id="p013" text="空に虹がかかり" />
+    <Part id="p014" text="まだらな雲が現れ" />
+    <Part id="p015" text="雷鳴が遠のき" />
+    <Part id="p016" text="突風が砂を巻き上げ" />
+    <Part id="p017" text="空を黒雲が覆い" />
+    <Part id="p018" text="三羽の鳥が空を横切り" />
+    <Part id="p019" text="雨足が弱まり" />
+    <Part id="p020" text="雲の切れ間に光が差し" />
+    <Part id="p021" text="朝露が乾き" />
+    <Part id="p022" text="白い月が昇り" />
+    <Part id="p023" text="夜空に光が走り" />
+    <Part id="p024" text="風が天幕を揺らし" />
+    <Part id="p025" text="暖かな風が吹き" />
+    <Part id="p026" text="空に細い月が浮かび" />
+    <Part id="p027" text="薄雲が日の光を和らげ" />
+    <Part id="p028" text="細かな雨が降り出し" />
+    <Part id="p029" text="紫色の雲が流れ" />
+    <Part id="p030" text="乾いた風が吹きつけ" />
+    <Part id="p031" text="荒れた天気が収まり" />
+    <Part id="p032" text="雲間から星がのぞき" />
+    <Part id="p033" text="霧が薄れ" />
+    <Part id="p034" text="風が埃を運び" />
+    <Part id="p035" text="低い雲が立ちこめ" />
+    <Part id="p036" text="影が長く伸び" />
+    <Part id="p037" text="降り続いた雨がやみ" />
+    <Part id="p038" text="霞の中から陽が昇り" />
+    <Part id="p039" text="西の空だけが晴れ" />
+    <Part id="p040" text="日の光が戻り" />
+  </Group>
+  <Group id="trait">
+    <Part id="p001" text="片耳に飾りをつけた" />
+    <Part id="p002" text="袖をまくった" />
+    <Part id="p003" text="目の下に隈のある" />
+    <Part id="p004" text="髪を後ろで束ねた" />
+    <Part id="p005" text="旅装の" />
+    <Part id="p006" text="長靴を履いた" />
+    <Part id="p007" text="杖をついた" />
+    <Part id="p008" text="眉の濃い" />
+    <Part id="p009" text="額に傷のある" />
+    <Part id="p010" text="靴底の擦り減った" />
+    <Part id="p011" text="そばかすの目立つ" />
+    <Part id="p012" text="小柄な" />
+    <Part id="p013" text="人懐こい" />
+    <Part id="p014" text="無口な" />
+    <Part id="p015" text="陽気な" />
+    <Part id="p016" text="冗談好きの" />
+    <Part id="p017" text="背の高い" />
+    <Part id="p018" text="声の低い" />
+    <Part id="p019" text="早口の" />
+    <Part id="p020" text="声のよく通る" />
+    <Part id="p021" text="歩みの遅い" />
+    <Part id="p022" text="土にまみれた" />
+    <Part id="p023" text="顔色の悪い" />
+    <Part id="p024" text="目つきの鋭い" />
+    <Part id="p025" text="指を怪我した" />
+    <Part id="p026" text="風変わりな帽子の" />
+    <Part id="p027" text="縞模様の帯を締めた" />
+    <Part id="p028" text="赤い外套を着た" />
+    <Part id="p029" text="襟を正した" />
+    <Part id="p030" text="汗ばんだ" />
+    <Part id="p031" text="手の荒れた" />
+    <Part id="p032" text="紫の頭巾をかぶった" />
+    <Part id="p033" text="目の大きな" />
+    <Part id="p034" text="耳の遠い" />
+    <Part id="p035" text="異郷の訛りのある" />
+    <Part id="p036" text="白い肩掛けの" />
+    <Part id="p037" text="小さな鈴を下げた" />
+    <Part id="p038" text="細い首飾りの" />
+    <Part id="p039" text="熊の刺繍のある服を着た" />
+    <Part id="p040" text="指輪をはめた" />
+    <Part id="p041" text="髪を短く切った" />
+    <Part id="p042" text="日に焼けた" />
+    <Part id="p043" text="頬にほくろのある" />
+    <Part id="p044" text="息を切らした" />
+    <Part id="p045" text="銀縁眼鏡を掛けた" />
+    <Part id="p046" text="左利きの" />
+    <Part id="p047" text="くせ毛の" />
+    <Part id="p048" text="笑い皺の深い" />
+    <Part id="p049" text="呼び止められた" />
+    <Part id="p050" text="物知りの" />
+    <Part id="p051" text="長身の" />
+    <Part id="p052" text="つぎはぎの上着を着た" />
+    <Part id="p053" text="仕事帰りの" />
+    <Part id="p054" text="つい先ほど着いた" />
+    <Part id="p055" text="黒い布をまとった" />
+    <Part id="p056" text="袖の長い服を着た" />
+    <Part id="p057" text="青い目の" />
+    <Part id="p058" text="一際声の大きな" />
+    <Part id="p059" text="いつもは顔を見せない" />
+    <Part id="p060" text="たまたま居合わせた" />
+    <Part id="p061" text="見慣れない" />
+    <Part id="p062" text="革の上着を着た" />
+    <Part id="p063" text="薄着の" />
+    <Part id="p064" text="丈夫な靴を履いた" />
+    <Part id="p065" text="布を頭に巻いた" />
+    <Part id="p066" text="荷物を抱えた" />
+    <Part id="p067" text="夜通し起きていた" />
+    <Part id="p068" text="丸い帽子をかぶった" />
+  </Group>
+  <Group id="how">
+    <Part id="p001" text="人知れず" />
+    <Part id="p002" text="挨拶もそこそこに" />
+    <Part id="p003" text="うやうやしく" />
+    <Part id="p004" text="無言のまま" />
+    <Part id="p005" text="急いで" />
+    <Part id="p006" text="一度だけ" />
+    <Part id="p007" text="人目を気にしながら" />
+    <Part id="p008" text="言いつけどおり" />
+    <Part id="p009" text="ためらいながら" />
+    <Part id="p010" text="こっそり" />
+    <Part id="p011" text="真っ先に" />
+    <Part id="p012" text="少し遅れて" />
+    <Part id="p013" text="息を整えて" />
+    <Part id="p014" text="丁寧に" />
+    <Part id="p015" text="慣れた様子で" />
+    <Part id="p016" text="間違いのないように" />
+    <Part id="p017" text="ゆっくりと" />
+    <Part id="p018" text="居合わせた人に頼まれ" />
+    <Part id="p019" text="人目を忍んで" />
+    <Part id="p020" text="迷わず" />
+    <Part id="p021" text="まっすぐ前を見て" />
+    <Part id="p022" text="しばらく考えてから" />
+    <Part id="p023" text="恐る恐る" />
+    <Part id="p024" text="不慣れな手つきで" />
+    <Part id="p025" text="いつになく真剣に" />
+    <Part id="p026" text="前もって" />
+    <Part id="p027" text="一礼してから" />
+    <Part id="p028" text="他の者に先んじて" />
+    <Part id="p029" text="静かに" />
+    <Part id="p030" text="見よう見まねで" />
+    <Part id="p031" text="祈りを捧げてから" />
+    <Part id="p032" text="許しを得て" />
+    <Part id="p033" text="よくよく考えた末に" />
+    <Part id="p034" text="腕まくりをして" />
+    <Part id="p035" text="世話役の合図で" />
+    <Part id="p036" text="順番を待って" />
+    <Part id="p037" text="借りを返すため" />
+    <Part id="p038" text="一息つくと" />
+    <Part id="p039" text="しきたりに従って" />
+    <Part id="p040" text="誰にも告げず" />
+    <Part id="p041" text="誰の助けも借りず" />
+    <Part id="p042" text="独りで" />
+    <Part id="p043" text="人を呼び集めて" />
+    <Part id="p044" text="皆に見えるように" />
+    <Part id="p045" text="様子をうかがいつつ" />
+    <Part id="p046" text="後を振り返りながら" />
+    <Part id="p047" text="頷いて" />
+    <Part id="p048" text="黙々と" />
+    <Part id="p049" text="ひと眠りしたあとで" />
+    <Part id="p050" text="言葉少なに" />
+    <Part id="p051" text="皆の注目を浴びながら" />
+    <Part id="p052" text="目を細めて" />
+    <Part id="p053" text="首をかしげながら" />
+    <Part id="p054" text="つぶやきながら" />
+    <Part id="p055" text="身をかがめて" />
+    <Part id="p056" text="立ち止まって" />
+    <Part id="p057" text="注意深く" />
+    <Part id="p058" text="わざわざ" />
+    <Part id="p059" text="代わりに" />
+    <Part id="p060" text="付き添いの助けで" />
+    <Part id="p061" text="助けを借りて" />
+    <Part id="p062" text="何食わぬ顔で" />
+    <Part id="p063" text="落ち着いた様子で" />
+    <Part id="p064" text="友の頼みで" />
+  </Group>
+  <Group id="source">
+    <Part id="p001" text="年鑑" />
+    <Part id="p002" text="旅先からの便り" />
+    <Part id="p003" text="役人の手控え" />
+    <Part id="p004" text="宿帳の余白" />
+    <Part id="p005" text="薬師の覚え書き" />
+    <Part id="p006" text="長老の回想録" />
+    <Part id="p007" text="野帳" />
+    <Part id="p008" text="地方誌" />
+    <Part id="p009" text="巡礼の記録" />
+    <Part id="p010" text="旅の絵巻" />
+    <Part id="p011" text="石工の走り書き" />
+    <Part id="p012" text="教会の古文書" />
+    <Part id="p013" text="小さな粘土板" />
+    <Part id="p014" text="古びた手紙" />
+    <Part id="p015" text="読み継がれた手記" />
+    <Part id="p016" text="壁の落書き" />
+    <Part id="p017" text="羊皮紙の断片" />
+    <Part id="p018" text="年代記の欄外" />
+    <Part id="p019" text="伝聞の写し" />
+    <Part id="p020" text="一族の家譜" />
+    <Part id="p021" text="書きかけの歴史書" />
+    <Part id="p022" text="酒場の帳簿の裏" />
+    <Part id="p023" text="長旅の記録" />
+    <Part id="p024" text="宿の伝言帳" />
+    <Part id="p025" text="ある家の古い日誌" />
+    <Part id="p026" text="境界の碑文" />
+    <Part id="p027" text="祭司の記録" />
+    <Part id="p028" text="巡察の報告" />
+    <Part id="p029" text="旅商人の帳面" />
+    <Part id="p030" text="子供の絵日記" />
+    <Part id="p031" text="私信" />
+    <Part id="p032" text="古い木簡" />
+    <Part id="p033" text="学者の聞き書き" />
+    <Part id="p034" text="覚書の下書き" />
+    <Part id="p035" text="町の瓦版" />
+    <Part id="p036" text="筆写された書状" />
+    <Part id="p037" text="唄の注釈" />
+    <Part id="p038" text="文庫の目録" />
+    <Part id="p039" text="製本師の覚書" />
+    <Part id="p040" text="古い巻物の末尾" />
+    <Part id="p041" text="講義録" />
+    <Part id="p042" text="古文書の目録" />
+    <Part id="p043" text="役所の控え" />
+    <Part id="p044" text="異国の旅行記" />
+    <Part id="p045" text="使節の報告書" />
+    <Part id="p046" text="漂泊の詩人の詩集" />
+    <Part id="p047" text="調査の報告書" />
+    <Part id="p048" text="修道者の筆記" />
+    <Part id="p049" text="証言集" />
+    <Part id="p050" text="語り部の手帳" />
+  </Group>
+  <Group id="say">
+    <Part id="p001" text="口にした" />
+    <Part id="p002" text="つぶやいた" />
+    <Part id="p003" text="言い残した" />
+    <Part id="p004" text="言い切った" />
+    <Part id="p005" text="声を張った" />
+    <Part id="p006" text="語り出した" />
+    <Part id="p007" text="呼びかけた" />
+    <Part id="p008" text="仲間に言った" />
+    <Part id="p009" text="一人ごちた" />
+    <Part id="p010" text="言い聞かせた" />
+    <Part id="p011" text="口走った" />
+    <Part id="p012" text="大声を出した" />
+    <Part id="p013" text="言ったそうだ" />
+    <Part id="p014" text="口にしたという" />
+    <Part id="p015" text="記した" />
+    <Part id="p016" text="日記に綴った" />
+    <Part id="p017" text="書き残した" />
+    <Part id="p018" text="言い添えた" />
+    <Part id="p019" text="何度も繰り返した" />
+    <Part id="p020" text="居合わせた人に言った" />
+    <Part id="p021" text="小声で言った" />
+    <Part id="p022" text="横の者に囁いた" />
+    <Part id="p023" text="口元に手を当てて言った" />
+    <Part id="p024" text="振り返って言った" />
+    <Part id="p025" text="低い声で言った" />
+    <Part id="p026" text="息をついて言った" />
+    <Part id="p027" text="尋ねられて答えた" />
+    <Part id="p028" text="思わず言った" />
+    <Part id="p029" text="家族に伝えた" />
+    <Part id="p030" text="手紙に書いた" />
+    <Part id="p031" text="仲間に呼びかけた" />
+    <Part id="p032" text="くぐもった声で言った" />
+    <Part id="p033" text="気持ちを漏らした" />
+    <Part id="p034" text="その場で語った" />
+    <Part id="p035" text="誰にともなく言った" />
+    <Part id="p036" text="顔を上げて言った" />
+    <Part id="p037" text="一度だけ言った" />
+    <Part id="p038" text="胸の内を明かした" />
+    <Part id="p039" text="隣人に話した" />
+    <Part id="p040" text="話を結んだ" />
+  </Group>
+  <Group id="sound">
+    <Part id="p001" text="遠くの鐘" />
+    <Part id="p002" text="低い太鼓" />
+    <Part id="p003" text="紙をめくる音" />
+    <Part id="p004" text="足音" />
+    <Part id="p005" text="靴の音" />
+    <Part id="p006" text="遠雷" />
+    <Part id="p007" text="荷車のきしみ" />
+    <Part id="p008" text="人々の話し声" />
+    <Part id="p009" text="衣擦れの音" />
+    <Part id="p010" text="鳥の羽ばたき" />
+    <Part id="p011" text="静かな祈りの声" />
+    <Part id="p012" text="小さな咳払い" />
+    <Part id="p013" text="旅人の笛" />
+    <Part id="p014" text="馬のいななき" />
+    <Part id="p015" text="水を汲む音" />
+    <Part id="p016" text="走る靴音" />
+    <Part id="p017" text="小さな鈴の音" />
+    <Part id="p018" text="薪のはぜる音" />
+    <Part id="p019" text="屋根を打つ雨音" />
+    <Part id="p020" text="誰かの呼び声" />
+    <Part id="p021" text="杖を突く音" />
+    <Part id="p022" text="犬の鳴く声" />
+    <Part id="p023" text="子供の足音" />
+    <Part id="p024" text="大きなくしゃみ" />
+    <Part id="p025" text="戸の開く音" />
+    <Part id="p026" text="窓を叩く風の音" />
+    <Part id="p027" text="馬の蹄" />
+    <Part id="p028" text="舌打ち" />
+    <Part id="p029" text="食器の触れる音" />
+    <Part id="p030" text="囁き声" />
+    <Part id="p031" text="荷車の車輪" />
+    <Part id="p032" text="風鳴り" />
+    <Part id="p033" text="羊の鈴" />
+    <Part id="p034" text="鴉の声" />
+    <Part id="p035" text="近くの人垣のざわめき" />
+    <Part id="p036" text="ささやかな拍手" />
+    <Part id="p037" text="坂を駆ける足音" />
+    <Part id="p038" text="弦を弾く音" />
+    <Part id="p039" text="合図の笛" />
+    <Part id="p040" text="話し合う声" />
+    <Part id="p041" text="独り言" />
+    <Part id="p042" text="遠い雷の響き" />
+    <Part id="p043" text="子犬の鳴き声" />
+    <Part id="p044" text="戸を叩く音" />
+    <Part id="p045" text="木のきしむ音" />
+    <Part id="p046" text="荷物を下ろす音" />
+    <Part id="p047" text="低い笑い声" />
+    <Part id="p048" text="駆け回る子供の声" />
+    <Part id="p049" text="人を探す声" />
+    <Part id="p050" text="群衆のどよめき" />
+  </Group>
+  <Group id="reaction">
+    <Part id="p001" text="皆が一斉に振り向いた" />
+    <Part id="p002" text="二人の子供が駆け出した" />
+    <Part id="p003" text="列の最後尾まで言葉が伝わった" />
+    <Part id="p004" text="行商人が荷を下ろした" />
+    <Part id="p005" text="誰かが手を合わせた" />
+    <Part id="p006" text="座っていた者が立ち上がった" />
+    <Part id="p007" text="物音が一度に止んだ" />
+    <Part id="p008" text="しばらく沈黙が続いた" />
+    <Part id="p009" text="返事をした者はいなかった" />
+    <Part id="p010" text="人の輪が少しずつ広がった" />
+    <Part id="p011" text="書記が筆を止めた" />
+    <Part id="p012" text="子供たちが顔を見合わせた" />
+    <Part id="p013" text="一人がそっと戸を閉めた" />
+    <Part id="p014" text="笑いかけた者が口をつぐんだ" />
+    <Part id="p015" text="誰かが頷いた" />
+    <Part id="p016" text="職人が仕事の手を休めた" />
+    <Part id="p017" text="訪ねてきた商人が耳を傾けた" />
+    <Part id="p018" text="待っていた者が道を空けた" />
+    <Part id="p019" text="あちこちで小声の相談が始まった" />
+    <Part id="p020" text="皆が空を見上げた" />
+    <Part id="p021" text="その場にいた旅人が手紙を書いた" />
+    <Part id="p022" text="端にいた者にも聞こえた" />
+    <Part id="p023" text="一番近い者が聞き返した" />
+    <Part id="p024" text="年寄りが深く息をついた" />
+    <Part id="p025" text="先頭の者が足を止めた" />
+    <Part id="p026" text="交わされていた挨拶が途切れた" />
+    <Part id="p027" text="見物の人垣ができた" />
+    <Part id="p028" text="続きに耳を澄ます者がいた" />
+    <Part id="p029" text="それを聞いた者は家路を急いだ" />
+    <Part id="p030" text="記録係が席を立った" />
+    <Part id="p031" text="伝言を預かった者が走り出した" />
+    <Part id="p032" text="すぐに話が周りに伝わった" />
+    <Part id="p033" text="足を止める者が増えた" />
+    <Part id="p034" text="隣り合う者が頷き合った" />
+    <Part id="p035" text="人々の視線が集まった" />
+    <Part id="p036" text="窓から顔を出す者がいた" />
+    <Part id="p037" text="一番若い者が口を開いた" />
+    <Part id="p038" text="遠くから来た者が聞き入った" />
+    <Part id="p039" text="一人だけがその場を離れた" />
+    <Part id="p040" text="話し声がしばらく絶えなかった" />
+    <Part id="p041" text="近くの二人が目を合わせた" />
+    <Part id="p042" text="沈黙のあとで誰かが咳をした" />
+    <Part id="p043" text="笑顔がひとつ消えた" />
+    <Part id="p044" text="年長の者がうなずいた" />
+    <Part id="p045" text="人々が肩を寄せ合った" />
+    <Part id="p046" text="ざわめきが一瞬やんだ" />
+    <Part id="p047" text="何人かがこちらを向いた" />
+    <Part id="p048" text="腰掛けていた者が背を伸ばした" />
+    <Part id="p049" text="その場にいた者は一歩ずつ下がった" />
+    <Part id="p050" text="一人が胸に手を当てた" />
+  </Group>
+  <Group id="feature">
+    <Part id="p001" text="虫食いの" />
+    <Part id="p002" text="半分焼けた" />
+    <Part id="p003" text="日付の欠けた" />
+    <Part id="p004" text="雨染みのある" />
+    <Part id="p005" text="黒い染みの残る" />
+    <Part id="p006" text="文字のかすれた" />
+    <Part id="p007" text="端の破れた" />
+    <Part id="p008" text="念入りに書かれた" />
+    <Part id="p009" text="読みにくい" />
+    <Part id="p010" text="裏書のある" />
+    <Part id="p011" text="何度も写された" />
+    <Part id="p012" text="細い筆跡の" />
+    <Part id="p013" text="走り書きの" />
+    <Part id="p014" text="乱れた字の" />
+    <Part id="p015" text="名のない" />
+    <Part id="p016" text="印の押された" />
+    <Part id="p017" text="墨のにじんだ" />
+    <Part id="p018" text="色褪せた" />
+    <Part id="p019" text="長く忘れられた" />
+    <Part id="p020" text="修復された" />
+    <Part id="p021" text="書き込みの多い" />
+    <Part id="p022" text="短い" />
+    <Part id="p023" text="人から人へ渡った" />
+    <Part id="p024" text="一度は失われた" />
+    <Part id="p025" text="古風な文字の" />
+    <Part id="p026" text="青い印のある" />
+    <Part id="p027" text="外国語の併記された" />
+    <Part id="p028" text="読み返された" />
+    <Part id="p029" text="発見されたばかりの" />
+    <Part id="p030" text="後で見つかった" />
+    <Part id="p031" text="出所不明の" />
+    <Part id="p032" text="誤字の多い" />
+    <Part id="p033" text="ほとんど読めない" />
+    <Part id="p034" text="残り少ない" />
+    <Part id="p035" text="欄外に花を描いた" />
+    <Part id="p036" text="一節だけが残った" />
+    <Part id="p037" text="挿絵のある" />
+    <Part id="p038" text="見事な筆跡の" />
+    <Part id="p039" text="地名のない" />
+    <Part id="p040" text="左右の欠けた" />
+  </Group>
+  <Group id="listener">
+    <Part id="p001" text="母に" />
+    <Part id="p002" text="父に" />
+    <Part id="p003" text="次の世代に" />
+    <Part id="p004" text="隣の客に" />
+    <Part id="p005" text="兄弟に" />
+    <Part id="p006" text="家族に" />
+    <Part id="p007" text="古い友に" />
+    <Part id="p008" text="教え子に" />
+    <Part id="p009" text="我が子に" />
+    <Part id="p010" text="甥に" />
+    <Part id="p011" text="姪に" />
+    <Part id="p012" text="道ゆく人に" />
+    <Part id="p013" text="旅の途中で出会った人に" />
+    <Part id="p014" text="市場で" />
+    <Part id="p015" text="宿を借りた夜に" />
+    <Part id="p016" text="仕事仲間に" />
+    <Part id="p017" text="村の寄り合いで" />
+    <Part id="p018" text="幼なじみに" />
+    <Part id="p019" text="世話になった家で" />
+    <Part id="p020" text="酒場の常連に" />
+    <Part id="p021" text="宿の亭主に" />
+    <Part id="p022" text="尋ねてきた学者に" />
+    <Part id="p023" text="役人に" />
+    <Part id="p024" text="聞き取りに来た旅人に" />
+    <Part id="p025" text="隣で食事をする人に" />
+    <Part id="p026" text="一人の巡礼者に" />
+    <Part id="p027" text="名も知らぬ相手に" />
+    <Part id="p028" text="助けてくれた客に" />
+    <Part id="p029" text="出会った商人に" />
+    <Part id="p030" text="身近な者に" />
+    <Part id="p031" text="その場の人々に" />
+    <Part id="p032" text="筆記をする者に" />
+    <Part id="p033" text="よそから来た人に" />
+    <Part id="p034" text="子守りをする人に" />
+    <Part id="p035" text="世話役に" />
+    <Part id="p036" text="腰を下ろした人に" />
+    <Part id="p037" text="すれ違った子供に" />
+    <Part id="p038" text="長く連れ添った仲間に" />
+    <Part id="p039" text="顔見知りの職人に" />
+    <Part id="p040" text="宿で出会った人々に" />
+  </Group>
+  <Group id="trace">
+    <Part id="p001" text="その時の話は祭りの日に語られるようになった" />
+    <Part id="p002" text="そこから短い諺が生まれた" />
+    <Part id="p003" text="この言葉は子供の遊びに残った" />
+    <Part id="p004" text="同じ話が隣国にも伝わった" />
+    <Part id="p005" text="その光景を旅人が絵に残した" />
+    <Part id="p006" text="年寄りは後までその場面を覚えていた" />
+    <Part id="p007" text="この一件は絵巻になった" />
+    <Part id="p008" text="見物人の証言が後世に残った" />
+    <Part id="p009" text="詩の一節にその名残がある" />
+    <Part id="p010" text="語り継ぐ家がいくつもあった" />
+    <Part id="p011" text="その話が宿の壁に書かれた" />
+    <Part id="p012" text="この話を元に芝居が作られた" />
+    <Part id="p013" text="記録をめぐる議論は今も続く" />
+    <Part id="p014" text="一部始終を見た者が絵を描いた" />
+    <Part id="p015" text="この光景は古い童話にも登場する" />
+    <Part id="p016" text="この年を数え始めの年とする家がある" />
+    <Part id="p017" text="小さな木彫りにその様子が刻まれた" />
+    <Part id="p018" text="これを題材にした織物が作られた" />
+    <Part id="p019" text="それをまねる子供がいた" />
+    <Part id="p020" text="このときの作法が家々に残った" />
+    <Part id="p021" text="この一日の記憶だけは薄れなかった" />
+    <Part id="p022" text="同じ場面を描いた絵が二枚ある" />
+    <Part id="p023" text="旅立つ者にまで話が伝わった" />
+    <Part id="p024" text="その場を描いた刺繍が残る" />
+    <Part id="p025" text="この年についての記録はここで途切れる" />
+    <Part id="p026" text="事情を知る人々は多くを語らなかった" />
+    <Part id="p027" text="記憶を頼りに後から書き留められた" />
+    <Part id="p028" text="これを知らぬ者は土地の者ではないとされた" />
+    <Part id="p029" text="見届けた者の話は細部が違う" />
+    <Part id="p030" text="その日のことを尋ねる旅人が絶えなかった" />
+    <Part id="p031" text="人々は話のついでにこの日のことを思い出した" />
+    <Part id="p032" text="人づてに話は海を越えた" />
+    <Part id="p033" text="これを読み聞かせる習慣が生まれた" />
+    <Part id="p034" text="聞き書きは何度も写された" />
+    <Part id="p035" text="地方によって結末の違う言い伝えになった" />
+    <Part id="p036" text="後の記録では一行で済まされている" />
+    <Part id="p037" text="家々に伝わる話には続きがある" />
+    <Part id="p038" text="見聞きした者が子孫に伝えた" />
+    <Part id="p039" text="この話は土地の祭文にも登場する" />
+    <Part id="p040" text="語り部はここで一息おく" />
+  </Group>
+  <Group id="note">
+    <Part id="p001" text="目撃者によれば" />
+    <Part id="p002" text="当時を知る者によると" />
+    <Part id="p003" text="言い伝えでは" />
+    <Part id="p004" text="土地の語り部によれば" />
+    <Part id="p005" text="古老の話では" />
+    <Part id="p006" text="別の資料では" />
+    <Part id="p007" text="ある伝承では" />
+    <Part id="p008" text="記録をたどると" />
+    <Part id="p009" text="後の調査では" />
+    <Part id="p010" text="当日の証言では" />
+    <Part id="p011" text="書記の証言では" />
+    <Part id="p012" text="近隣に伝わる話では" />
+    <Part id="p013" text="人々の間では" />
+    <Part id="p014" text="旅人の話では" />
+    <Part id="p015" text="家族の記憶によると" />
+    <Part id="p016" text="後年の証言では" />
+    <Part id="p017" text="古い話によれば" />
+    <Part id="p018" text="一説によれば" />
+    <Part id="p019" text="口伝によると" />
+    <Part id="p020" text="当事者の話では" />
+    <Part id="p021" text="書き付けによれば" />
+    <Part id="p022" text="残された記述では" />
+    <Part id="p023" text="古い帳面によれば" />
+    <Part id="p024" text="別の写本によれば" />
+    <Part id="p025" text="地元の言い伝えでは" />
+    <Part id="p026" text="当時の報告では" />
+    <Part id="p027" text="立ち会った者によれば" />
+    <Part id="p028" text="伝説の中では" />
+    <Part id="p029" text="聞き書きによると" />
+    <Part id="p030" text="当地に残る詩では" />
+    <Part id="p031" text="語り継がれるところでは" />
+    <Part id="p032" text="異国の記録によれば" />
+    <Part id="p033" text="その場の人の話では" />
+    <Part id="p034" text="古文書によれば" />
+    <Part id="p035" text="人々に聞くと" />
+    <Part id="p036" text="町の噂では" />
+    <Part id="p037" text="当時の噂では" />
+    <Part id="p038" text="古い手紙によれば" />
+    <Part id="p039" text="一族の話では" />
+    <Part id="p040" text="同じ年の記録によれば" />
+  </Group>
+</Stories>

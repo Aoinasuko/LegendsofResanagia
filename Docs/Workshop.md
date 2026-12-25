@@ -118,17 +118,17 @@
 
 ## XML の編集
 
-[Workshop.xml](../Data/Workshop.xml) の各要素は次の役割を持つ。
+[Workshop.xml](../Core/XML/Workshop.xml) の各要素は次の役割を持つ。
 
 - `Bench` は作業台。借りられる店を `shops` に並べ、先頭の店で携帯用も扱う。
 - `Stock` は装備の材質系統と設備を対応付ける。`regular` には常備する材質 ID を指定する。
 - `Supply` は薬草や紙などの材料。`Delivery` で入荷数を設定する。
-- `Recipe` は [Items.xml](../Data/Items.xml) の原型、設備、教える店、対応する呪文、使う材料を結び付ける。`name` と `power` は任意指定で、簡易バッグのように製作品の名前や基礎性能を原型から変更できる。
-- `Binding` は書物の種類ごとの材料を設定する。[Guilds.xml](../Data/Guilds.xml) に登録された呪文ごとに魔法書と巻物の製法が生まれる。
+- `Recipe` は [Items.xml](../Core/XML/Items.xml) の原型、設備、教える店、対応する呪文、使う材料を結び付ける。`name` と `power` は任意指定で、簡易バッグのように製作品の名前や基礎性能を原型から変更できる。
+- `Binding` は書物の種類ごとの材料を設定する。[Guilds.xml](../Core/XML/Guilds.xml) に登録された呪文ごとに魔法書と巻物の製法が生まれる。
 
 ```xml
 <Recipe item="healing" bench="lab" teachers="Market Magic" spell="治癒" parts="herb:1 water:1" />
 <Binding kind="Scroll" bench="desk" parts="paper:1 ink:1" />
 ```
 
-`parts` は素材 ID と個数を組にし、複数なら空白で区切る。各素材の個数は 1 ～ 99。同じ ID を一つの製法に重複して書けない。設定は [Workshop.cs](../Engine/Workshop.cs) で起動時に検査する。[Smithing.cs](../Society/Smithing.cs) が習得・製作・解体を処理し、[WorkshopChecks.cs](../Checks/WorkshopChecks.cs) が操作、完成品、支払い、保存と再開を検証する。
+`parts` は素材 ID と個数を組にし、複数なら空白で区切る。各素材の個数は 1 ～ 99。同じ ID を一つの製法に重複して書けない。設定は [Workshop.cs](../Content/Workshop/Workshop.cs) で起動時に検査する。[Smithing.cs](../Content/Workshop/Smithing.cs) が習得・製作・解体を処理し、[WorkshopChecks.cs](../Checks/WorkshopChecks.cs) が操作、完成品、支払い、保存と再開を検証する。

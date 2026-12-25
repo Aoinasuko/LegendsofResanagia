@@ -51,7 +51,7 @@
 
 ## 実装と検証
 
-[地形と橋](../World/WorldTerrain.cs)・[政治史](../World/WorldHistory.cs)・[経路と道標](../World/TradeRoutes.cs)・[隊商と現物の取引](../Society/Caravans.cs)・[根城と遺品](../Society/Bandits.cs)・[移動と戦闘の判断](../Simulation/RoadAi.cs)・[会話と根城の操作](../Interface/Roads.cs)
+[地形と橋](../Content/Biomes/WorldTerrain.cs)・[政治史](../Content/History/WorldHistory.cs)・[経路と道標](../Content/History/TradeRoutes.cs)・[隊商と現物の取引](../Society/Caravans.cs)・[根城と遺品](../Society/Bandits.cs)・[移動と戦闘の判断](../Simulation/RoadAi.cs)・[会話と根城の操作](../Interface/Roads.cs)
 
 [連続歩行と自動移動](../Interface/Walking.cs)の停止条件は [WalkChecks](../Checks/WalkChecks.cs) で検証する。通常歩行と同じ時間が進み、周囲の生物も同じように行動することを確認する。
 

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Skills points="6">
+  <!-- start は初期 Lv、rate は獲得経験の百分率、points は Lv +1 に必要な点数。
+       個別指定がない技能は Lv 1、100%、このファイル先頭の points を使う。 -->
+  <Action id="格闘" />
+  <Action id="回避" />
+  <Action id="交渉" />
+  <Action id="調教" />
+  <Action id="採食" />
+  <Action id="調合" />
+  <Action id="制圧" />
+  <Action id="水泳" />
+  <Action id="受け身" />
+  <Action id="料理" />
+  <Action id="武器鍛冶" />
+  <Action id="防具鍛冶" />
+  <Action id="製薬" />
+  <Action id="道具製作" />
+  <Action id="製本" />
+  <Action id="農業" />
+  <Action id="伐採" />
+  <Action id="採掘" />
+  <Action id="探知" />
+  <Action id="読書" points="4" />
+  <Action id="fishing" name="釣り" points="4" />
+
+  <!-- Weapons.xml の武器 ID ごとに別の技能となる。 -->
+  <Weapon id="sword" />
+  <Weapon id="dagger" />
+  <Weapon id="greatsword" />
+  <Weapon id="mace" />
+  <Weapon id="staff" />
+  <Weapon id="spear" />
+  <Weapon id="axe" />
+  <Weapon id="hammer" />
+  <Weapon id="longsword" />
+  <Weapon id="rapier" />
+  <Weapon id="greataxe" />
+  <Weapon id="cleaver" />
+  <Weapon id="katana" />
+  <Weapon id="scythe" />
+  <Weapon id="halberd" />
+  <Weapon id="bow" />
+
+  <!-- 魔法書と巻物で同名の術は共通。追加された属性攻撃も標準値で独立して上達する。 -->
+  <Spell id="火矢" />
+  <Spell id="治癒" />
+  <Spell id="守護" />
+  <Spell id="魔力充填" />
+  <Spell id="鑑定" />
+  <Spell id="灯明" />
+  <Spell id="渡りの術" />
+  <Spell id="灼熱の息" />
+  <Spell id="腐炎" />
+  <Spell id="氷結" />
+  <Spell id="凍傷の息" />
+  <Spell id="毒氷の槍" />
+  <Spell id="電撃" />
+  <Spell id="雷光" />
+  <Spell id="毒" />
+  <Spell id="革を蝕む霧" />
+  <Spell id="致死毒の呪い" />
+  <Spell id="神経毒の霧" />
+  <Spell id="眠れる毒煙" />
+  <Spell id="目眩の呪文" />
+  <Spell id="石化の視線" />
+  <Spell id="神聖" />
+  <Spell id="浄化の光" />
+  <Spell id="歪みの呪い" />
+  <Spell id="風切りの息" />
+  <Spell id="魔力吸収" />
+
+  <!-- 派生技能は source の使用で独自に成長し、昇級ごとに対応能力に経験を与える。 -->
+  <Technique id="calligraphy" name="書道" source="Action:製本" stat="知力" reward="10" points="5" />
+
+  <Race name="人間">
+    <Aptitude skill="Action:伐採" start="3" rate="125" />
+    <Aptitude skill="Action:制圧" start="2" rate="120" />
+    <Aptitude skill="Weapon:longsword" start="3" rate="135" />
+    <Aptitude skill="Weapon:katana" start="2" rate="120" />
+    <Aptitude skill="Spell:浄化の光" start="2" rate="120" />
+    <Aptitude skill="Spell:毒氷の槍" rate="80" />
+    <Aptitude skill="Weapon:scythe" rate="85" />
+  </Race>
+  <Race name="エルフ">
+    <Aptitude skill="Action:fishing" start="2" rate="120" />
+    <Aptitude skill="Action:読書" start="2" rate="120" />
+    <Aptitude skill="Action:探知" start="2" rate="120" />
+    <Aptitude skill="Action:農業" start="3" rate="125" />
+    <Aptitude skill="Weapon:bow" start="4" rate="150" />
+    <Aptitude skill="Weapon:rapier" start="3" rate="125" />
+    <Aptitude skill="Action:調教" start="3" rate="130" />
+    <Aptitude skill="Action:製薬" start="2" rate="120" />
+    <Aptitude skill="Spell:治癒" start="3" rate="140" />
+    <Aptitude skill="Spell:氷結" start="2" rate="120" />
+    <Aptitude skill="Weapon:hammer" rate="70" />
+    <Aptitude skill="Action:防具鍛冶" rate="75" />
+    <Aptitude skill="Spell:灼熱の息" rate="85" />
+  </Race>
+  <Race name="ドワーフ">
+    <Aptitude skill="Action:fishing" rate="90" />
+    <Aptitude skill="Action:読書" start="1" rate="80" />
+    <Aptitude skill="Action:探知" start="2" rate="115" />
+    <Aptitude skill="Action:採掘" start="5" rate="150" />
+    <Aptitude skill="Action:武器鍛冶" start="4" rate="150" />
+    <Aptitude skill="Action:防具鍛冶" start="4" rate="150" />
+    <Aptitude skill="Action:道具製作" start="3" rate="125" />
+    <Aptitude skill="Weapon:hammer" start="4" rate="145" />
+    <Aptitude skill="Weapon:greataxe" start="3" rate="130" />
+    <Aptitude skill="Spell:灼熱の息" start="2" rate="115" />
+    <Aptitude skill="Action:水泳" rate="70" />
+    <Aptitude skill="Weapon:bow" rate="80" />
+    <Aptitude skill="Spell:雷光" rate="70" />
+  </Race>
+  <Race name="ノーム">
+    <Aptitude skill="Action:読書" start="3" rate="130" />
+    <Aptitude skill="Action:探知" start="3" rate="130" />
+    <Aptitude skill="Action:採掘" start="3" rate="130" />
+    <Aptitude skill="Action:製薬" start="4" rate="150" />
+    <Aptitude skill="Action:道具製作" start="4" rate="145" />
+    <Aptitude skill="Action:製本" start="3" rate="130" />
+    <Aptitude skill="Action:調合" start="3" rate="130" />
+    <Aptitude skill="Weapon:staff" start="2" rate="120" />
+    <Aptitude skill="Spell:鑑定" start="4" rate="140" />
+    <Aptitude skill="Technique:calligraphy" start="2" rate="125" />
+    <Aptitude skill="Weapon:greatsword" rate="65" />
+    <Aptitude skill="Action:制圧" rate="75" />
+  </Race>
+  <Race name="ホビット">
+    <Aptitude skill="Action:fishing" start="3" rate="130" />
+    <Aptitude skill="Action:探知" start="4" rate="145" />
+    <Aptitude skill="Action:農業" start="4" rate="150" />
+    <Aptitude skill="Action:料理" start="4" rate="150" />
+    <Aptitude skill="Action:採食" start="3" rate="140" />
+    <Aptitude skill="Action:交渉" start="3" rate="130" />
+    <Aptitude skill="Weapon:dagger" start="3" rate="130" />
+    <Aptitude skill="Spell:灯明" start="2" rate="120" />
+    <Aptitude skill="Action:武器鍛冶" rate="80" />
+    <Aptitude skill="Weapon:halberd" rate="65" />
+    <Aptitude skill="Spell:電撃" rate="75" />
+  </Race>
+  <Race name="フェアリー">
+    <Aptitude skill="Action:採掘" rate="75" />
+    <Aptitude skill="Action:伐採" rate="80" />
+    <Aptitude skill="Spell:守護" start="4" rate="150" />
+    <Aptitude skill="Spell:雷光" start="3" rate="145" />
+    <Aptitude skill="Action:製本" start="3" rate="135" />
+    <Aptitude skill="Action:調教" start="3" rate="130" />
+    <Aptitude skill="Weapon:staff" start="2" rate="125" />
+    <Aptitude skill="Action:武器鍛冶" rate="60" />
+    <Aptitude skill="Action:防具鍛冶" rate="65" />
+    <Aptitude skill="Weapon:greataxe" rate="50" />
+    <Aptitude skill="Spell:革を蝕む霧" rate="75" />
+  </Race>
+</Skills>

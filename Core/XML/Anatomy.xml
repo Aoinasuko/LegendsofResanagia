@@ -1,0 +1,51 @@
+<Anatomy head="14" core="34" additional="22">
+  <!-- 外層に命中する重み。内層への伝播は Bodies.xml、基本6部位への配分は上記の属性。 -->
+  <Part id="Head" region="0" weight="1" lethal="true"/>
+  <Part id="Core" region="1" weight="1" lethal="true"/>
+  <Part id="LeftArm" region="2" weight="1"/>
+  <Part id="RightArm" region="3" weight="1"/>
+  <Part id="LeftLeg" region="4" weight="1"/>
+  <Part id="RightLeg" region="5" weight="1"/>
+  <Part id="Brain" region="0" weight="1" harvest="true" lethal="true"/>
+  <Part id="LeftEye" region="0" weight="1"/>
+  <Part id="RightEye" region="0" weight="1"/>
+  <Part id="LeftEar" region="0" weight="1"/>
+  <Part id="RightEar" region="0" weight="1"/>
+  <Part id="Neck" region="0" weight="1" lethal="true"/>
+  <Part id="Heart" region="1" weight="1" harvest="true"/>
+  <Part id="Liver" region="1" weight="1" harvest="true"/>
+  <Part id="LeftKidney" region="1" weight="1" harvest="true"/>
+  <Part id="RightKidney" region="1" weight="1" harvest="true"/>
+  <Part id="LeftLung" region="1" weight="1" harvest="true"/>
+  <Part id="RightLung" region="1" weight="1" harvest="true"/>
+  <Part id="Stomach" region="1" weight="1" harvest="true"/>
+  <Part id="Gut" region="1" weight="1" harvest="true"/>
+  <Part id="LeftHand" region="2" weight="1"/>
+  <Part id="RightHand" region="3" weight="1"/>
+  <Part id="LeftFoot" region="4" weight="1"/>
+  <Part id="RightFoot" region="5" weight="1"/>
+  <Part id="LeftWing" region="2" weight="1"/>
+  <Part id="RightWing" region="3" weight="1"/>
+  <Part id="Spine" region="1" weight="1"/>
+  <Part id="Tail" region="1" weight="1"/>
+  <Part id="LeftSensor" region="0" weight="1"/>
+  <Part id="RightSensor" region="0" weight="1"/>
+  <Part id="Shell" region="1" weight="1"/>
+  <Part id="Gland" region="1" weight="1" harvest="true"/>
+  <Part id="Pump" region="1" weight="1" harvest="true"/>
+  <Part id="Filter" region="1" weight="1" harvest="true"/>
+
+  <!-- 0 頭、1 胴、2 左腕、3 右腕、4 左脚、5 右脚。首飾りは首、両手持ち武器は左腕にも作用。 -->
+  <Cover id="MainHand" regions="3"/>
+  <Cover id="OffHand" regions="2"/>
+  <Cover id="Shield" regions="2"/>
+  <Cover id="Head" regions="0"/>
+  <Cover id="Body" regions="1"/>
+  <Cover id="Arms" regions="2 3"/>
+  <Cover id="Legs" regions="4 5"/>
+  <Cover id="Feet" regions="4 5"/>
+  <Cover id="Ring" regions="3"/>
+  <Cover id="LeftRing" regions="2"/>
+  <Cover id="Neck" regions="1"/>
+  <Cover id="Pet" regions="0 1 2 3 4 5"/>
+</Anatomy>

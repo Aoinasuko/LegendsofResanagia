@@ -33,7 +33,7 @@ internal static class Markets
 {
     public static bool Fixed(Actor a) => a.Shop != null && a.Role == Role.Merchant && a.CaravanId == 0;
     public static bool Unpaid(Item item) => item.ShopId != 0;
-    public static string Tag(Item item) => Unpaid(item) ? "[未払い] " : item.Stolen ? "[盗品] " : "";
+    public static string Tag(Item item) => Unpaid(item) ? Loc.T("Text.Markets.Tag.01") : item.Stolen ? Loc.T("Text.Markets.Tag.02") : "";
     public static int Date(Game g) => g.Year * 120 + g.Day;
 
     static bool LocalTrader(Actor a) => a.Role == Role.Merchant && a.CaravanId == 0 &&
@@ -92,7 +92,7 @@ internal static class Markets
     {
         int day = Date(g);
         var rng = new Random(unchecked(g.Seed * 59 + 1889 * merchant.Id + day * 7841));
-        shelf.NextDelivery = day + Math.Clamp(rng.Next(5, 8) + Personality.Change(merchant, TraitEffect.Restock), 5, 7);
+        shelf.NextDelivery = day + StockRules.Interval(rng, merchant);
         uint state = g.State;
         // Initial stock is already in the merchant's bag after world generation.
         // Later deliveries must leave their personal belongings untouched.
@@ -110,11 +110,12 @@ internal static class Markets
             }
             if (merchant.Facility is Facility.Market or Facility.Tavern) Cooking.Stock(g, merchant);
             Smithing.Stock(g, merchant, rng);
-            Mining.Stock(g, merchant);
+            StockRules.Stock(g, merchant, day);
             if (merchant.Facility == Facility.Market) Farming.Stock(g, merchant, rng);
             Discipline.Stock(g, merchant, rng);
             if (merchant.Facility == Facility.Magic) Wands.Stock(g, merchant, rng);
             Restoration.Stock(g, merchant);
+            if (ModHooks.Active) ModHooks.Delivery(g, merchant, opening);
             // A delivery replaces unsold workshop stock, never traded goods,
             // regional designs, unique items or goods already held by the player.
             if (!opening) g.Ground.RemoveAll(i => i.ShopId == merchant.Id && i.ShopMade);
@@ -125,7 +126,7 @@ internal static class Markets
                 // Roll once per new piece, never on return, checkout or resale.
                 if (item.Kind is Kind.Weapon or Kind.Armor or Kind.Potion or Kind.Book or Kind.Scroll or Kind.Wand)
                 {
-                    item.Identified = WorldGen.Sample(g.Seed, merchant.Id, item.Id) % 100 >= 30;
+                    item.Identified = WorldGen.Sample(g.Seed, merchant.Id, item.Id) % 100 >= StockRules.Unknown;
                     if (!item.Identified && (item.Appearance.Length == 0 || item.Appearance == item.Name))
                         item.Appearance = item.Kind switch
                         {
@@ -156,7 +157,7 @@ internal static class Markets
             if (!merchant.Alive || !Fixed(merchant) || merchant.Shop is not { } shelf ||
                 today < shelf.NextDelivery || merchant.Detained) continue;
             Receive(g, merchant, shelf, false);
-            if (g.Player.Distance(shelf.X, shelf.Y, shelf.Z) <= 5) g.Log($"{merchant.DisplayName(g)}の店に新しい商品が並んだ。");
+            if (g.Player.Distance(shelf.X, shelf.Y, shelf.Z) <= 5) g.Log(Loc.T("Log.Markets.Day.01", merchant.DisplayName(g)));
         }
     }
 
@@ -180,7 +181,7 @@ internal static class Markets
         if (owner == null || !owner.Alive || !InsideShop(g, owner)) return false;
         g.Player.Bag.Remove(item);
         Display(g, owner, item);
-        g.Log($"{item.Label}を商品棚に戻した。");
+        g.Log(Loc.T("Log.Markets.Return.01", item.Label));
         return true;
     }
 
@@ -199,8 +200,8 @@ internal static class Markets
             a.Sleep = 0;
             a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
         }
-        if (owner is { Alive: true }) g.Log($"{owner.DisplayName(g)}「{cause}！ そこで止まれ！」");
-        if (guards > 0) g.Log($"警鐘が鳴り、衛兵 {guards} 人があなたを追い始めた！");
+        if (owner is { Alive: true }) g.Log(Loc.T("Log.Markets.Alarm.01", owner.DisplayName(g), cause));
+        if (guards > 0) g.Log(Loc.T("Log.Markets.Alarm.02", guards));
     }
 
     static void Theft(Game g, int id)
@@ -220,8 +221,8 @@ internal static class Markets
             var merchant = g.Actors.Find(a => a.Id == id);
             if (merchant is { Alive: true } && InsideShop(g, merchant)) continue;
             Theft(g, id);
-            g.Log("未払いのまま店を出た。持ち出した品は盗品になった。");
-            if (merchant != null) Alarm(g, merchant.SiteId, merchant, "泥棒だ");
+            g.Log(Loc.T("Log.Markets.Moved.01"));
+            if (merchant != null) Alarm(g, merchant.SiteId, merchant, Loc.T("Log.Markets.Moved.02"));
         }
     }
 
@@ -230,7 +231,7 @@ internal static class Markets
         if (g.Site(t.SiteId) is not { } site || !site.IsTown && site.Kind != SiteKind.Tower) return;
         var owner = g.Actors.Find(a => a.Alive && Fixed(a) && a.SiteId == site.Id &&
             (site.Kind == SiteKind.Tower || a.Facility == t.Facility));
-        Alarm(g, site.Id, owner, "柱を壊すな");
+        Alarm(g, site.Id, owner, Loc.T("Log.Markets.BreakPillar.01"));
     }
 
     public static bool BreakWall(Game g, int dx, int dy)
@@ -240,14 +241,14 @@ internal static class Markets
         if (Math.Max(Math.Abs(dx), Math.Abs(dy)) != 1 || !g.Inside(x, y, p.Z)) return false;
         if (Construction.At(g, x, y, p.Z) != null)
         {
-            g.Log("建てた壁や家具は [2] から解体しよう。");
+            g.Log(Loc.T("Log.Markets.BreakWall.01"));
             return false;
         }
         var wall = g.At(x, y, p.Z);
         if (wall.Terrain != Terrain.Wall || g.Site(wall.SiteId) is not { } site ||
             !site.IsTown && site.Kind != SiteKind.Tower)
         {
-            g.Log("ここに壊せる街や塔の壁はない。");
+            g.Log(Loc.T("Log.Markets.BreakWall.02"));
             return false;
         }
         bool Borders(Facility facility)
@@ -261,8 +262,8 @@ internal static class Markets
         var owner = g.Actors.Find(a => a.Alive && Fixed(a) && a.SiteId == site.Id &&
             (site.Kind == SiteKind.Tower || a.HomeZ == p.Z && Borders(a.Facility)));
         wall.Terrain = Terrain.Floor;
-        g.Log("壁を打ち壊した。");
-        Alarm(g, site.Id, owner, "店を壊すな");
+        g.Log(Loc.T("Log.Markets.BreakWall.03"));
+        Alarm(g, site.Id, owner, Loc.T("Log.Markets.BreakWall.04"));
         Stability.Changed(g, x, y, p.Z);
         return true;
     }
@@ -307,17 +308,19 @@ internal static class Markets
         item.ShopId = 0;
         item.ShopMade = false;
         caravan.Bag.Add(item);
+        if (ModHooks.Active) ModHooks.Traded(g, caravan, merchant, item, TradeEvent.CaravanPurchase);
         return true;
     }
 
     public static bool SellToShop(Game g, Actor caravan, Actor merchant, Item item)
     {
         if (!TradeAllowed(g, caravan, merchant) || item.Stolen || Unpaid(item) || item.Kind == Kind.Blood ||
-            item.Contents.Count > 0 || !caravan.Bag.Remove(item)) return false;
+            item.Contents.Count > 0 || JusticeRules.Prohibited(g, merchant, item) || !caravan.Bag.Remove(item)) return false;
         int price = Math.Max(1, item.Price);
         caravan.Gold += price;
         merchant.Gold -= Math.Min(merchant.Gold, price);
         Display(g, merchant, item);
+        if (ModHooks.Active) ModHooks.Traded(g, caravan, merchant, item, TradeEvent.CaravanSale);
         return true;
     }
 }
@@ -326,25 +329,25 @@ public static partial class Society
 {
     public static bool Pay(Game g, Actor merchant, Item? selected = null)
     {
-        if (Justice.Refuses(g, merchant)) return Fail(g, "店主は取引を断った。[I] から商品を棚に戻そう。");
+        if (Justice.Refuses(g, merchant)) return Fail(g, Loc.T("Log.Markets.Pay.01"));
         var p = g.Player;
         if (!Markets.Fixed(merchant) || merchant.Detained || !CanSpeak(g, merchant)) return false;
         var order = p.Bag.Where(i => i.ShopId == merchant.Id && (selected == null || selected == i)).ToList();
-        if (order.Count == 0) return Fail(g, "手元にこの店の未払い品がない。");
+        if (order.Count == 0) return Fail(g, Loc.T("Log.Markets.Pay.02"));
         string paid;
         if (Tribute(g, merchant) is { Length: > 0 } tribute)
         {
             int units = order.Sum(Units);
             var payment = p.Bag.Where(i => i.Kind == Kind.Material && !i.Stolen && !Markets.Unpaid(i) && i.Name == tribute)
                 .Take(units).ToList();
-            if (payment.Count < units) return Fail(g, $"交換には{tribute}が{units}個必要だ。");
+            if (payment.Count < units) return Fail(g, Loc.T("Log.Markets.Pay.03", tribute, units));
             foreach (var item in payment) p.Bag.Remove(item);
             paid = $"{tribute} × {units}";
         }
         else
         {
             int price = order.Sum(i => Price(g, merchant, i));
-            if (p.Gold < price) return Fail(g, $"支払いには {price} G 必要だ。商品を棚に戻すこともできる。");
+            if (p.Gold < price) return Fail(g, Loc.T("Log.Markets.Pay.04", price));
             p.Gold -= price;
             merchant.Gold += price;
             paid = $"{price} G";
@@ -356,7 +359,9 @@ public static partial class Society
             if (item.Rarity == Rarity.Unique) Archive(g, item);
         }
         PractiseTrade(g);
-        g.Log($"{merchant.DisplayName(g)}に{paid}を支払い、{order.Count}点を受け取った。");
+        if (ModHooks.Active)
+            foreach (var item in order) ModHooks.Traded(g, p, merchant, item, TradeEvent.Purchase);
+        g.Log(Loc.T("Log.Markets.Pay.05", merchant.DisplayName(g), paid, order.Count));
         return true;
     }
 

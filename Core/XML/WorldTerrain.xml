@@ -1,0 +1,4 @@
+<WorldTerrain>
+  <Land id="world" islands="12" minRadius="1250" maxRadius="5000" riverPairs="3" spacing="8100"
+        centralWidth="9" outerWidth="19" depth="5" fallPeriod="131" seaSlope="9" />
+</WorldTerrain>

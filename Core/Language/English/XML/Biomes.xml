@@ -1,0 +1,12 @@
+<Language>
+  <Def id="Grass" name="Plains" />
+  <Def id="Forest" name="Forest" />
+  <Def id="Jungle" name="Jungle" />
+  <Def id="Mountain" name="Mountains" />
+  <Def id="Snow" name="Snowfield" />
+  <Def id="Alpine" name="Snow Peaks" />
+  <Def id="Desert" name="Desert" />
+  <Def id="Lava" name="Lava Fields" />
+  <Def id="Volcano" name="Volcanic Zone" />
+  <Def id="Ocean" name="Ocean" />
+</Language>

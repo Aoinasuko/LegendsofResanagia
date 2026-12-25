@@ -36,7 +36,7 @@ internal static partial class Roads
     {
         if (!g.MarketsReady) return;
         g.Caravans.RemoveAll(c => !g.Actors.Any(a => a.Id == c.MerchantId && a.CaravanId == c.Id && a.Alive));
-        if (g.Caravans.Count >= 6) return;
+        if (g.Caravans.Count >= TradeRules.Caravans) return;
         var ways = g.Ways.Where(w => w.Opened && TradeTown(g, w.A) && TradeTown(g, w.B))
             .OrderBy(w => w.A == g.Sites[0].Id ? 0 : 1).ThenBy(w => w.Length);
         foreach (var w in ways)
@@ -80,13 +80,13 @@ internal static partial class Roads
             {
                 var pool = g.Catalog.Where(i => i.Kind == kind && i.Rarity == Rarity.Common).ToList();
                 if (pool.Count == 0) continue;
-                var item = pool[rng.Next(pool.Count)].MakeCopy(g.Id(), true);
+                var item = pool[rng.Next(pool.Count)].MakeCopy(g, true);
                 Gear.Enchant(g, item);
                 ItemLevels.Merchandise(merchant, item);
                 merchant.Bag.Add(item);
             }
             horse.Bag.Add(ItemDefinitions.Supply(g, ItemDefinitions.Tributes[rng.Next(ItemDefinitions.Tributes.Length)].Id));
-            if (g.Caravans.Count >= 6) return;
+            if (g.Caravans.Count >= TradeRules.Caravans) return;
         }
     }
 
@@ -101,22 +101,17 @@ internal static partial class Roads
         if (shops.Length == 0) return;
         var purchase = shops.SelectMany(a => Markets.Stock(g, a).Where(i => i.Rarity != Rarity.Unique &&
             !i.Stolen && i.Identified && i.Price <= trader.Gold && i.Kind != Kind.Container)
-            .OrderByDescending(i => i.DiscoveryId != 0).ThenBy(_ => rng.Next()).Take(2)
-            .Select(i => (Shop: a, Item: i))).Take(5).ToArray();
+            .OrderByDescending(i => TradeRules.Priority(g, town, trader, a, i)).ThenBy(_ => rng.Next()).Take(TradeRules.PerShop)
+            .Select(i => (Shop: a, Item: i))).Take(TradeRules.Purchases).ToArray();
         if (horse != null)
         {
             trader.Bag.AddRange(horse.Bag);
             horse.Bag.Clear();
         }
         int sold = 0, bought = 0;
-        foreach (var i in trader.Bag.Where(i => i.Rarity != Rarity.Unique && i.Contents.Count == 0).Take(6).ToList())
+        foreach (var i in trader.Bag.Where(i => i.Rarity != Rarity.Unique && i.Contents.Count == 0).Take(TradeRules.Sales).ToList())
         {
-            var department = i.Kind switch
-            {
-                Kind.Book or Kind.Scroll or Kind.Wand => Facility.Magic,
-                Kind.Weapon or Kind.Armor => Facility.Smith,
-                _ => Facility.Market
-            };
+            var department = TradeRules.Shop(g, town, i);
             var shop = shops.FirstOrDefault(a => a.Facility == department) ??
                 shops.FirstOrDefault(a => a.Facility == Facility.Market) ?? shops[0];
             if (Markets.SellToShop(g, trader, shop, i)) sold++;
@@ -131,7 +126,7 @@ internal static partial class Roads
         }
         c.Visits++;
         if (Sim.CanSee(g, trader))
-            g.Log($"{trader.Name}が{town.Name}で{sold}点を卸し、{bought}点を仕入れた。");
+            g.Log(Loc.T("Log.Caravans.Exchange.01", trader.Name, town.Name, sold, bought));
     }
 
     public static bool Discuss(Game g, Actor a)
@@ -146,7 +141,7 @@ internal static partial class Roads
             town.Discovered = true;
             string place = g.At(p.X, p.Y).SiteId == town.Id || p.Distance(town.X, town.Y) == 0
                 ? $"ここが{town.Name}だ" : $"{town.Name}はここから{Game.BearingFrom(p.X, p.Y, town.X, town.Y)}ほどだ";
-            g.Log($"{a.DisplayName(g)}「{place}。地図に印をつけておくよ」");
+            g.Log(Loc.T("Log.Caravans.Discuss.01", a.DisplayName(g), place));
         }
         c.RestUntil = Math.Max(c.RestUntil, g.Turn + 4);
         a.Affinity = Math.Min(100, a.Affinity + 2);
