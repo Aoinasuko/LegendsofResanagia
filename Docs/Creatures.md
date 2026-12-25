@@ -99,9 +99,10 @@
 
 ### 野生動物と固有個体
 
-- 野生動物は生息域の `color` を使う。`diet` が `Herbivore` なら草食、`Carnivore` なら肉食。`territorial` で縄張りを守り、`nocturnal` で夜に行動する。海に配置される生物は水中で呼吸できる。
+- 野生動物は生息域の `color` を使う。`diet` が `Herbivore` なら草食、`Carnivore` なら肉食。`territorial` で縄張りを守る。海に配置される生物は水中で呼吸できる。
 - 固有個体は `hp` ～ `maxHp` を抽選してから体型を適用する。さらに `Mutation` の `minPercent` ～ `maxPercent` の割合を部位ごとに抽選して掛ける。体型の前肢と後肢の表示名は `Bodies.xml` の `Front` と `Rear` から左右一組ずつ抽選する。
 - `Front` の `attack` は攻撃力の抽選値に加算し、`Rear` の `defense` は防御力に加算する。`wings="true"` の前肢は左右とも 1 HP 以上あるときに飛行できる。
-- `Mutation` の `forms` と `hides` から外見を、`wards` から耐性（+4 ～ +14 段階）を選び、別の属性から弱点（−2 ～ −10 段階）も選ぶ。`skills` から `minSkills` ～ `maxSkills` 個の技を重複なしで抽選する。候補は半角スペース区切り。幻獣には個体ごとに食性、縄張り意識、夜行性も抽選する。
+- `Mutation` の `forms` と `hides` から外見を、`wards` から耐性（+4 ～ +14 段階）を選び、別の属性から弱点（−2 ～ −10 段階）も選ぶ。`skills` から `minSkills` ～ `maxSkills` 個の技を重複なしで抽選する。候補は半角スペース区切り。幻獣には個体ごとに食性、縄張り意識も抽選する。
+- [活動リズムと疲れ](Rest.md)は `cycle` に `Diurnal`（昼行性）、`Nocturnal`（夜行性）、`Tireless`（疲れない）のいずれかを指定する。省略した幻獣と巨人は個体ごとに3種類から等確率で抽選し、悪魔は `Tireless` 固定。ほかの生物で省略すると `Diurnal` になる。
 
 [戦闘・生存と生態](Simulation.md) に被弾、回復、行動の仕組みをまとめている。生まれた後に変異薬や混沌によって生じる変異は [傷と属性、突然変異](Elements.md) を参照。

@@ -1,0 +1,9 @@
+<Language>
+  <Text key="Fatigue.Collapse">You collapse from exhaustion and fall asleep!</Text>
+  <Text key="Fatigue.Companion">{0} falls asleep from exhaustion.</Text>
+  <Text key="Fatigue.Wake">You wake fully rested after {0} minutes.</Text>
+  <Text key="Fatigue.Low">Only {0}% energy left. Find a safe place to rest.</Text>
+  <Text key="Fatigue.Stop">Too sleepy to keep going. Time to rest.</Text>
+  <Text key="Log.SimEnvironment.Sleep.01">You slept for {0} minutes.</Text>
+  <Text key="Log.SimEnvironment.Sleep.02">You wake with a start!</Text>
+</Language>

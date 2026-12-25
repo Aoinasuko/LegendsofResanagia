@@ -59,7 +59,8 @@ internal sealed partial class Adventure
         var n = g.Nations.Find(n => n.Id == s.NationId);
         string limit = s.IsTown ? "" : $"    Lv {s.MinLevel} ～ {s.MaxLevel}";
         string extent = s.EndZ == 0 ? "" : "  /  " + Game.LevelName(s.EndZ) + Loc.T("UI.Travel.SiteInfo.01");
-        return Justice.Notice(g, s) + $"{Places[(int)s.Kind]}{extent}{limit}   {n?.Name}\n{s.Description}" + (s.Tribute == "" ? "" : Loc.T("UI.Travel.SiteInfo.02", s.Tribute)) +
+        return Justice.Notice(g, s) + $"{Places[(int)s.Kind]}{extent}{limit}   {n?.Name}\n" + Strongholds.Note(s) +
+            s.Description + (s.Tribute == "" ? "" : Loc.T("UI.Travel.SiteInfo.02", s.Tribute)) +
             (!includeOrigin || s.Origin.Length == 0 ? "" : Loc.T("UI.Travel.SiteInfo.03", s.Founded, s.Origin)) +
             (s.IsTown ? "\n" + Technology.Summary(g, s.Id, false) : "");
     }
@@ -284,7 +285,7 @@ internal sealed partial class Adventure
             {
                 int hp = P.Hp.Sum();
                 Sim.Tick(g);
-                if (!P.Alive || Sim.Immobilized(P) || P.Hp.Sum() < hp || Visible(12).Any(a => a.Hostile))
+                if (!P.Alive || P.Sleep > 0 || Sim.Immobilized(P) || P.Hp.Sum() < hp || Visible(12).Any(a => a.Hostile))
                 { if (P.Alive) g.Log(Loc.T("Log.Travel.OfferPassage.06")); return Mana.Complete(g, loss); }
             }
             var party = g.Actors.Where(a => a.Alive && a.Companion && P.Distance(a) <= 5).Prepend(P).ToArray();

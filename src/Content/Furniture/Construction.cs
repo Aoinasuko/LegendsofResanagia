@@ -175,12 +175,17 @@ internal static class Construction
     public static bool Occupies(Game g, int x, int y, int rx, int ry) =>
         g.Furnishings.Values.Any(f => f.Z == 0 && Math.Abs(f.X - x) <= rx && Math.Abs(f.Y - y) <= ry);
 
+    internal static bool BedAt(Game g, int x, int y, int z) =>
+        g.Inside(x, y) && (Heritage.At(g, x, y, z)?.Kind == DecorKind.寝台 ||
+            g.Furnishings.Count != 0 && At(g, x, y, z)?.Plan.Kind == BuildingKind.Bed);
+
     public static bool Bed(Game g, Actor a)
     {
-        if (g.Furnishings.Count == 0) return false;
+        if (g.Furnishings.Count == 0 && (a.Z != 0 || g.Interiors.Count == 0)) return false;
+        if (BedAt(g, a.X, a.Y, a.Z)) return true;
         for (int y = a.Y - 1; y <= a.Y + 1; y++)
             for (int x = a.X - 1; x <= a.X + 1; x++)
-                if (At(g, x, y, a.Z)?.Plan.Kind == BuildingKind.Bed) return true;
+                if ((x != a.X || y != a.Y) && BedAt(g, x, y, a.Z)) return true;
         return false;
     }
 

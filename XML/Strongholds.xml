@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Strongholds minCaves="3" maxCaves="5" minRuins="0" maxRuins="2">
+  <!-- 生成数は Pack 1 種類ごとに抽選。各 Pack の min・max は 1 階あたりの頭数。 -->
+  <!-- glyph は Creatures.xml の Monster と照合する。大文字と小文字は別の群れ。 -->
+  <Clan id="orc" glyph="o" name="オーク" />
+  <Clan id="goblin" glyph="g" name="ゴブリン" />
+  <Clan id="dog" glyph="d" name="犬" />
+  <Clan id="spider" glyph="s" name="クモとサソリ" />
+  <Clan id="serpent" glyph="S" name="大蛇とワーム" />
+  <Clan id="bat" glyph="B" name="コウモリ" />
+  <Clan id="rat" glyph="r" name="ネズミ" />
+  <Clan id="insect" glyph="a" name="大虫" />
+  <Clan id="undead" glyph="Z" name="歩く死者" />
+  <Clan id="ghost" glyph="W" name="亡霊" />
+  <Clan id="slime" glyph="b" name="スライム" />
+  <Clan id="imp" glyph="i" name="インプ" />
+  <Clan id="feline" glyph="f" name="猫の仲間" />
+  <Clan id="giant" glyph="H" name="巨人" />
+  <Clan id="eye" glyph="e" name="魔眼の眷属" />
+  <Clan id="golem" glyph="K" name="ゴーレム" />
+  <Clan id="mimic" glyph="m" name="ミミック" />
+
+  <!-- Cave は Structures.xml の Form から pack で参照する。 -->
+  <Pack id="twinFangs" name="二つ牙の岩屋" kind="Cave" clans="orc goblin dog" min="3" max="5"
+        story="白い岩が牙のように突き出た二つの穴に、別々の道から獲物が運び込まれた。" />
+  <Pack id="whistleHole" name="口笛の風穴" kind="Cave" clans="dog bat feline goblin" min="3" max="5"
+        story="日暮れに岩の隙間がひゅうと鳴ると、奥からいくつもの声が応えた。" />
+  <Pack id="silkWell" name="銀糸の縦穴" kind="Cave" clans="spider serpent insect rat goblin" min="3" max="5"
+        story="岩肌の銀の筋を追って降りた鉱夫のうち、地上に戻れたのは一人だけだった。" />
+  <Pack id="drumVault" name="鳴り石の洞" kind="Cave" clans="orc goblin giant golem imp" min="3" max="4"
+        story="空洞を抱えた大岩が、足音を太鼓のように谷じゅうに響かせた。" />
+  <Pack id="moonPool" name="月映えの水窟" kind="Cave" clans="slime serpent eye bat dog" min="3" max="4"
+        story="天井の裂け目から月がのぞく晩には、水を飲みに来る獣が一頭ずつ消えた。" />
+
+  <!-- Ruin はかつての街や村の跡に現れる。 -->
+  <Pack id="lastGate" name="折れ槍の関門" kind="Ruin" clans="orc goblin dog golem" min="3" max="5"
+        story="門番の折れた槍が道の両脇に並び、街道を行く者は遠回りを選んだ。" />
+  <Pack id="grainCourt" name="麦殻の市庭" kind="Ruin" clans="rat insect dog feline goblin" min="3" max="5"
+        story="朽ちた俵からこぼれた麦が芽吹き、石畳の隙間に小さな畑ができた。" />
+  <Pack id="bellYard" name="弔鐘の墓所" kind="Ruin" clans="undead ghost bat dog" min="3" max="4"
+        story="鐘楼が焼け落ちた後も、命日ごとに墓石の下から鐘が鳴った。" />
+  <Pack id="sealHouse" name="封蝋の宝庫" kind="Ruin" clans="orc goblin imp mimic eye" min="3" max="4"
+        story="扉の封蝋には傷ひとつないのに、地下の宝庫から金貨を数える音がした。" />
+  <Pack id="redHearth" name="赤灰の炉跡" kind="Ruin" clans="orc dog undead giant spider" min="3" max="5"
+        story="朝になると、冷えた炉から井戸まで赤い灰の足跡が続いていた。" />
+</Strongholds>

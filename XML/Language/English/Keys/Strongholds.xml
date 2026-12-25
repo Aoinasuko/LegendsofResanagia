@@ -1,0 +1,4 @@
+<Language>
+  <Text key="Stronghold.Note">{0}   [{1}] {2} territory</Text>
+  <Text key="Stronghold.Claim">A band of creatures claimed {0} ({1}). {2}</Text>
+</Language>

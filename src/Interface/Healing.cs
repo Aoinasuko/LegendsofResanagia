@@ -122,6 +122,8 @@ internal sealed partial class Adventure
     {
         yield return new Row(Loc.T("UI.Healing.HealthRows.01"),
             Sim.VitalStatus(P) + "\n" + FailureWarning(P) +
+            Loc.T("Rest." + P.Cycle) + (P.Tireless ? "" :
+                "   " + Loc.T("Rest.Gauge", P.RestPercent) + "\n" + Loc.T("Rest.AtZero", Shortcut(Keys.R))) + "\n" +
             Loc.T("UI.Healing.HealthRows.02", P.Poison, Sim.Statuses(P, false)) + PartVitals(P) +
             Loc.T("UI.Healing.HealthRows.03", Math.Clamp(100 + P.Regen + Society.Bonus(P, "再生") * 10, 0, 500), P.Wounds.Count) +
             Loc.T("UI.Healing.HealthRows.04"),

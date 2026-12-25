@@ -336,6 +336,8 @@ internal sealed partial class Adventure
         foreach (var a in g.Actors.Where(a => a.Alive))
         {
             // A guard remembers the fallen adventurer's crime, not a stranger's.
+            a.Rest = Actor.MaxRest;
+            a.Sleep = 0;
             if (a.BandId != 0 || a.Role is Role.Monster or Role.Boss or Role.Demon or Role.Giant) continue;
             a.Hostile = false; a.Alert = 0;
             a.Affinity = a.Role is Role.Animal or Role.Beast ? 0 : Personality.FirstContact(a, g.Roll(-5, 16));

@@ -199,7 +199,7 @@ public static partial class WorldGen
 
     // Projects are commissioned inside the yearly simulation. Their patrons,
     // motives, positions and histories survive later changes of sovereignty.
-    static int LandmarkCount(Game g) => g.Sites.Count(s => !s.IsTown && s.Kind != SiteKind.Ruin);
+    static int LandmarkCount(Game g) => g.Sites.Count(s => !s.IsTown && s.Kind != SiteKind.Ruin && s.StrongholdId == "");
 
     static void PublicWorks(Game g)
     {
@@ -221,9 +221,9 @@ public static partial class WorldGen
         Commission(g, patron, work);
     }
 
-    static void Commission(Game g, Site seat, Project project, string cause = "", bool playerAction = false)
+    static void Commission(Game g, Site seat, Project project, string cause = "", bool playerAction = false, string pack = "")
     {
-        if (g.Year <= 500 && LandmarkCount(g) >= StructureCatalog.Quota) return;
+        if (pack == "" && g.Year <= 500 && LandmarkCount(g) >= StructureCatalog.Quota) return;
         bool lair = project == Project.Refuge;
         if (FindSpace(g, false, seat, lair) is not (int x, int y)) return;
         var state = Owner(g, seat);
@@ -282,7 +282,7 @@ public static partial class WorldGen
                 family = purpose;
                 break;
         }
-        int type = StructureCatalog.Pick(g, project, family, used, ref x, ref y, d => FindSpace(g, false, seat, lair, d));
+        int type = StructureCatalog.Pick(g, project, family, used, ref x, ref y, d => FindSpace(g, false, seat, lair, d), pack);
         if (type < 0) return;
         var design = StructureCatalog.Definition(type);
         var plan = StructureCatalog.At(type);
@@ -299,6 +299,7 @@ public static partial class WorldGen
             Project = project,
             Type = type,
             DesignId = design.Id,
+            StrongholdId = design.Pack,
             Generator = design.Generator,
             Wizard = design.Wizard,
             MinLevel = design.Min,

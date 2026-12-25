@@ -1,0 +1,13 @@
+<Language>
+  <Text key="Rest.Diurnal">昼行性</Text>
+  <Text key="Rest.Nocturnal">夜行性</Text>
+  <Text key="Rest.Tireless">疲れない</Text>
+  <Text key="Rest.Label">疲れ</Text>
+  <Text key="Rest.Gauge">疲れゲージ {0}%</Text>
+  <Text key="Rest.AtZero">0%でその場に眠り込む。[{0}] 休息</Text>
+  <Text key="Rest.Preview">疲れゲージ　{0}% → {1}%（見込み）</Text>
+  <Text key="Rest.Bedding">寝具で疲れが早く取れ、自然治癒の回数も倍になる。</Text>
+  <Text key="Rest.Help">疲れゲージは起きている間に減り、0%でその場に眠り込む。ベッドや寝袋で眠ると回復が早い。
+
+昼行性の生物は夜に、夜行性の生物は昼に休む。悪魔は疲れない。</Text>
+</Language>

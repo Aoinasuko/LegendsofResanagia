@@ -25,6 +25,7 @@ internal sealed record Carving(string Op, int X = 0, int Y = 0, int W = 0, int H
 internal sealed record Design(string Id, string Name, Layout Layout, int Motif, SiteKind Kind, string Generator,
     string Depth, int Min, int Max, HashSet<Biome>? Biomes, bool Wizard, bool Memorial)
 {
+    internal string Pack { get; init; } = "";
     public bool Allows(Biome b) => Biomes == null || Biomes.Contains(b);
 }
 public readonly record struct StructurePlan(string Title, int Layout, int Motif, int Hazard, int Severity, int Difficulty);
@@ -47,11 +48,13 @@ public static class StructureCatalog
     static readonly Dictionary<int, Design> specials = [];
     static int[][] families = [];
     static int[] memorials = [];
+    internal static string[] PackForms { get; private set; } = [];
     internal static int Quota, RuinMin, RuinMax, RuinDanger, WallSurvival;
     internal static int MinRemnants, MaxRemnants;
     internal static IEnumerable<string> SaveKeys => forms.Select(f => "form/" + f.Id)
         .Concat(aspects.Select(a => "aspect/" + a.Name));
     public static int Count => forms.Count * aspects.Count;
+    internal static int AspectCount => aspects.Count;
 
     internal static Design Definition(int key) => specials.TryGetValue(key, out var d) ? d : forms[key % forms.Count];
     internal static string Hint(int key) => aspects[key / forms.Count].Hint;
@@ -166,11 +169,14 @@ public static class StructureCatalog
             foreach (var f in e.Elements())
             {
                 if (f.Name != "Form" || f.HasElements) throw f.Error("Form が必要です。");
-                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes");
+                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack");
                 var d = new Design(f.Required("id"), f.Required("name"), layout, f.Number("motif", 0, 4), kind,
                     (string?)f.Attribute("generator") ?? e.Required("generator"), (string?)f.Attribute("depth") ?? e.Required("depth"),
                     Level(f, "minLevel", e.Number("minLevel", 1, 200)), Level(f, "maxLevel", e.Number("maxLevel", 1, 200)),
-                    f.Attribute("biomes") == null ? biomes : Habitats(f), f.Flag("wizard"), f.Flag("memorial"));
+                    f.Attribute("biomes") == null ? biomes : Habitats(f), f.Flag("wizard"), f.Flag("memorial"))
+                    { Pack = f.Attribute("pack") == null ? "" : f.Required("pack") };
+                if (d.Pack != "" && (layout != Layout.Cave || d.Memorial || forms.Any(t => t.Pack == d.Pack)))
+                    throw f.Error("pack は通常の洞窟に1回ずつ指定してください。","pack");
                 if (forms.Any(t => t.Id == d.Id || t.Name == d.Name)) throw f.Error("構造物 ID または名称が重複しています。");
                 Validate(f, d);
                 forms.Add(d);
@@ -183,7 +189,8 @@ public static class StructureCatalog
             foreach (string name in e.Required("names").Split(' ', StringSplitOptions.RemoveEmptyEntries))
                 aspects.Add((name, e.Choice<Feature>("hazard"), Math.Min(4, rank++), e.Required("hint")));
         }
-        if (Count < Quota || Enumerable.Range(0, Count).Select(i => At(i).Title).Distinct().Count() != Count)
+        PackForms = forms.Where(d => d.Pack != "").Select(d => d.Pack).ToArray();
+        if (Count - PackForms.Length * AspectCount < Quota || Enumerable.Range(0, Count).Select(i => At(i).Title).Distinct().Count() != Count)
             throw root.Error("構造物の候補が不足または重複しています。");
         foreach (var e in root.Elements("Landmark"))
         {
@@ -210,11 +217,11 @@ public static class StructureCatalog
                 Project.Labyrinth => d.Kind == SiteKind.Dungeon,
                 _ => false
             };
-            if (!valid || !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
+            if (!valid || d.Pack != "" || !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
                 throw e.Error("特殊な建造物の種類または重複を確認してください。");
         }
         int[] Pool(Func<Design, bool> test) => Enumerable.Range(0, Count).Where(i => test(forms[i % forms.Count])).ToArray();
-        families = Enum.GetValues<Layout>().Select(layout => Pool(d => d.Layout == layout)).ToArray();
+        families = Enum.GetValues<Layout>().Select(layout => Pool(d => d.Layout == layout && d.Pack == "")).ToArray();
         memorials = Pool(d => d.Memorial);
         if (reserved.Count != 4 || families.Any(p => p.Length == 0) || memorials.Length == 0 ||
             families[(int)Layout.Cave].Length < 7) throw root.Error("必須の建造物候補が不足しています。");
@@ -228,7 +235,7 @@ public static class StructureCatalog
     }
 
     internal static int Pick(Game g, Project project, int family, HashSet<int> used, ref int x, ref int y,
-        Func<Design, (int X, int Y)?> relocate)
+        Func<Design, (int X, int Y)?> relocate, string pack = "")
     {
         var biome = g.At(x, y).Biome;
         if (reserved.TryGetValue(project, out var special))
@@ -240,7 +247,8 @@ public static class StructureCatalog
             }
             return special.Type;
         }
-        int[] pool = project == Project.Memorial ? memorials : families[family];
+        int[] pool = pack != "" ? Enumerable.Range(0, Count).Where(i => Definition(i).Pack == pack).ToArray() :
+            project == Project.Memorial ? memorials : families[family];
         int start = g.Roll(pool.Length);
         for (int i = 0; i < pool.Length; i++)
         {

@@ -1,10 +1,10 @@
 # リザナギアの伝説　旅の手引き
 
-**v0.02**　｜　[修理と強化](Enhancement.md)　[はじめての方へ](../README.md)　｜　[更新履歴](../update.md)　｜　[ユニーク道具100種類](UniqueTools.md)　｜　[冒険の日用品](DailyTools.md)　｜　[金貨と宝箱](Gold.md)　｜　[旅の手帳・白紙の巻物](Journals.md)　｜　[家具を創作する](Creations.md)
+**v0.03**　｜　[疲れと睡眠](Rest.md)　｜　[群れの洞窟と廃墟](Strongholds.md)　｜　[修理と強化](Enhancement.md)　[はじめての方へ](../README.md)　｜　[更新履歴](../update.md)　｜　[ユニーク道具100種類](UniqueTools.md)　｜　[冒険の日用品](DailyTools.md)　｜　[金貨と宝箱](Gold.md)　｜　[旅の手帳・白紙の巻物](Journals.md)　｜　[家具を創作する](Creations.md)
 
 [BGM と再生条件](Bgm.md)　｜　[MOD の導入と制作](Modding.md)　｜　[DLL の拡張例](ModHooks.md)　｜　[32 項目の XML・DLL 対応表](ModExpansion22.md)　｜　[基本の拡張手順](ModExtensions.md)　｜　[開発版 20 の調査](ModExpansionAudit.md)　｜　[表示言語・翻訳](Localization.md)　｜　[年代記の物語](HistoryStories.md)　｜　[品物の銘](ItemNames.md)
 
-[Windows 版のダウンロード](https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.02)　｜　[地形と歴史](World.md)　｜　[海と川](Water.md)　｜　[住民・交易・情報](Society.md)　｜　[生物・戦闘・時間](Simulation.md)　｜　[エンジンと検証](Engine.md)
+[Windows 版のダウンロード](https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.03)　｜　[地形と歴史](World.md)　｜　[海と川](Water.md)　｜　[住民・交易・情報](Society.md)　｜　[生物・戦闘・時間](Simulation.md)　｜　[エンジンと検証](Engine.md)
 
 [博物館](Museum.md)　｜　[技術の発展](Technology.md)　｜　[所持品と容器](Inventory.md)　｜　[装備と熟練度](Equipment.md)　｜　[傷・属性・変異](Elements.md)
 
@@ -94,7 +94,7 @@
 | D → 上下左右 | 壁を選んで破壊を確認。危険な作業では「戻る」が初期選択 |
 | K | 覚えた魔法を使う。不明な魔法は最初に唱えたときに判明する。[歴史から生まれた術](Arcana.md) は地図で対象や場所を選ぶ |
 | ; または X | 調査。方向で1歩、Shift 併用で5歩。Enter で対象を選び、もう一度 Enter で詳細。; で閉じる |
-| R | 睡眠する時間を選ぶ。伴侶の近くでは特別な休息も選べる |
+| R | [疲れゲージ](Rest.md)の回復見込みを確認し、睡眠時間を選ぶ。伴侶の近くでは特別な休息も選べる |
 | N | 六大能力の経験や合計値、上げ方。Tab で行動技能、呪文熟練、種族適性に切り替え |
 | P | 自分と仲間の能力、けが、空腹、友好度や家系を確認 |
 | J | 情報一覧。Tab で「追跡中」「不要な情報」「生活の知恵」「[生物](CreatureLore.md)」の順に切り替える |
@@ -251,7 +251,7 @@
 
 ## 記録と世代交代
 
-v0.02 の保存先は `%LOCALAPPDATA%\LegendsOfResanagia\world-24.lor`。v0.01 の `world-23.lor` などは読み込まず、削除も上書きもしない。初回は「新しい世界」から始める。再開時は [MOD一覧](Modding.md) で保存時と同じ構成にそろえる。
+v0.03 の保存先は `%LOCALAPPDATA%\LegendsOfResanagia\world-25.lor`。v0.02 の `world-24.lor` などは読み込まず、削除も上書きもしない。初回は「新しい世界」から始める。再開時は [MOD一覧](Modding.md) で保存時と同じ構成にそろえる。
 
 冒険の保存枠は一つ。展示の記録は同じフォルダの `museum.json` に別途保存する。手動保存のほか、旅立ち、死亡、＊勝利＊、次世代への引き継ぎ、タイトルに戻るとき、ウィンドウを閉じるときにも保存する。新しい世界に置き換える前に確認が出る。二つの世界を残す場合は、終了後にこのファイルを別の場所に保管しておく。
 

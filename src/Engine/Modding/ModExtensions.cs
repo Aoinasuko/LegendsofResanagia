@@ -72,5 +72,5 @@ public partial class Game
 {
     public string[] NumericDefinitions = [];
     internal static string[] CurrentDefinitions() => BiomeData.All.Select(b => "biome/" + b.Id)
-        .Concat(StructureCatalog.SaveKeys).ToArray();
+        .Concat(StructureCatalog.SaveKeys).Concat(Strongholds.SaveKeys).ToArray();
 }

@@ -1,0 +1,5 @@
+<Language>
+  <Text key="Beds.Kind">寝台</Text>
+  <Text key="Beds.Name">{0}の{1}寝台</Text>
+  <Text key="Beds.Origin">{0}の大工は夜番明けの衛兵のために、{1}の板を組んで寝返りを打ってもきしまない寝台を作った。</Text>
+</Language>

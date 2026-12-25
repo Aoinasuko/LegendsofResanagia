@@ -101,6 +101,7 @@ internal sealed partial class Adventure
         if (g.PlayerHits != walkHits) return Loc.T("UI.Walking.WalkInterruption.03");
         if (Sim.Immobilized(P) || P.Sleep > 0) return Loc.T("UI.Walking.WalkInterruption.04");
         if (P.Hunger <= 15) return Loc.T("UI.Walking.WalkInterruption.05");
+        if (P.Rest <= 12) return Loc.T("Fatigue.Stop");
         if (Here.Aquatic && P.Z < 0) return Loc.T("UI.Walking.WalkInterruption.06");
         if (Visible(8).FirstOrDefault(a => a.Hostile) is { } enemy)
             return Loc.T("UI.Walking.WalkInterruption.07", Bearing(enemy.X, enemy.Y));

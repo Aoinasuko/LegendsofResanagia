@@ -303,10 +303,19 @@ public static partial class WorldGen
             Expand(g, g.Roll(4) == 0 ? SiteKind.Town : SiteKind.Village, initial: true);
         }
         var relics = new Society.AncientRelics(g);
+        // Leave the first six guardian caves and the ordinary public works budget intact.
+        var occupiedCaves = Strongholds.Caves(g);
+        int nextCave = 0;
         for (g.Year = 1; g.Year <= 500; g.Year++)
         {
             if (ModHooks.Active) ModHooks.Year(g, true, true);
             OneYear(g);
+            if (nextCave < occupiedCaves.Length && g.Year >= 60 + 400 * nextCave / occupiedCaves.Length)
+            {
+                int before = g.Sites.Count;
+                Commission(g, g.Pick(g.Sites.Where(s => s.IsTown).ToList()), Project.Prospect, pack: occupiedCaves[nextCave]);
+                if (g.Sites.Count > before) nextCave++;
+            }
             Discipline.Year(g);
             if (g.Year == 500)
             {
@@ -333,6 +342,7 @@ public static partial class WorldGen
         Highways(g);
         g.CommitTerrain();
         relics.PlaceAntiquities(g);
+        Strongholds.Settle(g);
         g.History = g.History.OrderBy(c => c.Year).ToList();
     }
 

@@ -7,6 +7,7 @@ internal static class CombatExtensions
         FixedFormulas.Load();
         TrapDefinitions.Load(XmlData.Root("Traps.xml", "Traps"));
         SpawnRules.Load(XmlData.Root("Spawns.xml", "Spawns"));
+        Strongholds.Load(XmlData.Root("Strongholds.xml", "Strongholds"));
         NpcActions.Load(XmlData.Root("NpcActions.xml", "NpcActions"));
         CombatRules.Load(XmlData.Root("CombatRules.xml", "CombatRules"));
     }

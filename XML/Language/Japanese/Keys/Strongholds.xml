@@ -1,0 +1,4 @@
+<Language>
+  <Text key="Stronghold.Note">{0}　[{1}] {2}の群れ</Text>
+  <Text key="Stronghold.Claim">{1}の群れが{0}を占拠した。{2}</Text>
+</Language>

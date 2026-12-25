@@ -23,10 +23,9 @@ internal sealed partial class Adventure
             Diet.Omnivore => Loc.T("UI.CreatureProfiles.CreatureTraits.03"),
             _ => Loc.T("UI.CreatureProfiles.CreatureTraits.04")
         };
-        List<string> traits = [diet];
+        List<string> traits = [Loc.T("Rest." + a.Cycle), diet];
         if (a.Marine) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.05"));
         if (a.Territorial) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.06"));
-        if (a.Nocturnal) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.07"));
         if (a.Flies || a.WingFlight) traits.Add(!Sim.CanFly(a) ? Loc.T("UI.CreatureProfiles.CreatureTraits.08") : a.WingFlight ? Loc.T("UI.CreatureProfiles.CreatureTraits.09") : Loc.T("UI.CreatureProfiles.CreatureTraits.10"));
         if (!a.HasVitality) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.11"));
         if (a.HeadOnly) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.12"));
@@ -62,6 +61,7 @@ internal sealed partial class Adventure
         var bare = a.WithoutEquipment();
         var equipment = Society.Equipped(a).Select(i => $"{Gear.SlotLabel(a, i)}    {i.Label}").DefaultIfEmpty(Loc.T("UI.CreatureProfiles.FullCreatureStats.01"));
         string text = $"{Sim.VitalStatus(a)}   MP {a.Mp}/{a.MaxMp}\n{FailureWarning(a)}{PartVitals(a)}\n" +
+            (a.Tireless ? "" : Loc.T("Rest.Gauge", a.RestPercent) + "   ") +
             Loc.T("UI.CreatureProfiles.FullCreatureStats.02", a.Hunger, a.Poison, Sim.Statuses(a, false)) +
             Loc.T("UI.CreatureProfiles.FullCreatureStats.03", a.Level, CombatStats(a), CombatStats(bare)) +
             (bare.HasVitality ? Loc.T("UI.CreatureProfiles.FullCreatureStats.04", bare.MaxVitalHp) : "") + Loc.T("UI.CreatureProfiles.FullCreatureStats.05", bare.MaxMp) +

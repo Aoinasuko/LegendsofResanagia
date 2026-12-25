@@ -188,6 +188,7 @@ public static partial class Sim
         {
             site.Discovered = true;
             g.Log(Loc.T("Log.SimEnvironment.EnterTile.01", site.Name));
+            if (site.ClanId != "") g.Log(Strongholds.Note(site).TrimEnd());
         }
         if (tile.Up || tile.Down)
             g.Log(Loc.T("Log.SimEnvironment.EnterTile.02") + (tile.Up ? Loc.T("Log.SimEnvironment.EnterTile.03") : "") + (tile.Down ? Loc.T("Log.SimEnvironment.EnterTile.04") : ""));
@@ -263,8 +264,9 @@ public static partial class Sim
         }
     }
 
-    static void Metabolize(Game g, Actor a)
+    static void Metabolize(Game g, Actor a, bool inn = false)
     {
+        UpdateRest(g, a, inn);
         if (a == g.Player && g.Clouds.Count > 0) AdvanceClouds(g);
         Ailments(g, a);
         if (!a.Alive) return;
@@ -295,7 +297,7 @@ public static partial class Sim
             if (g.Turn % 3 == 0)
             {
                 NaturalHeal(a);
-                if (Construction.Bed(g, a) || Item_Expedition.HasBedroll(g, a)) NaturalHeal(a);
+                if (inn || RestingPlace(g, a)) NaturalHeal(a);
             }
             a.Mp = Math.Min(a.MaxMp, a.Mp + 1);
         }
@@ -306,7 +308,9 @@ public static partial class Sim
         }
     }
 
-    public static void Tick(Game g)
+    public static void Tick(Game g) => TickWorld(g, false, false);
+
+    static void TickWorld(Game g, bool plannedSleep, bool inn)
     {
         if (!g.Player.Alive) return;
         Farming.Observe(g);
@@ -335,7 +339,7 @@ public static partial class Sim
         AdvanceFlow(g);
         Sim.TickEchoes(g);
         Discipline.Tick(g);
-        if (g.Player.Alive) Metabolize(g, g.Player);
+        if (g.Player.Alive) Metabolize(g, g.Player, inn);
         if (g.Player.Alive)
         {
             Wonders.Tick(g);
@@ -348,15 +352,18 @@ public static partial class Sim
             if (g.Turn % 64 == 0) g.TrimTerrain();
         }
         if (ModHooks.Active) ModHooks.End(g);
+        if (!plannedSleep && g.Player.Rest == Actor.MaxRest) g.Player.Sleep = 0;
     }
 
-    public static void Sleep(Game g, int hours)
+    public static void Sleep(Game g, int hours) => Sleep(g, hours, false);
+
+    public static void Sleep(Game g, int hours, bool inn)
     {
         Actor p = g.Player;
         if (!p.Alive || p.Unconscious || hours <= 0) return;
         p.Sleep = 1;
         long start = g.Turn;
-        for (int i = 0; i < hours * 12 && p.Sleep > 0 && p.Alive; i++) Tick(g);
+        for (int i = 0; i < hours * 12 && p.Sleep > 0 && p.Alive; i++) TickWorld(g, true, inn);
         if (p.Alive && !p.Unconscious)
             g.Log(p.Sleep > 0 ? Loc.T("Log.SimEnvironment.Sleep.01", (g.Turn - start) * 5) : Loc.T("Log.SimEnvironment.Sleep.02"));
         p.Sleep = 0;

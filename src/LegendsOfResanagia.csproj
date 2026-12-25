@@ -8,8 +8,8 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <RootNamespace>Resanagia</RootNamespace>
     <AssemblyName>LegendsOfResanagia</AssemblyName>
-    <Version>0.0.2</Version>
-    <InformationalVersion>v0.02</InformationalVersion>
+    <Version>0.0.3</Version>
+    <InformationalVersion>v0.03</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <IncludeChecks Condition="'$(IncludeChecks)' == '' and Exists('$(MSBuildProjectDirectory)/../Test/Verification.cs')">true</IncludeChecks>
     <StartupObject Condition="'$(IncludeChecks)' == 'true'">Resanagia.Verification</StartupObject>

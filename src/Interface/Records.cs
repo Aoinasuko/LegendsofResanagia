@@ -243,7 +243,7 @@ internal sealed partial class Adventure
             new(Loc.T("UI.Records.Help.16"),Loc.T("UI.Records.Help.17")),
             new(Loc.T("UI.Records.Help.18"),Loc.T("UI.Records.Help.19")),
             new(Loc.T("UI.Records.Help.20"),Loc.T("UI.Records.Help.21")),
-            new(Loc.T("UI.Records.Help.22"),Loc.T("UI.Records.Help.23")),
+            new(Loc.T("UI.Records.Help.22"), Loc.T("Rest.Help") + "\n\n" + Loc.T("UI.Records.Help.23")),
             new(Loc.T("UI.Records.Help.24"),
                 Loc.T("UI.Records.Help.25") +
                 Loc.T("UI.Records.Help.26") +

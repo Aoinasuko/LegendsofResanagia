@@ -1,0 +1,28 @@
+<Language>
+  <Text key="Rest.Diurnal">Diurnal</Text>
+  <Text key="Rest.Nocturnal">Nocturnal</Text>
+  <Text key="Rest.Tireless">Tireless</Text>
+  <Text key="Rest.Label">Energy</Text>
+  <Text key="Rest.Gauge">Energy {0}%</Text>
+  <Text key="Rest.AtZero">At 0% you fall asleep on the spot. [{0}] Rest</Text>
+  <Text key="Rest.Preview">Estimated energy   {0}% → {1}%</Text>
+  <Text key="Rest.Bedding">Bedding restores energy faster and doubles the frequency of natural healing.</Text>
+  <Text key="Rest.Help">Energy falls while you are awake. At 0% you fall asleep on the spot. Sleep in a bed or bedroll to regain energy faster.
+
+Diurnal creatures rest at night. Nocturnal creatures rest by day. Demons never tire.</Text>
+  <Text key="UI.Commands.Rest.01">Inn   /   5 G a night</Text>
+  <Text key="UI.Commands.Rest.03"> h of sleep</Text>
+  <Text key="UI.Commands.Rest.04">Sleep restores body part HP and MP.
+Time passes and hunger grows. Pain wakes you.</Text>
+  <Text key="UI.Commands.Rest.06">
+
+The price includes a meal.</Text>
+  <Text key="UI.Commands.Rest.07">
+
+Beware of predators if you sleep outdoors at night.</Text>
+  <Text key="Log.Commands.Rest.01">You can't rest in the water.</Text>
+  <Text key="Log.Commands.Rest.02">You can't afford a room.</Text>
+  <Text key="UI.CreatureProfiles.FullCreatureStats.02">Food {0}%   Poison {1}   {2}
+
+</Text>
+</Language>

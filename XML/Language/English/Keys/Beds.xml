@@ -1,0 +1,5 @@
+<Language>
+  <Text key="Beds.Kind">Bed</Text>
+  <Text key="Beds.Name">{0} {1} bed</Text>
+  <Text key="Beds.Origin">The carpenters of {0} fitted the {1} boards snugly so the bed would not creak when a weary night guard turned over.</Text>
+</Language>

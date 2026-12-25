@@ -21,7 +21,9 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
         _ => null
     };
     public int MaxHp = Hp, MaxAttack = Attack, Mp = 20, MinTemp = -100, MaxTemp = 150;
-    public bool Territorial, Nocturnal, Flies, ColdBlooded, Archer;
+    public bool Territorial, Flies, ColdBlooded, Archer;
+    // A missing cycle on a procedurally built beast or giant is rolled per individual.
+    public ActivityCycle? Cycle;
     public string ArrowAttack = "";
     public bool HasVitality = true;
     public Intellect Wits;
@@ -48,7 +50,7 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
         a.MaxTemp = MaxTemp;
         a.Diet = Diet;
         a.Territorial = Territorial;
-        a.Nocturnal = Nocturnal;
+        if (Cycle is { } cycle) a.Cycle = cycle;
         a.Flies = Flies;
         a.ColdBlooded = ColdBlooded;
         a.Resist = Resist;
@@ -160,12 +162,12 @@ internal static class CreatureDefinitions
             string[] extra = role switch
             {
                 Role.Player => ["diet", "weight", "goldBonus", "longEars", "gift"],
-                Role.Animal => ["diet", "territorial", "nocturnal"],
+                Role.Animal => ["diet", "territorial"],
                 Role.Monster => ["color", "skill", "resist", "tier", "lineage", "archer", "arrowAttack"],
                 Role.Boss => ["color", "skill", "resist", "title", "description"],
                 _ => ["color", "role", "maxHp", "maxAttack"]
             };
-            e.Only(["name", "glyph", "body", "hp", "attack", "defense", "mp", "minTemp", "maxTemp", "flies", "affinity", "vitality", "wits", "sex", "passives", "stats", "coldBlooded", .. extra]);
+            e.Only(["name", "glyph", "body", "hp", "attack", "defense", "mp", "minTemp", "maxTemp", "flies", "affinity", "vitality", "wits", "sex", "cycle", "passives", "stats", "coldBlooded", .. extra]);
             string name = e.Required("name"), id = e.Required("body");
             if (!names.Add((role, name))) throw e.Error($"{role} の種族「{name}」が重複しています。");
             if (!bodies.TryGetValue(id, out var body)) throw e.Error($"未定義の体型「{id}」です。");
@@ -180,9 +182,16 @@ internal static class CreatureDefinitions
                 Flies = e.Flag("flies"),
                 ColdBlooded = e.Flag("coldBlooded"),
                 Archer = e.Flag("archer"),
-                Nocturnal = e.Flag("nocturnal"),
+                Cycle = e.Attribute("cycle") != null ? e.Choice<ActivityCycle>("cycle") : role switch
+                {
+                    Role.Beast or Role.Giant => null,
+                    Role.Demon => ActivityCycle.Tireless,
+                    _ => ActivityCycle.Diurnal
+                },
                 Territorial = e.Flag("territorial")
             };
+            if (role == Role.Demon && type.Cycle != ActivityCycle.Tireless)
+                throw e.Error("悪魔の cycle は Tireless 固定です。", "cycle");
             if (type.Archer && !body.Armed) throw e.Error("archer には武器を持てる体型が必要です。");
             if (e.Attribute("arrowAttack") != null)
             {

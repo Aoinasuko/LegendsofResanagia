@@ -75,7 +75,7 @@ public static partial class Society
             X = site.X,
             Y = site.Y,
             EventYear = year,
-            Detail = entry?.Text ?? (lost ? site.Description : site.Origin)
+            Detail = Strongholds.Note(site) + (entry?.Text ?? (lost ? site.Description : site.Origin))
         });
     }
 

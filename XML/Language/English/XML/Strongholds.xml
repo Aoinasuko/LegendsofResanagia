@@ -1,0 +1,39 @@
+<Language>
+  <Def id="orc" name="Orc" />
+  <Def id="goblin" name="Goblin" />
+  <Def id="dog" name="Dog" />
+  <Def id="spider" name="Spiders and Scorpions" />
+  <Def id="serpent" name="Serpents and Worms" />
+  <Def id="bat" name="Bat" />
+  <Def id="rat" name="Rat" />
+  <Def id="insect" name="Giant Insect" />
+  <Def id="undead" name="Walking Dead" />
+  <Def id="ghost" name="Ghost" />
+  <Def id="slime" name="Slime" />
+  <Def id="imp" name="Imp" />
+  <Def id="feline" name="Feline" />
+  <Def id="giant" name="Giant" />
+  <Def id="eye" name="Evil Eye" />
+  <Def id="golem" name="Golem" />
+  <Def id="mimic" name="Mimic" />
+  <Def id="twinFangs" name="Twinfang Den"
+       story="Two trails led to the twin caves, each lined with white fangs of rock, and both bore the drag marks of prey." />
+  <Def id="whistleHole" name="Whistling Cavern"
+       story="When the wind whistled through the cracks at dusk, a chorus answered from deep inside." />
+  <Def id="silkWell" name="Silverthread Shaft"
+       story="Of the miners who followed the silver veins down the shaft, only one returned." />
+  <Def id="drumVault" name="Drumstone Hollow"
+       story="A great hollow boulder carried the sound of footsteps across the valley like the beat of a drum." />
+  <Def id="moonPool" name="Moonlit Grotto"
+       story="Each night the moon shone through the cracked roof, one beast vanished as it came to drink." />
+  <Def id="lastGate" name="Broken Spear Gate"
+       story="The guards' broken spears lined both sides of the road, and travelers took the long way round." />
+  <Def id="grainCourt" name="Chaff Market"
+       story="Grain spilled from rotting sacks and sprouted between the cobbles into a little field of wheat." />
+  <Def id="bellYard" name="Knell Yard"
+       story="Long after the belfry burned down, a bell rang beneath each gravestone on the anniversary of the death." />
+  <Def id="sealHouse" name="Waxsealed Treasury"
+       story="The wax seal on the door was intact, yet someone was counting coins in the vault below." />
+  <Def id="redHearth" name="Red Ash Forge"
+       story="Each morning a trail of footprints in red ash led from the cold forge to the well." />
+</Language>

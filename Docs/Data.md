@@ -20,7 +20,8 @@
 | [Creatures.xml](../XML/Creatures.xml) | 旅人 6 種族、住民 5 職種、[通常敵 250 種](Bestiary.md)、固有種 3 種、リザナギア、野生動物 120 種 | 記号、色、能力、耐性、体型、特技、食性、適温、生息域、[全体HPの有無](Vitality.md)、[賢さ](Tactics.md) |
 | [Races.xml](../XML/Races.xml) | 人型 6 種族 | [六大能力の初期値](Progression.md)、生成年齢、寿命、遺伝する特徴、婚姻条件。[家族と血統](Family.md) |
 | [Biomes.xml](../XML/Biomes.xml) | 海を含む 10 種 | 気候帯、出現比率、標高、気温、植生、地図の色と文字、動物相。[追加例](GeographyData.md) |
-| [Structures.xml](../XML/Structures.xml) | 40 種の基本形と 25 種の修飾、滅亡都市の廃墟 | 生成バイオーム、レベル範囲、階数、階ごとの命令、歴史上の役割。[生成命令](GeographyData.md) |
+| [Strongholds.xml](../XML/Strongholds.xml) | 17 系統の群れと 10 種の拠点 | [洞窟・廃墟](Strongholds.md)の種類別生成数、記号、群れの規模、来歴 |
+| [Structures.xml](../XML/Structures.xml) | 45 種の基本形と 25 種の修飾、滅亡都市の廃墟 | 生成バイオーム、レベル範囲、階数、階ごとの命令、歴史上の役割。[生成命令](GeographyData.md) |
 | [Geology.xml](../XML/Geology.xml) | 鉱石 8 種、宝石 10 種、石材 10 種、樹木 10 種 | 生成高度、分布、材質と表示。[採掘・伐採](Mining.md) |
 | [Furniture.xml](../XML/Furniture.xml) | 壁、ドア、支柱、橋、床、階段、家具 6 種 | 材質、必要量、追加材料、教師、文字と色、効能。`Floor` と `Stairs` は初期習得。[建築と家具](Construction.md)・[床と階段](Storeys.md)・[橋](Bridges.md) |
 | [Actions.xml](../XML/Actions.xml) | 追加用の空の表 | [キー、対象、確認、行動時間、必要技能](ModJourney.md)。検索、使用条件、お気に入り |

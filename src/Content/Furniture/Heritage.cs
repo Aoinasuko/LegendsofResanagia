@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-public enum DecorKind { 飾り, 絨毯, 観葉植物, 食卓, 腰掛け, 衝立, 飾り棚 }
+public enum DecorKind { 飾り, 絨毯, 観葉植物, 食卓, 腰掛け, 衝立, 飾り棚, 寝台 }
 public sealed record DecorDesign(int Id, int Year, int NationId, int SiteId, bool National,
     DecorKind Kind, string Name, char Glyph, int Color, string Material, string Story);
 
@@ -27,7 +27,8 @@ internal static class Heritage
         var town = g.Site(d.SiteId)!;
         var nation = g.Nations.First(n => n.Id == d.NationId);
         string origin = d.National ? Loc.T("Text.Heritage.Describe.01") : Loc.T("Text.Heritage.Describe.02");
-        return Loc.T("Text.Heritage.Describe.03", d.Glyph, d.Kind, origin, d.Year, nation.Name, town.Name, Loc.Label(d.Material), d.Story) +
+        string kind = d.Kind == DecorKind.寝台 ? Loc.T("Beds.Kind") : d.Kind.ToString();
+        return Loc.T("Text.Heritage.Describe.03", d.Glyph, kind, origin, d.Year, nation.Name, town.Name, Loc.Label(d.Material), d.Story) +
             (town.Ruined == 0 ? "" : Loc.T("Text.Heritage.Describe.04", town.Ruined));
     }
 
@@ -49,6 +50,7 @@ internal static class Heritage
             DecorKind.観葉植物 => 'v',
             DecorKind.食卓 => 'o',
             DecorKind.腰掛け => 'h',
+            DecorKind.寝台 => 'b',
             DecorKind.衝立 => '|',
             _ => ']'
         };
@@ -61,7 +63,8 @@ internal static class Heritage
 
     // A new settlement inherits its country's standard but commissions its
     // own textiles, woodwork and potted plants.
-    internal sealed record Suite(DecorDesign Emblem, DecorDesign Rug, DecorDesign Plant, DecorDesign Table, DecorDesign Seat);
+    internal sealed record Suite(DecorDesign Emblem, DecorDesign Rug, DecorDesign Plant, DecorDesign Table,
+        DecorDesign Seat, DecorDesign Bed);
     static DecorDesign Standard(Game g, Site town, Nation nation, Random rng, string occasion)
     {
         var dye = Dyes[rng.Next(Dyes.Length)];
@@ -96,7 +99,9 @@ internal static class Heritage
             $"{town.Name}を築いた家族が一緒に食卓を囲めるよう、木工職人が{wood}の天板を丸く削り、縁に{pattern}の模様を刻んだ。");
         var seat = Create(g, town, DecorKind.腰掛け, $"{town.Name}の三脚椅子", 0xd0986e, wood,
             $"{town.Name}の大工が最初の食卓を作った端材で、土間でもぐらつきにくい三本脚の椅子をこしらえた。");
-        return new(emblem, rug, pot, table, seat);
+        var bed = Create(g, town, DecorKind.寝台, Loc.T("Beds.Name", town.Name, Loc.Label(wood)), 0x8ddbb2,
+            wood, Loc.T("Beds.Origin", town.Name, Loc.Label(wood)));
+        return new(emblem, rug, pot, table, seat, bed);
     }
 
     // Group furniture around the centre and outer corners. Keep the doorway
@@ -131,8 +136,14 @@ internal static class Heritage
         if (open.Count >= 6 && use is Facility.Tavern or Facility.Hall or Facility.Temple or Facility.Church)
         {
             var column = open.MinBy(c => Math.Abs(c.X - midX) + Math.Abs(c.Y - (doorY <= midY ? bottom : top)));
+            open.Remove(column);
             g.At(column.X, column.Y).Pillar = use == Facility.Tavern ? "oak" : use == Facility.Hall ? "granite" : "marble";
         }
+        // Local beds use the same sparse index as the rest of the furnishings.
+        // The entrance and the counter stay open even in a three-by-three shop.
+        if (open.Count > 0) Put(suite.Bed, left, bottom);
+        if (open.Count >= 3 && use is Facility.Home or Facility.Barracks or Facility.Inn)
+            Put(suite.Bed, right, top);
     }
 
     // Add a later commission to an existing room. A change of rulers should

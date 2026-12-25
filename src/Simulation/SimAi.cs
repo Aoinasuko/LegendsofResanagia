@@ -86,8 +86,38 @@ public static partial class Sim
             group.Add(a);
         }
 
-        bool OffDuty(Actor a) => a.Role == Role.Guard ? night != a.NightShift :
-            g.Minute >= 1320 || g.Minute < 360;
+        bool OffDuty(Actor a)
+        {
+            if (a.Tireless) return false;
+            if (a.Role == Role.Guard && a.CaravanId == 0) return night != a.NightShift;
+            bool nocturnal = a.Cycle == ActivityCycle.Nocturnal;
+            if (a.CaravanId != 0 || a.Role is Role.Resident or Role.Merchant or Role.Recruit or Role.Captive)
+                return nocturnal ? g.Minute is >= 600 and < 1080 : g.Minute is >= 1320 or < 360;
+            return nocturnal != night;
+        }
+
+        // Decisions cost actions, but the gauge is always updated by the world clock.
+        // Companions camp with the player. Guards keep their watch rotation.
+        bool RestAction(Actor a)
+        {
+            if (a.Tireless) return false;
+            if (a.Rest == 0) return true;
+            bool sleeping = a.Sleep > 0;
+            bool inactive = a.Companion ? p.Sleep > 0 : OffDuty(a);
+            bool foraging = !a.Companion && a.Role is Role.Animal or Role.Beast && a.Hunger < 55;
+            if (sleeping && a.Rest < Actor.MaxRest / 4) return true;
+            bool tracking = a.Pursuit is { } last && last.Hero == p.Id && g.Turn - last.Turn <= MemoryTurns;
+            if (a.Alert > 0 || a.Flight != null || a.Quarry != 0 || a.ChargingSkill != null || tracking ||
+                (!inactive || foraging) && a.Rest > 12)
+            {
+                a.Sleep = 0;
+                return false;
+            }
+            if (sleeping) return true;
+            if ((a.Detained || ReachBed(a)) && a.Alive && !Immobilized(a) && a.Alert == 0)
+                a.Sleep = 1;
+            return true;
+        }
 
         bool Open(Actor a, int x, int y, int z)
         {
@@ -270,7 +300,6 @@ public static partial class Sim
 
         void Companion(Actor a)
         {
-            a.Sleep = 0;
             if (a.Hunger <= 20 && g.Turn % 4 == 0)
             {
                 if (a.Diet == Diet.Herbivore && Edible(g, a.X, a.Y, a.Z, true)) EatPlant(g, a);
@@ -289,13 +318,6 @@ public static partial class Sim
         void Citizen(Actor a)
         {
             if (DisputeAction(a)) return;
-            if (OffDuty(a) && a.Alert == 0)
-            {
-                if (a.Distance(a.HomeX, a.HomeY, a.HomeZ) > 0) Approach(a, a.HomeX, a.HomeY, a.HomeZ);
-                a.Sleep = a.Distance(a.HomeX, a.HomeY, a.HomeZ) <= 1 ? 1 : 0;
-                return;
-            }
-            a.Sleep = 0;
             if (a.Role == Role.Guard)
             {
                 int range = Math.Clamp(7 + Personality.Change(a, TraitEffect.Intervention), 1, 12);
@@ -363,8 +385,6 @@ public static partial class Sim
                 return;
             }
             bool hungry = a.Hunger < 55;
-            a.Sleep = a.Nocturnal != night && !hungry && a.Alert == 0 ? 1 : 0;
-            if (a.Sleep > 0) return;
             if (a.Diet == Diet.Herbivore && a.Alert > 0 &&
                 Nearest(a, 4, c => c.Diet == Diet.Carnivore && !c.Companion) is { } predator)
             {
@@ -463,6 +483,7 @@ public static partial class Sim
                 a.ActionCredit %= 100;
                 for (int action = 0; action < actions && a.Alive && p.Alive && !Immobilized(a); action++)
                 {
+                    if (RestAction(a)) continue;
                     if (a.Detained && !a.Companion || JusticeAction(a)) continue;
                     if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
                     if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;

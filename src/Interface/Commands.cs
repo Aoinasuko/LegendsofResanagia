@@ -88,7 +88,8 @@ internal sealed partial class Adventure
 
         CloseMenu();
         int speed = Sim.Speed(P);
-        if (Sim.Immobilized(P))
+        if (P.Sleep > 0) route.Clear();
+        else if (Sim.Immobilized(P))
         {
             route.Clear();
             g.Log(P.Unconscious ? Sim.VitalStatus(P) + Loc.T("Log.Commands.Act.01") : Loc.T("Log.Commands.Act.02"));
@@ -103,8 +104,14 @@ internal sealed partial class Adventure
                 for (int i = 0; i < cost && P.Alive && g.Won == wasWon; i++)
                 {
                     Sim.SpendAction(g, speed);
-                    if (Sim.Immobilized(P)) break;
+                    if (P.Sleep > 0 || Sim.Immobilized(P)) break;
                 }
+            Scenarios.Evaluate(g);
+        }
+        if (P.Sleep > 0 && P.Alive)
+        {
+            route.Clear();
+            Sim.SleepUntilRested(g);
             Scenarios.Evaluate(g);
         }
         Society.UpdateRumors(g);
@@ -411,13 +418,21 @@ internal sealed partial class Adventure
     void Rest(bool inn = false)
     {
         if (Here.Aquatic) { g.Log(Loc.T("Log.Commands.Rest.01")); return; }
+        int gain = Sim.RestGain(g, P, inn);
+        string details = "\n\n" + Loc.T("UI.Commands.Rest.04") +
+            (inn || Sim.RestingPlace(g, P) ? "\n\n" + Loc.T("Rest.Bedding") : "") +
+            (inn ? Loc.T("UI.Commands.Rest.06") : Loc.T("UI.Commands.Rest.07"));
+        string Preview(int hours)
+        {
+            if (P.Tireless) return Loc.T("Rest.Tireless");
+            int after = Actor.RestPercentage(P.Rest + hours * 12 * gain);
+            return Loc.T("Rest.Preview", P.RestPercent, after);
+        }
         Open(inn ? Loc.T("UI.Commands.Rest.01") : Loc.T("UI.Commands.Rest.02"), new[] { 1, 3, 6, 8, 12 }.Select(hours =>
-            new Row(hours + Loc.T("UI.Commands.Rest.03"), Loc.T("UI.Commands.Rest.04") +
-                (Construction.Bed(g, P) ? Loc.T("UI.Commands.Rest.05") : "") +
-                (inn ? Loc.T("UI.Commands.Rest.06") : Loc.T("UI.Commands.Rest.07")), () => Act(() =>
+            new Row(hours + Loc.T("UI.Commands.Rest.03"), Preview(hours) + details, () => Act(() =>
                 {
                     if (inn) { if (P.Gold < 5) { g.Log(Loc.T("Log.Commands.Rest.02")); return false; } P.Gold -= 5; P.Hunger = 100; }
-                    Sim.Sleep(g, hours); return true;
+                    Sim.Sleep(g, hours, inn); return true;
                 }, false))));
     }
     string Profile(Actor a)

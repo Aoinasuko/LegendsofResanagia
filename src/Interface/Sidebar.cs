@@ -36,6 +36,8 @@ internal sealed partial class Adventure
         else if (g.MarkX >= 0 && P.Z == 0)
             SidebarPair(c, 4, terrain, Dim, "* " + Bearing(g.MarkX, g.MarkY), Gold);
         else c.Print(SidebarX, 4, Grid.Cut(terrain, SidebarWidth), Dim);
+        if (tile.Aquatic && P.Z < 0)
+            SidebarPair(c, 5, Loc.T("UI.Sidebar.DrawSidebar.12"), Paper, $"{P.Air}/{Talents.Breath(P)}", P.Air <= (water ? -P.Z : 4) ? Coral : Aqua);
 
         SidebarPair(c, 6, "@  " + P.Name, Gold, $"{P.Gold} G", Gold);
         var hp = DisplayHp(P);
@@ -44,11 +46,13 @@ internal sealed partial class Adventure
         SidebarPair(c, 7, hpLabel, Paper, $"{hp.Value}/{hp.Max}", hpColor);
         SidebarPair(c, 8, "MP", Paper, $"{P.Mp}/{P.MaxMp}", Sky);
         SidebarPair(c, 9, Loc.T("UI.Sidebar.DrawSidebar.11"), Paper, $"{P.Hunger}/100", P.Hunger <= 20 ? Coral : Gold);
+        int rest = P.RestPercent;
+        int bars = (rest + 9) / 10;
+        string meter = P.Tireless ? Loc.T("Rest.Tireless") : $"[{new string('=', bars)}{new string('.', 10 - bars)}]  {rest,3}%";
+        SidebarPair(c, 10, Loc.T("Rest.Label"), Paper, meter, rest <= 25 ? Coral : rest <= 50 ? Gold : Aqua);
         int load = Society.LoadGrams(P);
-        SidebarPair(c, 10, Loc.T("UI.Sidebar.Speed"), Paper, Sim.Speed(P).ToString(), load > Sim.FreeLoad ? Coral : Paper);
-        SidebarPair(c, 11, Loc.T("UI.Sidebar.Load"), Paper, $"{load / 1000.0:0.0}/{Sim.FreeLoad / 1000.0:0.###} kg", load > Sim.FreeLoad ? Coral : Paper);
-        if (tile.Aquatic && P.Z < 0)
-            SidebarPair(c, 12, Loc.T("UI.Sidebar.DrawSidebar.12"), Paper, $"{P.Air}/{Talents.Breath(P)}", P.Air <= (water ? -P.Z : 4) ? Coral : Aqua);
+        SidebarPair(c, 11, Loc.T("UI.Sidebar.Speed"), Paper, Sim.Speed(P).ToString(), load > Sim.FreeLoad ? Coral : Paper);
+        SidebarPair(c, 12, Loc.T("UI.Sidebar.Load"), Paper, $"{load / 1000.0:0.0}/{Sim.FreeLoad / 1000.0:0.###} kg", load > Sim.FreeLoad ? Coral : Paper);
         DrawConditions(c);
         if (page is not (Page.Inspect or Page.Aim))
         {

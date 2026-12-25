@@ -2,7 +2,7 @@ namespace Resanagia;
 
 public partial class Actor
 {
-    public bool Territorial, Nocturnal, Marine, Flies, WingFlight;
+    public bool Territorial, Marine, Flies, WingFlight;
     public int Exposure, Cooldown, Alert;
     public string[]? Anatomy;
 }
@@ -95,13 +95,17 @@ public static partial class Sim
             {
                 a.Skills[^1] = $"効能・{SharedEffects.Key(effect)}";
             }
+            // Use the existing wildlife roll for beasts and a separate seed for giants
+            // so the new rhythm does not change later encounters in the same world.
+            if (s.Cycle == null)
+                a.Cycle = (ActivityCycle)(s.Role == Role.Beast ? g.Roll(3) :
+                    (int)(WorldGen.Sample(g.Seed ^ 0x4B27, a.Id, (int)a.Role) % 3));
             if (s.Role == Role.Beast)
             {
-                a.Nocturnal = g.Roll(2) == 0;
                 a.Territorial = g.Roll(2) == 0;
                 a.Diet = g.Roll(2) == 0 ? Diet.Herbivore : Diet.Carnivore;
                 a.Hostile = false;
-                a.Description += (a.Nocturnal ? "夜行" : "昼行") + (a.Diet == Diet.Carnivore ? "・肉食" : "・草食")
+                a.Description += Loc.T("Rest." + a.Cycle) + (a.Diet == Diet.Carnivore ? "・肉食" : "・草食")
                     + (a.Territorial ? "・縄張りを守る" : "");
             }
         }
@@ -215,7 +219,8 @@ public static partial class Sim
         {
             if (site.IsTown || site.Kind == SiteKind.Tower && site.Wizard) continue;
             bool lair = site.Kind == SiteKind.Lair;
-            bool unique = site.Kind == SiteKind.Dungeon && StructureCatalog.At(site.Type).Layout == 3 && cave < SpawnRules.CaveGuardians;
+            bool unique = site.ClanId == "" && site.Kind == SiteKind.Dungeon &&
+                StructureCatalog.Definition(site.Type).Layout == Layout.Cave && cave < SpawnRules.CaveGuardians;
             for (int z = site.MinZ; z <= site.MaxZ; z++)
             {
                 if (lair && z != site.EndZ || z == 0 && site.EndZ != 0) continue;
@@ -230,6 +235,27 @@ public static partial class Sim
                 int Clearance((int X, int Y, Tile Tile) c) => stairs.Length == 0 ? 3 :
                     stairs.Min(s => Math.Max(Math.Abs(s.X - c.X), Math.Abs(s.Y - c.Y)));
                 var safe = choices.Where(c => Clearance(c) >= 3 && !g.At(c.X, c.Y, z + 1).Open).ToArray();
+                int tier = Math.Clamp(site.Difficulty + Math.Max(0, Math.Abs(z) - 1) / SpawnRules.FloorsPerTier, 1, 5);
+                if (site.ClanId != "")
+                {
+                    var group = Strongholds.Group(g, site, tier, z);
+                    bool Suitable(Tile t) => !t.Aquatic && t.Trap == null && t.Terrain is not (Terrain.Water or Terrain.Oasis);
+                    var room = safe.Where(c => Suitable(c.Tile)).ToArray();
+                    if (room.Length < group.Length)
+                        room = choices.Where(c => Clearance(c) >= 2 && Suitable(c.Tile) && !g.At(c.X, c.Y, z + 1).Open).ToArray();
+                    if (room.Length == 0) continue;
+                    var center = g.Pick(room);
+                    int index = 0;
+                    foreach (var cell in room.OrderByDescending(c => Clear(g, center.X, center.Y, c.X, c.Y, z))
+                        .ThenBy(c => Math.Max(Math.Abs(c.X - center.X), Math.Abs(c.Y - center.Y))))
+                    {
+                        if (!occupied.Add((cell.X, cell.Y, z))) continue;
+                        var member = Create(g, group[index++], cell.X, cell.Y, site.Id, z);
+                        member.Name = UniqueName(g, names);
+                        if (index == group.Length) break;
+                    }
+                    continue;
+                }
                 var (x, y, _) = safe.Length == 0 ? choices.MaxBy(Clearance) : g.Pick(safe);
                 occupied.Add((x, y, z));
                 if (lair) Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
@@ -243,8 +269,7 @@ public static partial class Sim
                 {
                     // Enter near the site's base danger and increase the
                     // challenge every four floors in either direction.
-                    int tier = Math.Clamp(site.Difficulty + Math.Max(0, Math.Abs(z) - 1) / SpawnRules.FloorsPerTier, 1, 5) - 1;
-                    var (rule, context, count) = SpawnRules.Pick(g, site, x, y, z, tier + 1);
+                    var (rule, context, count) = SpawnRules.Pick(g, site, x, y, z, tier);
                     if (rule != null)
                     {
                         var group = new List<Actor>();
@@ -271,10 +296,10 @@ public static partial class Sim
                         }
                         continue;
                     }
-                    var deck = decks[tier];
+                    var deck = decks[tier - 1];
                     if (deck.Count == 0)
                     {
-                        var kinds = CreatureDefinitions.Tiers[tier].ToArray();
+                        var kinds = CreatureDefinitions.Tiers[tier - 1].ToArray();
                         random.Shuffle(kinds);
                         foreach (var kind in kinds) if (!SpawnRules.Managed.Contains(kind)) deck.Enqueue(kind);
                         if (deck.Count == 0) continue;

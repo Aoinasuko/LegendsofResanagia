@@ -7,6 +7,30 @@
   <Generator id="vault"><Floor code="DenseMaze" /></Generator>
   <Command id="GalleryWing" code="Room -3 1 1 1; Join 4 -3" />
   <Generator id="gallery"><Floor code="Maze; GalleryWing" /><Floor code="Cavern" /></Generator>
+  <!-- 群れの住む洞窟。双子の巣穴、吹き抜ける通路、縦穴の棚、円座、岸辺の窪み。 -->
+  <Generator id="pairedDens">
+    <Floor code="Cavern; Room -3 0 2 1; Room 3 0 2 1" />
+    <Floor code="Maze; Room -3 2 2 1; Room 3 -2 2 1; Join 0 0" />
+  </Generator>
+  <Generator id="windPipes">
+    <Floor code="Cavern; Room 0 0 1 4; Join -5 -3; Join 5 3" />
+    <Floor code="DenseMaze; Room 0 1 5 1; Join -4 4; Join 4 -4" />
+    <Floor code="Cavern; Room 2 0 1 4; Room -3 -1 1 2" />
+  </Generator>
+  <Generator id="silverLedges">
+    <Floor code="DenseMaze; Room -3 -2 2 1; Room 3 2 2 1" />
+    <Floor code="Cavern; Room 0 -3 4 1; Join 4 3" />
+    <Floor code="Maze; Room 0 3 4 1; Join -4 -3" />
+  </Generator>
+  <Generator id="echoChamber">
+    <Floor code="Cavern; Room 0 0 3 2; Join -5 0; Join 5 0" />
+    <Floor code="Maze; Room 0 0 2 2; Room -4 -3 1 1; Room 4 3 1 1" />
+  </Generator>
+  <Generator id="poolBanks">
+    <Floor code="Cavern; Room -4 0 1 3; Room 4 0 1 3" />
+    <Floor code="Cavern; Room 0 2 3 1; Room 0 -3 2 1" />
+    <Floor code="Maze; Room -2 1 2 2; Room 3 -2 1 2" />
+  </Generator>
   <Depth id="fort" bands="1:3-6" />
   <Depth id="tower" bands="1:12-40 9:2-9" />
   <Depth id="dungeon" bands="48:3-5 30:6-12 14:13-30 8:31-50" />
@@ -14,6 +38,8 @@
   <Depth id="study" bands="1:2-5" />
   <Depth id="observatory" bands="1:100-100" />
   <Depth id="deep" bands="1:50-50" />
+  <Depth id="den" bands="3:3-4 1:5-6" />
+  <Depth id="shaft" bands="1:3-4 3:5-6" />
   <Ruin minLevel="2" maxLevel="14" difficulty="2" wallSurvival="3" minRemnants="1" maxRemnants="3" />
   <Family layout="Keep" kind="Fort" generator="fort" depth="fort" minLevel="2" maxLevel="38" biomes="*">
     <Form id="keep0" name="山砦" motif="0" />
@@ -70,6 +96,13 @@
     <Form id="palace2" name="修道院跡" motif="2" />
     <Form id="palace3" name="水道橋跡" motif="3" />
     <Form id="palace4" name="離宮跡" motif="4" />
+  </Family>
+  <Family layout="Cave" kind="Dungeon" generator="pairedDens" depth="den" minLevel="1" maxLevel="32" biomes="*">
+    <Form id="twinFangs" name="二つ牙の岩屋" motif="0" pack="twinFangs" />
+    <Form id="whistleHole" name="口笛の風穴" motif="1" pack="whistleHole" generator="windPipes" />
+    <Form id="silkWell" name="銀糸の縦穴" motif="2" pack="silkWell" generator="silverLedges" depth="shaft" />
+    <Form id="drumVault" name="鳴り石の洞" motif="3" pack="drumVault" generator="echoChamber" depth="shaft" />
+    <Form id="moonPool" name="月映えの水窟" motif="4" pack="moonPool" generator="poolBanks" />
   </Family>
   <Aspect hazard="Rubble" hint="崩れた石壁" names="未踏の 封印された 忘却の 崩落した 瓦礫に埋もれた" />
   <Aspect hazard="Flood" hint="水に沈んだ床" names="露に濡れた 湧泉の 水没した 奔流の 飛瀑の" />

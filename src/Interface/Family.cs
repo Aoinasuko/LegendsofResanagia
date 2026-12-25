@@ -43,7 +43,7 @@ internal sealed partial class Adventure
                     if (inn && P.Gold < 5) { g.Log(Loc.T("Log.Family.RestOptions.01")); return false; }
                     if (!Family.Together(g, spouse)) return false;
                     if (inn) { P.Gold -= 5; P.Hunger = 100; }
-                    Sim.Sleep(g, 8);
+                    Sim.Sleep(g, 8, inn);
                     return true;
                 }, false), Gold)
         ]);
@@ -149,6 +149,7 @@ internal sealed partial class Adventure
         heir.SiteId = 0; heir.Facility = Facility.None;
         heir.Companion = heir.Hostile = false;
         heir.Sleep = 0;
+        heir.Rest = Actor.MaxRest;
         foreach (var a in g.Actors)
             if (a.Bonds?.TryGetValue(heir.Id, out int score) == true) a.Affinity = score;
         g.AwaitingHeir = false;
