@@ -121,6 +121,8 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 23　ダンジョンの命令
 
+建造物の数や階数の指定は[地形と建造物の XML](GeographyData.md)、初期配置の例は[建造物ごとの生成数](StructureCounts.md)を参照。
+
 [Structures.xml](../XML/Structures.xml) の `Command` は繰り返し使える部品。`code` には Join と Room だけを並べる。再帰参照はできない。各階は Tower、Maze、DenseMaze、Cavern のいずれかから開始し、展開後は 64 命令まで。
 
 ```xml

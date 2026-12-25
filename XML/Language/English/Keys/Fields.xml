@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Fields.NeedSoil">Use the hoe on grass or bare earth.</Text>
+  <Text key="Fields.Already">The soil here is already tilled.</Text>
+  <Text key="Fields.ClearFirst">Remove the plant underfoot first.</Text>
+  <Text key="Fields.Tilled">You till the soil underfoot.</Text>
+  <Text key="Fields.Name">Tilled soil</Text>
+  <Text key="Fields.Protected">Other plants cannot spread onto tilled soil.</Text>
+  <Text key="Fields.Owned">Field of {0}</Text>
+  <Text key="Fields.Theft">Taking these crops counts as theft.</Text>
+  <Text key="Fields.Steal">Steal</Text>
+  <Text key="Fields.Help">Use a hoe to till the ground underfoot (=). Other plants cannot spread onto it.</Text>
+</Language>

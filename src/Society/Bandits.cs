@@ -2,7 +2,7 @@ namespace Resanagia;
 
 public sealed class BandCamp
 {
-    public int Id, X, Y, WatchX, WatchY, NationId, Year, WarningId;
+    public int Id, X, Y, WatchX, WatchY, NationId, Year, WarningId, MountainSiteId;
     public string Name = "", Origin = "";
     public bool Destroyed;
     public List<Item> Spoils = [];
@@ -234,9 +234,11 @@ internal static partial class Roads
         if (camp.WarningId != 0 && g.Ground.Find(i => i.Id == camp.WarningId) is { } sign &&
             sign.Inscription.StartsWith(camp.Name, StringComparison.Ordinal))
             sign.Inscription = $"{g.Year}年、{g.Player.Name}が{camp.Name}を討伐。安心してお通りください。";
-        for (int y = camp.Y - 2; y <= camp.Y + 2; y++)
-            for (int x = camp.X - 3; x <= camp.X + 3; x++)
-                g.At(x, y).Terrain = Terrain.Ground;
+        // A mountain camp is part of a dungeon. Its tunnels and stairs survive the raid.
+        if (camp.MountainSiteId == 0)
+            for (int y = camp.Y - 2; y <= camp.Y + 2; y++)
+                for (int x = camp.X - 3; x <= camp.X + 3; x++)
+                    g.At(x, y).Terrain = Terrain.Ground;
         foreach (var item in camp.Spoils)
         {
             (item.X, item.Y, item.Z) = (camp.X, camp.Y, 0);

@@ -44,6 +44,7 @@ internal sealed partial class Adventure
             c.Fill(0, 42, Grid.W, 1, Ink.Void);
             c.Center(0, 42, Grid.W, notice, Sun);
         }
+        if (PendingInput) DrawPrompt(c);
     }
 
     void DrawTitle(Grid c)
@@ -104,26 +105,18 @@ internal sealed partial class Adventure
     }
 
     const int ListRows = 26;
-    bool confirming;
-    sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper, bool ItemOnly = false);
+    sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper, bool ItemOnly = false, string Section = "");
     List<Row> rows = [];
     string title = "", hint = "";
     Action? back, toggle;
-    void CloseMenu() { inspectingDetails = false; page = Page.Play; }
+    void CloseMenu() { recallRequest = null; inspectingDetails = false; page = Page.Play; }
     void Open(string name, IEnumerable<Row> items, Action? cancel = null, int selected = 0, string footer = "", Action? tab = null)
     {
         var entries = items.ToList();
         if (entries.Count == 0) entries.Add(new(Loc.T("UI.Screens.Open.01"), Loc.T("UI.Screens.Open.02"), null, Dim));
-        confirming = false;
         rows = entries; title = name; cursor = Math.Clamp(selected, 0, rows.Count - 1);
         detailOffset = detailPage = 0;
         page = Page.List; back = cancel ?? CloseMenu; toggle = tab; hint = footer;
-    }
-    void Confirm(string heading, string warning, Action yes, Action? no = null)
-    {
-        Action cancel = no ?? CloseMenu;
-        Open(heading, [new(Loc.T("UI.Screens.Confirm.01"), warning, cancel), new(Loc.T("UI.Screens.Confirm.02"), warning, yes, Coral)], cancel);
-        confirming = true;
     }
     int detailOffset, detailPage;
     const int DetailWidth = 59, DetailHeight = 26;
@@ -162,7 +155,6 @@ internal sealed partial class Adventure
     int TabStep { get; set; } = 1;
     int LetterRow(Keys k)
     {
-        if (confirming && k is Keys.Y or Keys.N) return k == Keys.Y ? 1 : 0;
         int first = MenuLetters.Start(cursor, ListRows);
         int index = MenuLetters.Index(k, Math.Min(ListRows, rows.Count - first));
         return index < 0 ? -1 : first + index;
@@ -229,10 +221,17 @@ internal sealed partial class Adventure
         int gap = count > 13 ? 1 : 2;
         c.Print(6, 3, Grid.Cut(title, 100), Gold);
         c.Print(110, 3, $"{cursor + 1,6} / {rows.Count}", Dim);
+        // Headings have no cursor or shortcut of their own. Repeat them on each page.
+        int headings = 0;
         for (int j = 0; j < count; j++)
         {
-            int i = first + j, y = 7 + j * gap;
+            int i = first + j, y = 7 + headings + j * gap;
             var row = rows[i];
+            if (row.Section.Length > 0 && (j == 0 || row.Section != rows[i - 1].Section))
+            {
+                c.Print(6, y++, row.Section, Gold);
+                headings++;
+            }
             MenuLetters.Mark(c, 6, y, j, i == cursor);
             c.Print(11, y, Grid.Cut(row.Name, 53), i == cursor && row.Color == Paper ? Aqua : row.Color);
         }
@@ -244,7 +243,7 @@ internal sealed partial class Adventure
             for (int j = 0; j < lines.Length; j++)
             {
                 string line = lines[j];
-                int color = confirming ? Sun : line.StartsWith('【') || line.StartsWith('[') ? Gold :
+                int color = line.StartsWith('【') || line.StartsWith('[') ? Gold :
                     IsGearHeading(line) ? Aqua :
                     j == 0 && detailPage == 0 ? (current.Color == Paper ? Aqua : current.Color) : Paper;
                 c.Print(70, 7 + j, line, color);
@@ -254,14 +253,14 @@ internal sealed partial class Adventure
         }
         else
         {
-            int next = confirming ? 7 : c.Paragraph(70, 7, DetailWidth, current.Name, current.Color == Paper ? Aqua : current.Color, 4) + 1;
+            int next = c.Paragraph(70, 7, DetailWidth, current.Name, current.Color == Paper ? Aqua : current.Color, 4) + 1;
             if (current.Text.Length != 0 && !current.Name.EndsWith(current.Text, StringComparison.Ordinal))
             {
                 var lines = Grid.Lines(current.Text, DetailWidth).ToArray();
                 int space = 34 - next;
                 detailOffset = Math.Clamp(detailOffset, 0, Math.Max(0, lines.Length - space));
                 for (int j = 0; j < space && j + detailOffset < lines.Length; j++)
-                    c.Print(70, next + j, lines[j + detailOffset], confirming ? Sun : Paper);
+                    c.Print(70, next + j, lines[j + detailOffset], Paper);
                 if (lines.Length > space)
                     c.Print(70, 35, Loc.T("UI.Screens.DrawList.01", detailOffset + 1, detailOffset + space, lines.Length), Dim);
             }
@@ -271,7 +270,6 @@ internal sealed partial class Adventure
         string help = Loc.T("UI.Menu.Letters", MenuLetters.Range(count));
         if (selectable) help += Loc.T("UI.Menu.Accept");
         if (rows.Count > ListRows) help += Loc.T("UI.Menu.Pages");
-        if (confirming) help += Loc.T("UI.Menu.Confirm");
         c.Print(6, 39, help + Loc.T("UI.Screens.DrawList.03"), Dim);
     }
 }

@@ -6,7 +6,7 @@
   <Text key="Log.Adventure.Start.02">[Enter] できること</Text>
   <Text key="Log.Adventure.NextGeneration.01">2年が過ぎた。{0}年。</Text>
   <Text key="Log.Atlas.AtlasKey.01">地図の目印を消した。</Text>
-  <Text key="Log.Commands.ExecuteField.01">目印がない。[M] 世界地図</Text>
+  <Text key="Log.Commands.ExecuteField.01">目印がない。[Shift+M] 世界地図</Text>
   <Text key="Log.Commands.Act.01">。時間が過ぎた。</Text>
   <Text key="Log.Commands.Act.02">動けない。時が過ぎた。</Text>
   <Text key="Log.Commands.Spells.01">術を知らない。[I] 魔法書を読む</Text>
@@ -36,14 +36,6 @@
   <Text key="Log.Records.Civic.05">世界地図に記した。 </Text>
   <Text key="Log.Traps.DisarmMenu.01">罠がない。[s] で探し、隣へ。</Text>
   <Text key="Log.Travel.Mark.01">「{0}」に目印を付けた。 {1}   [U] {2}</Text>
-  <Text key="Log.Travel.OfferPassage.01">未踏の地へ渡るには案内が要る。[U] 徒歩400歩まで</Text>
-  <Text key="Log.Travel.OfferPassage.02">渡りの術は敵のいない地表の陸地で使う。</Text>
-  <Text key="Log.Travel.OfferPassage.03">沈黙で渡りの術を唱えられない。</Text>
-  <Text key="Log.Travel.OfferPassage.04">渡りの術には {0} MP 必要だ。</Text>
-  <Text key="Log.Travel.OfferPassage.05">水上には降りられない。</Text>
-  <Text key="Log.Travel.OfferPassage.06">危険だ。詠唱を中断した。</Text>
-  <Text key="Log.Travel.OfferPassage.07">安全な着地点がない。</Text>
-  <Text key="Log.Travel.OfferPassage.08">{0}付近に降りた。[U] 目印へ</Text>
   <Text key="Log.Walking.WalkReport.01">連続歩行</Text>
   <Text key="Log.Walking.WalkReport.02">自動移動</Text>
   <Text key="Log.BodyEffects.Status.01">死の宣告</Text>
@@ -75,8 +67,6 @@
   <Text key="Log.Flow.Carry.03">{0}は{1}に押し流された！ {2}</Text>
   <Text key="Log.Flow.AdvanceFlow.01">溶岩が流れ込んだ！</Text>
   <Text key="Log.Flow.AdvanceFlow.02">水がなだれ込んだ！</Text>
-  <Text key="Log.Justice.PassageTo.01">{0}が渡りの術を準備した。</Text>
-  <Text key="Log.Justice.PassageTo.02">{0}が渡りの術で現れた。</Text>
   <Text key="Log.Mana.Check.01">沈黙で唱えられない。</Text>
   <Text key="Log.Mana.Check.02">{0}の残りは0。魔法書で補充。</Text>
   <Text key="Log.Mana.Reserve.01">{0}を使い切った。魔法書で補充。</Text>
@@ -153,9 +143,9 @@
   <Text key="Log.SimHealth.Ailments.01">【臓器不全】全体HP −{0} 残り{1}。要欠損再生！</Text>
   <Text key="Log.SimHealth.Ailments.02">{0}の守護が解けた。</Text>
   <Text key="Log.SimHealth.Ailments.03">{0}に遅効性の毒が回った！</Text>
-  <Text key="Log.SimVertical.Climb.01">上り階段がない。</Text>
-  <Text key="Log.SimVertical.Climb.02">下り階段がない。</Text>
-  <Text key="Log.SimVertical.Climb.03">階段の先が塞がっている。</Text>
+  <Text key="Log.SimVertical.Climb.01">ここからは上れない。</Text>
+  <Text key="Log.SimVertical.Climb.02">ここからは下りられない。</Text>
+  <Text key="Log.SimVertical.Climb.03">行き先が塞がっている。</Text>
   <Text key="Log.SimVertical.Climb.04">上り</Text>
   <Text key="Log.SimVertical.Climb.05">下り</Text>
   <Text key="Log.SimVertical.Climb.06">階段を{0}、{1}に着いた。</Text>
@@ -392,7 +382,7 @@
   <Text key="Log.Reading.Read.03">読み違えて混乱した！</Text>
   <Text key="Log.Reading.Read.04">魔法書は崩れた。</Text>
   <Text key="Log.Reading.Learn.01">[Shift+F] 新しく使える製法    {0}</Text>
-  <Text key="Log.Reading.Learn.02">「{0}」を習得。[K] で唱えると判明。{1}</Text>
+  <Text key="Log.Reading.Learn.02">「{0}」を習得。[m] で唱えると判明。{1}</Text>
   <Text key="Log.Reading.Learn.03">「{0}」を習得。強さ{1}。{2}</Text>
   <Text key="Log.Reading.Surge.01">魔法書が暴走した！ 周囲で{0}回発動！</Text>
   <Text key="Log.Restoration.Attach.01">{0}に{1}を装着した。</Text>

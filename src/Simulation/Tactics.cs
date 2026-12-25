@@ -30,7 +30,7 @@ internal static class Tactics
     static bool NeedsCare(Actor a) => Poisoned(a) || a.Burning > 0 || Hurt(a) || a.Mp < 4 || a.Stone > 0 ||
         a.Air <= 3 || a.Exposure > 0 || a.Hunger <= 35 || Cursed(a) || a.Wounds.Exists(w => w.Bleeding);
     static bool Eligible(Actor a, Item i) => i.Identified && !Markets.Unpaid(i) &&
-        i.WonderId.Length == 0 && i.Effect != "白紙" && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
+        i.WonderId.Length == 0 && i.Effect is not ("白紙" or Recall.Spell) && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
         {
             Kind.Potion => !Arrows.Oil(i.Effect),
             Kind.Scroll => true,

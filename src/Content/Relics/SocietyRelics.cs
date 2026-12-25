@@ -60,7 +60,7 @@ public static partial class Society
             if (e.Name != "Event") throw e.Error("Ancient、Event または Wonder で定義してください。");
             e.Only("project", "chance", "laterChance", "wonderChance");
             Project key = e.Choice<Project>("project");
-            if (key is Project.None or Project.Refuge || events.ContainsKey(key))
+            if (key is Project.None or Project.Refuge or Project.Survey || events.ContainsKey(key))
                 throw e.Error($"事業 {key} を指定できないか、重複しています。");
             List<RelicPattern> patterns = [];
             foreach (var item in e.Elements())
@@ -73,7 +73,7 @@ public static partial class Society
                 e.IntOr("wonderChance", 0, 0, 100), patterns.ToArray()));
         }
         foreach (Project key in Enum.GetValues<Project>())
-            if (key is not (Project.None or Project.Refuge) && !events.ContainsKey(key))
+            if (key is not (Project.None or Project.Refuge or Project.Survey) && !events.ContainsKey(key))
                 throw root.Error($"事業 {key} の定義がありません。");
         if (ancient.Count == 0) throw root.Error("古代の来歴を一つ以上登録してください。");
         antiquities = ancient.Values.ToArray();

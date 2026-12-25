@@ -7,7 +7,7 @@ internal sealed partial class Adventure
     List<Exhibit> exhibits = [];
     const int ExhibitPage = 9;
     int exhibitScroll;
-    bool showOrigin, removing;
+    bool showOrigin;
 
     void RegisterItem(Item item)
     {
@@ -25,7 +25,7 @@ internal sealed partial class Adventure
         catch (Exception ex) { notice = Loc.T("UI.Museum.VisitMuseum.01") + ex.Message; return; }
         page = Page.Museum;
         cursor = Math.Clamp(index, 0, Math.Max(0, exhibits.Count - 1));
-        showOrigin = removing = false;
+        showOrigin = false;
         exhibitScroll = 0;
     }
 
@@ -33,19 +33,17 @@ internal sealed partial class Adventure
 
     void MuseumKey(Keys k)
     {
-        if (removing)
+        if (k == Keys.Escape) { page = Page.Title; cursor = 2; return; }
+        if (exhibits.Count == 0) return;
+        if (k == Keys.Delete)
         {
-            removing = false;
-            if (k == Keys.Y)
+            Confirm(Loc.T("UI.Museum.DrawMuseum.12"), exhibits[cursor].Name, () =>
             {
                 try { store.Museum.Remove(exhibits[cursor]); VisitMuseum(cursor); }
                 catch (Exception ex) { notice = Loc.T("UI.Museum.MuseumKey.01") + ex.Message; }
-            }
+            }, () => { });
             return;
         }
-        if (k == Keys.Escape) { page = Page.Title; cursor = 2; return; }
-        if (exhibits.Count == 0) return;
-        if (k == Keys.Delete) { removing = true; return; }
         if (k is Keys.PageUp or Keys.PageDown)
         {
             exhibitScroll = Math.Clamp(exhibitScroll + (k == Keys.PageDown ? 20 : -20), 0, Math.Max(0, ExhibitLines().Length - 21));
@@ -88,8 +86,7 @@ internal sealed partial class Adventure
                 var record = exhibits[j];
                 int y = 10 + (j - first) * 3;
                 bool selected = j == cursor;
-                if (!removing) MenuLetters.Mark(c, 6, y, j - first, selected);
-                else if (selected) c.Print(6, y, ">", Aqua);
+                MenuLetters.Mark(c, 6, y, j - first, selected);
                 c.Put(12, y, record.Glyph, Coral);
                 c.Print(14, y, Grid.Cut(record.Name, 41), selected ? Aqua : Paper);
                 c.Print(14, y + 1, Grid.Cut(Loc.T("UI.Museum.DrawMuseum.07", record.World, record.Generation, record.Owner), 41), Dim);
@@ -106,8 +103,7 @@ internal sealed partial class Adventure
             }
             if (lines.Length > 21) c.Print(60, 35, Loc.T("UI.Museum.DrawMuseum.11", exhibitScroll + 1, Math.Min(exhibitScroll + 21, lines.Length), lines.Length), Dim);
         }
-        if (!removing && exhibits.Count > ExhibitPage) c.Print(8, 38, Loc.T("UI.Museum.Pages"), Dim);
-        c.Print(8, 40, removing ? Loc.T("UI.Museum.DrawMuseum.12") :
-            exhibits.Count == 0 ? Loc.T("UI.Museum.DrawMuseum.13") : Loc.T("UI.Museum.DrawMuseum.14"), removing ? Coral : Aqua);
+        if (!confirming && exhibits.Count > ExhibitPage) c.Print(8, 38, Loc.T("UI.Museum.Pages"), Dim);
+        if (!confirming) c.Print(8, 40, Loc.T(exhibits.Count == 0 ? "UI.Museum.DrawMuseum.13" : "UI.Museum.DrawMuseum.14"), Aqua);
     }
 }

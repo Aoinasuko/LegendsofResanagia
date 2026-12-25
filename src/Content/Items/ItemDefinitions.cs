@@ -150,7 +150,7 @@ internal static class ItemDefinitions
         All = defs;
     }
 
-    static string[] Supported(Kind kind) => kind == Kind.Potion ? ["治癒", "魔力", "解毒", "変異", "火油", "雷油", "神経毒"] : ["火矢", "治癒", "灯明", "鑑定", "守護", Wands.ChargeSpell];
+    static string[] Supported(Kind kind) => kind == Kind.Potion ? ["治癒", "魔力", "解毒", "変異", "火油", "雷油", "神経毒"] : ["火矢", "治癒", "灯明", "鑑定", "守護", Wands.ChargeSpell, Recall.Spell];
 
     internal static Nutrient[] ReadNutrients(XElement e)
     {

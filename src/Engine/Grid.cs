@@ -147,7 +147,8 @@ internal sealed class Display : IDisposable
                 if (c == last[i]) continue;
                 last[i] = c;
                 if (c.Span == 0) continue;
-                bool jp = c.Glyph >= 0x100 && Grid.Width(c.Glyph) == 2;
+                // BIZ UD Gothic substitutes a dot for the two-way stair glyph.
+                bool jp = c.Glyph >= 0x100 && c.Glyph != '↕' && Grid.Width(c.Glyph) == 2;
                 if (jp != usingJp) { SelectObject(dc, jp ? japan : latin); usingJp = jp; }
                 int x = i % Grid.W * Size, y = i / Grid.W * Size * 2;
                 Rect rect = new() { L = x, T = y, R = x + Size * c.Span, B = y + Size * 2 };

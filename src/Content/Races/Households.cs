@@ -128,7 +128,7 @@ internal static partial class Family
             Color = job.Colors[rng.Next(job.Colors.Length)]
         };
         var races = CreatureDefinitions.Residents;
-        races[rng.Next(races.Length)].Type.Apply(clerk);
+        Society.ResidentType(g.Site(clerk.SiteId), races[rng.Next(races.Length)]).Apply(clerk);
         clerk.Attack = rng.Next(job.Attack, job.MaxAttack + 1);
         clerk.Defense = job.Defense;
         Person(g, clerk);
@@ -213,6 +213,49 @@ internal static partial class Family
         victim.DeliveryDay = victim.PregnantDays = 0;
     }
 
+    // Keep the retiring parent in the player slot until a successor is
+    // chosen. A save on the heir screen must contain only one copy of each.
+    public static void ChangeTraveler(Game g, Actor next)
+    {
+        var former = g.Player;
+        g.Player = next;
+        if (!g.Retired) return;
+        g.Retired = false;
+        former.Role = Role.Resident;
+        former.Glyph = CreatureDefinitions.Find(former.Species)?.Glyph ?? '@';
+        former.Color = CreatureDefinitions.Jobs[Role.Resident].Colors[0];
+        former.Companion = former.Hostile = false;
+        former.Pursuit = null;
+        former.Sleep = former.Alert = 0;
+        former.Rest = Actor.MaxRest;
+        Personality.Assign(g, former);
+        if (former.Lifespan == 0) SetLifespan(g, former);
+        former.Affinity = Personality.FirstContact(former, 0);
+
+        var spouse = Member(g, former.SpouseId);
+        var towns = g.Sites.Where(s => s.IsTown).OrderByDescending(s => s.Id == spouse?.SiteId)
+            .ThenBy(s => former.Distance(s.X, s.Y));
+        foreach (var town in towns)
+        {
+            var cell = g.Cells(town, 0).Where(c => c.Tile is { Walkable: true, Facility: Facility.Home or Facility.None,
+                    Terrain: Terrain.Floor or Terrain.Ground or Terrain.Grass or Terrain.Road,
+                    ShelfId: 0, BoardId: 0, Trap: null })
+                .OrderByDescending(c => c.Tile.Facility == Facility.Home)
+                .FirstOrDefault(c => next.Distance(c.X, c.Y, 0) != 0 && g.Occupant(c.X, c.Y) == null);
+            if (cell.Tile == null) continue;
+            (former.X, former.Y, former.Z) = (cell.X, cell.Y, 0);
+            former.SiteId = town.Id;
+            former.Facility = Facility.Home;
+            former.Boat = false;
+            g.History.Add(new(g.Year, Loc.T("Retire.Settled", former.Name, town.Name), town.Id));
+            break;
+        }
+        if (former.Distance(next) == 0 && FreeFloor(g, former, 12) is { } spare)
+            (former.X, former.Y) = spare;
+        (former.HomeX, former.HomeY, former.HomeZ) = (former.X, former.Y, former.Z);
+        g.Actors.Add(former);
+    }
+
     static (int X, int Y)? FreeFloor(Game g, Actor origin, int range)
     {
         for (int radius = 1; radius <= range; radius++)
@@ -251,7 +294,7 @@ internal static partial class Family
             HomeZ = mother.Z,
             SiteId = mother.SiteId,
             Facility = Facility.Home,
-            Companion = mine && g.Player.Alive,
+            Companion = mine && g.Player.Alive && !g.AwaitingHeir,
             Age = "0",
             BornOn = date,
             AgedOn = date,

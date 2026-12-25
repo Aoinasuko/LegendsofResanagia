@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Strongholds minCaves="3" maxCaves="5" minRuins="0" maxRuins="2">
+<Strongholds minCaves="20" maxCaves="30" minRuins="10" maxRuins="15">
   <!-- 生成数は Pack 1 種類ごとに抽選。各 Pack の min・max は 1 階あたりの頭数。 -->
   <!-- glyph は Creatures.xml の Monster と照合する。大文字と小文字は別の群れ。 -->
   <Clan id="orc" glyph="o" name="オーク" />

@@ -232,7 +232,11 @@ public static partial class WorldGen
     static void OpenTownGate(Game g, Site s)
     {
         int rx = s.RadiusX, ry = s.RadiusY;
-        foreach (var (dx, dy) in Directions)
+        if (s.Primitive)
+        {
+            foreach (var road in g.Roads) OpenPalisade(g, s, road);
+        }
+        else foreach (var (dx, dy) in Directions)
         {
             var exit = g.At(s.X + dx * (rx + 1), s.Y + dy * (ry + 1));
             if (exit.Walkable && exit.Terrain != Terrain.Lava && !exit.Aquatic) return;
@@ -252,8 +256,34 @@ public static partial class WorldGen
                     if (bridge.Terrain == Terrain.Lava) Bridges.Cover(bridge, "slate");
                     else bridge.Terrain = Terrain.Road;
                 }
-                return;
+                if (!s.Primitive) return;
+                break;
             }
+        }
+    }
+
+    // A village may predate a highway or grow around one. Open only the
+    // posts that a road crosses, never the entire side of a parallel road.
+    static void OpenPalisade(Game g, Site village, Highway road)
+    {
+        bool vertical = road.X1 == road.X2;
+        int offset = vertical ? road.X1 - village.X : road.Y1 - village.Y;
+        if (Math.Abs(offset) >= (vertical ? village.RadiusX : village.RadiusY)) return;
+        int centre = vertical ? village.Y : village.X, radius = vertical ? village.RadiusY : village.RadiusX;
+        int start = Math.Max(centre - radius, vertical ? road.Y1 : road.X1);
+        int end = Math.Min(centre + radius, vertical ? road.Y2 : road.X2);
+        Tile Along(int u) => vertical ? g.At(road.X1, u) : g.At(u, road.Y1);
+        for (int u = start; u <= end; u++)
+        {
+            var gate = Along(u);
+            if (!gate.WoodFence || gate.SiteId != village.Id) continue;
+            // The same highway may cross more than two arms of an E.
+            var before = Along(u - 1);
+            var after = Along(u + 1);
+            if (before.WoodFence || after.WoodFence ||
+                (before.SiteId == village.Id) == (after.SiteId == village.Id)) continue;
+            gate.WoodFence = false;
+            gate.Terrain = Terrain.Road;
         }
     }
 
@@ -325,7 +355,12 @@ public static partial class WorldGen
         {
             if (!path.All(Clear)) return false;
             foreach (var r in path)
-                if ((r.X1 != r.X2 || r.Y1 != r.Y2) && !g.Roads.Contains(r)) g.Roads.Add(r);
+            {
+                if (r.X1 == r.X2 && r.Y1 == r.Y2 || g.Roads.Contains(r)) continue;
+                g.Roads.Add(r);
+                foreach (var village in g.Sites)
+                    if (village.Primitive) OpenPalisade(g, village, r);
+            }
             Roads.Link(g, a, b, path);
             return true;
         }

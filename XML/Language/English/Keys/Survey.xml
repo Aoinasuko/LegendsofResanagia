@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Survey.Tower">Builders from {0} raised a tower visible from afar.</Text>
+  <Text key="Survey.Hall">Pilgrims from {0} cut steps down to a buried altar.</Text>
+  <Text key="Survey.Cave">Hunters from {0} tracked a beast to a cave.</Text>
+  <Text key="Survey.Maze">An old map found in {0} led to a buried entrance.</Text>
+  <Text key="Survey.Mine">Miners from {0} dug tunnels along a vein of ore.</Text>
+  <Text key="Survey.Court">Masons from {0} opened a path to an underground court.</Text>
+  <Text key="Survey.Palace">Travellers from {0} discovered enormous stone doors.</Text>
+  <Text key="Survey.Keep">The garrison of {0} built a fort.</Text>
+  <Text key="Survey.Ruin.0">a prolonged drought</Text>
+  <Text key="Survey.Ruin.1">the drying of the wells</Text>
+  <Text key="Survey.Ruin.2">a bandit raid</Text>
+  <Text key="Survey.Ruin.3">the loss of the trade route</Text>
+  <Text key="Survey.Ruin.4">a stampede of beasts</Text>
+  <Text key="Survey.Ruin.5">a plague</Text>
+</Language>

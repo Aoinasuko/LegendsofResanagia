@@ -8,7 +8,7 @@
 
 1. 配布の作例から `Tidewatch` を `Mods` に入れ、タイトルで **D** を押す。DLL を許可し **R → Y** で再起動する。
 2. 新しい世界を選び、登録画面の「物語」で左右を押して「潮読みの旅」を選ぶ。**Shift+Enter** で出発すると釣り竿、餌 20 個、糧食 4 個、武具、24 G と種族の初期資金を持っている。
-3. 起きている住民の近くで **Shift+V**、または **Tab** から「水辺の話を聞く」を選ぶ。相手を選んで承諾すると 2 行動分の時間が進み「潮読み」が育つ。確認画面で **Esc** を押せば取り消せる。
+3. 起きている住民の近くで **Shift+V**、または **Tab** から「水辺の話を聞く」を選ぶ。相手を選んで承諾すると 2 行動分の時間が進み「潮読み」が育つ。ログに確認が出たら **y** で承諾、**n** か **Esc** で取り消す。
 4. [釣り](Fishing.md)を Lv 6 まで鍛えれば＊勝利＊。一人前の漁師として認められ、師匠の鞄を得る。**A** または **Enter** で冒険を続けられる。右下の進捗は **Esc → オプション → MOD** で切り替えられる。
 
 ![登録画面で物語を選ぶ](Images/Journey.png)
@@ -77,9 +77,9 @@
 
 [Skills.xml](../XML/Skills.xml) で独立した行動技能を作り、[Actions.xml](../XML/Actions.xml) の `Action` に結び付ける。[潮読みの行動例](../SampleMods/Tidewatch/XML/Actions.xml)では以下を指定している。
 
-- `group` は Explore、Items、Society、Craft、Records。`nearby` で周辺行動にも掲載できる。`key` は本体が予約していない数字か Shift と英字の組み合わせ。重複は読込エラー。個人のキー割り当てと重なれば個人設定を優先する。キーを省いても検索・お気に入りから呼べる。
+- `group` は Explore、Items、Society、Craft、Records。`nearby` で周辺行動にも掲載できる。`key` は本体が予約していない数字か Shift と英字の組み合わせ。`Shift+Z` は指定可能。`Shift+Q` は引退に使う。重複は読込エラー。個人のキー割り当てと重なれば個人設定を優先する。キーを省いても検索・お気に入りから呼べる。
 - `target` は Self（既定）、Visible、Enemy、Friendly。Self 以外は視認できる生物を `range`（1～20）内で選ぶ。`Action_Behavior.Unavailable` は実行できない理由、`Candidate` は対象条件。実行直前に再確認する。
-- `confirm` で確認画面を出す。`Execute` が true を返したときだけ `cost`（0～24 行動、既定 1）を消費し、`skill` を `training` 倍練習する。`level` は最低 Lv。取り消しや失敗時に経験は入らない。
+- `confirm="true"` でログに操作確認を出す。`Execute` が true を返したときだけ `cost`（0～24 行動、既定 1）を消費し、`skill` を `training` 倍練習する。`level` は最低 Lv。取り消しや失敗時に経験は入らない。
 - 技能は初回 `points` 点、以後 1 Lv ごとに必要量が `step` 点ずつ増す。Lv が上がると `stat` に `reward` ずつ能力経験を付与。`Skill_Behavior` で `CanLearn`、`Training`（100 が 1 点）、`Chance`、`OnLevel` を実装できる。`Chance` は `ModApi.ActionChance` を通す判定に適用される。釣りが本体での使用例。
 
 ## 31　画面と MOD 設定

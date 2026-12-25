@@ -254,9 +254,11 @@ public static partial class Sim
                 Extinguish(g, a);
             else
             {
+                var (x, y, z) = (a.X, a.Y, a.Z);
                 a.Burning--;
                 Harm(g, Originator(g, a.IgnitedBy), a, a.BurnSlot, 2, "燃焼", "火炎", impact: false);
                 if (a.Burning == 0) a.IgnitedBy = null;
+                if (t.Rope != null) FlameContact(g, x, y, z);
             }
         }
         if (!a.Alive) return;

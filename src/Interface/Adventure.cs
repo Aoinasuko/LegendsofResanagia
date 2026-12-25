@@ -5,6 +5,7 @@ namespace Resanagia;
 public partial class Game
 {
     public bool AwaitingHeir;
+    public bool Retired;
     public int MarkX = -1, MarkY = -1;
     public string MarkName = "";
 }
@@ -48,15 +49,17 @@ internal sealed partial class Adventure
         Keys.Right or Keys.NumPad6 => (1, 0),
         Keys.Up or Keys.NumPad8 => (0, -1),
         Keys.Down or Keys.NumPad2 => (0, 1),
-        Keys.NumPad7 or Keys.Q => (-1, -1),
+        Keys.NumPad7 => (-1, -1),
         Keys.NumPad9 => (1, -1),
-        Keys.NumPad1 or Keys.Z => (-1, 1),
+        Keys.NumPad1 => (-1, 1),
         Keys.NumPad3 => (1, 1),
         _ => (0, 0)
     };
     public void Key(Keys k, bool shift = false)
     {
         if (Editing) return;
+        // Prompts use literal keys, before shortcuts, menu letters or movement.
+        if (PendingInput) { Answer(k | (shift ? Keys.Shift : Keys.None)); return; }
         shift |= k.HasFlag(Keys.Shift);
         k &= Keys.KeyCode;
         notice = "";
@@ -74,7 +77,7 @@ internal sealed partial class Adventure
         if (shift && page is not (Page.Play or Page.InteractDirection) && k != Keys.Tab &&
             !(page == Page.Create && k == Keys.Enter) && !(page == Page.Options && k == Keys.R) &&
             !(page == Page.List && k is Keys.PageUp or Keys.PageDown) &&
-            !(page is Page.Aim or Page.Inspect or Page.Atlas && Direction(k) != (0, 0))) return;
+            !(page == Page.Atlas && k == Keys.M) && !(page is Page.Aim or Page.Inspect or Page.Atlas && Direction(k) != (0, 0))) return;
         if (page == Page.List && inspectingDetails && InspectKey(k) &&
             (k != Keys.X || LetterRow(k) < 0)) { CloseMenu(); return; }
         if (page == Page.Play && Settings.Bindings.Count != 0)
@@ -104,6 +107,7 @@ internal sealed partial class Adventure
                         {
                             g = store.Load(); active = true;
                             if (g.AwaitingHeir) SelectHeir();
+                            else if (g.Retired) { page = Page.Play; pausePoint = PausePoint.Retired; }
                             else if (!P.Alive) page = Page.Dead;
                             else { page = Page.Play; g.Log(Loc.T("Log.Adventure.Key.01")); }
                         }
@@ -224,7 +228,11 @@ internal sealed partial class Adventure
         storyIndex = 0;
         if (!heir) options[7][0] = Loc.T(Scenarios.All[storyIndex].Background);
         options[8][0] = (heir ? g.Seed : Random.Shared.Next(1, int.MaxValue)).ToString();
-        if (heir) { options[0][0] = Loc.T("UI.Adventure.DefaultHeir"); options[7][0] = Loc.T("UI.Adventure.Registration.01", P.Name); }
+        if (heir)
+        {
+            options[0][0] = Loc.T("UI.Adventure.DefaultHeir");
+            options[7][0] = Loc.T(g.Retired ? "Retire.SuccessionBackground" : "UI.Adventure.Registration.01", P.Name);
+        }
     }
     void CreateKey(Keys k, bool shift)
     {
@@ -303,7 +311,7 @@ internal sealed partial class Adventure
         Family.Player(g, p, choices[9] == 0 ? Sex.Female : Sex.Male);
         Speeds.Assign(g, p);
         g.PendingTime = 0;
-        g.Player = p;
+        Family.ChangeTraveler(g, p);
         Society.StartingKit(g, kit);
         ModHooks.HeroStarted(g);
         BaseKnowledge.Observe(g);
@@ -320,8 +328,16 @@ internal sealed partial class Adventure
     string Appearance => Loc.T("UI.Adventure.Appearance.01", Value(3), Value(4), Value(5)) + (choices[6] > 0 ? Value(6) : "");
     void NextGeneration()
     {
-        Family.OnDeath(g, P);
-        g.History.Add(new(g.Year, $"旅人{P.Name}が{Location}で力尽きた。"));
+        if (g.Retired)
+        {
+            foreach (var item in P.Bag.Where(Markets.Unpaid).ToArray()) Markets.Return(g, item);
+            g.History.Add(new(g.Year, Loc.T("Retire.History", P.Name, Location)));
+        }
+        else
+        {
+            Family.OnDeath(g, P);
+            g.History.Add(new(g.Year, $"旅人{P.Name}が{Location}で力尽きた。"));
+        }
         foreach (var a in g.Actors.Where(a => a.Companion)) { a.Companion = false; a.HomeX = a.X; a.HomeY = a.Y; a.HomeZ = a.Z; }
         Detention.Succession(g);
         Justice.Succession(g);

@@ -17,6 +17,17 @@ public partial class Game
 
 public static partial class Sim
 {
+    internal static bool FireAt(Game g, int x, int y, int z) =>
+        g.At(x, y, z).Terrain == Terrain.Lava || Cooking.Burning(g, x, y, z) ||
+        Discipline.Covering(g, x, y, z).Any(Discipline.BurningField);
+
+    internal static void FlameContact(Game g, int x, int y, int z)
+    {
+        if (g.At(x, y, z).Rope == null) return;
+        if (g.ItemImpactDepth == 0) BurnRope(g, x, y, z);
+        else (g.BurningRopes ??= []).Add((x, y, z));
+    }
+
     public static int Resistance(Actor a, int slot, string element)
     {
         int native = a.Innate.GetValueOrDefault(element);
@@ -64,6 +75,7 @@ public static partial class Sim
                 if (AnatomyRules.Missing(attacker, reflected)) reflected = 1;
                 ElementHit(g, target, attacker, reflected, damage, element, "反射された" + attack.Name, true);
             })) return;
+        if (attack.Element == "火炎" && damage > 0) FlameContact(g, target.X, target.Y, target.Z);
         int ward = Resistance(target, slot, attack.Element);
         if (CombatRules.Active)
             ward = CombatRules.Modify(g, new(attacker, target, null, null, slot, attack.Element), CombatStat.Resistance, ward);

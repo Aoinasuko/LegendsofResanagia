@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Fields.NeedSoil">草地か大地でくわを使う。</Text>
+  <Text key="Fields.Already">ここはすでに畑だ。</Text>
+  <Text key="Fields.ClearFirst">先に足元の植物を取り除こう。</Text>
+  <Text key="Fields.Tilled">足元の土を耕して畑を作った。</Text>
+  <Text key="Fields.Name">畑</Text>
+  <Text key="Fields.Protected">耕した畑には他の植物が侵入しない。</Text>
+  <Text key="Fields.Owned">{0}の畑</Text>
+  <Text key="Fields.Theft">ここの作物を取ると盗みになる。</Text>
+  <Text key="Fields.Steal">盗る</Text>
+  <Text key="Fields.Help">くわで足元を耕すと、他の植物が侵入しない畑（=）になる。</Text>
+</Language>

@@ -11,12 +11,14 @@
   <Text key="UI.Shortcuts.Actions.04">調査</Text>
   <Text key="UI.Shortcuts.Actions.05">会話</Text>
   <Text key="UI.Shortcuts.Actions.06">食事</Text>
+  <Text key="UI.Shortcuts.Drink">飲む</Text>
+  <Text key="UI.Drink.Empty">飲める物がない</Text>
   <Text key="UI.Eat.Title">食事    /    満腹度 {0}/100</Text>
   <Text key="UI.Eat.Empty">手持ちに食べられる物がない</Text>
   <Text key="UI.Eat.Hint">[g] 拾う・採取・採食    [T] 未払い品を精算</Text>
   <Text key="UI.Shortcuts.Actions.07">休息</Text>
   <Text key="UI.Shortcuts.Actions.08">待機</Text>
-  <Text key="UI.Shortcuts.Actions.09">魔法</Text>
+  <Text key="UI.Shortcuts.Actions.09">魔法・技能</Text>
   <Text key="UI.Shortcuts.Actions.10">射撃</Text>
   <Text key="UI.Shortcuts.Actions.11">矢の選択</Text>
   <Text key="UI.Shortcuts.Actions.12">体調・傷・耐性</Text>
@@ -43,8 +45,9 @@
   <Text key="UI.Shortcuts.Actions.33">情報一覧</Text>
   <Text key="UI.Shortcuts.Actions.34">歴史</Text>
   <Text key="UI.Shortcuts.Actions.35">ログ</Text>
+  <Text key="UI.Shortcuts.Retire">引退</Text>
   <Text key="UI.Shortcuts.Actions.36">保存</Text>
-  <Text key="UI.Shortcuts.Allowed.01">上段 0・3～9 または Shift+英字&#10;B C F G H I J O Q S T Z を除く</Text>
+  <Text key="UI.Shortcuts.Allowed.01">上段 0・3～9 または Shift+英字&#10;B C F G H I J O Q S T を除く</Text>
   <Text key="UI.Shortcuts.Label.01">未設定</Text>
   <Text key="UI.Shortcuts.Assign.01">この操作には追加キーを設定できません。</Text>
   <Text key="UI.Shortcuts.Assign.02">「{0}」の基本キーは使えません。</Text>
@@ -113,11 +116,11 @@
   <Text key="UI.Actions.AllChoices.01">足元と隣の行動を選ぶ。</Text>
   <Text key="UI.Actions.AllChoices.02">地形・生物・品・看板を調べる。</Text>
   <Text key="UI.Actions.AllChoices.03">施設の場所、階層図と階段。</Text>
-  <Text key="UI.Actions.AllChoices.04">目印を付ける。渡りの術も使える。</Text>
-  <Text key="UI.Actions.AllChoices.05">目印へ。地下や塔では地表へ。水中では浮上。</Text>
+  <Text key="UI.Actions.AllChoices.04">世界地図を開き、目印を付ける。</Text>
+  <Text key="UI.Actions.AllChoices.05">目印まで徒歩400歩以内。地下や塔では地表へ。水中では浮上。</Text>
   <Text key="UI.Actions.AllChoices.06">筏に乗る・降りる。</Text>
-  <Text key="UI.Actions.AllChoices.07">階段を上る。水中では浮上。</Text>
-  <Text key="UI.Actions.AllChoices.08">階段を下りる。水中では潜る。</Text>
+  <Text key="UI.Actions.AllChoices.07">階段やロープを上る。水中では浮上。</Text>
+  <Text key="UI.Actions.AllChoices.08">階段やロープを下りる。水中では潜る。</Text>
   <Text key="UI.Actions.AllChoices.09">1行動待つ。[.] は速度に関係なく1ターン。</Text>
   <Text key="UI.Actions.AllChoices.10">床・容器の罠を解除。失敗で作動。</Text>
   <Text key="UI.Actions.AllChoices.11">使う・装備・収納・共有・置く・返品・博物館登録。</Text>
@@ -127,8 +130,9 @@
   <Text key="UI.Actions.AllChoices.15">部位HP・傷・欠損・耐性・変異。</Text>
   <Text key="UI.Actions.AllChoices.16">六大能力・技能・呪文・種族適性。</Text>
   <Text key="UI.Actions.AllChoices.17">手持ちの食料を選んで1つ食べる。</Text>
+  <Text key="UI.Actions.Drink">ポーションや水を選んで飲む。</Text>
   <Text key="UI.Actions.AllChoices.18">休息・睡眠。安全な場所を選ぶ。</Text>
-  <Text key="UI.Actions.AllChoices.19">呪文を唱える。鑑定・治癒・魔力充填など。</Text>
+  <Text key="UI.Actions.AllChoices.19">魔法を唱える。窃盗、探知、釣りなどの技能も使える。</Text>
   <Text key="UI.Actions.AllChoices.20">矢を選んで弓で撃つ。</Text>
   <Text key="UI.Actions.AllChoices.21">矢の束を選択し、薬を塗る。</Text>
   <Text key="UI.Actions.AllChoices.22">噂・取引・支払い・雇用・救出・攻撃・餌付け・婚姻。</Text>
@@ -143,13 +147,14 @@
   <Text key="UI.Actions.AllChoices.31">噂・不要な情報・生活の知恵・生物の記録。</Text>
   <Text key="UI.Actions.AllChoices.32">年代記・国・土地・技術・研究・家具の歴史。</Text>
   <Text key="UI.Actions.AllChoices.33">過去のログを読む。</Text>
+  <Text key="UI.Actions.Retire">この旅人の冒険を終える。[y] → [@] で引退を確定。</Text>
   <Text key="UI.Actions.AllChoices.34">今の冒険をセーブして続ける。</Text>
   <Text key="UI.Actions.AllChoices.35">解除できる罠がない。</Text>
   <Text key="UI.Actions.AllChoices.36">使える道具がない。</Text>
   <Text key="UI.Actions.AllChoices.37">拾える品や採れるものがない。</Text>
   <Text key="UI.Actions.AllChoices.38">地図に目印が必要。</Text>
-  <Text key="UI.Actions.AllChoices.39">上り階段か水中で使う。</Text>
-  <Text key="UI.Actions.AllChoices.40">下り階段か潜れる水辺で使う。</Text>
+  <Text key="UI.Actions.AllChoices.39">上り階段・ロープか水中で使う。</Text>
+  <Text key="UI.Actions.AllChoices.40">下り階段・ロープか潜れる水辺で使う。</Text>
   <Text key="UI.Actions.AllChoices.41">弓を装備する。</Text>
   <Text key="UI.Actions.AllChoices.42">会計済みの矢を用意する。</Text>
   <Text key="UI.Actions.AllChoices.43">満腹だ。</Text>
@@ -297,9 +302,9 @@
   <Text key="UI.Atlas.DrawAtlas.28">荒野</Text>
   <Text key="UI.Atlas.DrawAtlas.29">周辺の拠点　英字で照準</Text>
   <Text key="UI.Atlas.DrawAtlas.30">照準地点</Text>
-  <Text key="UI.Atlas.DrawAtlas.31">@ 自分  + 照準  * 目印  . 未踏  ? 案内  O 街  o 村  t 部族  s スラム  x 廃墟  &gt; 迷宮  ! 塔  F 砦  D 竜の住処</Text>
+  <Text key="UI.Atlas.DrawAtlas.31">@ 自分  + 照準  * 目印  . 未踏  ? 案内  O 街  o 村  p 原始人の村  t 部族  s スラム  x 廃墟  &gt; 迷宮  ! 塔  F 砦  D 竜の住処</Text>
   <Text key="UI.Atlas.DrawAtlas.32">[方向] 移動  [Shift+方向] 1歩  [Tab] 拠点  [Space] 縮尺  [Home] 自分  [End] 目印  [Esc] 戻る</Text>
-  <Text key="UI.Atlas.DrawAtlas.33">[Enter] 目印  [Del] 消去  [U] 徒歩（400歩まで）  [G] 渡りの術（6 MP、探索済みか案内あり）</Text>
+  <Text key="UI.Atlas.DrawAtlas.33">[Enter] 目印  [Del] 消去  [U] 徒歩（400歩まで）</Text>
   <Text key="UI.Atlas.DrawAtlas.34">[Enter] 地表に目印  [Del] 消去  [U] 帰路</Text>
   <Text key="UI.Captives.PrisonMenu.01">拘束可</Text>
   <Text key="UI.Captives.PrisonMenu.02">自由</Text>
@@ -421,7 +426,7 @@
   <Text key="UI.Commands.Identify.01">鑑定    /    {0}</Text>
   <Text key="UI.Commands.Identify.02">商人の鑑定    /    8 G</Text>
   <Text key="UI.Commands.Identify.03">装  </Text>
-  <Text key="UI.Commands.Spells.01">習得した魔法    /    {0} MP    /    {1}</Text>
+  <Text key="UI.Commands.Spells.01">魔法・技能一覧    /    {0} MP    /    {1}</Text>
   <Text key="UI.Commands.Spells.02">品物の正体を明かす。</Text>
   <Text key="UI.Commands.Spells.03">全身・部位・傷を選んで治す。</Text>
   <Text key="UI.Commands.Spells.04">全身と荷物を一時保護。</Text>
@@ -1390,6 +1395,10 @@ v 生育中  V 収穫期
   <Text key="UI.Field.TerrainNames.Door">扉</Text>
   <Text key="UI.Field.TerrainNames.Bridge">橋</Text>
   <Text key="UI.Field.TerrainNames.Stairs">階段</Text>
+  <Text key="UI.Rope.Name">ロープ</Text>
+  <Text key="UI.Rope.Ascend">ロープを上る</Text>
+  <Text key="UI.Rope.Descend">ロープを下りる</Text>
+  <Text key="UI.Rope.Warning">炎でロープが端まで燃える。</Text>
   <Text key="UI.Field.TerrainNames.Chasm">吹き抜け</Text>
   <Text key="UI.Field.TerrainNames.Cliff">崖</Text>
   <Text key="UI.Field.TerrainNames.Sea">海</Text>
@@ -1547,7 +1556,7 @@ v 生育中  V 収穫期
   <Text key="UI.GuildMenu.SpellHall.06">   予約中  {0}の{1}</Text>
   <Text key="UI.GuildMenu.Learned.01">習得済み   強さ {0}</Text>
   <Text key="UI.GuildMenu.Learned.02">未習得</Text>
-  <Text key="UI.GuildMenu.SpellHall.07">[I] で読み、[K] で唱える。</Text>
+  <Text key="UI.GuildMenu.SpellHall.07">[I] で読み、[m] で唱える。</Text>
   <Text key="UI.GuildMenu.SpellHall.08">[I] で一度だけ使える。MP は消費しない。</Text>
   <Text key="UI.GuildMenu.SpellHall.09">{0}
 
@@ -1669,7 +1678,7 @@ v 生育中  V 収穫期
 義肢を装着中。壊れると再び欠損する。</Text>
   <Text key="UI.Healing.HealthRows.07">
 
-[I] 治癒薬・巻物    [K] 治癒の術</Text>
+[I] 治癒薬・巻物    [m] 治癒の術</Text>
   <Text key="UI.Healing.Health.01">傷</Text>
   <Text key="UI.Healing.Health.02">属性耐性</Text>
   <Text key="UI.Healing.Health.03">突然変異</Text>
@@ -1850,7 +1859,7 @@ v 生育中  V 収穫期
   <Text key="UI.Museum.DrawMuseum.09">品物      [来歴]</Text>
   <Text key="UI.Museum.DrawMuseum.10">[品物]      来歴</Text>
   <Text key="UI.Museum.DrawMuseum.11">[PgUp/Dn] 本文   {0}～{1} / {2}</Text>
-  <Text key="UI.Museum.DrawMuseum.12">展示記録を消す？   [Y] 削除   [Esc] 取消</Text>
+  <Text key="UI.Museum.DrawMuseum.12">展示記録を消す</Text>
   <Text key="UI.Museum.DrawMuseum.13">[Esc]  タイトルへ</Text>
   <Text key="UI.Museum.DrawMuseum.14">[↑↓] 展示品   [英字/Enter] 選択・切替   [Tab] 品物/来歴   [Del] 登録解除   [Esc] 戻る</Text>
   <Text key="UI.Pause.Resume">続ける</Text>
@@ -1920,7 +1929,7 @@ v 生育中  V 収穫期
   <Text key="UI.Progression.AttributeRow.09">魔法書、詠唱、新しい証言、弓の命中、調合、採食、製薬</Text>
   <Text key="UI.Progression.AttributeRow.10">最大MP {0}   術の強さ {1}
 魔法の威力と持続時間に影響。</Text>
-  <Text key="UI.Progression.AttributeRow.11">魔法、巻物、渡りの術、製本</Text>
+  <Text key="UI.Progression.AttributeRow.11">魔法、巻物、製本</Text>
   <Text key="UI.Progression.AttributeRow.12">値引き {0}%   調教 {1}
 好感度・取引・動物の懐きやすさに影響。</Text>
   <Text key="UI.Progression.AttributeRow.13">会話、贈り物、売買、動物の餌付け</Text>
@@ -2028,7 +2037,7 @@ v 生育中  V 収穫期
 
 使用時の効果
 </Text>
-  <Text key="UI.Progression.SpellSummary.01">名前と効果は不明。[K] で一度唱えると判明。</Text>
+  <Text key="UI.Progression.SpellSummary.01">名前と効果は不明。[m] で一度唱えると判明。</Text>
   <Text key="UI.Progression.SpellSummary.02">命中率 {0}%    外れても消費する。
 </Text>
   <Text key="UI.Progression.SpellSummary.03">巻物なら消費 MP は 0。
@@ -2037,10 +2046,6 @@ v 生育中  V 収穫期
 効能補正 +{2}    補正後の効果を表示
 
 </Text>
-  <Text key="UI.Progression.SpellSummary.05">
-
-2 分あたり {0:N0} 歩
-[M] 地図で陸地を選び [G]。到着すると経験を得る。</Text>
   <Text key="UI.Progression.SpellSummary.06">鑑定 1 回 {0} MP</Text>
   <Text key="UI.Progression.SpellSummary.07">未鑑定品1点を鑑定。</Text>
   <Text key="UI.Progression.SpellSummary.08">持続 {0} ターン</Text>
@@ -2233,9 +2238,14 @@ o  食卓    h  腰掛け
 [←→] 分類   [/] 検索   [F] お気に入り
 検索中の [Esc] は検索解除。
 
-[A] 使う   [G] または [,] 拾う</Text>
+[A] 使う   [g] または [,] 拾う
+[e] 食事   [q] ポーションや水を飲む
+
+ログの確認には [y] で実行、[n] で取消。
+[Shift+Q] 引退。[y] → [@] で確定。</Text>
   <Text key="UI.Records.Help.10">移動と調査・ログ</Text>
   <Text key="UI.Records.Help.11">[Shift+方向] 最長20歩。分岐・危険で停止。
+斜めの連続歩行は Shift とテンキー 7・9・1・3。
 [Esc] 停止して一時停止
 
 [;] または [X] 調査
@@ -2257,11 +2267,12 @@ o  食卓    h  腰掛け
 [J] 確実な情報を選んで地図を開く</Text>
   <Text key="UI.Records.Help.16">03   歩く・調べる</Text>
   <Text key="UI.Records.Help.17">矢印・テンキーで移動。敵なら攻撃、友好的な相手とは位置を入れ替える。
-斜めはテンキー 7・9・1・3。左上は Q、左下は Z も使える。
+斜めはテンキー 7・9・1・3。
 
 [.] 1ターン待機（2分）   [Space] 1行動待機
 [;] 調査   [Enter] 対象を選ぶ
-[g] 拾う・開く・採取・採食   [e] 食事   [f] 射撃
+[g] 拾う・開く・採取・採食   [f] 射撃
+[e] 食事   [q] ポーションや水を飲む
 植物は食べると効能、鑑定すると繁殖方法も分かる。
 [/] ログ</Text>
   <Text key="UI.Records.Help.18">04   街と仲間</Text>
@@ -2274,7 +2285,8 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Help.21">[I] 持ち物。左右で詳細、Tabで分類を切り替える。
 未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
 [W] 装備
-[K] 魔法。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
+[m] 魔法・技能。Tabで切替。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
+窃盗は足元か隣の品・所持品・装備が対象。見つかると好感度が下がり、街では衛兵が追ってくる。
 [J] 情報。証言を集めて確度を上げる。入手済みの品は「不要な情報」へ。
 [Shift+H] 年代記   [Tab] 切替</Text>
   <Text key="UI.Records.Help.22">06   休息と危険</Text>
@@ -2316,19 +2328,22 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.36">[;] 調査   [Enter] 対象を選ぶ
 金は自分、赤は敵、青緑は仲間。</Text>
   <Text key="UI.Records.Help.37">08   地図・記録</Text>
-  <Text key="UI.Records.Help.38">[M] 地域図。1マスは100×100歩。
+  <Text key="UI.Records.Help.38">[Shift+M] 地域図。1マスは100×100歩。
 [Space] 群島全図
 [Tab] 次の拠点   [英字] 右欄の地点
 [Enter] 目印を付ける
-[U] 目印へ。キー入力で停止。
+[U] 徒歩400歩まで。キー入力で停止。
 
 [Shift+S] セーブ   [Esc] 一時停止
 ウィンドウを閉じると自動保存。</Text>
-  <Text key="UI.Records.Help.39">09   階段・吹き抜け・崖</Text>
+  <Text key="UI.Records.Help.39">09   階段・ロープ・吹き抜け・崖</Text>
   <Text key="UI.Records.Help.40">&lt;  [PgUp] 上る   &gt;  [PgDn] 下りる
 ○  吹き抜け   ▼  崖
 
-穴に入ると下の床まで落ちる。[X] で落差を確認。
+穴に入ると下の床まで落ちる。[;] で落差を確認。
+隣から [A] で麻ロープを使うと底まで降りる。
+緑の &lt; &gt; ↕ はロープ。階段と同じ操作で往復できる。
+どこかに火がつくと一本丸ごと燃え、穴の上にいる生物は落ちる。
 
 [V] 階層図   [↑↓] 階   [Tab] 階段
 [U] 既知の階段で地表へ</Text>
@@ -2337,12 +2352,12 @@ R 鉱石  ◆ 宝石  O 支柱
 [PgUp] 浮上   [PgDn] 潜る
 
 筏なしでは最大3層沈む。息が切れると毎ターン胴に5ダメージ。橋なら歩いて渡れる。</Text>
-  <Text key="UI.Records.Help.43">11   渡りの術</Text>
-  <Text key="UI.Records.Help.44">[M] で既知の陸地を選び [G]。消費6 MP。
-400歩を超す目印なら [U] からも使える。
+  <Text key="UI.Records.Help.43">11   帰還</Text>
+  <Text key="UI.Records.Help.44">[I] 帰還の巻物を読む。
+[m] 魔法書で覚えた「帰還」を唱える。
 
-敵のいない陸上で詠唱。初期は1,000歩につき2分。負傷や敵の接近で中断。
-5歩以内の仲間も渡れる。</Text>
+地図から訪れたことのある街、村、ダンジョンなどを選ぶ。転移には5ターンかかる。
+噂で聞いただけの場所には帰還できない。</Text>
   <Text key="UI.Records.Help.45">12   地下と追跡</Text>
   <Text key="UI.Records.Help.46">地下1～30階    浅層
 地下31～50階   深層
@@ -2409,7 +2424,11 @@ R 鉱石  ◆ 宝石  O 支柱
 [T] 親しい成人に求婚
 [R] 伴侶のそばで特別な休息
 
-死亡時は [A] で2年進む。存命の子を選べば、その子の身体と技能で再開。</Text>
+死亡時は2秒待って [Enter] で墓碑へ。
+墓碑で [A] を押すと2年進む。存命の子を選べば、その子の身体と技能で再開。
+
+[Shift+Q] → [y] → [@] で引退。
+引退後は [Enter] で続ける。</Text>
   <Text key="UI.Records.Help.65">22   ギルド</Text>
   <Text key="UI.Records.Help.66">街や村で [Shift+B] → ギルド。
 
@@ -2449,7 +2468,7 @@ R 鉱石  ◆ 宝石  O 支柱
 [I] [A] 魔法書を読む。成功で5～30回分。失敗すると混乱や暴走もある。
 通常の本は3～5回、強い術は1～2回で崩れる。
 
-[K] 灰色の術は残り0回。再読で補充。
+[m] 灰色の術は残り0回。再読で補充。
 巻物は使い切り。</Text>
   <Text key="UI.Records.Help.79">29   栽培と繁殖</Text>
   <Text key="UI.Records.Help.80">[Shift+F] 栽培・採取
@@ -2466,7 +2485,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.84">[Shift+T] 敵を指定   [Delete] 解除
 射撃と攻撃魔法は標的を追う。見失うと解除。
 
-[K] 魔法   [I] 巻物・投薬
+[m] 魔法   [I] 巻物・投薬
 方向で照準   [Tab] 標的   [Home] 足元
 [Enter] 発動
 
@@ -2516,7 +2535,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.99">39   魔法杖</Text>
   <Text key="UI.Records.Help.100">[I] 魔法杖 / を選び、狙って [Enter]。
 
-MPの代わりに使用回数を消費。残り0回なら [K] の魔力充填か魔術師に頼む。</Text>
+MPの代わりに使用回数を消費。残り0回なら [m] の魔力充填か魔術師に頼む。</Text>
   <Text key="UI.Records.Help.101">40   収納の共有</Text>
   <Text key="UI.Records.Help.102">[I] 手持ちの収納   [G] 足元の収納
 [2] 防具立て
@@ -2837,19 +2856,9 @@ MPの代わりに使用回数を消費。残り0回なら [K] の魔力充填か
   <Text key="UI.Travel.Mark.01">地表へ戻る</Text>
   <Text key="UI.Travel.Mark.02">歩いて向かう</Text>
   <Text key="UI.Travel.Mark.03">400歩以内で探索</Text>
-  <Text key="UI.Travel.Mark.04">渡りの術を確認</Text>
+  <Text key="UI.Travel.Mark.04">徒歩は400歩まで</Text>
   <Text key="UI.Travel.Travel.01">水中では [PgUp] で浮上しよう。</Text>
   <Text key="UI.Travel.PlanWalk.01">安全な道がない。水を渡るなら [Y] で筏を用意。</Text>
-  <Text key="UI.Travel.OfferPassage.01">{0} MP と全体HP {1}</Text>
-  <Text key="UI.Travel.OfferPassage.02">   意識を失うおそれがある。</Text>
-  <Text key="UI.Travel.OfferPassage.03">
-中断しても代償は戻らない。</Text>
-  <Text key="UI.Travel.OfferPassage.04">渡りの術   /   {0}   {1}</Text>
-  <Text key="UI.Travel.OfferPassage.05">渡りの術 Lv {0}  2分ごとに{1}歩
-{2}を使い{3}分間詠唱。{4}
-詠唱中も時間は進む。敵が近づくと中断。
-
-近くの仲間と陸地へ渡る。遺跡・街には外から歩いて入る。</Text>
   <Text key="UI.UseItems.UseVerb.01">読む</Text>
   <Text key="UI.UseItems.UseVerb.02">食べる</Text>
   <Text key="UI.UseItems.UseVerb.03">飲む</Text>

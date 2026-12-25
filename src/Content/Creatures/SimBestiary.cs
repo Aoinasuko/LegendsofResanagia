@@ -220,11 +220,17 @@ public static partial class Sim
         {
             if (site.IsTown || site.Kind == SiteKind.Tower && site.Wizard) continue;
             bool lair = site.Kind == SiteKind.Lair;
-            bool unique = site.ClanId == "" && site.Kind == SiteKind.Dungeon &&
+            bool small = site.Kind is SiteKind.Dungeon or SiteKind.Tower && StructureCatalog.Definition(site.Type).Small;
+            bool unique = site.ClanId == "" && site.Mountainside == MountainDen.None && site.Kind == SiteKind.Dungeon &&
                 StructureCatalog.Definition(site.Type).Layout == Layout.Cave && cave < SpawnRules.CaveGuardians;
             for (int z = site.MinZ; z <= site.MaxZ; z++)
             {
-                if (lair && z != site.EndZ || z == 0 && site.EndZ != 0) continue;
+                if (lair && z != site.EndZ || z == 0 && site.EndZ != 0 && site.Mountainside != MountainDen.Goblin) continue;
+                if (site.Mountainside is MountainDen.Goblin or MountainDen.Bandit)
+                {
+                    DenGuards(g, site, z, occupied);
+                    continue;
+                }
                 var cells = g.Cells(site, z).ToArray();
                 var stairs = cells.Where(c => c.Tile.Up || c.Tile.Down).ToArray();
                 var choices = cells.Where(c => c.Tile.Walkable && !c.Tile.Up && !c.Tile.Down &&
@@ -235,7 +241,11 @@ public static partial class Sim
                 // keep the most distant remaining cell for its guardian.
                 int Clearance((int X, int Y, Tile Tile) c) => stairs.Length == 0 ? 3 :
                     stairs.Min(s => Math.Max(Math.Abs(s.X - c.X), Math.Abs(s.Y - c.Y)));
-                var safe = choices.Where(c => Clearance(c) >= 3 && !g.At(c.X, c.Y, z + 1).Open).ToArray();
+                // A central stair in a 7x7 room leaves only two tiles to its inside wall.
+                var safe = choices.Where(c => Clearance(c) >= (small ? 2 : 3) &&
+                    (!small || c.Tile.Trap == null && !c.Tile.Aquatic && c.Tile.Terrain != Terrain.Water) &&
+                    !g.At(c.X, c.Y, z + 1).Open).ToArray();
+                if (small && safe.Length == 0) continue;
                 int tier = Math.Clamp(site.Difficulty + Math.Max(0, Math.Abs(z) - 1) / SpawnRules.FloorsPerTier, 1, 5);
                 if (site.ClanId != "")
                 {

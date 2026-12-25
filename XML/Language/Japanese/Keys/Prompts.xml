@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Prompt.Confirm">本当にそれを行う？(y/n)</Text>
+  <Text key="Prompt.Pages">    [PgUp/PgDn] 詳細 {0}/{1}</Text>
+  <Text key="Prompt.Death">あなたは死にました… (Enterで続ける)</Text>
+  <Text key="Prompt.RetireTitle">引退</Text>
+  <Text key="Prompt.RetireHint">旅を終えて住民となり、2年後に次の世代へ移ります。</Text>
+  <Text key="Prompt.Retire">本当に引退しますか？(y/n)</Text>
+  <Text key="Prompt.Signature">確認のため、＠を押してください。</Text>
+  <Text key="Prompt.Retired">あなたは引退した…(Enterで続ける)</Text>
+  <Text key="Drink.Hint">手持ちのポーションや水を選ぶ。水辺では直接飲める。</Text>
+  <Text key="Drink.Source">{0}を飲む  {1}</Text>
+  <Text key="Drink.Skin">水袋の水を飲んだ。</Text>
+  <Text key="Drink.SkinInfo">水を飲み、暑さの蓄積を最大{0}減らす。水袋を1つ使う。</Text>
+</Language>

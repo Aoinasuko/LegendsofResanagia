@@ -41,6 +41,8 @@ internal static partial class Flora
     {
         if (magic && source != null && a.Passives.Count > 0 && Discipline.Harmful(effect) &&
             Passives.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed))) return;
+        if (effect is Essence.Ignite or Essence.Scorch or Essence.BurnPaper)
+            Sim.FlameContact(g, a.X, a.Y, a.Z);
         if (Passives.Blocks(a, effect)) return;
         if (ModHooks.Active)
         {

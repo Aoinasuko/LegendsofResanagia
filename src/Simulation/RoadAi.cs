@@ -16,7 +16,7 @@ public static partial class Sim
         bool RoadAction(Actor a)
         {
             if (a.Detained || a.Companion) return false;
-            if (a.BandId != 0 && g.Camps.Find(c => c.Id == a.BandId && !c.Destroyed) is { } camp)
+            if (a.BandId != 0 && a.HomeZ == 0 && g.Camps.Find(c => c.Id == a.BandId && !c.Destroyed) is { } camp)
             {
                 Rob(a, camp);
                 return true;

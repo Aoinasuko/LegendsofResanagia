@@ -219,7 +219,9 @@ internal static class Arcana
         }
         // Traps and mists let the field handle first contact. Other shapes
         // apply now, with only the dwell condition left for later turns.
+        int z = caster.Z;
         if (!Ground(f))
+        {
             foreach (var body in aim.Targets)
             {
                 if (!body.Alive) continue;
@@ -229,13 +231,16 @@ internal static class Arcana
                     Effect_Enhance.Use(caster, chosen, () => { Discipline.Apply(g, body, f, power, caster); return true; });
                 else Discipline.Apply(g, body, f, power, caster);
             }
+            if (Discipline.ContactFire(f))
+                foreach (var (cx, cy) in aim.Cells) Sim.FlameContact(g, cx, cy, z);
+        }
         if (f.Duration > 0)
         {
             if (f.Form == Shape.光線)
             {
-                foreach (var (cx, cy) in aim.Cells) Discipline.Place(g, f, power, caster, cx, cy, caster.Z);
+                foreach (var (cx, cy) in aim.Cells) Discipline.Place(g, f, power, caster, cx, cy, z);
             }
-            else Discipline.Place(g, f, power, caster, aim.X, aim.Y, caster.Z);
+            else Discipline.Place(g, f, power, caster, aim.X, aim.Y, z);
         }
         return Mana.Complete(g, loss);
     }

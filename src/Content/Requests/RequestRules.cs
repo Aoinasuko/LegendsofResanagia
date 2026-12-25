@@ -5,6 +5,11 @@ namespace Resanagia;
 public abstract class Request_Behavior : DefinitionBehavior
 {
     public virtual bool CanPost(Game game, Site town, Actor client) => true;
+    // Prepare runs on a private draft. Return false to free the posting slot.
+    public virtual bool Prepare(Game game, Site town, Actor client, Errand request, Random random) => true;
+    public virtual bool Valid(Game game, Errand request) => true;
+    public virtual bool Begin(Game game, Errand request) => true;
+    public virtual void Arrived(Game game, Errand request, Site? site, int z) { }
     public abstract bool Ready(Game game, Errand request);
     public virtual void Changed(Game game, Errand request) { }
 }
@@ -33,11 +38,26 @@ internal static class RequestRules
     internal static readonly Dictionary<ErrandKind, Defaults> BuiltIn = [];
     internal static readonly Dictionary<string, Request> All = [];
     internal static int Period, Slots;
+    static int[] distances = [];
+    static int step;
+
+    internal static int Range(int distance)
+    {
+        foreach (int radius in distances)
+            if (distance <= radius) return radius;
+        int last = distances[^1];
+        return last + (distance - last + step - 1) / step * step;
+    }
 
     internal static void Load()
     {
         var root = XmlData.Root("Requests.xml", "Requests");
-        root.Only("period", "slots");
+        root.Only("period", "slots", "distances", "step");
+        distances = ((string?)root.Attribute("distances") ?? "500 1000 3000 5000").Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => int.TryParse(s, out int n) && n is > 0 and <= Game.W ? n : throw root.Error("依頼の探索半径が範囲外です。")).ToArray();
+        if (distances.Length == 0 || !distances.SequenceEqual(distances.Distinct().Order()))
+            throw root.Error("依頼の探索半径は小さい順に指定してください。");
+        step = root.IntOr("step", 2000, 1, Game.W);
         Period = root.Number("period", 1, 120);
         Slots = root.Number("slots", 1, 50);
         All.Clear();
@@ -50,7 +70,7 @@ internal static class RequestRules
                 e.Only("id", "minGold", "maxGold", "goodwill", "bonusOneIn", "chance");
                 var kind = e.Choice<ErrandKind>("id");
                 int min = e.Number("minGold", 0, 100000);
-                if (kind is ErrandKind.Assignment or ErrandKind.Fish || !BuiltIn.TryAdd(kind, new(min,
+                if (kind is ErrandKind.Assignment or ErrandKind.Fish or ErrandKind.Courier or ErrandKind.Expedition || !BuiltIn.TryAdd(kind, new(min,
                     e.Number("maxGold", min, 100000), e.Number("goodwill", 0, 100),
                     e.Number("bonusOneIn", 0, 10000), e.IntOr("chance", 100, 0, 100))))
                     throw e.Error($"依頼種別 {kind} が無効または重複しています。");
@@ -75,7 +95,7 @@ internal static class RequestRules
         string? item = e.IfPresent("item"), skill = e.IfPresent("skill"), reward = e.IfPresent("reward");
         var behavior = ModHooks.Bind<Request_Behavior>(e);
         if (item == null && (e.Attribute("count") != null || skill == null && behavior == null) ||
-            item != null && (!ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind is Kind.Blood or Kind.Container) ||
+            item != null && (behavior is Request_Courier or Request_Expedition || !ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind is Kind.Blood or Kind.Container) ||
             skill != null && !ModApi.ActionSkills.Contains(skill) || skill == null && e.Attribute("level") != null ||
             reward != null && (!ItemDefinitions.All.TryGetValue(reward, out var prize) || prize.Materials.Length != 1 ||
                 prize.Kind is Kind.Blood or Kind.Wand or Kind.Weapon or Kind.Armor))
@@ -88,6 +108,9 @@ internal static class RequestRules
             role, e.Optional<Facility>("facility"), e.IntOr("chance", 100, 0, 100),
             e.Number("gold", 0, 100000), e.Number("goodwill", 0, 100), reward, behavior);
     }
+
+    internal static Request_Behavior? Handler(Errand q) =>
+        q.RuleId == null ? null : All.GetValueOrDefault(q.RuleId)?.Handler;
 
     internal static bool Complete(Game g, Errand q)
     {

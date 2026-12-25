@@ -8,15 +8,24 @@ public static partial class Society
     static string[] Skin => Vocabulary.Get("SocietyTown.Skin");
     static string[] Traits => Vocabulary.Get("SocietyTown.Traits");
     static string[] Bio => Vocabulary.Get("SocietyTown.Bio");
+    static readonly string[] PrimitiveStories =
+    [
+        "Primitive.Bio.Hunt", "Primitive.Bio.Gather", "Primitive.Bio.Fish", "Primitive.Bio.Sew",
+        "Primitive.Bio.Flint", "Primitive.Bio.Herbs", "Primitive.Bio.Smoke", "Primitive.Bio.Fence"
+    ];
 
     static string GivenName(Game g) => g.Pick(NamesStart) + g.Pick(NamesEnd);
+
+    // Keep the usual race draw so the next villager's name doesn't change.
+    internal static CreatureDefinition ResidentType(Site? site, CreatureDefinitions.People roll) =>
+        site is { Primitive: true, IsTown: true } ? CreatureDefinitions.Find("人間") ?? roll.Type : roll.Type;
 
     static Actor Person(Game g, Site s, int x, int y, Role role, Facility facility, int z = 0)
     {
         string name;
         do name = $"{GivenName(g)}・{g.Pick(NamesStart)}{g.Pick(ClanEnd)}";
         while (g.Actors.Any(a => a.Name == name));
-        var race = g.Pick(CreatureDefinitions.Residents);
+        var race = ResidentType(s, g.Pick(CreatureDefinitions.Residents));
         var job = CreatureDefinitions.Jobs[role];
         var a = new Actor
         {
@@ -31,14 +40,14 @@ public static partial class Society
             Role = role,
             Facility = facility,
             Name = name,
-            Age = Family.Age(g, race.Type.Name),
+            Age = Family.Age(g, race.Name),
             Description = Loc.T("Gen.Person", g.Pick(Pigments), g.Pick(Skin), g.Pick(Pigments), g.Pick(Traits)),
-            Background = Loc.T("Gen.Bio", g.Pick(Bio)),
+            Background = s.Primitive && s.IsTown ? Loc.T(g.Pick(PrimitiveStories)) : Loc.T("Gen.Bio", g.Pick(Bio)),
             Gold = g.Roll(3, 18),
             Affinity = g.Roll(-5, 16),
             Knowledge = g.Roll(100) switch { < 3 => 3, < 25 => 2, _ => 1 }
         };
-        race.Type.Apply(a);
+        race.Apply(a);
         Passives.Roll(g, a);
         Speeds.Assign(g, a);
         Family.Person(g, a);
@@ -51,6 +60,31 @@ public static partial class Society
         if (g.WildWorld) Tactics.Supply(g, a);
         g.Actors.Add(a);
         return a;
+    }
+
+    static readonly (string Base, string Material)[] HuntingWeapons =
+        [("axe", "flint"), ("axe", "basalt"), ("spear", "oak"), ("spear", "flint"), ("dagger", "obsidian")];
+    static readonly (string Base, string Material)[] HuntingArmor =
+        [("clothes", "deerhide"), ("tunic", "boarhide"), ("coat", "wolfPelt"), ("coat", "bearPelt"), ("cuirass", "oak")];
+
+    internal static Item? HuntingGear(Game g, Site village, Actor owner, Kind kind, Rarity rarity)
+    {
+        var rng = ModApi.RandomFor(g, "Village.HuntingGear", owner.Id, (int)kind);
+        var patterns = kind == Kind.Weapon ? HuntingWeapons : HuntingArmor;
+        var (id, material) = patterns[rng.Next(patterns.Length)];
+        if (!ItemDefinitions.All.TryGetValue(id, out var def) || def.Kind != kind || !Gear.Starter(id) ||
+            def.Materials.FirstOrDefault(m => m.Id == material) is not { } mat) return null;
+
+        // Use the normal workshop rules without consuming world generation rolls.
+        uint state = g.State;
+        try
+        {
+            g.State = (uint)rng.Next() | 1u;
+            var item = Design(g, def, rarity, g.Year, mat);
+            item.WorkshopName = village.Name;
+            return item;
+        }
+        finally { g.State = state; }
     }
 
     internal static void Restock(Game g, Actor a)

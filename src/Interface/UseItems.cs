@@ -48,6 +48,21 @@ internal sealed partial class Adventure
     void TryItem(Item item, Func<bool> perform) =>
         ConfirmUnidentified(item, () => Act(perform), ResumeItemMenu());
 
+    void UseWithRisk(Item item, Action cancel)
+    {
+        void Perform() => Act(() => Society.Use(g, item));
+        void Prepare()
+        {
+            if (Recall.IsScroll(item)) { OpenRecall(item, cancel); return; }
+            if (item.WonderId.Length > 0 ? Wonders.NeedsHealing(item) :
+                item.Kind is Kind.Potion or Kind.Scroll && (item.Effect is "治癒" or "解毒" ||
+                    item.Formula is { Spell: false } f && f.Effects.Any(e => e.When != Trigger.滞在 && e.Effect == Essence.Heal)))
+                Healing(Perform, cancel);
+            else Perform();
+        }
+        CheckItemRisk(item, Prepare, cancel);
+    }
+
     bool UsableItem(Item item, bool carried)
     {
         if (Markets.Unpaid(item)) return false;
@@ -82,6 +97,50 @@ internal sealed partial class Adventure
         g.Ground.Any(i => AtFeet(i) && UsableItem(i, false));
 
     IEnumerable<Item> CarriedFood() => P.Bag.Where(item => item.Kind == Kind.Food && UsableItem(item, true));
+
+    bool Drinkable(Item item)
+    {
+        if (Markets.Unpaid(item)) return false;
+        // Do not identify coatings by their absence from the drink list.
+        if (item.Kind == Kind.Potion)
+            return UsableItem(item, true) && (!item.Identified || !Arrows.Oil(item.Effect) &&
+                !(item.Formula is { Spell: false } f && Effect_Enhance.Targeted(f)));
+        return Item_Expedition.Waterskin(item) ||
+            item.Identified && item.Rarity != Rarity.Unique && Discipline.Contents(g, item) != null;
+    }
+
+    IEnumerable<Discipline.SourceSpot> WaterSources() => Discipline.Nearby(g).Where(s =>
+        g.At(s.X, s.Y, s.Z).Terrain is Terrain.Water or Terrain.Fall or Terrain.Oasis or Terrain.Sea &&
+        Sim.CanSee(g, s.X, s.Y, s.Z));
+
+    bool HasDrink() => P.Bag.Any(Drinkable) || WaterSources().Any();
+
+    void DrinkMenu()
+    {
+        var entries = new List<Row>();
+        foreach (var (item, count) in Inventory.Stacks(P.Bag.Where(Drinkable)))
+        {
+            string label = $"{Symbol(item)}  {item.Label}" + (count > 1 ? $"  ×{count}" : "");
+            bool skin = Item_Expedition.Waterskin(item);
+            void Drink()
+            {
+                if (skin) Act(() => Item_Expedition.DrinkWater(g, item));
+                else if (item.Kind == Kind.Resource) Act(() => Discipline.Drink(g, item));
+                else if (!item.Identified) TryItem(item, () => Society.Use(g, item));
+                else UseWithRisk(item, ResumeItemMenu());
+            }
+            string details = skin ? Loc.T("Drink.SkinInfo", item.EffectivePower) : ItemText(item, true);
+            entries.Add(new(label, details, Drink, Hue(item), ItemOnly: true));
+        }
+        foreach (var spot in WaterSources())
+        {
+            var water = spot.Liquid;
+            entries.Add(new(Loc.T("Drink.Source", water.Name, Bearing(spot.X, spot.Y)),
+                Flora.Amount(water.Effect, water.Power), () => Act(() => Discipline.Drink(g, spot)), Aqua));
+        }
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Drink.Empty"), Loc.T("Drink.Hint"), null, Dim));
+        Open(Loc.T("UI.Shortcuts.Drink"), entries);
+    }
 
     void EatMenu()
     {

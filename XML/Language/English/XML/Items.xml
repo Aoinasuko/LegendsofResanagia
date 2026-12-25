@@ -5,7 +5,7 @@
   <Def id="fishingRod" name="Fishing Rod" appearance="Slender rod" effect="Use with bait from the shore of a sea, river or pond." />
   <Def id="fishingBait" name="Fishing Bait" appearance="Packet of bait" effect="Use with a fishing rod. Each cast consumes one bait, even on a miss." />
   <Def id="lantern" name="Lantern" appearance="Copper lamp" effect="Burns for {power} turns per 25 durability. Refill with lamp oil." />
-  <Def id="rope" name="Hemp rope" appearance="Coiled rope" effect="Descend a nearby shaft or cliff up to {power} floors without falling. Single use. Leaves no stairs." />
+  <Def id="rope" name="Hemp rope" appearance="Coiled rope" effect="Descend a nearby shaft or cliff up to {power} floors. The rope stays for return trips. If it burns, climbers fall." />
   <Def id="tinderbox" name="Tinderbox" appearance="Scorched box" effect="Light a cooking fire for {power} turns without a torch." />
   <Def id="compass" name="Compass" appearance="Dial with a needle" effect="On the surface, find the bearing and distance to the nearest other known settlement." />
   <Def id="spyglass" name="Spyglass" appearance="Collapsible tube" effect="Survey up to {power} map cells away from high ground by daylight." />
@@ -34,6 +34,8 @@
   <Def id="lightBook" name="Book of Light" />
   <Def id="loreBook" name="Book of Identification" />
   <Def id="wardBook" name="Book of Warding" />
+  <Def id="recallBook" name="Spellbook of Recall" />
+  <Def id="recallScroll" name="Scroll of Recall" />
   <Def id="chargeBook" name="Book of Recharge" />
   <Def id="fireScroll" name="Scroll of Fire Arrows" />
   <Def id="healScroll" name="Scroll of Healing" />
@@ -46,6 +48,7 @@
   <Def id="loggingAxe" name="Wood Axe" />
   <Def id="butcherKnife" name="Butcher's Knife" />
   <Def id="shovel" name="Shovel" effect="[D] Dig a pit beneath your feet. Descend using a rope or build stairs." />
+  <Def id="hoe" name="Hoe" appearance="Long-handled farm tool" effect="Till grass or soil underfoot. Wild plants cannot invade tilled ground." />
   <Def id="pickaxe" name="Pickaxe" />
   <Def id="prosthetic-arm" name="Prosthetic Arm" />
   <Def id="prosthetic-leg" name="Prosthetic Leg" />

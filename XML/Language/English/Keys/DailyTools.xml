@@ -27,5 +27,13 @@
   <Text key="Daily.TooDeep">The rope falls short.</Text>
   <Text key="Daily.NoLanding">There is no clear, dry landing.</Text>
   <Text key="Daily.Descent">You descend by rope to {0}.</Text>
+  <Text key="Daily.RopeFire">You cannot rig a rope in flames.</Text>
+  <Text key="Daily.RopeHere">A rope is here.</Text>
+  <Text key="Daily.RopeClimb">You climb {0} the rope to {1}.</Text>
+  <Text key="Daily.RopeActor">{0} {1} the rope.</Text>
+  <Text key="Daily.RopeBurned">The rope burns away!</Text>
+  <Text key="Daily.RopeTorn">The rope tears free!</Text>
+  <Text key="Daily.RopeFall">{0} fell from the rope to {1}!</Text>
+  <Text key="Daily.RopeLedge">{0} caught a ledge on {1}.</Text>
   <Text key="Daily.Lower">Descend {0} ({1} floors)</Text>
 </Language>

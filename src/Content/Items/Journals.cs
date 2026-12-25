@@ -102,7 +102,7 @@ internal static class Journals
             var dish = Cooking.Definition(recipe);
             yield return new(JournalTopic.Cooking, recipe.Id, dish.Name, Cooking.Ingredients(dish));
         }
-        foreach (var name in p.Skills.Where(s => s != "渡りの術" && !SpellKnowledge.Unknown(p, s)))
+        foreach (var name in p.Skills.Where(s => !SpellKnowledge.Unknown(p, s)))
         {
             string text = Discipline.Spell(g, name) is { } f ? Discipline.Describe(f) : Spellcraft.Details(name);
             yield return new(JournalTopic.Spell, name, Loc.Label(name), Loc.T("Journal.NoStock") + "\n" + text);

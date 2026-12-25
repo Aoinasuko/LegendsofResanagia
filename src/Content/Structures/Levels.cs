@@ -34,6 +34,7 @@ public static partial class WorldGen
     public static void BuildLevels(Game g, Site s)
     {
         var plan = StructureCatalog.At(s.Type);
+        bool small = StructureCatalog.Definition(s.Type).Small;
         int dz = s.Kind == SiteKind.Tower ? 1 : -1;
         int count = StructureCatalog.Storeys(g, s);
         if (dz > 0) s.MaxZ = count; else s.MinZ = -count;
@@ -43,7 +44,7 @@ public static partial class WorldGen
         for (int level = 1; level <= count; level++)
         {
             int z = level * dz;
-            var floor = new FloorPlan(g);
+            var floor = new FloorPlan(g, s.RadiusX, s.RadiusY);
             foreach (var step in StructureCatalog.Program(s, level))
             {
                 switch (step.Op)
@@ -67,6 +68,10 @@ public static partial class WorldGen
             // A ring of solid floor gives a safe way around the shared shaft.
             floor.Join(shaftX, shaftY);
             floor.Room(shaftX, shaftY, 1, 1);
+            // The corner opposite the shaft room is eight steps from its
+            // outer corner. At least one is four steps from any entry, even
+            // on a 5x5 interior. Both are joined before opening the shaft.
+            if (small) floor.Join(-2 * shaftX, -2 * shaftY);
             floor.Join(entryX, entryY);
             floor.Landing(entryX, entryY);
             // Stone galleries interrupt very long shafts every six levels.
@@ -80,8 +85,8 @@ public static partial class WorldGen
             if (level < count) floor.Landing(next.X, next.Y);
             floor.Decorate(plan, entryX, entryY, next.X, next.Y, shaftX, shaftY);
             if (z < -30) floor.Magma(z);
-            for (int y = -5; y <= 5; y++)
-                for (int x = -6; x <= 6; x++)
+            for (int y = -s.RadiusY; y <= s.RadiusY; y++)
+                for (int x = -s.RadiusX; x <= s.RadiusX; x++)
                 {
                     Terrain terrain = floor[x, y];
                     if (terrain == Terrain.Wall && dz < 0 && plan.Layout == 3) terrain = Terrain.Rock;
@@ -104,7 +109,7 @@ public static partial class WorldGen
             // The shared shaft can only be tested after its lower floor exists.
             if (g.At(s.X + shaftX, s.Y + shaftY, z).Open)
                 Sim.OpeningGenerated(g, s.X + shaftX, s.Y + shaftY, z);
-            int n = g.Roll(1, 4);
+            int n = small ? 1 : g.Roll(1, 4);
             var choices = g.Cells(s, z).Where(c => c.Tile.Terrain == Terrain.Floor &&
                 g.At(c.X, c.Y, z - 1).Terrain == Terrain.Floor &&
                 Math.Max(Math.Abs(c.X - s.X), Math.Abs(c.Y - s.Y)) >= 2).OrderBy(_ => g.Roll(100000)).ToList();
@@ -114,11 +119,12 @@ public static partial class WorldGen
                 if (--n == 0) break;
             }
         }
-        if (dz < 0)
+        if (dz < 0 && s.Mountainside == MountainDen.None)
         {
             // An underground entrance may also have a drop from the surface.
             // Check all surface approach routes before removing any floor.
-            var options = g.Cells(s, 0).Where(c => c.Tile.Terrain == Terrain.Floor &&
+            var options = g.Cells(s, 0).Where(c => c.Tile.Terrain == Terrain.Floor && c.Tile.Pillar == null &&
+                (!small || c.X != s.X) &&
                 g.At(c.X, c.Y, -1).Terrain == Terrain.Floor).OrderBy(_ => g.Roll(100000));
             foreach (var c in options)
                 if (TryOpen(g, s, c.X, c.Y, 0, Terrain.Cliff)) break;
@@ -134,7 +140,7 @@ public static partial class WorldGen
     {
         // Add supports only after carving every stair and drop. A pillar is
         // passable, so it never cuts the generated floor's escape route.
-        var cells = g.Cells(site, z).Where(c => c.Tile.Terrain == Terrain.Floor &&
+        var cells = g.Cells(site, z).Where(c => c.Tile.Terrain == Terrain.Floor && c.Tile.Pillar == null &&
             !c.Tile.Up && !c.Tile.Down && !g.At(c.X, c.Y, z + 1).Open).ToList();
         uint pattern = Sample(g.Seed ^ z, site.X, site.Y);
         string material = z < 0 ? ((pattern & 1) == 0 ? "slate" : "granite") :
@@ -183,15 +189,15 @@ public static partial class WorldGen
     }
 
     // Local generation workspace. All carving joins a connected component.
-    sealed class FloorPlan(Game rng)
+    sealed class FloorPlan(Game rng, int halfX, int halfY)
     {
-        readonly Terrain[] cells = Enumerable.Repeat(Terrain.Wall, 13 * 11).ToArray();
+        readonly Terrain[] cells = Enumerable.Repeat(Terrain.Wall, (2 * halfX + 1) * (2 * halfY + 1)).ToArray();
         public Terrain this[int x, int y]
         {
-            get => cells[(y + 5) * 13 + x + 6];
-            set => cells[(y + 5) * 13 + x + 6] = value;
+            get => cells[(y + halfY) * (2 * halfX + 1) + x + halfX];
+            set => cells[(y + halfY) * (2 * halfX + 1) + x + halfX] = value;
         }
-        static bool Interior(int x, int y) => Math.Abs(x) <= 5 && Math.Abs(y) <= 4;
+        bool Interior(int x, int y) => Math.Abs(x) < halfX && Math.Abs(y) < halfY;
         public void Room(int cx, int cy, int rx, int ry)
         {
             for (int y = cy - ry; y <= cy + ry; y++)
@@ -206,10 +212,14 @@ public static partial class WorldGen
         }
         IEnumerable<(int X, int Y)> InteriorCells()
         {
-            for (int y = -4; y <= 4; y++) for (int x = -5; x <= 5; x++) yield return (x, y);
+            for (int y = 1 - halfY; y < halfY; y++)
+                for (int x = 1 - halfX; x < halfX; x++) yield return (x, y);
         }
         public void Join(int x, int y)
         {
+            // XML and DLL instructions use the full-size coordinate system.
+            x = Math.Clamp(x, 1 - halfX, halfX - 1);
+            y = Math.Clamp(y, 1 - halfY, halfY - 1);
             if (this[x, y] == Terrain.Floor) return;
             var end = InteriorCells().Where(p => this[p.X, p.Y] == Terrain.Floor)
                 .MinBy(p => Math.Abs(p.X - x) + Math.Abs(p.Y - y));
@@ -225,7 +235,8 @@ public static partial class WorldGen
         {
             // Random depth-first spanning tree, then a few chambers and optional loops.
             var stack = new Stack<(int X, int Y)>();
-            stack.Push((-5, -3)); this[-5, -3] = Terrain.Floor;
+            int edgeX = halfX - 1, edgeY = Math.Min(halfY - 1, 3);
+            stack.Push((-edgeX, -edgeY)); this[-edgeX, -edgeY] = Terrain.Floor;
             Span<(int X, int Y)> choices = stackalloc (int, int)[4];
             while (stack.TryPeek(out var cell))
             {
@@ -242,7 +253,7 @@ public static partial class WorldGen
             }
             int rooms = tight ? 1 : rng.Roll(2, 5);
             for (int j = 0; j < rooms; j++)
-                Room(rng.Roll(6) * 2 - 5, rng.Roll(4) * 2 - 3, tight ? 1 : rng.Roll(1, 3), 1);
+                Room(rng.Roll(edgeX + 1) * 2 - edgeX, rng.Roll(edgeY + 1) * 2 - edgeY, tight ? 1 : rng.Roll(1, 3), 1);
             foreach (var p in InteriorCells())
                 if (this[p.X, p.Y] == Terrain.Wall && rng.Roll(tight ? 20 : 7) == 0 &&
                     Neighbors.Count(d => this[p.X + d.X, p.Y + d.Y] == Terrain.Floor) > 1)
@@ -254,7 +265,7 @@ public static partial class WorldGen
             // Grow irregular pockets from a central gallery, leaving rocky spurs.
             Room(0, 0, 1, 1);
             var fringe = new List<(int X, int Y)> { (-1, 0), (1, 0), (0, -1), (0, 1) };
-            int size = rng.Roll(47, 68);
+            int size = rng.Roll(47, 68) * ((2 * halfX - 1) * (2 * halfY - 1) - 9) / 90;
             while (size > 0 && fringe.Count > 0)
             {
                 int i = rng.Roll(fringe.Count);
@@ -268,6 +279,15 @@ public static partial class WorldGen
         }
         public void Tower()
         {
+            if (halfX < KeepX)
+            {
+                // One partition with a gap leaves space for both landings.
+                Room(0, 0, halfX - 1, halfY - 1);
+                int side = rng.Roll(2) == 0 ? -1 : 1, door = rng.Roll(-1, 2);
+                for (int y = 1 - halfY; y < halfY; ++y)
+                    if (y != door) this[side, y] = Terrain.Wall;
+                return;
+            }
             // Vary the outline and cut radial partitions, each with a gap.
             int rx = rng.Roll(4, 6), ry = rng.Roll(3, 5), cut = rng.Roll(1, 4);
             foreach (var p in InteriorCells())

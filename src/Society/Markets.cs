@@ -261,9 +261,11 @@ internal static partial class Markets
         }
         var owner = g.Actors.Find(a => a.Alive && Fixed(a) && a.SiteId == site.Id &&
             (site.Kind == SiteKind.Tower || a.HomeZ == p.Z && Borders(a.Facility)));
-        wall.Terrain = Terrain.Floor;
-        g.Log(Loc.T("Log.Markets.BreakWall.03"));
-        Alarm(g, site.Id, owner, Loc.T("Log.Markets.BreakWall.04"));
+        bool fence = wall.WoodFence;
+        wall.WoodFence = false;
+        wall.Terrain = fence ? Terrain.Ground : Terrain.Floor;
+        g.Log(Loc.T(fence ? "Palisade.Broken" : "Log.Markets.BreakWall.03"));
+        Alarm(g, site.Id, owner, Loc.T(fence ? "Palisade.Alarm" : "Log.Markets.BreakWall.04"));
         Stability.Changed(g, x, y, p.Z);
         return true;
     }

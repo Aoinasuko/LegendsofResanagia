@@ -157,6 +157,18 @@ internal static partial class Cooking
 
     public static bool Burning(Game g, int x, int y, int z) => g.Campfires.GetValueOrDefault(Game.Index(x, y, z)) > g.Turn;
 
+    internal static bool StartFire(Game g, int x, int y, int z, int duration)
+    {
+        // The rope burns away instead of supporting a floating campfire.
+        if (g.At(x, y, z).Rope is { } rope)
+        {
+            Sim.FlameContact(g, x, y, z);
+            if (rope.Hanging) return false;
+        }
+        g.Campfires[Game.Index(x, y, z)] = g.Turn + duration;
+        return true;
+    }
+
     public static string Heat(Game g)
     {
         var p = g.Player;
@@ -183,8 +195,8 @@ internal static partial class Cooking
             p.Bag.Remove(torch);
         }
         int duration = tinderTurns > 0 ? tinderTurns : BurnTime;
-        g.Campfires[Game.Index(p.X, p.Y, p.Z)] = g.Turn + duration;
-        g.Log(Loc.T("Log.Cooking.Light.04", duration));
+        if (StartFire(g, p.X, p.Y, p.Z, duration))
+            g.Log(Loc.T("Log.Cooking.Light.04", duration));
         return true;
     }
 

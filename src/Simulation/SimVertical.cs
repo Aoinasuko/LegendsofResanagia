@@ -48,7 +48,8 @@ public static partial class Sim
         int origin = p.Z, x = p.X, y = p.Y;
         (p.X, p.Y, p.Z) = (slots[0].X, slots[0].Y, destZ);
         WitnessTransition(g, x, y, origin);
-        g.Log(Loc.T("Log.SimVertical.Climb.06", (dz > 0 ? Loc.T("Log.SimVertical.Climb.04") : Loc.T("Log.SimVertical.Climb.05")), Game.LevelName(destZ)));
+        string path = here.Rope?.Connects(destZ) == true ? "Daily.RopeClimb" : "Log.SimVertical.Climb.06";
+        g.Log(Loc.T(path, Loc.T(dz > 0 ? "Log.SimVertical.Climb.04" : "Log.SimVertical.Climb.05"), Game.LevelName(destZ)));
         if (p.Distance(x, y) > 0) g.Log(Loc.T("Log.SimVertical.Climb.07"));
         int next = 1;
         foreach (var ally in g.Actors.Where(a => a.Alive && a.Companion && a.Z == origin))
@@ -64,7 +65,7 @@ public static partial class Sim
         Arrive(g, p);
         for (int i = 1; i < next; ++i)
             if (g.Occupant(slots[i].X, slots[i].Y, destZ) is { } follower) Arrive(g, follower);
-        if (p.Alive) EnterTile(g);
+        if (p.Alive && p.Z == destZ) EnterTile(g);
         return true;
     }
 
@@ -96,9 +97,15 @@ public static partial class Sim
         (p.X, p.Y, p.Z) = (x, y, z);
         WitnessTransition(g, edgeX, edgeY, origin);
         g.Log(Loc.T("Log.SimVertical.Fall.03", edge, levels, Game.LevelName(z)));
-        FallDamage(g, p, levels * 4 - 2);
-        Arrive(g, p);
-        if (p.Alive) EnterTile(g);
+        LandFall(g, p, levels);
         return true;
+    }
+
+    static void LandFall(Game g, Actor a, int levels)
+    {
+        FallDamage(g, a, levels * 4 - 2);
+        if (g.At(a.X, a.Y, a.Z).Aquatic) EnterWater(g, a);
+        Arrive(g, a);
+        if (a == g.Player && a.Alive) EnterTile(g);
     }
 }

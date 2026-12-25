@@ -6,6 +6,7 @@ public partial class Game
     // These fields belong to the current call stack only, never to a save.
     internal int ItemImpactDepth;
     internal HashSet<Item>? ProtectedInImpact;
+    internal HashSet<(int X, int Y, int Z)>? BurningRopes;
 }
 
 internal static class ItemGuard
@@ -23,7 +24,12 @@ internal static class ItemGuard
 
         public void Dispose()
         {
-            if (--game.ItemImpactDepth == 0) game.ProtectedInImpact?.Clear();
+            if (--game.ItemImpactDepth != 0) return;
+            game.ProtectedInImpact?.Clear();
+            // Finish every dose of the hit before a fall can move the target.
+            if (game.BurningRopes is not { } ropes) return;
+            game.BurningRopes = null;
+            foreach (var (x, y, z) in ropes) Sim.BurnRope(game, x, y, z);
         }
     }
 

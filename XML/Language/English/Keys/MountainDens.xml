@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Mountain.Cave">Hunters from {0} followed a narrow trail across the mountainside to a cave blowing cold air.</Text>
+  <Text key="Mountain.Goblin">Woodcutters from {0} heard goblin voices in a tunnel dug into a mountainside.</Text>
+  <Text key="Mountain.Bandit">Bandits robbed merchants from {0}, carried their spoils to a mountain cave and raised a banner there.</Text>
+  <Text key="Mountain.Approach"> Entrance {0} from the centre. Follow the horizontal passage to the stairs.</Text>
+</Language>

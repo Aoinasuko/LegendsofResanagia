@@ -132,7 +132,8 @@ internal sealed partial class Adventure
             () => Inherit(child), Gold)).ToList();
         rows.Add(new(Loc.T("UI.Family.SelectHeir.03"), Loc.T("UI.Family.SelectHeir.04"),
             () => Registration(true), Paper));
-        Open(Loc.T("UI.Family.SelectHeir.05", g.Generation, P.Name, g.Year), rows, ToTitle, 0, Loc.T("UI.Family.SelectHeir.06"));
+        Open(Loc.T(g.Retired ? "Retire.SelectHeir" : "UI.Family.SelectHeir.05", g.Generation, P.Name, g.Year),
+            rows, ToTitle, 0, Loc.T("UI.Family.SelectHeir.06"));
     }
 
     void Inherit(Actor heir)
@@ -140,7 +141,7 @@ internal sealed partial class Adventure
         if (!g.AwaitingHeir || !heir.Alive || !Family.SonOrDaughter(P, heir) || !g.Actors.Remove(heir)) return;
         string parent = P.Name;
         // Promote the living actor by identity. No starting kit or duplicate inventory.
-        g.Player = heir;
+        Family.ChangeTraveler(g, heir);
         g.ChartSurroundings();
         heir.Role = Role.Player;
         heir.ReceiveGold(g, heir.NpcGold);

@@ -59,6 +59,7 @@ internal sealed partial class Adventure
             Talent.道具製作 => (Loc.T("UI.Progression.TalentRow.34"), Loc.T("UI.Progression.TalentRow.35", (level - 1) / 10, 3 * (level - 1))),
             Talent.製本 => (Loc.T("UI.Progression.TalentRow.36"), Loc.T("UI.Progression.TalentRow.37", 1 + (level - 1) / 12)),
             Talent.読書 => (Loc.T("UI.Progression.TalentRow.38"), Loc.T("UI.Progression.TalentRow.39", Stats.Value(P, Stat.知力), Stats.Value(P, Stat.魔力))),
+            Talent.窃盗 => (Loc.T("Theft.Help"), Loc.T("Theft.Limit", Inventory.Kg(Society.TheftLimit(P)))),
             _ => throw new ArgumentOutOfRangeException(nameof(talent))
         };
         return new($"{Column(Loc.Label(skill.Name), 12)}Lv {level,2}    {skill.Progress(P)}",
@@ -91,7 +92,7 @@ internal sealed partial class Adventure
             SkillKind.Action => Loc.T("UI.Progression.AptitudeRow.04"),
             _ => Loc.T("UI.Progression.AptitudeRow.05")
         };
-        string note = skill.Kind == SkillKind.Spell && skill.Id != "渡りの術" && !P.Skills.Contains(skill.Id)
+        string note = skill.Kind == SkillKind.Spell && !P.Skills.Contains(skill.Id)
             ? Loc.T("UI.Progression.AptitudeRow.06") : "";
         if (P.Parents?.Blood is { Count: > 1 } blood)
             note += Loc.T("UI.Progression.AptitudeRow.07") + string.Join("\n", blood.Select(b =>
@@ -134,17 +135,17 @@ internal sealed partial class Adventure
         int level = Talents.SpellLevel(P, name);
         var skill = SkillDefinitions.Spell(name);
         string practice = $"{Loc.Label(skill.Name)}  Lv {level}    {skill.Progress(P)}\n{skill.Describe(P)}";
-        if (name == "渡りの術") return practice + Loc.T("UI.Progression.SpellSummary.05", Talents.TravelRange(P));
         string result = name switch
         {
             "鑑定" => scroll == null ? Loc.T("UI.Progression.SpellSummary.06", Talents.Cost(P, name)) : Loc.T("UI.Progression.SpellSummary.07"),
             "灯明" => Loc.T("UI.Progression.SpellSummary.08", 120 + 15 * power),
             Wands.ChargeSpell => Loc.T("UI.Progression.SpellSummary.09", Wands.Recovery(P, rank)),
+            Recall.Spell => Loc.T("Recall.Description"),
             "守護" => Loc.T("UI.Progression.SpellSummary.08", 30 + 5 * power),
             "治癒" => Loc.T("UI.Progression.SpellSummary.10", 8 + 2 * power, (8 + 2 * power) * 2, (8 + 2 * power) * 3),
             _ => Loc.T("UI.Progression.SpellSummary.11", Talents.SpellChance(P, name), (name == "火矢" ? scroll == null ? 9 + power : 12 + 2 * power : 7 + 2 * power))
         };
-        string formula = name == "鑑定" ? "" :
+        string formula = name is "鑑定" or Recall.Spell ? "" :
             Loc.T("UI.Progression.SpellSummary.12", rank, Signed(Talents.SpellBonus(P, name)), power);
         return $"{practice}{formula}\n\n{result}";
     }
@@ -164,13 +165,13 @@ internal sealed partial class Adventure
                         s.Describe(P), null, Gold)))
                 .Concat(SkillDefinitions.All
                 .Where(s => s.Kind == SkillKind.Technique).Select(TechniqueRow)),
-            2 => P.Skills.Concat(spells.Where(s => s.Practiced(P)).Select(s => s.Id)).Append("渡りの術").Distinct().Select(name =>
+            2 => P.Skills.Concat(spells.Where(s => s.Practiced(P)).Select(s => s.Id)).Distinct().Select(name =>
                 new Row($"{(SpellKnowledge.Unknown(P, name) ? SpellKnowledge.Label(P, name) : SkillDefinitions.Spell(P, name).Name)}    Lv {Talents.SpellLevel(P, name)}" +
-                    (P.Skills.Contains(name) || name == "渡りの術" ? "    " + StockLabel(name) : Loc.T("UI.Progression.Abilities.05")),
-                    (P.Skills.Contains(name) || name == "渡りの術" ? StockNotes(name) : "") + SpellSummary(name), null,
+                    (P.Skills.Contains(name) ? "    " + StockLabel(name) : Loc.T("UI.Progression.Abilities.05")),
+                    (P.Skills.Contains(name) ? StockNotes(name) : "") + SpellSummary(name), null,
                     SpellStock.Remaining(P, name) == 0 ? Dim : Sky)),
             _ => allSkills.Where(s => s.Kind != SkillKind.Spell || Guilds.Spells.Contains(s.Id) ||
-                    s.Id == "渡りの術" || P.Skills.Contains(s.Id) || s.Practiced(P) || s.For(P) != new Aptitude(1, 100))
+                    P.Skills.Contains(s.Id) || s.Practiced(P) || s.For(P) != new Aptitude(1, 100))
                 .OrderBy(s => s.For(P).Rate switch { > 100 => 0, < 100 => 1, _ => 2 })
                 .ThenByDescending(s => Math.Abs(s.For(P).Rate - 100)).ThenByDescending(s => s.For(P).Start).Select(AptitudeRow)
         };

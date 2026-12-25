@@ -61,7 +61,7 @@ internal static class Storeys
             return Loc.T("Text.Storeys.Clear.06");
         if (Farming.At(g, x, y, z) != null || g.Plots.ContainsKey(k) || g.Colonies.ContainsKey(k))
             return Loc.T("Text.Storeys.Clear.07");
-        if (t.Terrain == Terrain.Stairs && !t.BuiltSteps) return Loc.T("Text.Storeys.Clear.08");
+        if (t.Rope != null || t.Terrain == Terrain.Stairs && !t.BuiltSteps) return Loc.T("Text.Storeys.Clear.08");
         return t.Open || t.Terrain is Terrain.Ground or Terrain.Grass or Terrain.Floor or Terrain.Stairs or Terrain.Bridge
             ? "" : Loc.T("Text.Storeys.Clear.09");
     }
@@ -153,6 +153,7 @@ internal static class Storeys
     {
         var bottom = Edit(g, x, y, low);
         var top = Edit(g, x, y, low + 1);
+        if (top.Rope != null) Sim.DetachRope(g, x, y, low + 1);
         bottom.Up = top.Down = false;
         bottom.StairAbove = top.StairBelow = null;
         Restore(bottom);
@@ -164,6 +165,7 @@ internal static class Storeys
     public static void Detach(Game g, int x, int y, int z)
     {
         var t = g.At(x, y, z);
+        if (t.Rope != null) Sim.DetachRope(g, x, y, z);
         if (t.StairAbove != null) Unlink(g, x, y, z);
         if (t.StairBelow != null) Unlink(g, x, y, z - 1);
         if (t.FloorMaterial == null) return;

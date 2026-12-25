@@ -60,7 +60,7 @@ internal static class Stability
             return Loc.T("Text.Stability.Summary.03", name, (m.Group == "wood" ? Loc.T("Text.Stability.Summary.01") : Loc.T("Text.Stability.Summary.02")));
         }
         if (Construction.At(g, x, y, z)?.Plan.Bearing == true) return Loc.T("Text.Stability.Summary.04");
-        if (!t.Mine || t.Open || !t.Walkable || z >= 0) return "";
+        if (!t.Mine || t.Open || t.Rope?.Hanging == true || !t.Walkable || z >= 0) return "";
         int d = Distance(g, x, y, z);
         return d == Radius ? Loc.T("Text.Stability.Summary.05") : Loc.T("Text.Stability.Summary.07", d, (d == Radius - 1 ? Loc.T("Text.Stability.Summary.06") : ""));
     }
@@ -69,6 +69,7 @@ internal static class Stability
     {
         if (z > 0 && !g.Inside(x, y, z)) return false;
         var tile = g.At(x, y, z);
+        if (tile.Rope?.Hanging == true) return false;
         // A bridge spans the opening on its own bearings. A liquid drains
         // through an opening instead of becoming a falling solid.
         if (tile.Flood != null && tile.BridgeMaterial == null)
@@ -89,10 +90,14 @@ internal static class Stability
             g.MineDepth[column] = Math.Min(g.MineDepth.GetValueOrDefault(column), z);
         }
         var t = z == 0 ? g.Pin(x, y) : g.At(x, y, z);
+        if (t.Rope != null) Sim.DetachRope(g, x, y, z);
         var f = Construction.At(g, x, y, z);
         var original = t.Terrain;
         string material = (f?.Support ?? f)?.MaterialId ?? t.Pillar ?? t.StairAbove ?? t.StairBelow ?? t.FloorMaterial ??
-            (t.Terrain is Terrain.Door or Terrain.Tree ? "cedar" : z > 0 ? "granite" : Mining.Stone(g, x, y, z).Part.Material.Id);
+            (t.WoodFence || t.Terrain is Terrain.Door or Terrain.Tree ? "cedar" : z > 0 ? "granite" : Mining.Stone(g, x, y, z).Part.Material.Id);
+        t.WoodFence = false;
+        t.Tilled = false;
+        t.VillageCrop = null;
         Construction.DestroyAt(g, x, y, z);
         Storeys.Detach(g, x, y, z);
         g.Interiors.Remove(key);
@@ -104,6 +109,7 @@ internal static class Stability
         {
             if (!g.Inside(x, y, other)) return;
             var end = other == 0 ? g.Pin(x, y) : g.At(x, y, other);
+            if (end.Rope != null) Sim.DetachRope(g, x, y, other);
             if (other > z) end.Down = false; else end.Up = false;
             if (!end.Down && !end.Up && end.Terrain == Terrain.Stairs) end.Terrain = Terrain.Floor;
         }

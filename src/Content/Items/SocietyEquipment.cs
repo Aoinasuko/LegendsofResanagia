@@ -63,6 +63,7 @@ public static partial class Society
                 "治癒" => Loc.T("Text.SocietyEquipment.Describe.21", 8 + item.EffectivePower * 2),
                 "守護" => Loc.T("Text.SocietyEquipment.Describe.22", 30 + item.EffectivePower * 5),
                 "灯明" => Loc.T("Text.SocietyEquipment.Describe.23", 120 + 15 * item.EffectivePower),
+                Recall.Spell => Loc.T("Recall.Description"),
                 Wands.ChargeSpell => Loc.T("Text.SocietyEquipment.Describe.24", 1 + item.EffectivePower),
                 _ => Loc.T("Text.SocietyEquipment.Describe.25")
             },
@@ -205,6 +206,7 @@ public static partial class Society
         if (!p.Alive || p.Unconscious) return false;
         if (!p.Skills.Contains(skill)) return Fail(g, Loc.T("Log.SocietyEquipment.Cast.01"));
         if (!SpellStock.Check(g, p, skill)) return false;
+        if (skill == Recall.Spell) return Fail(g, Loc.T("Recall.Select"));
         if (skill == Wands.ChargeSpell)
             return p.Bag.Find(Wands.NeedsCharge) is { } wand ? Wands.Recharge(g, p, wand) : Fail(g, Loc.T("Log.SocietyEquipment.Cast.02"));
         if (Discipline.Spell(g, skill) is { } spell)
@@ -243,6 +245,8 @@ public static partial class Society
         {
             case Kind.Wand when item.Formula is { Spell: true } bound:
                 return Arcana.Cast(g, p, Arcana.Nearest(g, bound), bound, item);
+            case Kind.Scroll when item.Effect == Recall.Spell:
+                return Fail(g, Loc.T("Recall.Select"));
             case Kind.Scroll when item.Effect == Wands.ChargeSpell:
                 return p.Bag.Find(Wands.NeedsCharge) is { } wand ? Wands.Recharge(g, p, wand, item) :
                     Fail(g, item.Identified ? Loc.T("Log.SocietyEquipment.TryUse.02") : NoScrollTarget);

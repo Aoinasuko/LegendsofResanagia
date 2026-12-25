@@ -1,12 +1,18 @@
 namespace Resanagia;
 
-public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment, BossHunt }
+public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment, BossHunt, Courier, Expedition }
 public enum ErrandState { Posted, Accepted, Completed, Withdrawn, Expired }
 
 public sealed class Errand
 {
     public int TownId, ClientId, Until, Count = 1, Gold, Goodwill;
     public int TargetId, X, Y;
+    public int DestinationId, TargetZ, ReportToId, CargoId, Progress;
+    public void Destination(Site site, int z = 0)
+    {
+        DestinationId = site.Id;
+        (X, Y, TargetZ) = (site.X, site.Y, z);
+    }
     public string? RuleId;
     public string Key = "", Goal = "", RewardId = "", Brief = "";
     public ErrandKind Kind;
@@ -70,14 +76,14 @@ internal static class Errands
         }
     }
 
-    static bool Resident(Actor a) => a.Role is Role.Resident or Role.Merchant or Role.Guard &&
+    internal static bool Resident(Actor a) => a.Role is Role.Resident or Role.Merchant or Role.Guard &&
         a.Alive && !a.Companion && !a.Detained && !a.Informant && a.CaravanId == 0 &&
         a.BandId == 0 && !a.Hostile && !Family.Child(a);
 
     static bool Huntable(Actor a) => a.Alive && a.Hostile && !a.Detained && !a.Companion;
 
     // Each lair reports to one inhabited settlement, preferring the same island.
-    // Rotate the local targets at each posting so a distant boss also gets a turn.
+    // Rotate the nearest ring of targets across successive postings.
     static Dictionary<int, List<Actor>> BossTargets(Game g)
     {
         Dictionary<int, List<Actor>> result = [];
@@ -87,7 +93,7 @@ internal static class Errands
         if (towns.Length == 0) return result;
         foreach (var boss in g.Actors.Where(a => a.IsBoss && Huntable(a)).OrderBy(a => a.Id))
         {
-            if (g.Site(boss.SiteId) is not { } lair || g.Errands.Any(q => q.TargetId == boss.Id)) continue;
+            if (g.Site(boss.SiteId) is not { IsTown: false } lair || g.Errands.Any(q => q.TargetId == boss.Id)) continue;
             int island = WorldGen.Landmass(g, lair.X, lair.Y);
             var town = towns.MinBy(t => (t.Island != island,
                 Math.Max(Math.Abs(t.Town.X - lair.X), Math.Abs(t.Town.Y - lair.Y)), t.Town.Id)).Town;
@@ -130,7 +136,8 @@ internal static class Errands
             RequestRules.Changed(g, q, ErrandState.Posted);
         }
 
-        // Reserve at most one commission per resident. Only unused slots may be swapped.
+        // Prepare a separate draft before claiming a posting slot or a client.
+        // This keeps unavailable jobs from suppressing other notices.
         foreach (var rule in RequestRules.All.Values)
         {
             if (capacity == 0) break;
@@ -138,14 +145,24 @@ internal static class Errands
                 ModApi.RandomFor(g, "Request." + rule.Id, town.Id, town.BoardUntil).Next(100) >= rule.Chance) continue;
             int index = people.FindIndex(a => rule.Eligible(g, town, a));
             if (index < 0) continue;
+            var q = rule.Create();
+            var client = people[index];
+            q.TownId = town.Id;
+            q.ClientId = client.Id;
+            q.Until = Math.Min(town.BoardUntil, Markets.Date(g) + rule.Days);
+            if (rule.Handler is { } handler && !SocietyExtensions.Call(g, handler,
+                () => handler.Prepare(g, town, client, q, ModApi.RandomFor(g, "Offer." + rule.Id, town.Id, town.BoardUntil)), false))
+                continue;
             (people[index], people[capacity - 1]) = (people[capacity - 1], people[index]);
-            Add(rule.Create());
+            Add(q);
             people.RemoveAt(capacity);
         }
 
         if (capacity > 0 && bosses is { Count: > 0 })
         {
-            var boss = bosses[town.BoardUntil / Period % bosses.Count];
+            var nearby = ModApi.NearbyRequestTargets(town, bosses.Select(a => g.Site(a.SiteId)!)).ToHashSet();
+            var pool = bosses.Where(a => nearby.Contains(g.Site(a.SiteId)!)).ToArray();
+            var boss = pool[town.BoardUntil / Period % pool.Length];
             var lair = g.Site(boss.SiteId)!;
             Add(new()
             {
@@ -174,10 +191,11 @@ internal static class Errands
                     "薬草の標本帳に挟む葉が足りません。自分で育てたものも歓迎です。"
             });
 
-        var bandit = g.Actors.Where(a => a.BandId != 0 && !a.IsBoss && Huntable(a) &&
-            a.Distance(town.X, town.Y, 0) <= 400 &&
-            g.Camps.Any(c => !c.Destroyed && c.Id == a.BandId) &&
-            !g.Errands.Any(q => q.TargetId == a.Id)).OrderBy(_ => rng.Next()).FirstOrDefault();
+        var bandit = (from a in g.Actors
+                      where a.BandId != 0 && !a.IsBoss && Huntable(a) && !g.Errands.Any(q => q.TargetId == a.Id)
+                      join c in g.Camps.Where(c => !c.Destroyed) on a.BandId equals c.Id
+                      orderby RequestRules.Range(Math.Max(Math.Abs(town.X - c.X), Math.Abs(town.Y - c.Y))), rng.Next()
+                      select a).FirstOrDefault();
         if (bandit != null)
         {
             var camp = g.Camps.First(c => c.Id == bandit.BandId);
@@ -260,10 +278,25 @@ internal static class Errands
 
     public static Actor? Client(Game g, Errand q) => g.Actors.Find(a => a.Id == q.ClientId);
 
+    public static Actor? ReportTo(Game g, Errand q) => q.ReportToId == 0 ? Client(g, q) : g.Actors.Find(a => a.Id == q.ReportToId);
+
+    internal static void Arrived(Game g)
+    {
+        var p = g.Player;
+        if (!p.Alive) return;
+        var today = Markets.Date(g);
+        var site = g.Site(g.At(p.X, p.Y, p.Z).SiteId);
+        // Copy only the active contracts: a DLL callback may update the board.
+        foreach (var q in g.Errands.Where(q => q.State == ErrandState.Accepted && q.Until > today && q.RuleId != null).ToArray())
+            if (RequestRules.Handler(q) is { } handler && Valid(g, q))
+                SocietyExtensions.Call(g, handler, () => { handler.Arrived(g, q, site, p.Z); return true; }, false);
+    }
+
     public static bool Valid(Game g, Errand q) =>
         q.Until > Markets.Date(g) && g.Errands.Contains(q) && g.Site(q.TownId)?.IsTown == true &&
         Client(g, q) is { } a && a.SiteId == q.TownId && Resident(a) &&
-        (!q.IsHunt || q.Slain || g.Actors.Exists(b => b.Id == q.TargetId && Huntable(b)));
+        (!q.IsHunt || q.Slain || g.Actors.Exists(b => b.Id == q.TargetId && Huntable(b))) &&
+        (RequestRules.Handler(q) is not { } handler || SocietyExtensions.Call(g, handler, () => handler.Valid(g, q), false));
 
     public static IEnumerable<Item> Goods(Actor player, Errand q) => player.Bag.Where(item => Matches(q, item));
 
@@ -277,12 +310,13 @@ internal static class Errands
                     item.Serving is { Type: "肉", Raw: true, Human: false } cut && cut.Source == q.Key,
                 ErrandKind.Fish => Fishing.Matches(item, q.Key),
                 ErrandKind.Supply => item.BaseId == q.Key,
+                ErrandKind.Courier => q.CargoId != 0 && item.Id == q.CargoId && item.BaseId == q.Key,
                 _ => false
             };
 
     public static bool Ready(Game g, Errand q) =>
         q.IsHunt ? q.Slain :
-            (q.Kind == ErrandKind.Assignment || Goods(g.Player, q).Count() >= q.Count) && RequestRules.Complete(g, q);
+            (q.Kind is ErrandKind.Assignment or ErrandKind.Expedition || Goods(g.Player, q).Count() >= q.Count) && RequestRules.Complete(g, q);
 
     public static bool CanSpeak(Game g, Actor client) => client.Distance(g.Player) <= 1 && !Perception.Hidden(g.Player, client) &&
         client.Sleep <= 0 && !Sim.Immobilized(client) && !Justice.Refuses(g, client);
@@ -296,6 +330,8 @@ internal static class Errands
             return Fail(g, Loc.T("Log.Errands.Accept.01"));
         if (Nearby(g)?.Id != q.TownId && !CanSpeak(g, client))
             return Fail(g, Loc.T("Log.Errands.Accept.02"));
+        if (RequestRules.Handler(q) is { } handler &&
+            !SocietyExtensions.Call(g, handler, () => handler.Begin(g, q), false)) return false;
         RequestRules.Changed(g, q, ErrandState.Accepted);
         if (q.Kind == ErrandKind.Meat && !Ready(g, q)) Sim.EnsureGameAnimal(g, q);
         g.Log(Loc.T("Log.Errands.Accept.03", q.GoalText(g), client.DisplayName(g)));
@@ -320,7 +356,8 @@ internal static class Errands
     public static bool Deliver(Game g, Errand q)
     {
         if (!g.Player.Alive || q.State != ErrandState.Accepted || !Valid(g, q) ||
-            Justice.Wanted(g, q.TownId) || Client(g, q) is not { } client || !CanSpeak(g, client))
+            Justice.Wanted(g, q.TownId) || Client(g, q) is not { } client || ReportTo(g, q) is not { } recipient ||
+            !CanSpeak(g, recipient))
             return Fail(g, Loc.T("Log.Errands.Deliver.01"));
         var items = Goods(g.Player, q).Take(q.Count).ToArray();
         if (!Ready(g, q))
@@ -333,7 +370,13 @@ internal static class Errands
             if (!Society.CanCarry(g.Player, [prize], items)) return Fail(g, Inventory.Full);
         }
         q.State = ErrandState.Completed;
-        foreach (var item in items) g.Player.Bag.Remove(item);
+        foreach (var item in items)
+        {
+            g.Player.Bag.Remove(item);
+            if (q.Kind != ErrandKind.Courier) continue;
+            item.Name = ItemDefinitions.All[item.BaseId].Name;
+            recipient.Bag.Add(item);
+        }
         if (prize != null)
         {
             prize = ItemDefinitions.Materialize(g, prize);

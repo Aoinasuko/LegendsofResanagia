@@ -1,0 +1,5 @@
+<Requests>
+  <!-- Custom objectives and their save data live on each individual notice. -->
+  <Request id="Pilgrims.Visit" class="Pilgrims.Visit" goal="巡礼" brief="指定の集落に立ち寄り、無事に戻ってください。"
+           gold="55" goodwill="9" reward="rations"/>
+</Requests>

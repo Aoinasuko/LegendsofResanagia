@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Harvest.Warning">{0} says, “Those crops belong to {1}. This is your only warning!”</Text>
+  <Text key="Harvest.Hostile">Caught taking crops again! The people of {0} turn against you.</Text>
+</Language>

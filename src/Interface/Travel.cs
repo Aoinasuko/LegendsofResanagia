@@ -11,7 +11,8 @@ internal sealed partial class Adventure
     IEnumerable<Site> Known()
     {
         var confirmed = g.Rumors.Where(r => r.Level >= 3 && r.SiteId != 0).Select(r => r.SiteId).ToHashSet();
-        return g.Sites.Where(s => s.Discovered || confirmed.Contains(s.Id) || s.IsTown && g.ChartedAt(s.X, s.Y));
+        confirmed.UnionWith(g.Errands.Where(q => q.State == ErrandState.Accepted && q.DestinationId != 0).Select(q => q.DestinationId));
+        return g.Sites.Where(s => s.Discovered || g.VisitedSites.Contains(s.Id) || confirmed.Contains(s.Id) || s.IsTown && g.ChartedAt(s.X, s.Y));
     }
     // A guide gives a single destination, never the neighbouring terrain.
     string? GuideAt(int x, int y) =>
@@ -21,6 +22,7 @@ internal sealed partial class Adventure
         (g.MarkGuided && g.MarkX == x && g.MarkY == y ? g.MarkName : null);
     void Atlas(int x, int y, string? guide = null)
     {
+        recallRequest = null;
         overviewSamples = null;
         atlasGuide = guide == null ? null : (x, y, guide);
         lookX = x; lookY = y; overview = false; page = Page.Atlas;
@@ -45,7 +47,7 @@ internal sealed partial class Adventure
     internal static char SiteGlyph(Site s) => s.Kind switch
     {
         SiteKind.Town => 'O',
-        SiteKind.Village => 'o',
+        SiteKind.Village => s.Primitive ? 'p' : 'o',
         SiteKind.Tribe => 't',
         SiteKind.Slum => 's',
         SiteKind.Lair => 'D',
@@ -59,7 +61,8 @@ internal sealed partial class Adventure
         var n = g.Nations.Find(n => n.Id == s.NationId);
         string limit = s.IsTown ? "" : $"    Lv {s.MinLevel} ～ {s.MaxLevel}";
         string extent = s.EndZ == 0 ? "" : "  /  " + Game.LevelName(s.EndZ) + Loc.T("UI.Travel.SiteInfo.01");
-        return Justice.Notice(g, s) + $"{Places[(int)s.Kind]}{extent}{limit}   {n?.Name}\n" + Strongholds.Note(s) +
+        string kind = s is { Kind: SiteKind.Village, Primitive: true } ? Loc.T("Palisade.Type") : Places[(int)s.Kind];
+        return Justice.Notice(g, s) + $"{kind}{extent}{limit}   {n?.Name}\n" + Strongholds.Note(s) +
             s.Description + (s.Tribute == "" ? "" : Loc.T("UI.Travel.SiteInfo.02", s.Tribute)) +
             (!includeOrigin || s.Origin.Length == 0 ? "" : Loc.T("UI.Travel.SiteInfo.03", s.Founded, s.Origin)) +
             (s.IsTown ? "\n" + Technology.Summary(g, s.Id, false) : "");
@@ -83,8 +86,10 @@ internal sealed partial class Adventure
         var i = g.Ground.FirstOrDefault(i => i.X == lookX && i.Y == lookY && i.Z == P.Z);
         int depth = g.DropDepth(lookX, lookY, P.Z);
         string feature = t.Aquatic ? Loc.T("UI.Travel.InspectText.02", t.Depth, t.Depth + P.Z) : t.Open ? Loc.T("UI.Travel.InspectText.03", depth, Game.LevelName(P.Z - depth)) : t.Up ? Loc.T("UI.Travel.InspectText.04") : t.Down ? Loc.T("UI.Travel.InspectText.05") : t.Facility != Facility.None ? Facilities[(int)t.Facility] : P.Z == 0 ? Loc.T("UI.Travel.InspectText.06") : "";
+        if (t.Rope != null && t.Up && t.Down) feature += "  " + Loc.T("UI.Travel.InspectText.05");
         if (t.Flood != null && t.BridgeMaterial == null)
             feature = (t.Terrain == Terrain.Lava ? Loc.T("UI.Travel.InspectText.07") : Loc.T("UI.Travel.InspectText.08")) + (t.Up ? Loc.T("UI.Travel.InspectText.09") : "");
+        if (t.Rope != null) feature += "\n" + Loc.T("UI.Rope.Warning");
         if (Sim.FlowHint(g, lookX, lookY, P.Z) is { Length: > 0 } flow) feature += "\n" + flow;
         string altitude = P.Z == 0 ? Loc.T("UI.Travel.InspectText.10", t.Height) : TravelLayer(t, P.Z);
         string warnings = t.Trap is { Found: true } trap ? Loc.T("UI.Travel.InspectText.11", trap.Name) : "";
@@ -204,7 +209,7 @@ internal sealed partial class Adventure
     void Travel(int tx, int ty)
     {
         CloseMenu(); BeginWalk(false);
-        if (P.Z == 0 && P.Distance(tx, ty) > WalkLimit) { OfferPassage(tx, ty); return; }
+        if (P.Z == 0 && P.Distance(tx, ty) > WalkLimit) { WalkReport(Loc.T("Recall.TooFar", WalkLimit)); return; }
         if (Here.Aquatic && P.Z < 0) { WalkReport(Loc.T("UI.Travel.Travel.01")); return; }
         PlanWalk(tx, ty);
     }
@@ -262,68 +267,4 @@ internal sealed partial class Adventure
         }
         WalkReport(Loc.T("UI.Travel.PlanWalk.01"));
     }
-
-    // Long voyages use the same clock as sleep. The ritual takes place at the
-    // departure point and cannot be used to escape combat or enter a building.
-    void OfferPassage(int x, int y)
-    {
-        bool onMap = page == Page.Atlas;
-        void Cancel() { page = onMap ? Page.Atlas : Page.Play; }
-        void Reject(string text) { notice = text; if (!onMap) g.Log(text); }
-        if (!g.ChartedAt(x, y) && GuideAt(x, y) == null)
-        {
-            Reject(Loc.T("Log.Travel.OfferPassage.01"));
-            return;
-        }
-        if (P.Bag.Any(Markets.Unpaid)) { Reject(UnpaidWarning); return; }
-        if (P.Z != 0 || Here.Aquatic || Visible(12).Any(a => a.Hostile))
-        { Reject(Loc.T("Log.Travel.OfferPassage.02")); return; }
-        int cost = Talents.Cost(P, "渡りの術");
-        if (P.Silenced > 0) { Reject(Loc.T("Log.Travel.OfferPassage.03")); return; }
-        if (!Mana.CanPay(g, P, cost)) { Reject(Loc.T("Log.Travel.OfferPassage.04", cost)); return; }
-        if (g.At(x, y).Aquatic) { Reject(Loc.T("Log.Travel.OfferPassage.05")); return; }
-        int range = Talents.TravelRange(P);
-        int turns = Math.Max(1, (P.Distance(x, y) + range - 1) / range);
-        string name = DestinationName(x, y);
-        int penalty = Mana.VitalCost(P, cost);
-        string price = penalty == 0 ? $"{cost} MP" : Loc.T("UI.Travel.OfferPassage.01", P.Mp, penalty);
-        string warning = penalty == 0 ? "" : $"\n{Sim.VitalStatus(P)}" +
-            (penalty >= P.VitalHp ? Loc.T("UI.Travel.OfferPassage.02") : "") + Loc.T("UI.Travel.OfferPassage.03");
-        Confirm(Loc.T("UI.Travel.OfferPassage.04", name, Bearing(x, y)), Loc.T("UI.Travel.OfferPassage.05", Talents.SpellLevel(P, "渡りの術"), range, price, turns * Game.MinutesPerTurn, warning), () => Act(() =>
-        {
-            int loss = Mana.Reserve(g, P, "渡りの術", cost);
-            for (int i = 0; i < turns; i++)
-            {
-                int hp = P.Hp.Sum();
-                Sim.Tick(g);
-                if (!P.Alive || P.Sleep > 0 || Sim.Immobilized(P) || Sim.Controlled(P) || P.Hp.Sum() < hp || Visible(12).Any(a => a.Hostile))
-                { if (P.Alive) g.Log(Loc.T("Log.Travel.OfferPassage.06")); return Mana.Complete(g, loss); }
-            }
-            var party = g.Actors.Where(a => a.Alive && a.Companion && P.Distance(a) <= 5).Prepend(P).ToArray();
-            var spots = new List<(int X, int Y)>();
-            var occupied = g.Actors.Where(a => a.Alive && a.Z == 0).Select(a => (a.X, a.Y)).ToHashSet();
-            // Prefer the north/south entrance on a main street.
-            for (int r = 0; r <= 24 && spots.Count < party.Length; r++)
-            {
-                for (int i = 0; i <= 2 * r; i++)
-                {
-                    int d = i % 2 == 0 ? i / 2 : -(i + 1) / 2;
-                    foreach (var p in new[] { (x + d, y - r), (x + d, y + r), (x - r, y + d), (x + r, y + d) })
-                    {
-                        var tile = g.At(p.Item1, p.Item2);
-                        if (tile.SiteId != 0 || !tile.Walkable || tile.Aquatic || tile.Terrain == Terrain.Lava || !occupied.Add(p)) continue;
-                        spots.Add(p);
-                    }
-                }
-            }
-            if (spots.Count < party.Length) { g.Log(Loc.T("Log.Travel.OfferPassage.07")); return Mana.Complete(g, loss); }
-            for (int i = 0; i < party.Length; i++) (party[i].X, party[i].Y) = spots[i];
-            foreach (var traveler in party) Sim.Arrive(g, traveler);
-            Talents.TrainSpell(g, P, "渡りの術");
-            g.MarkX = x; g.MarkY = y; g.MarkName = name; g.MarkGuided = true;
-            g.Log(Loc.T("Log.Travel.OfferPassage.08", name));
-            return Mana.Complete(g, loss);
-        }, false), Cancel);
-    }
 }
-

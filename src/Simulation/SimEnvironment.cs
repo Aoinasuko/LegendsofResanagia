@@ -128,11 +128,17 @@ public static partial class Sim
     // the next world tick, including a landing on a different floor.
     internal static void Arrive(Game g, Actor a)
     {
+        if (a.Alive && a.Burning > 0 && g.At(a.X, a.Y, a.Z).Rope is { } rope)
+        {
+            FlameContact(g, a.X, a.Y, a.Z);
+            if (rope.Hanging && g.At(a.X, a.Y, a.Z).Rope == null) return; // LandFall resolved contact.
+        }
         if (g.Furnishings.Count != 0) Construction.Enter(g, a);
         if (a == g.Player)
         {
             g.ChartSurroundings();
             CreatureLore.ObserveVisible(g);
+            Errands.Arrived(g);
         }
         else if (a.Distance(g.Player) <= 20) CreatureLore.Observe(g, a);
         if (a.Alive && a.Z == 0 && !g.At(a.X, a.Y).Aquatic) Farming.Contact(g, a);
@@ -195,7 +201,8 @@ public static partial class Sim
         else Relocate(g, p, x, y);
         if (p.Alive && p.Z == oldZ && !tile.Aquatic)
             g.Tracks.Add(new Passage(oldX, oldY, oldZ, new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn)));
-        if (p.Alive) EnterTile(g);
+        // A burning traveller can already have landed and entered a lower tile.
+        if (p.Alive && (p.Z == oldZ || tile.Aquatic)) EnterTile(g);
         return true;
     }
 
@@ -211,7 +218,9 @@ public static partial class Sim
             if (site.ClanId != "") g.Log(Strongholds.Note(site).TrimEnd());
         }
         if (tile.Up || tile.Down)
-            g.Log(Loc.T("Log.SimEnvironment.EnterTile.02") + (tile.Up ? Loc.T("Log.SimEnvironment.EnterTile.03") : "") + (tile.Down ? Loc.T("Log.SimEnvironment.EnterTile.04") : ""));
+            g.Log(Loc.T(tile.Rope == null ? "Log.SimEnvironment.EnterTile.02" : "Daily.RopeHere") +
+                (tile.Up ? Loc.T("Log.SimEnvironment.EnterTile.03") : "") +
+                (tile.Down ? Loc.T("Log.SimEnvironment.EnterTile.04") : ""));
         if (tile.ShelfId != 0) g.Log(Loc.T("Log.SimEnvironment.EnterTile.05"));
         else if (g.Ground.Find(i => p.Distance(i.X, i.Y, i.Z) == 0) is { } item) g.Log(Loc.T("Log.SimEnvironment.EnterTile.06", item.Label));
         Roads.Notice(g);
@@ -220,9 +229,9 @@ public static partial class Sim
     internal static bool Edible(Game g, int x, int y, int z, bool native = false)
     {
         if (!g.Inside(x, y, z) || g.Regrows.GetValueOrDefault(Game.Index(x, y, z)) > g.Turn) return false;
-        if (g.Plots.ContainsKey(Game.Index(x, y, z))) return false;
-        if (Farming.At(g, x, y, z) is { } plant) return plant.Mature(g);
         Tile t = g.At(x, y, z);
+        if (t.Tilled || g.Plots.ContainsKey(Game.Index(x, y, z))) return false;
+        if (Farming.At(g, x, y, z) is { } plant) return plant.Mature(g);
         // Fire-adapted grazers also feed on sparse lichen in the basalt.
         return t.Terrain is Terrain.Grass or Terrain.Berry or Terrain.Tree or Terrain.Oasis ||
             native && t.Terrain == Terrain.Sea && (x + 2 * y) % 7 == 0 ||

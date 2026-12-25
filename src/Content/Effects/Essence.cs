@@ -13,7 +13,7 @@ public enum Essence
     Cinder, Steam, Thunder, Solar, Lunar, Avalanche, Caltrops, Aftershock,
     Lure, Ripen, Blight, SeedRain, WildGift, Thaw, StillAir, WashAway,
     Feast, Famine, FloodLungs, Foresight, DispelTraps, Magnet, Alarm, Silence,
-    Confuse, Veil, Echo, MirrorPool, Offering, ShatterGear, InstantHeal, InstantDeath,
+    Confuse, Veil, Echo, MirrorPool, Offering, Teleport, ShatterGear, InstantHeal, InstantDeath,
     DeathClock, EraseSpecies, BreakCurse, Staunch, PurgeStone, DeepScar, LifeDrain, ShareWounds,
     VitalSurge, LastBreath, ManaBurn, ManaSiphon, BloodPrice, Dispel, ToxicBloom, Petrify,
     Vertigo, Lacerate, Knockout, SnuffLight, Disarm, MendGear, InvertAffix, StripRune,

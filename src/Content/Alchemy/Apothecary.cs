@@ -92,6 +92,11 @@ internal static partial class Discipline
     {
         if (Contents(g, item) is not { } liquid || !item.Identified || Markets.Unpaid(item) ||
             item.Rarity == Rarity.Unique || !g.Player.Bag.Remove(item)) return false;
+        return Drink(g, liquid);
+    }
+
+    static bool Drink(Game g, Liquid liquid)
+    {
         g.Log(Loc.T("Log.Apothecary.Drink.01", liquid.Name));
         Flora.Apply(g, g.Player, liquid.Effect, liquid.Power, g.Player);
         return true;
@@ -146,6 +151,19 @@ internal static partial class Discipline
             }
     }
 
+    static void TakeSample(Game g, SourceSpot spot)
+    {
+        g.Regrows[Game.Index(spot.X, spot.Y, spot.Z)] = g.Turn + Game.TurnsPerDay;
+        Talents.Train(g, g.Player, Talent.採食);
+    }
+
+    internal static bool Drink(Game g, SourceSpot spot)
+    {
+        if (!Nearby(g).Contains(spot) || !Sim.CanSee(g, spot.X, spot.Y, spot.Z)) return false;
+        TakeSample(g, spot);
+        return Drink(g, spot.Liquid);
+    }
+
     public static bool Collect(Game g, SourceSpot spot)
     {
         if (!Nearby(g).Contains(spot)) return false;
@@ -156,8 +174,7 @@ internal static partial class Discipline
             g.Log(Inventory.Full); return false;
         }
         p.Bag.Add(Bottle(g, spot.Liquid));
-        g.Regrows[Game.Index(spot.X, spot.Y, spot.Z)] = g.Turn + Game.TurnsPerDay;
-        Talents.Train(g, p, Talent.採食);
+        TakeSample(g, spot);
         g.Log(Loc.T("Log.Apothecary.Collect.01", spot.Liquid.Name));
         return true;
     }

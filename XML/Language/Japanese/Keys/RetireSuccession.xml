@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Retire.History">旅人{0}は{1}で引退した。</Text>
+  <Text key="Retire.SelectHeir">第{0}代    /    {1}の後を継ぐ者    {2}年</Text>
+  <Text key="Retire.SuccessionBackground">{0}の後を継ぎ、旅に出た。</Text>
+  <Text key="Retire.Settled">{0}は旅を終え、{1}に住み着いた。</Text>
+</Language>

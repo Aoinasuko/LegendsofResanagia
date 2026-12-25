@@ -63,6 +63,42 @@ public sealed class Visit : Request_Behavior
 
 `<Request id="Port.Visit" class="Port.Visit" goal="他の街を知る" brief="別の集落を一つ発見してください。" gold="30" goodwill="7"/>` と組み合わせる。この例では受注前に訪れた集落も数える。
 
+### 運送と調査の追加
+
+標準の [運送と調査](../src/Content/Requests/TravelRequests.cs) も同じ `Request_Behavior` を使う。クラスを再利用すれば XML だけでも追加できる。以下を MOD 側の `XML/Requests.xml` に置く。
+
+```xml
+<Requests>
+  <Request id="Port.Bandages" class="Resanagia.Request_Courier" goal="包帯の運送"
+           brief="次の集落へ包帯を運んでください。" gold="70" goodwill="9">
+    <ModSettings items="bandage"/>
+  </Request>
+  <Request id="Port.Tower" class="Resanagia.Request_Expedition" goal="塔の調査"
+           brief="塔の最上階に登ってから戻ってください。" gold="140" goodwill="15">
+    <ModSettings kind="Tower"/>
+  </Request>
+</Requests>
+```
+
+運送の `items` は空白区切りの品目候補。単一素材で、金貨・血・容器・杖・武具以外の品を指定する。調査の `kind` は `Dungeon`、`Fort`、`Tower` から選ぶ。運送と調査は独自の達成条件を持つため、これらのクラスには通常の納品用 `item` と `count` を指定しない。
+
+`<Requests period="15" slots="7" distances="500 1000 3000 5000" step="2000">` が標準の設定。探索半径 `distances` は正の整数を小さい順に並べる。最後の半径を超えると `step` ずつ広げる。`ModApi.NearbyRequestTargets(origin, candidates)` は依頼元を除き、最初に候補が見つかった距離帯の地点だけを配列で返す。距離は X・Y の差の大きい方。受取人がいる街など、対象として適切な候補に絞ってから渡す。
+
+### DLL で独自の進行条件を持たせる
+
+[サンプル MOD「巡礼者の便り」](../SampleMods/Pilgrims/Visit.cs) は指定された集落に受注後に入ると報告可能になる。リポジトリのルートで `dotnet build src -c Release` を実行し、続いて `dotnet build SampleMods/Pilgrims -c Release`。出力先の `Mod.xml`、`XML`、`Language`、`Assemblies` を `Mods/Pilgrims/` にコピーし、信頼する DLL だけを有効化する。コードは [RequestRules.cs](../src/Content/Requests/RequestRules.cs) のフックを使う。
+
+| メソッド | 呼び出し時点と役割 |
+|---|---|
+| `Configure(definition)` | 読み込み時に `ModSettings` を検査する。インスタンスは定義ごとに一つ |
+| `Prepare(game, town, client, request, random)` | 掲示前の下書きに目標を設定する。候補がなければ `false` で枠を空ける。乱数は引数のものを使う |
+| `Valid(game, request)` | 受取人や目的地が有効か調べる。表示中にも呼ぶため状態は変更しない |
+| `Begin(game, request)` | 受注直前の荷渡しなど。`false` で受注を取りやめる。持てるかを先に確認する |
+| `Arrived(game, request, site, z)` | 受注後にプレイヤーが移動するたびに呼ぶ。野外は `site == null`。目的地への初到着を `request.Progress` に記録できる |
+| `Ready(game, request)` | 条件が揃ったら `true`。一覧の表示中にも呼ぶため報酬はここで渡さない |
+
+`request.Destination(site, z)` は記録と地図案内に使う地点と階層を設定する。`DestinationId`、`X`、`Y`、`TargetZ`、`ReportToId`（報告先の人物 ID、0 なら依頼人）、`CargoId`、`Progress` は依頼ごとに保存される。受注後の進行状況は共有インスタンスのフィールドには置かない。
+
 ## 08・29　施設、ギルド、会話、情報屋
 
 [Services.xml](../XML/Services.xml) の `Lot` は既存区画の配置率を小集落 `compact`、スラム `slum`、一般都市 `town` に分けて持つ。`Facility_Behavior.PlacementChance` で補正できる。最初の街には各施設が揃い、宿舎・民家・雑貨屋は全村に置かれる。他の街で区画候補が揃いすぎたときは従来通り一部を間引く。新サービスには既存の施設や下記の支部を利用する。

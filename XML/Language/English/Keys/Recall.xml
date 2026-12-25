@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Recall.Description">Return to the surface of a visited site in five turns.</Text>
+  <Text key="Recall.Select">Choose a return site on the map.</Text>
+  <Text key="Recall.None">No sites visited yet.</Text>
+  <Text key="Recall.TooFar">You can walk up to {0} tiles at a time.</Text>
+  <Text key="Recall.Begin">You begin returning to {0}.</Text>
+  <Text key="Recall.Unpaid">Pay for your purchases first.</Text>
+  <Text key="Recall.Blocked">The landing area is blocked.</Text>
+  <Text key="Recall.Interrupted">Recall interrupted.</Text>
+  <Text key="Recall.Unvisited">You have not visited this site.</Text>
+  <Text key="Recall.Arrived">You return to {0}.</Text>
+  <Text key="Recall.Title">Recall to  </Text>
+  <Text key="Recall.Controls">[Tab / Shift+Tab] Visited sites  [Enter] Recall (5 turns)  [Esc] Cancel</Text>
+  <Text key="Recall.Visited">Visited</Text>
+</Language>

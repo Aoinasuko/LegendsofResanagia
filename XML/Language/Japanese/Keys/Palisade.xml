@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Palisade.Village">木の柵に囲まれた原始人の村。土の広場から四方の門へ道が延びる。</Text>
+  <Text key="Palisade.Founded.0">{0}の原始人たちは、夜ごと近づく獣を防ぐため、広場と小屋をぐるりと木の柵で囲んだ。</Text>
+  <Text key="Palisade.Founded.1">{0}に移り住んだ原始人は、家ごとに丸太を持ち寄り、四方に門を残して柵を結った。</Text>
+  <Text key="Palisade.Founded.2">原始人の村、{0}では、最初の狩りの獲物を分けた広場を中心に小屋を建て、村の周りに木の柵を巡らせた。</Text>
+  <Text key="Palisade.Ruin">{0}年に滅んだ原始人の村。木柵の跡に{1}の爪痕が残る。</Text>
+  <Text key="Palisade.Type">原始人の村</Text>
+  <Text key="Palisade.Name">木製の柵</Text>
+  <Text key="Palisade.Break">木製の柵を壊す</Text>
+  <Text key="Palisade.Broken">木製の柵を壊した。</Text>
+  <Text key="Palisade.Alarm">村の柵を壊すな</Text>
+</Language>

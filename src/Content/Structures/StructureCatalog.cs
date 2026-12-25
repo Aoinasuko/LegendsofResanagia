@@ -2,6 +2,7 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
+public enum MountainDen { None, Cave, Goblin, Bandit }
 internal enum Layout { Keep, Tower, Hall, Cave, Maze, Mine, Court, Palace }
 internal enum Feature { Rubble, Flood, Roots, Rift, Fire }
 
@@ -25,6 +26,11 @@ internal sealed record Carving(string Op, int X = 0, int Y = 0, int W = 0, int H
 internal sealed record Design(string Id, string Name, Layout Layout, int Motif, SiteKind Kind, string Generator,
     string Depth, int Min, int Max, HashSet<Biome>? Biomes, bool Wizard, bool Memorial)
 {
+    internal string[] Guards { get; init; } = [];
+    internal MountainDen Mountainside { get; init; }
+    internal bool Small { get; init; }
+    internal int MinCount { get; init; }
+    internal int MaxCount { get; init; }
     internal string Pack { get; init; } = "";
     public bool Allows(Biome b) => Biomes == null || Biomes.Contains(b);
 }
@@ -32,6 +38,8 @@ public readonly record struct StructurePlan(string Title, int Layout, int Motif,
 
 public partial class Site
 {
+    public MountainDen Mountainside => Kind == SiteKind.Dungeon && DesignId.Length > 0
+        ? StructureCatalog.Definition(Type).Mountainside : MountainDen.None;
     public string DesignId = "", Generator = "";
     public int MinLevel = 1, MaxLevel = 200;
     public bool Wizard;
@@ -54,6 +62,9 @@ public static class StructureCatalog
     internal static IEnumerable<string> SaveKeys => forms.Select(f => "form/" + f.Id)
         .Concat(aspects.Select(a => "aspect/" + a.Name));
     public static int Count => forms.Count * aspects.Count;
+    internal static IReadOnlyList<Design> Forms => forms;
+    internal static IEnumerable<int> Variants(int index) => Enumerable.Range(0, aspects.Count)
+        .Select(a => a * forms.Count + index).Where(k => !specials.ContainsKey(k));
     internal static int AspectCount => aspects.Count;
 
     internal static Design Definition(int key) => specials.TryGetValue(key, out var d) ? d : forms[key % forms.Count];
@@ -119,7 +130,9 @@ public static class StructureCatalog
     public static void Load() => Read(XmlData.Root("Structures.xml", "Structures"));
     internal static void Read(XElement root)
     {
-        root.Only("quota");
+        root.Only("quota", "dungeonMin", "dungeonMax");
+        int dungeonMin = root.IntOr("dungeonMin", 10, 0, 1000);
+        int dungeonMax = root.IntOr("dungeonMax", 20, dungeonMin, 1000);
         Quota = root.Number("quota", 10, 1000);
         forms.Clear(); aspects.Clear(); scripts.Clear(); bands.Clear(); reserved.Clear(); specials.Clear();
         foreach (var e in root.Elements())
@@ -169,12 +182,27 @@ public static class StructureCatalog
             foreach (var f in e.Elements())
             {
                 if (f.Name != "Form" || f.HasElements) throw f.Error("Form が必要です。");
-                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack");
+                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards");
+                bool dungeon = kind == SiteKind.Dungeon && f.Attribute("pack") == null;
+                if ((f.Attribute("minCount") == null) != (f.Attribute("maxCount") == null) ||
+                    f.Attribute("pack") != null && f.Attribute("minCount") != null)
+                    throw f.Error("生成数は群れ以外の形に minCount と maxCount を組にして指定してください。");
+                int min = f.IntOr("minCount", dungeon ? dungeonMin : 0, 0, 1000);
                 var d = new Design(f.Required("id"), f.Required("name"), layout, f.Number("motif", 0, 4), kind,
                     (string?)f.Attribute("generator") ?? e.Required("generator"), (string?)f.Attribute("depth") ?? e.Required("depth"),
                     Level(f, "minLevel", e.Number("minLevel", 1, 200)), Level(f, "maxLevel", e.Number("maxLevel", 1, 200)),
                     f.Attribute("biomes") == null ? biomes : Habitats(f), f.Flag("wizard"), f.Flag("memorial"))
-                    { Pack = f.Attribute("pack") == null ? "" : f.Required("pack") };
+                    {
+                        Guards = ((string?)f.Attribute("guards") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries),
+                        Mountainside = f.Attribute("mountainside") == null ? MountainDen.None : f.Choice<MountainDen>("mountainside"),
+                        Pack = f.Attribute("pack") == null ? "" : f.Required("pack"),
+                        Small = f.Flag("small"), MinCount = min, MaxCount = f.IntOr("maxCount", dungeon ? dungeonMax : 0, min, 1000)
+                    };
+                if ((d.Guards.Length > 0) != (d.Mountainside is MountainDen.Goblin or MountainDen.Bandit))
+                    throw f.Error("ゴブリンと盗賊の横穴には guards で住人を指定してください。");
+                if (d.Mountainside != MountainDen.None && (layout != Layout.Cave || d.Pack != "" || d.Small || d.Memorial ||
+                    d.Biomes == null || d.Biomes.Any(b => !BiomeData.Of(b).Steep)))
+                    throw f.Error("山の横穴は急峻な地帯の通常洞窟に指定してください。", "mountainside");
                 if (d.Pack != "" && (layout != Layout.Cave || d.Memorial || forms.Any(t => t.Pack == d.Pack)))
                     throw f.Error("pack は通常の洞窟に1回ずつ指定してください。","pack");
                 if (forms.Any(t => t.Id == d.Id || t.Name == d.Name)) throw f.Error("構造物 ID または名称が重複しています。");
@@ -217,11 +245,14 @@ public static class StructureCatalog
                 Project.Labyrinth => d.Kind == SiteKind.Dungeon,
                 _ => false
             };
-            if (!valid || d.Pack != "" || !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
+            if (!valid || d.Pack != "" || d.Mountainside != MountainDen.None || !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
                 throw e.Error("特殊な建造物の種類または重複を確認してください。");
         }
+        for (int i = 0; i < forms.Count; i++)
+            if (forms[i].MaxCount > Variants(i).Count())
+                throw root.Error($"生成数に対して形容の種類が不足しています。「{forms[i].Id}」");
         int[] Pool(Func<Design, bool> test) => Enumerable.Range(0, Count).Where(i => test(forms[i % forms.Count])).ToArray();
-        families = Enum.GetValues<Layout>().Select(layout => Pool(d => d.Layout == layout && d.Pack == "")).ToArray();
+        families = Enum.GetValues<Layout>().Select(layout => Pool(d => d.Layout == layout && d.Pack == "" && !d.Small && d.Mountainside == MountainDen.None)).ToArray();
         memorials = Pool(d => d.Memorial);
         if (reserved.Count != 4 || families.Any(p => p.Length == 0) || memorials.Length == 0 ||
             families[(int)Layout.Cave].Length < 7) throw root.Error("必須の建造物候補が不足しています。");
@@ -255,6 +286,8 @@ public static class StructureCatalog
             int key = pool[(start + i) % pool.Length];
             if (specials.ContainsKey(key) || used.Contains(key)) continue;
             var d = Definition(key);
+            if (g.Year <= 500 && d.MaxCount > 0 &&
+                g.Sites.Count(s => s.DesignId == d.Id && s.Kind == d.Kind) >= d.MaxCount) continue;
             if (!d.Allows(biome))
             {
                 if (relocate(d) is not { } place) continue;

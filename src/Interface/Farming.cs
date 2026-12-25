@@ -31,6 +31,7 @@ internal sealed partial class Adventure
         string risk = !s.Mature(g) ? FarmDate(s.Ready) + "\n" :
             !PlantKnowledge.KnowsEffect(P, s.Species) ? Loc.T("Flora.UnknownEffect") + "\n" :
             s.Dangerous ? (s.Species.Touch > 0 ? Loc.T("UI.Farming.PlantSummary.03") : "") + (s.Species.Airborne ? Loc.T("UI.Farming.PlantSummary.04") : "") + "\n" : "";
+        if (Farming.HarvestOwner(g, s) is { } owner) name += "  " + Loc.T("Fields.Owned", owner.Name);
         return name + "\n" + risk;
     }
 
@@ -45,7 +46,11 @@ internal sealed partial class Adventure
         if (stand.Patch is { } patch)
             state = (PlantKnowledge.KnowsEcology(P, plant) ? Loc.T("UI.Farming.FarmDescription.07", Game.BearingFrom(stand.X, stand.Y, patch.FromX, patch.FromY)) : "") +
                 (stand.Mature(g) ? state : Loc.T("UI.Farming.FarmDescription.08") + FarmDate(patch.Ready));
-        if (plot != null)
+        if (Farming.HarvestOwner(g, stand) is { } owner)
+            state += "\n" + Loc.T("Fields.Owned", owner.Name) + "  " + Loc.T("Fields.Theft");
+        if (plot != null && g.At(stand.X, stand.Y).Tilled)
+            state += "\n" + Loc.T("Fields.Protected");
+        else if (plot != null)
             state += plot.ProtectedUntil > g.Turn ? Loc.T("UI.Farming.FarmDescription.09", (plot.ProtectedUntil - g.Turn + Game.TurnsPerHour - 1) / Game.TurnsPerHour) : Loc.T("UI.Farming.FarmDescription.10");
         bool known = PlantKnowledge.KnowsEffect(P, plant);
         string warning = known && plant.Touch > 0 ? Loc.T("UI.Farming.FarmDescription.11") : "";
@@ -58,6 +63,7 @@ internal sealed partial class Adventure
         var plant = stand.Species;
         string title = !stand.Mature(g) ? (stand.Plot != null ? Loc.T("UI.Farming.PlantRow.01") : Loc.T("UI.Farming.PlantRow.02")) : stand.Plot == null ? Loc.T("UI.Farming.PlantRow.03") : Loc.T("UI.Farming.PlantRow.04");
         string note = FarmDescription(stand);
+        if (stand.Mature(g) && Farming.HarvestOwner(g, stand) != null) title = Loc.T("Fields.Steal");
         bool canAct = stand.Mature(g) && P.Distance(stand.X, stand.Y, 0) <= 1;
         if (!canAct && stand.Mature(g)) note += Loc.T("UI.Farming.PlantRow.05");
         void Take()
@@ -80,7 +86,7 @@ internal sealed partial class Adventure
         [
             new(Loc.T("UI.Farming.FarmingMenu.01", seeds),
                 Loc.T("UI.Farming.FarmingMenu.02") +
-                Loc.T("UI.Farming.FarmingMenu.03") +
+                Loc.T("UI.Farming.FarmingMenu.03") + Loc.T("Fields.Help") + "\n" +
                 Loc.T("UI.Farming.FarmingMenu.04", level, (level - 1) / 2, (level - 1) / 25),
                 SeedInventory, Moss),
             new(Loc.T("UI.Farming.FarmingMenu.05", g.Plots.Count),

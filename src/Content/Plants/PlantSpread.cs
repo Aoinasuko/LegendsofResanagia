@@ -36,7 +36,7 @@ internal static partial class Farming
     static bool Potential(Game g, int x, int y, Tile tile, out uint n)
     {
         n = WorldGen.Sample(g.Seed ^ 0x313472f, x, y);
-        if (!Soil(tile)) return false;
+        if (tile.Tilled || !Soil(tile)) return false;
         bool town = tile.SiteId != 0 && g.Site(tile.SiteId) is { IsTown: true };
         int chance = tile.Terrain == Terrain.Grass ? (town ? 25 : 14) : town ? 12 : 5;
         return n % 100 < chance;
@@ -44,7 +44,7 @@ internal static partial class Farming
 
     public static bool Tend(Game g)
     {
-        var beds = Nearby(g).Select(c => Game.Index(c.X, c.Y, 0))
+        var beds = Nearby(g).Where(c => !g.At(c.X, c.Y).Tilled).Select(c => Game.Index(c.X, c.Y, 0))
             .Where(k => g.Plots.TryGetValue(k, out var plot) && plot.ProtectedUntil <= g.Turn + 2 * Day).ToArray();
         if (!g.Player.Alive || beds.Length == 0) return Fail(g, Loc.T("Log.PlantSpread.Tend.01"));
         foreach (long key in beds)
@@ -183,7 +183,7 @@ internal static partial class Farming
                 if ((tx == x && ty == y) || !g.Inside(tx, ty)) continue;
                 var dest = g.At(tx, ty);
                 long next = Game.Index(tx, ty, 0), region = Sector(tx, ty);
-                if (!Soil(dest) || !plant.Biomes.Contains(dest.Biome) || !Suitable(plant, Sim.SurfaceTemperature(dest, day, afternoon)) ||
+                if (dest.Tilled || !Soil(dest) || !plant.Biomes.Contains(dest.Biome) || !Suitable(plant, Sim.SurfaceTemperature(dest, day, afternoon)) ||
                     g.Regrows.GetValueOrDefault(next) > now || g.Campfires.GetValueOrDefault(next) > now ||
                     source.Dangerous && dest.SiteId != 0 && g.Site(dest.SiteId) is { IsTown: true }) continue;
                 if (!PlantHabitat.Accepts(g, plant, tx, ty, day)) continue;

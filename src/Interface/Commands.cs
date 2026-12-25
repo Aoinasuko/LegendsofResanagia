@@ -46,6 +46,7 @@ internal sealed partial class Adventure
             case Keys.I: Pack(); break;
             case Keys.A: UseItems(); break;
             case Keys.E: EatMenu(); break;
+            case Keys.Q: DrinkMenu(); break;
             case Keys.Oemcomma: case Keys.G: GroundItems(); break;
             case Keys.Shift | Keys.J: ErrandMenu(); break;
             case Keys.D1: MiningMenu(); break;
@@ -59,9 +60,10 @@ internal sealed partial class Adventure
             case Keys.F: ShootBow(); break;
             case Keys.Shift | Keys.O: Quiver(); break;
             case Keys.Shift | Keys.F: CraftMenu(); break;
+            case Keys.Shift | Keys.Q: AskRetire(); break;
             case Keys.Shift | Keys.S: SaveAtExit(); break;
             case Keys.Y: Act(() => Sim.ToggleBoat(g)); break;
-            case Keys.K: Spells(); break;
+            case Keys.M: Spells(); break;
             case Keys.R: RestOptions(false); break;
             case Keys.Enter: ActionMenu(false); break;
             case Keys.Tab: ActionMenu(true); break;
@@ -71,7 +73,7 @@ internal sealed partial class Adventure
             case Keys.Shift | Keys.B: Civic(); break;
             case Keys.B: StartBuild(); break;
             case Keys.D: StartDig(); break;
-            case Keys.M: Atlas(P.X, P.Y); break;
+            case Keys.Shift | Keys.M: Atlas(P.X, P.Y); break;
             case Keys.U: if (P.Z != 0) TowardSurface(); else if (g.MarkX >= 0) Travel(g.MarkX, g.MarkY); else g.Log(Loc.T("Log.Commands.ExecuteField.01")); break;
             case Keys.Shift | Keys.H: History(); break;
             case Keys.J: Journal(); break;
@@ -121,9 +123,10 @@ internal sealed partial class Adventure
             Scenarios.Evaluate(g);
         }
         Society.UpdateRumors(g);
-        if (!P.Alive || g.Won != wasWon)
+        if (!P.Alive) EndJourney(retired: false);
+        else if (g.Won != wasWon)
         {
-            route.Clear(); page = !P.Alive ? Page.Dead : Page.End;
+            route.Clear(); page = Page.End;
             SaveAtExit();
         }
     }
@@ -170,19 +173,10 @@ internal sealed partial class Adventure
                 AimSpell(scroll, i, () => ItemMenu(i, index));
                 return;
             }
-            void Perform() => Act(() => Society.Use(g, i));
-            void Cancel() => ItemMenu(i, index);
-            void Prepare()
-            {
-                if (i.WonderId.Length > 0 ? Wonders.NeedsHealing(i) :
-                    i.Kind is Kind.Potion or Kind.Scroll && (i.Effect is "治癒" or "解毒" ||
-                        i.Formula is { Spell: false } f && f.Effects.Any(e => e.When != Trigger.滞在 && e.Effect == Essence.Heal)))
-                    Healing(Perform, Cancel);
-                else Perform();
-            }
-            CheckItemRisk(i, Prepare, Cancel);
+            UseWithRisk(i, () => ItemMenu(i, index));
         }
-        if (i.Kind is Kind.Weapon or Kind.Armor) AddEquipActions(actions, i, index);
+        if (Recall.IsScroll(i)) actions.Add(new(UseVerb(Kind.Scroll)!, details, Use, Aqua));
+        else if (i.Kind is Kind.Weapon or Kind.Armor) AddEquipActions(actions, i, index);
         else if (Wonders.IsUrn(i))
             actions.Add(new(Loc.T(i.NameKnown ? "Artifact.Choose" : "UI.Commands.ItemMenu.01"), details,
                 () => ConfirmUnidentified(i, () => AlchemyUrn(i, index), ResumeItemMenu()), i.NameKnown ? Gold : Paper));
@@ -303,15 +297,14 @@ internal sealed partial class Adventure
     void Spells() => Spells(0);
     void Spells(int selected)
     {
-        if (P.Skills.Count == 0) { g.Log(Loc.T("Log.Commands.Spells.01")); return; }
-        Open(Loc.T("UI.Commands.Spells.01", P.Mp, Sim.VitalStatus(P)), P.Skills.Select((s, index) =>
+        var spellRows = P.Skills.Select((s, index) =>
         {
             int cost = Talents.Cost(P, s);
             int burden = Mana.VitalCost(P, cost);
             bool available = CanCast(s);
             string label = $"{SpellKnowledge.Label(P, s)}   {StockLabel(s)}   {CastPrice(cost)}    Lv {Talents.SpellLevel(P, s)}";
             string detail = SpellSummary(s);
-            if (!SpellKnowledge.Unknown(P, s)) detail += "\n\n" + (s switch
+            if (s != Recall.Spell && !SpellKnowledge.Unknown(P, s)) detail += "\n\n" + (s switch
             {
                 "鑑定" => Loc.T("UI.Commands.Spells.02"),
                 "治癒" => Loc.T("UI.Commands.Spells.03"),
@@ -324,8 +317,15 @@ internal sealed partial class Adventure
                 detail = CastWarning(cost) + "\n\n" + detail;
             detail = StockNotes(s) + detail;
             void Select() => ConfirmCastCost(s, () => ChooseSpell(s, index), () => Spells(index));
-            return new Row(label, detail, available ? Select : null, !available ? Dim : burden > 0 ? Coral : Sky);
-        }), null, selected);
+            return new Row(label, detail, available ? Select : null, !available ? Dim : burden > 0 ? Coral : Sky,
+                Section: Loc.T("Skills.Magic"));
+        });
+        int firstSkill = Math.Max(1, P.Skills.Count);
+        var spells = spellRows.DefaultIfEmpty(new Row(Loc.T("Skills.NoSpell"), Loc.T("Log.Commands.Spells.01"),
+            null, Dim, Section: Loc.T("Skills.Magic")));
+        Open(Loc.T("UI.Commands.Spells.01", P.Mp, Sim.VitalStatus(P)), spells.Concat(ActiveSkills(firstSkill)), null,
+            P.Skills.Count == 0 ? firstSkill : selected, Loc.T("Skills.Hint"),
+            () => Spells(cursor < firstSkill ? firstSkill : 0));
     }
 
     string CastPrice(int cost)
@@ -362,7 +362,8 @@ internal sealed partial class Adventure
         void Invoke() => Act(() => Society.Cast(g, s));
         bool unknown = SpellKnowledge.Unknown(P, s);
         string label = SpellKnowledge.Label(P, s);
-        if (Discipline.Spell(g, s) is { } formula) AimSpell(formula, null, Back);
+        if (s == Recall.Spell) OpenRecall(null, Back);
+        else if (Discipline.Spell(g, s) is { } formula) AimSpell(formula, null, Back);
         else if (s == "火矢" || Spellcraft.Attack(s))
         {
             const int range = 8;

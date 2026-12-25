@@ -68,7 +68,7 @@ internal static class Coinage
         items.Add(Create(game, amount, false));
     }
 
-    static Item Create(Game? game, int amount, bool stolen)
+    internal static Item Create(Game? game, int amount, bool stolen)
     {
         // Setting Gold on an unplaced actor has no Game ID allocator. Assign
         // the ID when the draft enters the world via a grant, transfer or drop.

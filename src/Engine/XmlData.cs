@@ -23,6 +23,7 @@ internal static class XmlData
 
         BiomeData.Load();
         StructureCatalog.Load();
+        PrimitiveVillage.Load();
         MaterialDefinitions.Load();
         ItemDefinitions.Load();
         Wands.Load();

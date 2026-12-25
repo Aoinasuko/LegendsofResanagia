@@ -61,7 +61,8 @@ internal sealed partial class Adventure
         string risk = WorkSite(x, y, P.Z) +
             Loc.T("UI.FieldTools.ConfirmBreach.01") +
             FlowRisk(x, y, P.Z);
-        Confirm(Loc.T("UI.FieldTools.ConfirmBreach.02"), risk, () => Act(() => Markets.BreakWall(g, dx, dy)), cancel);
+        string title = g.At(x, y, P.Z).WoodFence ? "Palisade.Break" : "UI.FieldTools.ConfirmBreach.02";
+        Confirm(Loc.T(title), risk, () => Act(() => Markets.BreakWall(g, dx, dy)), cancel);
     }
 
     IEnumerable<Item> Shafts() => P.Bag.Where(i => i.Kind == Kind.Arrow && i.ArrowCount > 0 && !Markets.Unpaid(i));

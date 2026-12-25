@@ -45,9 +45,13 @@ internal sealed partial class Adventure
                 () => Meet(a), a.X, a.Y);
         }
         if (Here.Up || Here.Aquatic && P.Z < 0)
-            HereAction(Here.Aquatic ? Loc.T("UI.Actions.NearbyChoices.05") : Loc.T("UI.Actions.NearbyChoices.06"), Keys.PageUp, Loc.T("UI.Actions.NearbyChoices.07"));
+            HereAction(Loc.T(Here.Aquatic ? "UI.Actions.NearbyChoices.05" :
+                Here.Rope?.Connects(P.Z + 1) == true ? "UI.Rope.Ascend" : "UI.Actions.NearbyChoices.06"),
+                Keys.PageUp, Loc.T("UI.Actions.NearbyChoices.07"));
         if (Here.Down || Here.Aquatic && Here.Depth + P.Z > 0)
-            HereAction(Here.Aquatic ? Loc.T("UI.Actions.NearbyChoices.08") : Loc.T("UI.Actions.NearbyChoices.09"), Keys.PageDown, Loc.T("UI.Actions.NearbyChoices.10"));
+            HereAction(Loc.T(Here.Aquatic ? "UI.Actions.NearbyChoices.08" :
+                Here.Rope?.Connects(P.Z - 1) == true ? "UI.Rope.Descend" : "UI.Actions.NearbyChoices.09"),
+                Keys.PageDown, Loc.T("UI.Actions.NearbyChoices.10"));
         if (Here.ShelfId != 0 && g.Ground.Any(AtFeet))
             Add(Loc.T("UI.Actions.NearbyChoices.11"), Keys.G, Loc.T("UI.Actions.NearbyChoices.12"), GroundItems, P.X, P.Y);
         foreach (var item in g.Ground.Where(AtFeet))
@@ -92,6 +96,7 @@ internal sealed partial class Adventure
         HereAction(Loc.T("UI.Actions.NearbyChoices.28"), Keys.X, Loc.T("UI.Actions.NearbyChoices.29"));
         if (HasUsableItem()) HereAction(Loc.T("UI.Actions.NearbyChoices.30"), Keys.A, Loc.T("UI.Actions.NearbyChoices.31"));
         if (CarriedFood().Any()) HereAction(Loc.T("UI.Shortcuts.Actions.06"), Keys.E, Loc.T("UI.Actions.AllChoices.17"));
+        if (HasDrink()) HereAction(Loc.T("UI.Shortcuts.Drink"), Keys.Q, Loc.T("UI.Actions.Drink"));
         AddActions(list, true);
         return list;
     }
@@ -108,7 +113,7 @@ internal sealed partial class Adventure
                 Keys.Enter => (1, Loc.T("UI.Actions.AllChoices.01")),
                 Keys.X => (1, Loc.T("UI.Actions.AllChoices.02")),
                 Keys.V => (1, Loc.T("UI.Actions.AllChoices.03")),
-                Keys.M => (1, Loc.T("UI.Actions.AllChoices.04")),
+                Keys.Shift | Keys.M => (1, Loc.T("UI.Actions.AllChoices.04")),
                 Keys.U => (1, Loc.T("UI.Actions.AllChoices.05")),
                 Keys.Y => (1, Loc.T("UI.Actions.AllChoices.06")),
                 Keys.PageUp => (1, Loc.T("UI.Actions.AllChoices.07")),
@@ -123,8 +128,9 @@ internal sealed partial class Adventure
                 Keys.H => (2, Loc.T("UI.Actions.AllChoices.15")),
                 Keys.N => (2, Loc.T("UI.Actions.AllChoices.16")),
                 Keys.E => (2, Loc.T("UI.Actions.AllChoices.17")),
+                Keys.Q => (2, Loc.T("UI.Actions.Drink")),
                 Keys.R => (2, Loc.T("UI.Actions.AllChoices.18")),
-                Keys.K => (2, Loc.T("UI.Actions.AllChoices.19")),
+                Keys.M => (2, Loc.T("UI.Actions.AllChoices.19")),
                 Keys.F => (2, Loc.T("UI.Actions.AllChoices.20")),
                 Keys.Shift | Keys.O => (2, Loc.T("UI.Actions.AllChoices.21")),
                 Keys.T => (3, Loc.T("UI.Actions.AllChoices.22")),
@@ -142,6 +148,7 @@ internal sealed partial class Adventure
                 Keys.J => (5, Loc.T("UI.Actions.AllChoices.31")),
                 Keys.Shift | Keys.H => (5, Loc.T("UI.Actions.AllChoices.32")),
                 Keys.L => (5, Loc.T("UI.Actions.AllChoices.33")),
+                Keys.Shift | Keys.Q => (5, Loc.T("UI.Actions.Retire")),
                 Keys.Shift | Keys.S => (5, Loc.T("UI.Actions.AllChoices.34")),
                 _ => throw new InvalidOperationException(name)
             };
@@ -150,6 +157,7 @@ internal sealed partial class Adventure
                 Keys.C when !Traps.Nearby(g).Any() => Loc.T("UI.Actions.AllChoices.35"),
                 Keys.A when !HasUsableItem() => Loc.T("UI.Actions.AllChoices.36"),
                 Keys.E when !CarriedFood().Any() => Loc.T("UI.Eat.Empty"),
+                Keys.Q when !HasDrink() => Loc.T("UI.Drink.Empty"),
                 Keys.G when !g.Ground.Any(AtFeet) && !GatheringRows(CloseMenu).Any() => Loc.T("UI.Actions.AllChoices.37"),
                 Keys.U when g.MarkX < 0 && P.Z == 0 => Loc.T("UI.Actions.AllChoices.38"),
                 Keys.PageUp when !Here.Up && !(Here.Aquatic && P.Z < 0) => Loc.T("UI.Actions.AllChoices.39"),
@@ -163,6 +171,7 @@ internal sealed partial class Adventure
         void Extra(string id, int group, string name, string key, string info, Action run, string why = "") =>
             result.Add(new(id, group, name, key, info, run, why));
         var work = Shortcut(Keys.Shift | Keys.F);
+        Extra("theft", 3, Loc.T("Theft.Name"), Shortcut(Keys.M), Loc.T("Theft.Help"), () => TheftMenu(CloseMenu));
         Extra("wait-turn", 1, Loc.T("UI.Actions.AllChoices.45"), ".", Loc.T("UI.Actions.AllChoices.46"), () => ExecuteField(Keys.OemPeriod));
         Extra("run", 1, Loc.T("UI.Actions.AllChoices.47"), Loc.T("UI.Actions.AllChoices.48"), Loc.T("UI.Actions.AllChoices.49"), () => page = Page.RunDirection);
         Extra("guild", 3, Loc.T("UI.Actions.AllChoices.50"), Shortcut(Keys.Shift | Keys.B), Loc.T("UI.Actions.AllChoices.51"), GuildMenu,

@@ -7,19 +7,19 @@ public sealed record Courier(Testimony News, int Nation, int Destination, long D
 public sealed class Flight
 {
     public required Testimony News { get; init; }
-    public int Destination, Stalled, Best = int.MaxValue;
+    public int Destination;
 }
 
 public partial class Actor
 {
     public Flight? Flight;
     public int Quarry;
-    public long PassageAt;
 }
 
 public partial class Site
 {
     public Testimony? Warning;
+    public int HarvestWarnings;
 }
 
 public partial class Nation
@@ -35,7 +35,7 @@ public partial class Game
 
 internal static class Justice
 {
-    static bool Citizen(Actor a) => !a.Companion && !a.Detained && a.CaravanId == 0 && a.BandId == 0 &&
+    internal static bool Citizen(Actor a) => !a.Companion && !a.Detained && a.CaravanId == 0 && a.BandId == 0 &&
         a.Role is Role.Resident or Role.Merchant or Role.Guard or Role.Recruit;
 
     public static void OnDeath(Game g, Actor victim, Actor? killer)
@@ -104,7 +104,6 @@ internal static class Justice
             a.Hostile = false;
             a.Sleep = 0;
             a.Pursuit = null;
-            a.PassageAt = 0;
             a.Background += $"{origin.Name}の襲撃を生き延びた。";
             count++;
         }
@@ -118,9 +117,6 @@ internal static class Justice
         if (next != null)
         {
             flight.Destination = next.Id;
-            flight.Stalled = 0;
-            flight.Best = int.MaxValue;
-            a.PassageAt = 0;
         }
         return next;
     }
@@ -131,7 +127,6 @@ internal static class Justice
         a.SiteId = town.Id;
         a.Facility = Facility.Home;
         (a.HomeX, a.HomeY, a.HomeZ) = (a.X, a.Y, a.Z);
-        a.PassageAt = 0;
         a.Pursuit = null;
         a.Hostile = false;
     }
@@ -246,6 +241,7 @@ internal static class Justice
         {
             var previous = s.Warning;
             s.Warning = null;
+            s.HarvestWarnings = 0;
             if (ModHooks.Active && previous != null) ModHooks.Law(g, JusticeEvent.Pardon, s, previous);
         }
         foreach (var n in g.Nations) n.Warrant = null;
@@ -254,7 +250,6 @@ internal static class Justice
             if (a.Flight == null && a.Quarry == 0) continue;
             var town = a.Flight is { } flight ? Destination(g, a, flight) : null;
             a.Flight = null;
-            a.PassageAt = 0;
             a.Quarry = 0;
             if (!a.Alive || a.Detained || a.Companion) continue;
             a.Hostile = false;
@@ -275,6 +270,34 @@ internal static class Justice
 
 public static partial class Society
 {
+    internal static void WitnessHarvest(Game g, Site site, int x, int y)
+    {
+        var p = g.Player;
+        if (!site.IsTown || site.PlayerFounded || p.Z != 0 || site.HarvestWarnings >= 2) return;
+        bool Local(Actor a) => a.SiteId == site.Id && a.Alive && Justice.Citizen(a);
+        var witness = g.Actors.Find(a => Local(a) && Sim.SeesAction(g, a, p, x, y));
+        if (witness == null) return;
+
+        // Count a harvest once, even when several people saw it.
+        if (++site.HarvestWarnings == 1)
+        {
+            g.Log(Loc.T("Harvest.Warning", witness.DisplayName(g), site.Name));
+            return;
+        }
+        var sighting = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
+        int alert = JusticeRules.For(g, site).Alert;
+        foreach (var a in g.Actors)
+        {
+            if (!Local(a)) continue;
+            a.Affinity = -100;
+            a.Hostile = true;
+            a.Alert = alert;
+            if (a.Role == Role.Guard) a.Sleep = 0;
+            a.Pursuit = sighting;
+        }
+        g.Log(Loc.T("Harvest.Hostile", site.Name));
+    }
+
     internal static int SendExpedition(Game g, Site court, Nation nation)
     {
         int count = 0;

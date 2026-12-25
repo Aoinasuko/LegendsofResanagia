@@ -82,7 +82,8 @@ internal static class Strongholds
         var ruins = g.Sites.Where(s => s.Kind == SiteKind.Ruin).ToArray();
         var designs = Ruins(g);
         rng.Shuffle(ruins);
-        for (int i = 0; i < Math.Min(ruins.Length, designs.Length); ++i)
+        if (ruins.Length < designs.Length) throw new InvalidDataException("群れが住める廃墟が足りません。");
+        for (int i = 0; i < designs.Length; ++i)
             ruins[i].StrongholdId = designs[i];
 
         var taken = new HashSet<string>();

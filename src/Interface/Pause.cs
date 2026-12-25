@@ -70,6 +70,7 @@ internal sealed partial class Adventure
     bool captureKey;
     internal bool BlockRepeat(Keys key, bool shift)
     {
+        if (PendingInput) return true;
         // A held menu key must not also activate a row on the next screen.
         if (key is >= Keys.A and <= Keys.Z &&
             page is Page.Title or Page.Create or Page.Pause or Page.Options or Page.List or Page.Actions

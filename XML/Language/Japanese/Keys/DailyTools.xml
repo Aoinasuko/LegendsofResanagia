@@ -27,5 +27,13 @@
   <Text key="Daily.TooDeep">ロープが底に届かない。</Text>
   <Text key="Daily.NoLanding">下に足場がないか、誰かがいる。</Text>
   <Text key="Daily.Descent">ロープを伝い、{0}へ降りた。</Text>
+  <Text key="Daily.RopeFire">火のそばではロープを張れない。</Text>
+  <Text key="Daily.RopeHere">足元にロープ。</Text>
+  <Text key="Daily.RopeClimb">ロープを{0}、{1}に着いた。</Text>
+  <Text key="Daily.RopeActor">{0}がロープを{1}。</Text>
+  <Text key="Daily.RopeBurned">ロープが燃え尽きた！</Text>
+  <Text key="Daily.RopeTorn">ロープが外れた！</Text>
+  <Text key="Daily.RopeFall">{0}はロープから{1}へ落ちた！</Text>
+  <Text key="Daily.RopeLedge">{0}は{1}の縁にしがみついた。</Text>
   <Text key="Daily.Lower">{0}の穴へ降りる（{1}階分）</Text>
 </Language>

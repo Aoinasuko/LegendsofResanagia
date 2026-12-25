@@ -11,6 +11,7 @@ public partial class Game
 {
     public List<Passage> Tracks = [];
     public uint DistantState;
+    internal bool PositionsChanged;
 }
 
 public static partial class Sim
@@ -20,6 +21,16 @@ public static partial class Sim
         [(0, 1), (1, 0), (0, -1), (-1, 0), (-1, -1), (1, -1), (1, 1), (-1, 1)];
     static int Detection(Actor a) => Math.Max(Gear.Range(a.Weapon),
         a.Role switch { Role.Guard => 15, _ when a.Schools != null => 10, Role.Monster => 6, _ => 8 });
+
+    // A witness must see both the actor and the object being handled.
+    internal static bool SeesAction(Game g, Actor witness, Actor actor, int x, int y)
+    {
+        if (!witness.Alive || witness.Sleep > 0 || Immobilized(witness) || witness.Z != actor.Z) return false;
+        int range = Math.Min(Detection(witness), AnatomyRules.Sight(witness));
+        return witness.Distance(actor) <= range && witness.Distance(x, y) <= range &&
+            !Perception.Hidden(witness, actor) && Clear(g, witness.X, witness.Y, actor.X, actor.Y, actor.Z) &&
+            (actor.X == x && actor.Y == y || Clear(g, witness.X, witness.Y, x, y, actor.Z));
+    }
 
     // Only a witness remembers which floor a fleeing traveller reached. A
     // pursuer rounding a corner later can also pick up fresh tracks locally.
@@ -49,7 +60,7 @@ public static partial class Sim
         readonly Dictionary<long, Actor> occupied;
         readonly Dictionary<(int X, int Y, int Z), List<Actor>> sectors = [];
         readonly Dictionary<int, Site> towns = [];
-        readonly bool hasParty;
+        bool hasParty;
         static int Distance(int x, int y, int tx, int ty) => Math.Max(Math.Abs(tx - x), Math.Abs(ty - y));
         static (int X, int Y, int Z) Sector(Actor a) => (a.X >> 4, a.Y >> 4, a.Z);
         static bool Indexed(Actor a) => a.Hostile || a.Companion || a.Role is Role.Animal or Role.Beast or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive;
@@ -62,13 +73,23 @@ public static partial class Sim
             night = g.Minute < 360 || g.Minute >= 1080;
             g.Tracks.RemoveAll(t => t.Landing.Hero != p.Id || g.Turn - t.Landing.Turn > MemoryTurns);
             occupied = new(g.Actors.Count + 1);
-            occupied[Game.Index(p.X, p.Y, p.Z)] = p;
             foreach (var s in g.Sites)
             {
                 if (!s.IsTown) continue;
                 towns[s.Id] = s;
                 if (s.Dispute != null || s.MurdererId != 0) ReviewDispute(s);
             }
+            IndexActors();
+        }
+
+        // One ignition can move several actors outside Step in the same tick.
+        void IndexActors()
+        {
+            g.PositionsChanged = false;
+            occupied.Clear();
+            sectors.Clear();
+            hasParty = false;
+            occupied[Game.Index(p.X, p.Y, p.Z)] = p;
             foreach (var a in g.Actors)
             {
                 if (!a.Alive) continue;
@@ -130,10 +151,10 @@ public static partial class Sim
             return !occupied.TryGetValue(Game.Index(x, y, z), out var other) || !other.Alive;
         }
 
-        void Step(Actor a, int x, int y, int z, bool passage = false)
+        void Step(Actor a, int x, int y, int z)
         {
-            if (!passage && CharmStalls(g, a)) return;
-            if (a.Confusion > 0 && !passage && a.Z == z && a.Distance(x, y) == 1 && g.Roll(3) == 0)
+            if (CharmStalls(g, a)) return;
+            if (a.Confusion > 0 && a.Z == z && a.Distance(x, y) == 1 && g.Roll(3) == 0)
             {
                 var delta = g.Pick(Steps);
                 if (Open(a, a.X + delta.X, a.Y + delta.Y, z)) (x, y) = (a.X + delta.X, a.Y + delta.Y);
@@ -149,7 +170,7 @@ public static partial class Sim
                     if (actor == a) { occupied.Remove(cell); break; }
             }
             else occupied.Remove(oldCell);
-            if (a.Z == z && !passage) Relocate(g, a, x, y);
+            if (a.Z == z) Relocate(g, a, x, y);
             else
             {
                 (a.X, a.Y, a.Z) = (x, y, z);
@@ -202,9 +223,11 @@ public static partial class Sim
             {
                 if (!Open(a, slot.X, slot.Y, z)) continue;
                 bool visible = CanSee(g, a);
+                bool rope = g.At(a.X, a.Y, a.Z).Rope?.Connects(z) == true;
                 Step(a, slot.X, slot.Y, z);
-                if (visible || CanSee(g, a))
-                    g.Log(Loc.T("Log.SimAi.UseStair.03", a.DisplayName(g), (dz > 0 ? Loc.T("Log.SimAi.UseStair.01") : Loc.T("Log.SimAi.UseStair.02"))));
+                if (a.Z == z && (visible || CanSee(g, a)))
+                    g.Log(Loc.T(rope ? "Daily.RopeActor" : "Log.SimAi.UseStair.03", a.DisplayName(g),
+                        Loc.T(dz > 0 ? "Log.SimAi.UseStair.01" : "Log.SimAi.UseStair.02")));
                 return;
             }
         }
@@ -474,6 +497,7 @@ public static partial class Sim
                 a.ActionCredit %= 100;
                 for (int action = 0; action < actions && a.Alive && p.Alive && !Immobilized(a); action++)
                 {
+                    if (g.PositionsChanged) IndexActors();
                     if (RestAction(a)) continue;
                     if (a.Detained && !a.Companion) continue;
                     if (Controlled(a) && CharmedAction(a)) continue;

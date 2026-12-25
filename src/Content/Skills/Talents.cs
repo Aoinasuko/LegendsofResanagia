@@ -2,7 +2,7 @@ namespace Resanagia;
 
 // Spell names stay separate from action names and weapon base IDs. Reading a
 // higher-rank book replaces the formula, never the practice invested in it.
-internal enum Talent { 格闘, 回避, 交渉, 調教, 採食, 調合, 制圧, 水泳, 受け身, 料理, 武器鍛冶, 防具鍛冶, 製薬, 道具製作, 製本, 農業, 伐採, 採掘, 探知, 読書 }
+internal enum Talent { 格闘, 回避, 交渉, 調教, 採食, 調合, 制圧, 水泳, 受け身, 料理, 武器鍛冶, 防具鍛冶, 製薬, 道具製作, 製本, 農業, 伐採, 採掘, 探知, 読書, 窃盗 }
 
 public partial class Actor
 {
@@ -51,11 +51,10 @@ internal static class Talents
     {
         "鑑定" => Math.Clamp(3 - (SpellLevel(a, name) - 1 + Stats.Delta(a, Stat.知力)) / 5, 1, 3),
         "灯明" => 2,
-        "渡りの術" => 6,
+        Recall.Spell => 6,
         _ => a.Schools?.GetValueOrDefault(name)?.Cost ?? 4
     };
 
-    public static int TravelRange(Actor a) => 1000 + (SpellLevel(a, "渡りの術") - 1) * 50;
     public static int Rapport(Actor a) => Math.Max(-1, (Level(a, Talent.交渉) - 1 + Stats.Delta(a, Stat.魅力)) / 3);
     public static int Discount(Actor a) => Math.Clamp(Level(a, Talent.交渉) - 1 + Stats.Delta(a, Stat.魅力), 0, 20);
     public static int TameThreshold(Actor a) => a.Diet == Diet.Carnivore ? 35 : 18;

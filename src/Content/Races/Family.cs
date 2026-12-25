@@ -105,9 +105,14 @@ internal static partial class Family
     public static void Person(Game g, Actor a)
     {
         Wild(g, a);
+        SetLifespan(g, a);
+    }
+
+    static void SetLifespan(Game g, Actor a)
+    {
         if (!Races.TryGetValue(a.Species, out var race)) return;
         var rng = RandomFor(g, a.Id, Today(g));
-        a.Lifespan = Math.Max(Years(a) + 1, race.Life + rng.Next(-race.Spread, race.Spread + 1));
+        a.Lifespan = Math.Max(Math.Min(Years(a), int.MaxValue - 1) + 1, race.Life + rng.Next(-race.Spread, race.Spread + 1));
         a.AgedOn = Today(g);
     }
 

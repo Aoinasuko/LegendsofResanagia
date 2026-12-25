@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 村の創設ごとの抽選率（%）。glyph は村を囲む木柵の記号。 -->
+<PrimitiveVillage chance="5" glyph="|" />

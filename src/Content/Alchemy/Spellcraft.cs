@@ -5,6 +5,7 @@ internal static class Spellcraft
     public static bool Attack(string effect) => ElementData.Attacks.ContainsKey(effect);
     public static string Details(string effect)
     {
+        if (effect == Recall.Spell) return Loc.T("Recall.Description");
         if (!ElementData.Attacks.TryGetValue(effect, out var skill)) return "";
         static string Describe(EffectRule rule)
         {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Harvest.Warning">{0}「それは{1}の作物だ。次は許さないぞ！」</Text>
+  <Text key="Harvest.Hostile">また作物を取るところを見られた！ {0}の住民が敵に回った。</Text>
+</Language>

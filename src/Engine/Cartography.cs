@@ -10,6 +10,8 @@ public partial class Game
     public Dictionary<int, byte[]> ChartRows = [];
     public int ChartedCount;
     public bool MarkGuided;
+    // Rumours, charts and quest markers never confer a destination.
+    public HashSet<int> VisitedSites = [];
 
     internal bool ChartedAt(int x, int y)
     {
@@ -21,6 +23,8 @@ public partial class Game
     internal void ChartSurroundings(int radius = 1)
     {
         if (!Inside(Player.X, Player.Y)) return;
+        int site = At(Player.X, Player.Y, Player.Z).SiteId;
+        if (site != 0) VisitedSites.Add(site);
         int cx = Player.X / ChartScale, cy = Player.Y / ChartScale;
         for (int y = Math.Max(cy - radius, 0); y <= Math.Min(cy + radius, ChartHeight - 1); y++)
         {

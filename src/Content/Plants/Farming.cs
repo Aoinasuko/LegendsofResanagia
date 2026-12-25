@@ -52,9 +52,9 @@ internal static partial class Farming
         var tile = g.At(x, y);
         if (!Soil(tile)) return null;
         long key = Game.Index(x, y, 0);
-        if (g.Plots.TryGetValue(key, out var plot))
+        if ((tile.VillageCrop ?? g.Plots.GetValueOrDefault(key)) is { } plot)
             return g.Plants.Find(p => p.Id == plot.PlantId) is { } crop ? new Stand(x, y, crop, plot) : null;
-        if (g.Regrows.GetValueOrDefault(key) > now || g.Campfires.GetValueOrDefault(key) > now) return null;
+        if (tile.Tilled || g.Regrows.GetValueOrDefault(key) > now || g.Campfires.GetValueOrDefault(key) > now) return null;
         if (g.Colonies.TryGetValue(key, out var patch))
             return g.Plants.Find(p => p.Id == patch.PlantId) is { } wild ? new Stand(x, y, wild, null, patch) : null;
         if (!Potential(g, x, y, tile, out uint n)) return null;
@@ -190,17 +190,26 @@ internal static partial class Farming
         if (plant.Touch > 0) Flora.Touch(g, p, plant);
         if (!p.Alive) return true;
         long key = Game.Index(stand.X, stand.Y, 0);
+        var tile = g.At(stand.X, stand.Y);
+        var owner = HarvestOwner(g, stand);
         g.Plots.Remove(key);
         g.Colonies.Remove(key);
-        g.Regrows[key] = g.Turn + Math.Max(1, plant.Days) * Day;
+        if (tile.VillageCrop is { } crop)
+        {
+            // Residents replant their rows. Ruins keep just the last harvest.
+            tile.VillageCrop = g.Site(tile.SiteId)?.IsTown == true
+                ? crop with { Sown = g.Turn, Ready = g.Turn + plant.Days * Day } : null;
+        }
+        else if (!tile.Tilled) g.Regrows[key] = g.Turn + Math.Max(1, plant.Days) * Day;
         for (int i = 0; i < count + seeds; ++i)
         {
             var item = i < count ? Flora.Harvest(g, plant) : Flora.Seed(g, plant);
-            item.Stolen = stand.Plot?.Stolen == true;
+            item.Stolen = owner != null || stand.Plot?.Stolen == true;
             p.Bag.Add(item);
         }
         Talents.Train(g, p, stand.Plot == null ? Talent.採食 : Talent.農業);
         g.Log(Loc.T("Log.Farming.Reap.02", plant.Name, count, seed.Name, seeds));
+        if (owner != null) Society.WitnessHarvest(g, owner, stand.X, stand.Y);
         return true;
     }
 

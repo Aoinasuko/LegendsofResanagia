@@ -41,6 +41,9 @@ internal static partial class ModHooks
         foreach (var old in contexts) old.Unload();
         contexts.Clear();
         Register(typeof(Item_Torch));
+        Register(typeof(Item_Hoe));
+        Register(typeof(Request_Courier));
+        Register(typeof(Request_Expedition));
         Register(typeof(Item_Expedition));
         Register(typeof(Effect_Regrow));
         Register(typeof(Effect_Enhance));

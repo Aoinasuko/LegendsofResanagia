@@ -1,0 +1,18 @@
+<Language>
+  <Text key="Request.Travel.Courier">Courier</Text>
+  <Text key="Request.Travel.Expedition">Survey</Text>
+  <Text key="Request.Travel.CargoGoal">{1} to {0}</Text>
+  <Text key="Request.Travel.Parcel">{0} (for {1})</Text>
+  <Text key="Request.Travel.Packed">You received {0}.</Text>
+  <Text key="Request.Travel.Surveyed">Reached {0}, {1}. Report back to the client.</Text>
+  <Text key="Request.Travel.Carrying">In transit</Text>
+  <Text key="Request.Travel.Missing">Missing parcel</Text>
+  <Text key="Request.Travel.Uncharted">Unexplored</Text>
+  <Text key="Request.Travel.Checked">Surveyed</Text>
+  <Text key="Request.Travel.DeliveryClue">Recipient  {1} in {0}  {2}{3}&#10;Keep the original parcel in your inventory. Stand beside the recipient and press [T].</Text>
+  <Text key="Request.Travel.SurveyClue">Survey floor  {0}    Entrance  {1}&#10;Reach the target floor after accepting. No kills required.</Text>
+  <Text key="Request.Travel.HandOver">Deliver parcel</Text>
+  <Text key="Request.Travel.HandOverTo">Hand parcel to {0}</Text>
+  <Text key="Request.Travel.Atlas">World map    {0}</Text>
+  <Text key="Request.Travel.Locate">Mark recipient    {0}</Text>
+</Language>

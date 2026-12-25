@@ -180,7 +180,7 @@ internal static class SkillDefinitions
         Array.Clear(Actions);
 
         var spells = ItemDefinitions.Spells.Concat(Guilds.Spells).Concat(ElementData.Attacks.Keys).Concat(EnemySkills.Names)
-            .Concat(["渡りの術", "地響き", "治癒の歌", "吸血", "不死のブレス"]).ToHashSet();
+            .Concat(["地響き", "治癒の歌", "吸血", "不死のブレス"]).ToHashSet();
         foreach (var e in root.Elements().Where(e => e.Name != "Race" && e.Name != "Technique"))
         {
             e.Only("id", "name", "points", "start", "rate", "step", "stat", "reward", "class");

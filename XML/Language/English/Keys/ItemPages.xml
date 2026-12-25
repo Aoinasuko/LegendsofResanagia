@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="UI.GuildMenu.SpellHall.07">Read with [I] and cast with [K].</Text>
+  <Text key="UI.GuildMenu.SpellHall.07">Read with [I] and cast with [m].</Text>
   <Text key="UI.GuildMenu.SpellHall.08">Use once with [I]. Costs no MP.</Text>
   <Text key="UI.GuildMenu.SpellHall.09">{0}&#10;&#10;{1}    Power {2}&#10;{3}</Text>
   <Text key="ItemPage.Reads">({0} reads left)</Text>

@@ -11,7 +11,7 @@ public partial class Actor
 internal static class SpellStock
 {
     internal static int? Remaining(Actor caster, string name) =>
-        caster.Role == Role.Player && name != "渡りの術" && caster.SpellStocks.TryGetValue(name, out int count) ? count : null;
+        caster.Role == Role.Player && caster.SpellStocks.TryGetValue(name, out int count) ? count : null;
 
     internal static bool Check(Game g, Actor caster, string name)
     {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Palisade.Village">A primitive village enclosed by a wooden palisade. Paths lead from an earthen square to four gates.</Text>
+  <Text key="Palisade.Founded.0"> The first hunters of {0} enclosed their huts and square with a wooden palisade to keep out beasts at night.</Text>
+  <Text key="Palisade.Founded.1"> Each family in the primitive village of {0} brought logs for a palisade with four gates.</Text>
+  <Text key="Palisade.Founded.2"> The people of {0} built huts around the clearing where they shared their first kill, then fenced in the village with timber.</Text>
+  <Text key="Palisade.Ruin">A primitive village lost in year {0}. The old palisade bears the scars of {1}.</Text>
+  <Text key="Palisade.Type">Stone Age village</Text>
+  <Text key="Palisade.Name">Wooden fence</Text>
+  <Text key="Palisade.Break">Break the wooden fence</Text>
+  <Text key="Palisade.Broken">You broke the wooden fence.</Text>
+  <Text key="Palisade.Alarm">Leave the fence alone</Text>
+</Language>

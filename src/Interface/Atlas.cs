@@ -5,7 +5,7 @@ internal sealed partial class Adventure
 {
     const int AtlasScale = Game.ChartScale, AtlasCols = 48, AtlasRows = 30, OverviewCols = 60;
     const int AtlasSiteLimit = 6;
-    const string AtlasReserved = "GMQUZ"; // Q/Z move diagonally, G/U travel, M closes the map.
+    const string AtlasReserved = "MU"; // U walks, M closes the map.
     static readonly char[] MapGlyphs = BiomeData.All.Select(b => b.Glyph).ToArray();
     (int X, int Y)?[]? overviewSamples;
 
@@ -34,7 +34,7 @@ internal sealed partial class Adventure
         int letter = MenuLetters.Index(k, AtlasSiteLimit, AtlasReserved);
         if (letter >= 0)
         {
-            if (AtlasSites(Known()).ElementAtOrDefault(letter) is { } selected)
+            if (AtlasSites(MapSites()).ElementAtOrDefault(letter) is { } selected)
                 (lookX, lookY) = (selected.X, selected.Y);
             return;
         }
@@ -44,7 +44,7 @@ internal sealed partial class Adventure
         lookX = ClampX(lookX + dx * sx); lookY = ClampY(lookY + dy * sy);
         if (k == Keys.Tab)
         {
-            var sites = Known().OrderBy(s => P.Distance(s.X, s.Y)).ToList();
+            var sites = MapSites().OrderBy(s => P.Distance(s.X, s.Y)).ToList();
             if (sites.Count == 0) { notice = Loc.T("UI.Atlas.AtlasKey.01"); return; }
             int n = sites.FindIndex(s => s.X == lookX && s.Y == lookY);
             var site = sites[Cycle(n < 0 ? shift ? -1 : 0 : n + (shift ? -1 : 1), sites.Count)];
@@ -53,9 +53,14 @@ internal sealed partial class Adventure
         if (k == Keys.Space) overview = !overview;
         if (k == Keys.Home) { lookX = P.X; lookY = P.Y; }
         if (k == Keys.End && g.MarkX >= 0) { lookX = g.MarkX; lookY = g.MarkY; }
+        if (recallRequest is { } request)
+        {
+            if (k is Keys.Escape or Keys.M) { CloseMenu(); request.Cancel(); }
+            else if (k == Keys.Enter) SelectRecall(request);
+            return;
+        }
         if (k is Keys.Escape or Keys.M) CloseMenu();
         if (k == Keys.Delete) { g.MarkX = -1; g.MarkGuided = false; CloseMenu(); g.Log(Loc.T("Log.Atlas.AtlasKey.01")); }
-        if (k == Keys.G) { OfferPassage(lookX, lookY); return; }
         if (k is Keys.Enter or Keys.U)
         {
             Mark(lookX, lookY, DestinationName(lookX, lookY), GuideAt(lookX, lookY) != null);
@@ -65,7 +70,7 @@ internal sealed partial class Adventure
     void DrawAtlas(Grid c)
     {
         c.Clear();
-        c.Print(3, 1, Grid.Cut(Loc.T("UI.Atlas.DrawAtlas.01") + g.Name, 34), Gold);
+        c.Print(3, 1, Grid.Cut(Loc.T(recallRequest == null ? "UI.Atlas.DrawAtlas.01" : "Recall.Title") + g.Name, 34), Gold);
         c.Print(39, 1, overview ? Loc.T("UI.Atlas.DrawAtlas.02") : Loc.T("UI.Atlas.DrawAtlas.03"), Aqua);
         c.Print(75, 1, Loc.T("UI.Atlas.DrawAtlas.04", g.Seed), Dim);
         c.Print(102, 1, Loc.T("UI.Atlas.DrawAtlas.05", g.ChartedCount), Dim);
@@ -108,7 +113,7 @@ internal sealed partial class Adventure
             int row = overview ? y * AtlasRows / Game.H : y / AtlasScale - top;
             if (col >= 0 && row >= 0 && col < cols && row < AtlasRows) c.Put(inset + col * span, row + 4, ch, fg, bg, span);
         }
-        var sites = Known().ToList();
+        var sites = MapSites().ToList();
         foreach (var s in sites)
             if (g.ChartedAt(s.X, s.Y)) Pin(s.X, s.Y, SiteGlyph(s), s.IsTown ? Sun : Lilac, Ink.Void);
             else Pin(s.X, s.Y, '?', Sky, Ink.Void);
@@ -147,7 +152,7 @@ internal sealed partial class Adventure
                 else c.Print(102, 9, WorldGen.CanFound(g, lookX, lookY) ? Loc.T("UI.Atlas.DrawAtlas.27") : Loc.T("UI.Atlas.DrawAtlas.28"), Moss);
             }
         }
-        if (sites.Count > 0) c.Print(102, 19, Loc.T("UI.Atlas.DrawAtlas.29"), Gold);
+        if (sites.Count > 0) c.Print(102, 19, Loc.T(recallRequest == null ? "UI.Atlas.DrawAtlas.29" : "Recall.Visited"), Gold);
         int y0 = 20, index = 0;
         foreach (var s in AtlasSites(sites))
         {
@@ -162,7 +167,7 @@ internal sealed partial class Adventure
             c.Print(3 + (i - first) * 13, 36, Grid.Cut(MapGlyphs[i] + " " + Biomes[i], 12), Tints[i]);
         c.Print(3, 37, Loc.T("UI.Atlas.DrawAtlas.31"), Dim);
         c.Print(3, 39, Loc.T("UI.Atlas.DrawAtlas.32"), Paper);
-        c.Print(3, 40, P.Z == 0 ? Loc.T("UI.Atlas.DrawAtlas.33") :
+        c.Print(3, 40, recallRequest != null ? Loc.T("Recall.Controls") : P.Z == 0 ? Loc.T("UI.Atlas.DrawAtlas.33") :
             Loc.T("UI.Atlas.DrawAtlas.34"), Aqua);
     }
 }

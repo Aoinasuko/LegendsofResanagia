@@ -22,6 +22,7 @@
   <Action id="採掘" />
   <Action id="探知" />
   <Action id="読書" points="4" />
+  <Action id="窃盗" points="5" stat="器用" reward="8" />
   <Action id="fishing" name="釣り" points="4" />
 
   <!-- Weapons.xml の武器 ID ごとに別の技能となる。 -->
@@ -49,7 +50,7 @@
   <Spell id="魔力充填" />
   <Spell id="鑑定" />
   <Spell id="灯明" />
-  <Spell id="渡りの術" />
+  <Spell id="帰還" />
   <Spell id="灼熱の息" />
   <Spell id="腐炎" />
   <Spell id="氷結" />
@@ -98,6 +99,7 @@
     <Aptitude skill="Spell:灼熱の息" rate="85" />
   </Race>
   <Race name="ドワーフ">
+    <Aptitude skill="Action:窃盗" rate="85" />
     <Aptitude skill="Action:fishing" rate="90" />
     <Aptitude skill="Action:読書" start="1" rate="80" />
     <Aptitude skill="Action:探知" start="2" rate="115" />
@@ -127,6 +129,7 @@
     <Aptitude skill="Action:制圧" rate="75" />
   </Race>
   <Race name="ホビット">
+    <Aptitude skill="Action:窃盗" start="3" rate="135" />
     <Aptitude skill="Action:fishing" start="3" rate="130" />
     <Aptitude skill="Action:探知" start="4" rate="145" />
     <Aptitude skill="Action:農業" start="4" rate="150" />
@@ -140,6 +143,7 @@
     <Aptitude skill="Spell:電撃" rate="75" />
   </Race>
   <Race name="フェアリー">
+    <Aptitude skill="Action:窃盗" start="2" rate="120" />
     <Aptitude skill="Action:採掘" rate="75" />
     <Aptitude skill="Action:伐採" rate="80" />
     <Aptitude skill="Spell:守護" start="4" rate="150" />

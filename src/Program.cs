@@ -5,7 +5,7 @@ namespace Resanagia;
 
 internal static class Program
 {
-    internal const string Release = "v0.05";
+    internal const string Release = "v0.06";
 
     [STAThread]
     internal static int Main(string[] args) => Start(args, new Store());
@@ -52,7 +52,7 @@ internal static class Program
 internal sealed class Store
 {
     // In development, bump both the file name and signature instead of migrating older saves.
-    public const string Version = "27";
+    public const string Version = "30";
     static readonly byte[] Signature = System.Text.Encoding.ASCII.GetBytes("LOR" + Version);
     public readonly string FilePath, PreferencesPath;
     static readonly JsonSerializerOptions Options = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };
@@ -238,9 +238,10 @@ internal sealed class GameWindow : Form
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keys)
     {
-        if (entry.Visible || keys.HasFlag(Keys.Alt)) return base.ProcessCmdKey(ref msg, keys);
+        bool signature = session.IsSignature(keys);
+        if (entry.Visible || keys.HasFlag(Keys.Alt) && !signature) return base.ProcessCmdKey(ref msg, keys);
         var key = keys & Keys.KeyCode;
-        if (key is Keys.ShiftKey or Keys.ControlKey or Keys.Menu || keys.HasFlag(Keys.Control)) return true;
+        if (key is Keys.ShiftKey or Keys.ControlKey or Keys.Menu || keys.HasFlag(Keys.Control) && !signature) return true;
         // Confirmations and run starts require a fresh press. Never pass a stop key on to play.
         bool repeat = (msg.LParam.ToInt64() & (1L << 30)) != 0;
         if (playingFrame)
@@ -252,7 +253,7 @@ internal sealed class GameWindow : Form
         if (repeat && (key == stopRepeat || session.Walking || session.BlockRepeat(key, keys.HasFlag(Keys.Shift)))) return true;
         // Only the separate navigation cluster carries the extended-key bit.
         if ((msg.LParam.ToInt64() & (1 << 24)) == 0) key = Adventure.KeypadKey(key);
-        session.Key(key, (keys & Keys.Shift) != 0);
+        session.Key(signature ? keys : key, (keys & Keys.Shift) != 0);
         ApplyWindowMode();
         if (session.Exit) { Close(); return true; }
         Redraw(); return true;

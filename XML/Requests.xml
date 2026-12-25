@@ -1,8 +1,17 @@
-<Requests period="15" slots="5">
+<Requests period="15" slots="7" distances="500 1000 3000 5000" step="2000">
   <Type id="Herb" minGold="16" maxGold="25" goodwill="8" bonusOneIn="1"/>
   <Type id="Bounty" minGold="55" maxGold="85" goodwill="18" bonusOneIn="1"/>
   <Type id="BossHunt" minGold="180" maxGold="300" goodwill="25" bonusOneIn="1"/>
   <Type id="Meat" minGold="26" maxGold="40" goodwill="12" bonusOneIn="3"/>
   <Type id="Supply" minGold="9" maxGold="15" goodwill="8" bonusOneIn="3"/>
+  <!-- 広場で受け取った現物を届け先へ運ぶ。items は品目の候補。 -->
+  <Request id="Courier" class="Resanagia.Request_Courier" goal="荷物の運送"
+           brief="この荷を宛名の本人に渡してください。報酬は先方から。" gold="65" goodwill="12">
+    <ModSettings items="bandage torch rations fishingBait"/>
+  </Request>
+  <Request id="Expedition" class="Resanagia.Request_Expedition" goal="最深部の調査"
+           brief="最深部まで道が通じているか確かめ、戻って報告してください。" gold="110" goodwill="16">
+    <ModSettings kind="Dungeon"/>
+  </Request>
   <!-- 鮮魚の発生率・報酬は Fishing.xml の Delivery で変更する。 -->
 </Requests>

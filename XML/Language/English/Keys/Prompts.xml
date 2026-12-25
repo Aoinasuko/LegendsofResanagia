@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Prompt.Confirm">Are you sure? (y/n)</Text>
+  <Text key="Prompt.Pages">    [PgUp/PgDn] Details {0}/{1}</Text>
+  <Text key="Prompt.Death">You died… (Enter to continue)</Text>
+  <Text key="Prompt.RetireTitle">Retire</Text>
+  <Text key="Prompt.RetireHint">You will settle down. The next generation begins two years later.</Text>
+  <Text key="Prompt.Retire">Do you really want to retire? (y/n)</Text>
+  <Text key="Prompt.Signature">Press @ to confirm.</Text>
+  <Text key="Prompt.Retired">You retired… (Enter to continue)</Text>
+  <Text key="Drink.Hint">Choose a potion or water. You can also drink directly from nearby water.</Text>
+  <Text key="Drink.Source">Drink {0}  {1}</Text>
+  <Text key="Drink.Skin">You drank from your waterskin.</Text>
+  <Text key="Drink.SkinInfo">Drink to reduce heat stress by up to {0}. Uses one waterskin.</Text>
+</Language>

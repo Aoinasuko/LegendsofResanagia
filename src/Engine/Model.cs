@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Resanagia;
 
 public enum Biome { Grass, Forest, Jungle, Mountain, Snow, Alpine, Desert, Lava, Volcano, Ocean }
@@ -11,15 +13,16 @@ public enum Rarity { Common, Uncommon, Rare, Epic, Legendary, Unique }
 
 public partial class Tile
 {
-    public Biome Biome;
-    public Terrain Terrain;
-    public int Height;
-    public int Depth;
+    // Most underground tiles only need terrain and an owning site.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public Biome Biome;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public Terrain Terrain;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int Height;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int Depth;
     public bool Aquatic => Depth > 0 && Terrain is Terrain.Sea or Terrain.Water;
     public int SiteId; // 0 = wilderness
-    public Facility Facility;
-    public bool Seen;
-    public bool Up, Down;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public Facility Facility;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool Seen;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool Up, Down;
     public bool Open => Terrain is Terrain.Chasm or Terrain.Cliff;
     public bool Walkable => !Open && Terrain is not (Terrain.Wall or Terrain.Rock or Terrain.Fall);
 }

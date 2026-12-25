@@ -9,7 +9,10 @@ internal sealed partial class Adventure
     static readonly string[] Places = [Loc.T("UI.Field.Places.Town"), Loc.T("UI.Field.Places.Village"), Loc.T("UI.Field.Places.Slum"), Loc.T("UI.Field.Places.Tribe"), Loc.T("UI.Field.Places.Ruin"), Loc.T("UI.Field.Places.Dungeon"), Loc.T("UI.Field.Places.Tower"), Loc.T("UI.Field.Places.Fort"), Loc.T("UI.Field.Places.Lair")];
     static string TileName(Tile t) => t.Terrain switch
     {
+        Terrain.Wall when t.WoodFence => Loc.T("Palisade.Name"),
+        Terrain.Ground when t.Tilled => Loc.T("Fields.Name"),
         Terrain.Oasis when !BiomeData.Of(t.Biome).Oasis => Loc.T("Fishing.Pond"),
+        Terrain.Stairs when t.Rope != null => Loc.T("UI.Rope.Name"),
         Terrain.Stairs when !t.Up && !t.Down => Loc.T("UI.Field.TileName.01"),
         _ => TerrainNames[(int)t.Terrain]
     };
@@ -20,12 +23,16 @@ internal sealed partial class Adventure
     internal static (char Glyph, int Color) FacilityMark(Facility f) =>
         DisplayRules.Facilities.GetValueOrDefault(f, (' ', Dim));
     internal static char Symbol(Item i) => DisplayRules.Symbols[i.Kind];
+    const int RopeColor = Moss;
+    static char StairGlyph(Tile t) => t.Up && t.Down ? '↕' : t.Up ? '<' : t.Down ? '>' : '=';
     internal static (char Ch, int Ink) TileStyle(Tile t, int hash)
     {
+        if (t.Rope != null && t.Terrain == Terrain.Stairs) return (StairGlyph(t), RopeColor);
         if (t.Pillar != null) return ('O', MaterialDefinitions.All[t.Pillar].Group == "wood" ? 0xe3ae70 : 0xd5dae9);
         int hue = Tints[(int)t.Biome];
         return t.Terrain switch
         {
+            Terrain.Ground when t.Tilled => ('=', 0xd1955b),
             Terrain.Ground => (".,'."[hash % 4], Mix(hue, Base, .24)),
             Terrain.Grass => ("\"',;"[hash % 4], hue),
             Terrain.Tree => ("Y♣♠"[hash % 3], hue),
@@ -36,10 +43,10 @@ internal sealed partial class Adventure
             Terrain.Fall => ('≈', 0xbdeafe),
             Terrain.Oasis => ('~', Aqua),
             Terrain.Lava => ('~', 0xff6c36),
+            Terrain.Wall when t.WoodFence => (PrimitiveVillage.FenceGlyph, PrimitiveVillage.WoodColor),
             Terrain.Wall => ('#', t.Facility != Facility.None ? 0xa9a59a : 0x858995),
             Terrain.Door => ('+', Sun),
-            Terrain.Stairs when t.Up && t.Down => ('↕', Aqua),
-            Terrain.Stairs => t.Up ? ('<', Aqua) : t.Down ? ('>', Sun) : ('=', Dim),
+            Terrain.Stairs => (StairGlyph(t), t.Up ? Aqua : t.Down ? Sun : Dim),
             Terrain.Chasm => ('○', Lilac),
             Terrain.Cliff => ('▼', Coral),
             Terrain.Road => ('·', 0xd3b589),
@@ -206,6 +213,7 @@ internal sealed partial class Adventure
             c.Paragraph(SidebarX, 21, SidebarWidth, InspectText(), Paper, 13);
         }
         int logLines = page is Page.DigDirection or Page.BuildDirection ? 6 : inspect || Walking || page is Page.RunDirection or Page.InteractDirection ? 8 : 9;
+        if (PendingInput) logLines -= PromptHeight;
         var lines = LogLines(g.Messages.TakeLast(logLines)).TakeLast(logLines).ToArray();
         for (int i = 0; i < lines.Length; i++)
             c.Print(3, MapHeight + 1 + i, lines[i].Text, lines[i].Color);

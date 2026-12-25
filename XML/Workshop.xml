@@ -41,6 +41,7 @@
   <Recipe item="cage" bench="anvil" teachers="Smith" spell="雷光" parts="iron:4" />
   <Recipe item="loggingAxe" bench="anvil" teachers="Smith" spell="風切りの息" parts="iron:2 cedar:1" />
   <Recipe item="shovel" bench="anvil" teachers="Smith" spell="氷結" parts="iron:1 oak:1" />
+  <Recipe item="hoe" bench="anvil" teachers="Smith" spell="氷結" parts="iron:1 cedar:1" />
   <Recipe item="pickaxe" bench="anvil" teachers="Smith" spell="雷光" parts="steel:2 oak:1" />
   <Binding kind="Book" bench="desk" parts="paper:3 ink:2 cotton:1" />
   <Binding kind="Scroll" bench="desk" parts="paper:1 ink:1" />

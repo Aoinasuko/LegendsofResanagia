@@ -2,6 +2,11 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
+public partial class Item
+{
+    internal bool DrinkingWater;
+}
+
 // Reusable tools, consumables and limited-use kits share the normal item
 // behavior path, including payment, item knowledge and OnItemUsed.
 public sealed class Item_Expedition : Item_Usable
@@ -44,6 +49,16 @@ public sealed class Item_Expedition : Item_Usable
 
     internal static bool HasBedroll(Game g, Actor a) => a == g.Player &&
         Dry(g.At(a.X, a.Y, a.Z)) && a.Bag.Any(i => Owned(i, Action.Bedroll) && i.Durability > 0);
+
+    internal static bool Waterskin(Item item) => Owned(item, Action.Waterskin) && item.Durability > 0;
+
+    internal static bool DrinkWater(Game game, Item item)
+    {
+        if (!Waterskin(item)) return false;
+        item.DrinkingWater = true;
+        try { return Society.Use(game, item); }
+        finally { item.DrinkingWater = false; }
+    }
 
     internal static bool Dry(Tile tile) => tile.Walkable && tile.Terrain is not
         (Terrain.Sea or Terrain.Water or Terrain.Oasis or Terrain.Lava);
@@ -124,9 +139,14 @@ public sealed class Item_Expedition : Item_Usable
                 break;
             case Action.Waterskin:
                 bool hot = user.Exposure > 0 && Sim.ThermalStress(game, user).Heat > 0;
-                if (!hot && user.Burning == 0) return Cannot();
-                Sim.Extinguish(game, user);
+                if (!item.DrinkingWater && !hot && user.Burning == 0) return Cannot();
+                if (!item.DrinkingWater) Sim.Extinguish(game, user);
                 if (hot) user.Exposure = Math.Max(0, user.Exposure - power);
+                if (item.DrinkingWater)
+                {
+                    game.Log(Loc.T("Drink.Skin"));
+                    return UseResult.Consume;
+                }
                 return Used();
             case Action.HandWarmer:
                 if (user.Exposure <= 0 || Sim.ThermalStress(game, user).Cold <= 0) return Cannot();

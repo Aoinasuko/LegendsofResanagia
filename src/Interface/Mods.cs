@@ -135,21 +135,6 @@ internal sealed partial class Adventure
     {
         c.Clear();
         var entries = catalog?.Entries ?? [];
-        if (modPrompt != ModPrompt.None)
-        {
-            c.Print(25, 15, Loc.T("Mods.Title"), modPrompt == ModPrompt.Trust ? Coral : Gold);
-            string question = modPrompt switch
-            {
-                ModPrompt.Trust => Loc.T("Mods.Trust", entries[cursor].Id),
-                ModPrompt.Restart => Loc.T("Mods.Restart"),
-                ModPrompt.Quit => Loc.T("Mods.Quit"),
-                ModPrompt.Reload => Loc.T("Mods.Reload"),
-                _ => Loc.T("Mods.Discard")
-            };
-            c.Paragraph(25, 18, 86, question, White, 7);
-            c.Print(25, 26, Loc.T("Mods.Confirm"), Aqua);
-            return;
-        }
         int first = MenuLetters.Start(cursor, ModsPageSize);
         c.Print(7, 2, Loc.T("Mods.Title"), Gold);
         c.Print(88, 2, Loc.T("Mods.Count", entries.Count(m => m.Enabled), entries.Count, ModApi.Version), Dim);
@@ -194,6 +179,20 @@ internal sealed partial class Adventure
             if (item.WithCode) c.Print(67, 25, Loc.T(item.Allowed ? "Mods.Trusted" : "Mods.Dll"), Lilac);
         }
         if (entries.Count > 0) c.Print(7, 25, Loc.T("Mods.Legend"), Dim);
+        if (modPrompt != ModPrompt.None)
+        {
+            string warning = modPrompt switch
+            {
+                ModPrompt.Trust => Loc.T("Mods.Trust", entries[cursor].Id),
+                ModPrompt.Restart => Loc.T("Mods.Restart"),
+                ModPrompt.Quit => Loc.T("Mods.Quit"),
+                ModPrompt.Reload => Loc.T("Mods.Reload"),
+                _ => Loc.T("Mods.Discard")
+            };
+            c.Paragraph(7, 35, 121, warning, modPrompt == ModPrompt.Trust ? Coral : White, 7);
+            c.Print(7, 43, Loc.T("Prompt.Confirm"), Sun);
+            return;
+        }
         string issue = modFailure.Length != 0 ? modFailure : modProblem;
         if (issue != "")
             c.Paragraph(7, 29, 121, issue, Coral, 6);

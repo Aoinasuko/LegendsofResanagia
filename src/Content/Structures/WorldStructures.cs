@@ -1,18 +1,30 @@
+using System.Text.Json.Serialization;
+
 namespace Resanagia;
 
 
 // Remember the actual commission. A border war and a trade charter may
 // produce the same type of fortress, but leave different relics behind.
-public enum Project { None, Refuge, Prospect, Tower, Labyrinth, Observatory, Frontier, Memorial, Charter }
+public enum Project { None, Refuge, Prospect, Tower, Labyrinth, Observatory, Frontier, Memorial, Charter, Survey }
 
 public sealed record PatrolPoint(int X, int Y);
+public enum SettlementShape { Grid, T, L, I, E }
 
 public partial class Site
 {
     public bool Compact;
+    public SettlementShape Shape;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Primitive;
     public int RadiusX = 6, RadiusY = 5;
     public Project Project;
     public PatrolPoint[] Patrol = [];
+}
+
+public partial class Tile
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool WoodFence;
 }
 
 public static partial class WorldGen
@@ -111,13 +123,23 @@ public static partial class WorldGen
         int rx = site.RadiusX = site.Compact ? VillageX - plan.Next(3) : TownX - plan.Next(4);
         int ry = site.RadiusY = site.Compact ? VillageY - plan.Next(2) : TownY - plan.Next(3);
         bool home = site == g.Sites[0], rough = site.Kind == SiteKind.Slum;
-        lots.AddRange(Enumerable.Repeat(Facility.Home, site.Compact ? plan.Next(2) : plan.Next(1, 4)));
+        site.Shape = home ? SettlementShape.Grid : (SettlementShape)(Sample(g.Seed ^ 0x1832AC, sx, sy) % 5);
+        int homes = site.Compact ? plan.Next(2) : plan.Next(1, 4);
+        Tile Cell(int x, int y) => g.At(sx + x, sy + y);
+        if (site.Shape != SettlementShape.Grid)
+        {
+            var plots = BranchStreets(g, site, h, plan);
+            // Preserve all services and at least one field even in a busy town.
+            lots.AddRange(Enumerable.Repeat(Facility.Home, Math.Min(homes, plots.Count - lots.Count - 1)));
+            Fill(plots);
+            return;
+        }
+        lots.AddRange(Enumerable.Repeat(Facility.Home, homes));
         // Street direction, building frontage, depth and the four corner cuts
         // vary independently. Reserve one clear 5x5 plaza for travellers.
         int[] cut = Enumerable.Range(0, 4).Select(_ => plan.Next(site.Compact ? 3 : 4)).ToArray();
         bool Within(int x, int y) => Math.Abs(x) <= rx && Math.Abs(y) <= ry &&
             rx - Math.Abs(x) + ry - Math.Abs(y) >= cut[(x > 0 ? 1 : 0) + (y > 0 ? 2 : 0)];
-        Tile Cell(int x, int y) => g.At(sx + x, sy + y);
         int west = home ? 10 : CrossX(), east = CrossX(), north = CrossY(), south = CrossY();
         // Follow this settlement's streets, including both the outer blocks and plaza.
         site.Patrol = [
@@ -197,19 +219,133 @@ public static partial class WorldGen
                     }
         // Make the most spacious rooms public. Scatter the rest among homes
         // and leave several lots as open land, especially in smaller villages.
-        foreach (var plot in blocks.OrderByDescending(p => p.Width * p.Height + plan.Next(12)).Take(lots.Count))
+        Fill(blocks);
+
+        void Fill(List<Plot> plots)
         {
-            int index = lots[0] == Facility.Barracks ? 0 : plan.Next(lots.Count);
-            Build(plot, lots[index]);
-            lots.RemoveAt(index);
+            var order = plots.OrderByDescending(p => p.Width * p.Height + plan.Next(12)).ToArray();
+            var field = order[lots.Count];
+            foreach (var plot in order.Take(lots.Count))
+            {
+                int index = lots[0] == Facility.Barracks ? 0 : plan.Next(lots.Count);
+                Build(plot, lots[index]);
+                lots.RemoveAt(index);
+            }
+            if (site.Primitive && site.Shape == SettlementShape.Grid) EncloseVillage(g, site, h);
+            Farming.VillageField(g, site, sx + field.Left, sy + field.Top, field.Width, field.Height);
         }
+    }
+
+    // Four rows of lots between cross streets. A branch contains two extra
+    // lots on the outside of the spine. The E has a narrow middle promenade.
+    static List<Plot> BranchStreets(Game g, Site site, int height, Random plan)
+    {
+        int sx = site.X, sy = site.Y, rx = site.RadiusX, ry = site.RadiusY;
+        const int inner = 3; // the two innermost lanes flank a clear 5x5 plaza
+        int outer = (rx + inner) / 2, cross = ry / 2;
+        bool leftSpine = site.Shape is SettlementShape.L or SettlementShape.E;
+        bool Branch(int y) => site.Shape switch
+        {
+            SettlementShape.T => y <= 1,
+            SettlementShape.L => y >= -1,
+            _ => Math.Abs(y) >= cross - 1
+        };
+        bool Within(int x, int y) => Math.Abs(x) <= rx && Math.Abs(y) <= ry &&
+            (Branch(y) || (leftSpine ? x <= inner : Math.Abs(x) <= outer) ||
+             site.Shape == SettlementShape.E && Math.Abs(y) <= 2 && x <= rx - 2);
+        for (int y = -ry; y <= ry; ++y)
+            for (int x = -rx; x <= rx; ++x)
+            {
+                bool axis = x == 0 || y == 0;
+                if (!axis && !Within(x, y)) continue;
+                var tile = g.At(sx + x, sy + y);
+                tile.Height = height;
+                tile.SiteId = site.Id;
+                tile.BridgeMaterial = null;
+                tile.UnderBridge = default;
+                // Include concave corners so a diagonal step cannot cut a fence.
+                bool edge = !Within(x - 1, y - 1) || !Within(x + 1, y - 1) ||
+                            !Within(x - 1, y + 1) || !Within(x + 1, y + 1);
+                tile.WoodFence = site.Primitive && edge && !axis;
+                if (axis) tile.Terrain = Terrain.Road;
+                else if (edge && (site.Kind == SiteKind.Town || site.Primitive)) tile.Terrain = Terrain.Wall;
+                else if (!edge && (Math.Abs(x) == inner || Math.Abs(x) == outer || Math.Abs(y) == cross))
+                    tile.Terrain = site.Primitive ? Terrain.Ground : Terrain.Road;
+                else if (Math.Abs(x) < inner && Math.Abs(y) < inner)
+                    tile.Terrain = !site.Primitive ? Terrain.Floor :
+                        Math.Abs(x) == 2 && Math.Abs(y) == 2 ? Terrain.Berry : Terrain.Ground;
+                else tile.Terrain = plan.Next(12) switch { 0 => Terrain.Tree, <= 4 => Terrain.Grass, _ => Terrain.Ground };
+            }
+
+        List<PatrolPoint> route = [new(sx, sy)];
+        List<Plot> blocks = [];
+        foreach (int dy in new[] { -1, 1 })
+        {
+            route.Add(new(sx, sy + dy * cross));
+            foreach (int dx in new[] { -1, 1 })
+            {
+                if (dx > 0 && leftSpine && !Branch(dy * cross)) continue;
+                int lane = Branch(dy * cross) || leftSpine ? outer : inner;
+                route.Add(new(sx + dx * lane, sy + dy * cross));
+                route.Add(new(sx, sy + dy * cross));
+            }
+            foreach (bool far in new[] { false, true })
+            {
+                int start = far ? cross + 1 : 1, end = (far ? ry : cross) - 1;
+                int doorY = dy * ((start + end) / 2);
+                bool wide = Branch(doorY);
+                foreach (int dx in new[] { -1, 1 })
+                {
+                    if (!wide && leftSpine && dx > 0) continue;
+                    Add(inner, outer);
+                    if (wide || leftSpine) Add(outer, rx);
+
+                    void Add(int street, int limit)
+                    {
+                        int width = limit - street - 1;
+                        blocks.Add(new(dx < 0 ? 1 - limit : street + 1, dy < 0 ? -end : start,
+                            width, end - start + 1, dx * (street + 1), doorY));
+                    }
+                }
+            }
+        }
+        site.Patrol = route.ToArray();
+        return blocks;
+    }
+
+    // Keep the plots, doors, furnishings and patrol circuit from the survey.
+    // Fill in cut corners too: a diagonal step must not bypass the palisade.
+    static void EncloseVillage(Game g, Site village, int height)
+    {
+        int rx = village.RadiusX, ry = village.RadiusY;
+        for (int dy = -ry; dy <= ry; ++dy)
+            for (int dx = -rx; dx <= rx; ++dx)
+            {
+                var tile = g.At(village.X + dx, village.Y + dy);
+                if (Math.Abs(dx) == rx || Math.Abs(dy) == ry)
+                {
+                    tile.SiteId = village.Id;
+                    tile.Height = height;
+                    tile.BridgeMaterial = null;
+                    tile.UnderBridge = default;
+                    tile.WoodFence = dx != 0 && dy != 0;
+                    tile.Terrain = tile.WoodFence ? Terrain.Wall : Terrain.Road;
+                }
+                else if (dx != 0 && dy != 0 && tile.Facility == Facility.None)
+                {
+                    // Packed earth around the huts, with berry bushes marking
+                    // the four corners of the clearing. Keep both main roads.
+                    if (Math.Abs(dx) == 2 && Math.Abs(dy) == 2) tile.Terrain = Terrain.Berry;
+                    else if (tile.Terrain is Terrain.Road or Terrain.Floor) tile.Terrain = Terrain.Ground;
+                }
+            }
     }
 
     static readonly (int X, int Y)[] Directions = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
     // Projects are commissioned inside the yearly simulation. Their patrons,
     // motives, positions and histories survive later changes of sovereignty.
-    static int LandmarkCount(Game g) => g.Sites.Count(s => !s.IsTown && s.Kind != SiteKind.Ruin && s.StrongholdId == "");
+    static int LandmarkCount(Game g) => g.Sites.Count(s => !s.IsTown && s.Kind != SiteKind.Ruin && s.StrongholdId == "" && s.Project != Project.Survey);
 
     static void PublicWorks(Game g)
     {
@@ -293,7 +429,13 @@ public static partial class WorldGen
                 break;
         }
         int type = StructureCatalog.Pick(g, project, family, used, ref x, ref y, d => FindSpace(g, false, seat, lair, d), pack);
-        if (type < 0) return;
+        if (type >= 0) BuildLandmark(g, seat, project, type, x, y, origin, playerAction);
+    }
+
+    static void BuildLandmark(Game g, Site seat, Project project, int type, int x, int y, string origin, bool playerAction)
+    {
+        var state = Owner(g, seat);
+        bool lair = project == Project.Refuge;
         var design = StructureCatalog.Definition(type);
         var plan = StructureCatalog.At(type);
         var kind = lair ? SiteKind.Lair : design.Kind;
@@ -326,6 +468,7 @@ public static partial class WorldGen
         BuildLevels(g, site);
         string entry = lair ? "Dragon" : project == Project.Memorial ? "Memorial" : "Building";
         Record(g, "", HistoryStories.Compose(g, g.Year, entry, name, origin), site.Id);
+        if (project == Project.Survey) return;
         Heritage.Commission(g, seat, site);
         if (g.Year <= 500 || g.Catalog.Count > 0) Society.CommissionRelic(g, site);
         if (g.Year > 500)
@@ -343,6 +486,17 @@ public static partial class WorldGen
 
     static void BuildKeep(Game g, Site s, StructurePlan plan)
     {
+        var design = StructureCatalog.Definition(s.Type);
+        if (design.Mountainside != MountainDen.None)
+        {
+            BuildMountainMouth(g, s, design);
+            return;
+        }
+        if (design.Small)
+        {
+            BuildOutpost(g, s, design);
+            return;
+        }
         int h = g.At(s.X, s.Y).Height;
         int north = g.Roll(-2, 3), south = g.Roll(-2, 3);
         int bend = g.Roll(-1, 2), sign = g.Roll(2) == 0 ? -1 : 1;
@@ -400,6 +554,46 @@ public static partial class WorldGen
             for (int x = s.X - 3; x <= s.X + 3; x++)
                 g.Pin(x, y).Terrain = Terrain.Stairs;
         }
+    }
+
+    static void BuildOutpost(Game g, Site s, Design design)
+    {
+        uint shape = Sample(g.Seed, s.X, s.Y);
+        int rx = s.RadiusX = 3 + (int)(shape & 1);
+        int ry = s.RadiusY = s.Kind == SiteKind.Tower ? rx : 3 + (int)((shape >> 1) & 1);
+        int h = g.At(s.X, s.Y).Height;
+        for (int y = -ry; y <= ry; ++y)
+            for (int x = -rx; x <= rx; ++x)
+            {
+                var t = g.At(s.X + x, s.Y + y);
+                t.SiteId = s.Id;
+                t.Height = h;
+                t.BridgeMaterial = null;
+                t.UnderBridge = default;
+                int u = Math.Abs(x), v = Math.Abs(y);
+                bool edge = u == rx || v == ry;
+                bool broken = design.Id == "relicRuin" && edge && !(u == rx && v == ry) &&
+                    Sample(g.Seed ^ 0x23AE, s.X + x, s.Y + y) % 3 == 0;
+                t.Terrain = !edge ? Terrain.Floor : x == 0 ? Terrain.Door :
+                    broken ? Terrain.Ground : Terrain.Wall;
+                if (u == rx - 1 && v == ry - 1)
+                {
+                    if (s.Kind == SiteKind.Tower) t.Pillar = "oak";
+                    else if (design.Id == "hillShrine") t.Pillar = "granite";
+                    else t.Terrain = Terrain.Rock;
+                }
+            }
+
+        // Reserve a level approach to both doors, including on rocky hills.
+        foreach (int side in new[] { -1, 1 })
+            for (int x = -1; x <= 1; ++x)
+            {
+                var landing = g.Pin(s.X + x, s.Y + side * (ry + 1));
+                landing.Terrain = Terrain.Road;
+                landing.Height = h;
+                landing.BridgeMaterial = null;
+                landing.UnderBridge = default;
+            }
     }
 }
 

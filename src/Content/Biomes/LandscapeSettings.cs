@@ -13,7 +13,8 @@ public abstract class Terrain_Behavior : DefinitionBehavior
 
 internal sealed record LandscapeSettings(
     int Islands, int MinRadius, int MaxRadius, int Pairs, int Spacing, int CentralWidth, int OuterWidth,
-    int Depth, int FallPeriod, int SeaSlope, int MinTowns, int MaxTowns, Terrain_Behavior? Handler)
+    int Depth, int FallPeriod, int SeaSlope, int MinTowns, int MaxTowns, int MinSurvivingTowns,
+    int MaxSurvivingTowns, Terrain_Behavior? Handler)
 {
     internal static LandscapeSettings Current { get; private set; } = null!;
 
@@ -24,13 +25,17 @@ internal sealed record LandscapeSettings(
             !string.IsNullOrWhiteSpace(e.Value) || e.Required("id") != "world")
             throw root.Error("Land id=world が 1 件必要です。");
         e.Only("id", "islands", "minRadius", "maxRadius", "riverPairs", "spacing", "centralWidth",
-            "outerWidth", "depth", "fallPeriod", "seaSlope", "minTowns", "maxTowns", "class");
+            "outerWidth", "depth", "fallPeriod", "seaSlope", "minTowns", "maxTowns", "minSurvivingTowns", "maxSurvivingTowns", "class");
         int min = e.Number("minRadius", 1000, 2400);
         int towns = e.IntOr("minTowns", 50, 8, 120);
+        int foundingMax = e.IntOr("maxTowns", Math.Max(towns, 70), towns, 120);
+        // Leave room for a missing village, slum, tribal settlement and island port.
+        int survivors = e.IntOr("minSurvivingTowns", Math.Max(120, foundingMax + 4), foundingMax + 4, 300);
         Current = new(e.Number("islands", 2, 20), min, e.Number("maxRadius", min, 5000),
             e.Number("riverPairs", 0, 4), e.Number("spacing", 6500, 9000), e.Number("centralWidth", 4, 30),
             e.Number("outerWidth", 4, 30), e.Number("depth", 1, 25), e.Number("fallPeriod", 5, 5000),
-            e.Number("seaSlope", 1, 100), towns, e.IntOr("maxTowns", Math.Max(towns, 70), towns, 120),
+            e.Number("seaSlope", 1, 100), towns, foundingMax,
+            survivors, e.IntOr("maxSurvivingTowns", Math.Max(survivors, 150), survivors, 300),
             ModHooks.Bind<Terrain_Behavior>(e));
     }
 

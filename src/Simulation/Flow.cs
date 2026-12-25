@@ -58,7 +58,7 @@ public static partial class Sim
             int nx = x + dx, ny = y + dy;
             var edge = g.At(nx, ny, z);
             if (!Space(edge)) continue;
-            if (Drain(edge) && (edge.Open || edge.Mine || edge.SiteId == 0) &&
+            if (Drain(edge) && (edge.Open || edge.Rope?.Hanging == true || edge.Mine || edge.SiteId == 0) &&
                 z > Game.MinZ && Space(g.At(nx, ny, z - 1)))
                 return new(nx, ny, z, owner);
             if (z < 0 && edge.Mine && !edge.Open) gallery ??= new(nx, ny, z, owner);
@@ -182,6 +182,7 @@ public static partial class Sim
                 field.SweptAt = g.Turn;
             }
             Carry(g, from, to, lava, rule);
+            if (lava) BurnRope(g, to.X, to.Y, to.Z);
             if (rule.Handler != null || rule.Contact != null || rule.Mix != null)
                 FlowReaction(g, from, to, lava, rule);
             QueueFlow(g, to);

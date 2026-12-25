@@ -7,6 +7,10 @@ internal static class CombatExtensions
         FixedFormulas.Load();
         TrapDefinitions.Load(XmlData.Root("Traps.xml", "Traps"));
         SpawnRules.Load(XmlData.Root("Spawns.xml", "Spawns"));
+        foreach (var design in StructureCatalog.Forms)
+            foreach (string guard in design.Guards)
+                if (!CreatureDefinitions.Monsters.Any(m => m.Name == guard && !m.Boss && !m.Named && !SpawnRules.Managed.Contains(m)))
+                    throw new InvalidDataException($"横穴「{design.Id}」の住人「{guard}」に通常の敵を指定してください。");
         Strongholds.Load(XmlData.Root("Strongholds.xml", "Strongholds"));
         NpcActions.Load(XmlData.Root("NpcActions.xml", "NpcActions"));
         CombatRules.Load(XmlData.Root("CombatRules.xml", "CombatRules"));

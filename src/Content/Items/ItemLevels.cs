@@ -99,8 +99,16 @@ internal static class ItemLevels
             int rank = Math.Min((int)Rarity.Legendary, a.Level / 35);
             int closest = options.Min(i => Math.Abs((int)i.Rarity - rank));
             var choices = options.Where(i => Math.Abs((int)i.Rarity - rank) == closest).ToArray();
-            var item = choices[random.Next(choices.Length)].MakeCopy(g, true);
-            Gear.Enchant(g, item);
+            var pattern = choices[random.Next(choices.Length)];
+            Item? item = null;
+            if (site is { Primitive: true, IsTown: true } && a.CaravanId == 0 &&
+                a.Role is Role.Resident or Role.Merchant or Role.Recruit or Role.Guard)
+                item = Society.HuntingGear(g, site, a, kind, pattern.Rarity);
+            if (item == null)
+            {
+                item = pattern.MakeCopy(g, true);
+                Gear.Enchant(g, item);
+            }
             Apply(item, a.Level);
             return item;
         }

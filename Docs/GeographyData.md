@@ -2,6 +2,10 @@
 
 世界を作るときに [Biomes.xml](../XML/Biomes.xml) の地形候補を使い、500 年の歴史を進めながら [Structures.xml](../XML/Structures.xml) の設計に従って建造物や遺跡を配置する。設計の変更は新しい世界で確かめる。バイオームや設計の番号は定義の順序で変わるため、開発中のデータ変更後に以前のセーブを読み直す運用は想定しない。
 
+## 現存する集落の数
+
+[WorldTerrain.xml](../XML/WorldTerrain.xml) の `Land` に、元年の件数 `minTowns="50" maxTowns="70"` と 500 年後の目標 `minSurvivingTowns="120" maxSurvivingTowns="150"` を指定する。戦争で滅んだ集落や、放棄される開拓地は現存数から除外して補う。詳しくは[500年後の集落と山の横穴](MountainSettlements.md)を参照。
+
 ## 湿地を追加する
 
 [Biomes.xml](../XML/Biomes.xml) の `<Biomes>` 内に次の定義を追加する。`Marsh` は新しい ID。C# の列挙型への追記は不要。
@@ -49,7 +53,7 @@
 </Family>
 ```
 
-この迷宮は湿地だけに出現する候補になる。階数は 75% で 3 ～ 5 階、25% で 6 ～ 8 階。各範囲内でさらに一様抽選する。奇数階は小部屋と通路を足した迷路、偶数階は洞窟になる。水没や瓦礫など既存の地勢 25 種が組み合わさる。
+この迷宮は湿地だけに出現する。地形が限られる場合は、下の例のように生成数も調整する。階数は 75% で 3 ～ 5 階、25% で 6 ～ 8 階。各範囲内でさらに一様抽選する。奇数階は小部屋と通路を足した迷路、偶数階は洞窟になる。水没や瓦礫など既存の地勢 30 種が組み合わさる。
 
 - `layout` は地表の構造。`Keep` は `kind="Fort"`、`Tower` は `kind="Tower"` に対応する。`Hall`、`Cave`、`Maze`、`Mine`、`Court`、`Palace` には `kind="Dungeon"` を使う。
 - `Form` の ID と名前はそれぞれ一意にする。`motif` は 0 ～ 4 の意匠番号で、危険度にも関わる。塔に `wizard="true"` を付けると最上階に魔術師が住む。地下施設に `memorial="true"` を付けると滅びた街を弔う施設の候補に入る。
@@ -71,11 +75,29 @@
 
 `Join` と `Room` は基本形の後で使う。中心を (0, 0) とし、右と下が正。`x` は −5 ～ 5、`y` は −4 ～ 4、`rx` は 1 ～ 5、`ry` は 1 ～ 4。外壁を越える部屋は内側に収める。その後でエンジンが階段、踊り場、吹き抜け、地勢による障害を加える。
 
+### 種類ごとの生成数
+
+[Structures.xml](../XML/Structures.xml) のルート要素 `Structures` に `dungeonMin="10" dungeonMax="20"` と指定すると、新しい世界で通常の `Dungeon` の各 `Form` をそれぞれ 10～20 か所作る。たとえば、上の湿地の迷宮だけを 3～5 か所にするには `Form` を次のように書く。
+
+```xml
+<Form id="reedMaze" name="葦の迷宮" motif="2" minCount="3" maxCount="5" />
+```
+
+`minCount` と `maxCount` は必ず組で指定し、最小値以上の最大値を設定する。最大値はその基本形で使える地勢の数まで。`Landmark` で予約済みの地勢は除く。`pack` 付きの `Form` には指定できない。
+
+標準の砦 `Fort` 5 種と塔 `Tower` 6 種には、それぞれの `Form` に `minCount="10" maxCount="20"` を指定する。通常の `Dungeon` 38 種（[山の横穴](MountainSettlements.md) 6 種を含む）と合わせて、計 49 種に同じ生成範囲が適用される。
+
+`pack` が付いた[群れの洞窟](Strongholds.md)は別枠で、標準では 1 種類につき 20～30 か所。占拠された廃墟も別に 1 種類につき 10～15 か所作る。どちらも [Strongholds.xml](../XML/Strongholds.xml) で設定する。[各種類の生成数と実例](StructureCounts.md)も参照。
+
+`quota`（標準 81）は 500 年間の歴史で扱う公共事業や軍事施設、慰霊施設などの建設枠。建設済みの同じ種類の施設を数えながら、[調査](../src/Content/Structures/Survey.cs)で不足分を補う。このため世界全体の建造物数は `quota` を超える。各 `Form` の調査で通し番号が 4 の倍数のときは、近隣の集落を基準にせず、全土から立地条件に合う候補を探す。
+
+`Form` に `small="true"` を付けると、幅と奥行きが各 7 または 9 マスの小型の建物になる。標準では物見やぐら `watchtower`、小さな遺跡 `relicRuin`、丘の祠 `hillShrine` に使う。階数は別に `depth="small"` で指定し、`<Depth id="small" bands="1:2-3" />` を参照する。地表から塔は上に、遺跡と祠は下に各 2～3 層を作る。
+
 ### 歴史に残る構造物と廃墟
 
-`Structures` の `quota` は通常の建設数の目標で標準 81。これに、`pack` が付いた [群れの洞窟](Strongholds.md) が 5 種類、それぞれ 3～5 か所ずつ加わる。`Aspect` の `names` には空白区切りの修飾語、`hint` には手がかり、`hazard` には `Rubble`、`Flood`、`Roots`、`Rift`、`Fire` のいずれかを指定する。修飾語は左から順に危険度が上がり、5 段階で頭打ちになる。基礎形と修飾語を合わせた題名の重複は避ける。
+`Aspect` の `names` には空白区切りの修飾語、`hint` には手がかり、`hazard` には `Rubble`、`Flood`、`Roots`、`Rift`、`Fire` のいずれかを指定する。修飾語は左から順に危険度が上がり、5 段階で頭打ちになる。基礎形と修飾語を合わせた題名の重複は避ける。
 
-歴史上の特定の建物には `Landmark` で設計を予約する。`Tower` は魔術師の塔、`Observatory` は天文台、`Labyrinth` は王家の迷宮、`Refuge` は竜の住処。`aspect` はすべての修飾語を上から順に 0 から数えた番号。四つの指定を一つずつ残し、竜の住処のレベル範囲にはリザナギアの Lv 50 を含める。
+歴史上の特定の建物には `Landmark` で設計を予約する。`Tower` は魔術師の塔、`Observatory` は天文台、`Labyrinth` は王家の迷宮、`Refuge` は竜の住処。`aspect` はすべての修飾語を上から順に 0 から数えた番号。四つの指定を一つずつ残し、竜の住処のレベル範囲にはリザナギアの Lv 50 を含める。最初の 3 件は指定先の `Form` の生成数に含む。竜の住処は独立した 1 か所で、同じ設計の竜穴の数には含めない。
 
 例えば湿地の魔術師の塔を地表から 3 層上まで伸ばすには次の `Depth` を追加し、既存の `project="Tower"` を次の `Landmark` に置き換える。地域が狭すぎると建設可能な土地が見つからないことがある。
 
@@ -85,7 +107,17 @@
           generator="gallery" minLevel="60" maxLevel="65" biomes="Marsh" />
 ```
 
+包囲戦や災害などで集落が滅びると、`memorial="true"` の施設を近くに建てることがある。開拓村を放棄したときは慰霊施設を建てない。
+
 滅亡した街の廃墟は `Ruin` でレベル範囲、危険度 `difficulty`、壁の残り方 `wallSurvival` を決める。壁一枚ごとに指定値の逆数の確率で残り、標準の 3 なら約 3 分の 1。扉は取り除かれる。`minRemnants` と `maxRemnants` で[遺留品](Markets.md)の点数を指定できる。範囲は 0～32、標準は 1～3。両方を 0 にすると通常商品は残らない。
+
+### 原始人の村
+
+[PrimitiveVillage.xml](../XML/PrimitiveVillage.xml) では、村ごとの抽選率を `chance` に 0～100 の整数で指定する。`0` で無効になり、`100` で対象の村がすべて[原始人の村](World.md#原始人の村)になる。対象はプレイヤーが建設した村を除く `Village`。`glyph` には木製の柵を表す英字か記号を 1 文字指定する。世界地図上の村の記号は `p`。
+
+```xml
+<PrimitiveVillage chance="5" glyph="|" />
+```
 
 ## 確認方法
 

@@ -1,0 +1,18 @@
+<Language>
+  <Text key="Request.Travel.Courier">運送</Text>
+  <Text key="Request.Travel.Expedition">調査</Text>
+  <Text key="Request.Travel.CargoGoal">{0}へ{1}</Text>
+  <Text key="Request.Travel.Parcel">{0}（{1}宛）</Text>
+  <Text key="Request.Travel.Packed">{0}を預かった。</Text>
+  <Text key="Request.Travel.Surveyed">{0}の{1}に到達。調査結果を依頼人に報告しよう。</Text>
+  <Text key="Request.Travel.Carrying">運送中</Text>
+  <Text key="Request.Travel.Missing">荷物なし</Text>
+  <Text key="Request.Travel.Uncharted">未調査</Text>
+  <Text key="Request.Travel.Checked">調査済</Text>
+  <Text key="Request.Travel.DeliveryClue">届け先  {0}の{1}  {2}{3}&#10;預かった現物を鞄から出し、本人の隣で [T]。</Text>
+  <Text key="Request.Travel.SurveyClue">調査地点  {0}    入口  {1}&#10;受注後に指定階に入る。討伐は不要。</Text>
+  <Text key="Request.Travel.HandOver">荷物を届ける</Text>
+  <Text key="Request.Travel.HandOverTo">{0}に荷物を渡す</Text>
+  <Text key="Request.Travel.Atlas">世界地図で見る    {0}</Text>
+  <Text key="Request.Travel.Locate">受取人に目印を付ける    {0}</Text>
+</Language>

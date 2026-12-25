@@ -225,8 +225,7 @@ internal sealed partial class Adventure
             string left = Entry(i);
             lines.Add(left + new string(' ', Math.Max(1, 28 - Grid.Width(left))) + Entry(i + half));
         }
-        lines.Add(Loc.T("UI.Records.ControlGuide.03"));
-        if (Settings.Bindings.Count != 0) lines.Add(Loc.T("UI.Records.ControlGuide.04"));
+        lines.Add(Loc.T(Settings.Bindings.Count == 0 ? "UI.Records.ControlGuide.03" : "UI.Records.ControlGuide.04"));
         return string.Join('\n', lines);
     }
     void Help()

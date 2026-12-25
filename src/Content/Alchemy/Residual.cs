@@ -62,6 +62,15 @@ internal static partial class Discipline
 
     static bool ContactField(Formula f) => !f.Spell || f.Form is Shape.霧 or Shape.罠;
 
+    // Only unconditional contact fire reaches an empty tile. Effects that
+    // need a victim (inhalation, wounds, chance rolls) ignite on application.
+    internal static bool ContactFire(Formula f) => f.Effects.Any(d =>
+        d.When == Trigger.接触 && d.Chance >= 100 &&
+        d.Effect is Essence.Fire or Essence.Ignite or Essence.Pillar or Essence.Scorch or Essence.BurnPaper);
+
+    internal static bool BurningField(Residue field) =>
+        !field.Armed && ContactField(field.Formula) && ContactFire(field.Formula);
+
     static void Visit(Game g, Residue field, Actor target)
     {
         if (!Affects(g, field, target))
@@ -120,6 +129,12 @@ internal static partial class Discipline
             Visit(g, field, actor);
             if (wasArmed && !field.Armed) return;
         }
+        if (!BurningField(field)) return;
+        int radius = field.Formula.Radius;
+        for (int y = field.Y - radius; y <= field.Y + radius; y++)
+            for (int x = field.X - radius; x <= field.X + radius; x++)
+                if (g.At(x, y, field.Z).Rope != null && Within(g, field, x, y, field.Z))
+                    Sim.FlameContact(g, x, y, field.Z);
     }
 
     // An entry may happen between ticks (a fast actor can leave again before

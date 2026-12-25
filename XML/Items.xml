@@ -8,7 +8,7 @@
   <Tool id="lantern" name="ランタン" appearance="銅の灯具" power="180" price="24" material="copper" weight="650" effect="銅のランタンを灯す。耐久25で{power}ターン。灯油瓶で補充。" class="Resanagia.Item_Expedition">
     <ModSettings use="Lantern"/>
   </Tool>
-  <Tool id="rope" name="麻ロープ" appearance="太い縄" power="6" price="9" material="hemp" weight="1700" effect="隣の穴や崖を{power}階下まで安全に降りる。使い切り。帰りの階段は残らない。" class="Resanagia.Item_Expedition">
+  <Tool id="rope" name="麻ロープ" appearance="太い縄" power="6" price="9" material="hemp" weight="1700" effect="隣の穴や崖に垂らし、最大{power}階下まで降りる。何度でも往復できる。炎で燃えると落下する。" class="Resanagia.Item_Expedition">
     <ModSettings use="Rope"/>
   </Tool>
   <Tool id="tinderbox" name="火口箱" appearance="焦げた小箱" power="36" price="16" material="flint" weight="180" effect="松明を使わず、足元に{power}ターン燃える焚火を起こす。" class="Resanagia.Item_Expedition">
@@ -77,12 +77,14 @@
   <Book id="lightBook" weight="450" name="灯明の魔法書" effect="灯明" power="1" price="28" material="paper" />
   <Book id="loreBook" weight="450"  name="鑑定の魔法書" effect="鑑定" power="1" price="28" material="paper" />
   <Book id="wardBook" weight="450" name="守護の魔法書" effect="守護" power="1" price="32" material="paper" />
+  <Book id="recallBook" weight="450" name="帰還の魔法書" effect="帰還" power="1" price="42" material="paper" />
   <Book id="chargeBook" weight="450" name="魔力充填の魔法書" effect="魔力充填" power="1" price="26" material="paper" />
   <Scroll id="fireScroll" weight="80"  name="火矢の巻物" effect="火矢" power="1" price="14" material="paper" />
   <Scroll id="healScroll" weight="80"  name="治癒の巻物" effect="治癒" power="1" price="14" material="paper" />
   <Scroll id="lightScroll" weight="80" name="灯明の巻物" effect="灯明" power="1" price="14" material="paper" />
   <Scroll id="loreScroll" weight="80"  name="鑑定の巻物" effect="鑑定" power="1" price="14" material="paper" />
   <Scroll id="wardScroll" weight="80" name="守護の巻物" effect="守護" power="1" price="16" material="paper" />
+  <Scroll id="recallScroll" weight="80" name="帰還の巻物" effect="帰還" power="1" price="18" material="paper" />
   <Scroll id="chargeScroll" weight="80" name="魔力充填の巻物" effect="魔力充填" power="1" price="11" material="paper" />
   <!-- 魔法杖の軸の材質。触媒の設定は Wands.xml。 -->
   <Wand id="wand" name="魔法杖" weight="340" power="1" price="23" materials="wood" />
@@ -92,6 +94,7 @@
   <Tool id="loggingAxe" name="伐採斧" appearance="幅広の斧" power="2" price="10" material="iron" weight="1200" effect="[D] 隣の木を切り倒し、木材を手に入れる。跡地は種をまける大地になる。" />
   <Tool id="butcherKnife" name="と殺用ナイフ" appearance="柄の短いナイフ" power="1" price="18" material="steel" weight="350" effect="[A] で隣にいる意識不明の相手を解体する。人肉・獣肉・切り身のいずれか 1 点と残った内臓を得る。相手は死亡する。" />
   <Tool id="shovel" name="ショベル" appearance="平たい掘り具" power="1" price="8" material="iron" weight="1000" effect="[D] 足元に竪穴を掘る。降りるにはロープを使うか、階段を造る。" />
+  <Tool id="hoe" name="くわ" appearance="柄の長い農具" power="1" price="8" material="iron" weight="950" effect="足元の草地や大地を耕す。畑には他の植物が侵入しない。" class="Resanagia.Item_Hoe" />
   <Tool id="pickaxe" name="つるはし" appearance="尖った掘り具" power="1" price="13" material="steel" weight="1550" effect="[D] 隣の岩や鉱脈を削る。坑道ではさらに下の階まで掘れる。鉱石は金床で地金にする。" />
   <Tool id="prosthetic-arm" name="義手" appearance="樫の義手" power="1" price="48" material="oak" weight="1200" effect="[I] または [A] から選び、失った腕・手を補う。左右どちらにも装着できる。装着時に 1 本を使う。" />
   <Tool id="prosthetic-leg" name="義足" appearance="樫の義足" power="1" price="56" material="oak" weight="2100" effect="[I] または [A] から選び、失った脚・足を補う。左右どちらにも装着できる。装着時に 1 本を使う。" />

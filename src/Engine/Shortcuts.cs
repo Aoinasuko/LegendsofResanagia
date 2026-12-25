@@ -11,9 +11,10 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.05"), Keys.T),
         (Loc.T("Interaction.Action"), Keys.Shift | Keys.I),
         (Loc.T("UI.Shortcuts.Actions.06"), Keys.E),
+        (Loc.T("UI.Shortcuts.Drink"), Keys.Q),
         (Loc.T("UI.Shortcuts.Actions.07"), Keys.R),
         (Loc.T("UI.Shortcuts.Actions.08"), Keys.Space),
-        (Loc.T("UI.Shortcuts.Actions.09"), Keys.K),
+        (Loc.T("UI.Shortcuts.Actions.09"), Keys.M),
         (Loc.T("UI.Shortcuts.Actions.10"), Keys.F),
         (Loc.T("UI.Shortcuts.Actions.11"), Keys.Shift | Keys.O),
         (Loc.T("UI.Shortcuts.Actions.12"), Keys.H),
@@ -22,7 +23,7 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.15"), Keys.W),
         (Loc.T("UI.Shortcuts.Actions.16"), Keys.N),
         (Loc.T("UI.Shortcuts.Actions.17"), Keys.P),
-        (Loc.T("UI.Shortcuts.Actions.18"), Keys.M),
+        (Loc.T("UI.Shortcuts.Actions.18"), Keys.Shift | Keys.M),
         (Loc.T("UI.Shortcuts.Actions.19"), Keys.U),
         (Loc.T("UI.Shortcuts.Actions.20"), Keys.V),
         (Loc.T("UI.Shortcuts.Actions.21"), Keys.Y),
@@ -42,6 +43,7 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.35"), Keys.L),
         (Loc.T("Action.Angle"), Keys.Shift | Keys.G),
         (Loc.T("Action.Lock"), Keys.Shift | Keys.T),
+        (Loc.T("UI.Shortcuts.Retire"), Keys.Shift | Keys.Q),
         (Loc.T("UI.Shortcuts.Actions.36"), Keys.Shift | Keys.S)
     ];
 
@@ -49,15 +51,13 @@ internal static class Shortcuts
 
     static readonly Dictionary<Keys, string> Names = Actions.ToDictionary(a => a.Command, a => a.Name);
 
-    // Only letters with a field action can have a shifted alias. This leaves
-    // directional runs and assigned combinations such as Shift+B intact.
+    // Both custom bindings and XML actions use free shifted letters or digits.
     internal static bool Available(Keys key)
     {
         if (Names.ContainsKey(key) || key == (Keys.Shift | Keys.C)) return false;
         if (key >= Keys.D0 && key <= Keys.D9) return true;
         var letter = key & Keys.KeyCode;
-        return (key & Keys.Modifiers) == Keys.Shift && letter >= Keys.A && letter <= Keys.Z &&
-            Names.ContainsKey(letter);
+        return (key & Keys.Modifiers) == Keys.Shift && letter >= Keys.A && letter <= Keys.Z;
     }
 
     public static string Label(Keys key)
@@ -65,7 +65,7 @@ internal static class Shortcuts
         if (key == Keys.None) return Loc.T("UI.Shortcuts.Label.01");
         if (key == Keys.X) return ";";
         if (key == Keys.L) return "/";
-        if (key is Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E) return key.ToString().ToLowerInvariant();
+        if (key is Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M) return key.ToString().ToLowerInvariant();
         if (key == Keys.PageUp) return "PgUp";
         if (key == Keys.PageDown) return "PgDn";
         var code = key & Keys.KeyCode;

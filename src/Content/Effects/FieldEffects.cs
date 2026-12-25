@@ -75,6 +75,8 @@ public static partial class Sim
         }
     }
 
+    internal static int TeleportRadius(int power) => 2 + Math.Clamp(power, 1, 35);
+
     internal static void FieldEffect(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed)
     {
         int x = a.X, y = a.Y, z = a.Z, radius = Math.Clamp(1 + power / 5, 1, 4);
@@ -198,6 +200,20 @@ public static partial class Sim
                 foreach (var t in Around().Where(t => Friend(t) && t.Distance(a) > 1))
                     foreach (var c in Cells(1).Where(c => Free(c.X, c.Y)).Take(1)) MoveTo(t, c.X, c.Y);
                 break;
+            case Essence.Teleport:
+                // Sample the whole landing area, including squares beyond walls.
+                int reach = TeleportRadius(power);
+                var taken = g.Actors.Append(g.Player).Where(t => t.Alive && t.Z == z)
+                    .Select(t => (t.X, t.Y)).ToHashSet();
+                int options = 0, landingX = x, landingY = y;
+                for (int v = y - reach; v <= y + reach; v++)
+                    for (int u = x - reach; u <= x + reach; u++)
+                    {
+                        if (!Floor(u, v) || taken.Contains((u, v)) || !Recall.Safe(g, u, v, z)) continue;
+                        if (g.Roll(++options) == 0) (landingX, landingY) = (u, v);
+                    }
+                if (options > 0) MoveTo(a, landingX, landingY);
+                break;
             case Essence.Blink:
             case Essence.Escape:
             case Essence.StairCall:
@@ -240,7 +256,7 @@ public static partial class Sim
             case Essence.Avalanche: Harm(g, source, a, 0, z < 0 || tile.Biome is Biome.Mountain or Biome.Alpine ? power * 2 : power, label, wound: "打撲"); break;
             case Essence.Aftershock: g.Echoes.Add(new(g.Turn + 3, x, y, z, source?.Id, Essence.Blast, power, seed)); break;
             case Essence.Lure:
-                if (Floor(x, y)) g.Campfires[Game.Index(x, y, z)] = g.Turn + 2 * power;
+                if (Floor(x, y)) Cooking.StartFire(g, x, y, z, 2 * power);
                 ExposeGear(g, a, Hazard.Fire, power, magic);
                 break;
             case Essence.Ripen:

@@ -20,13 +20,14 @@
   <Def id="採掘" name="Mining" />
   <Def id="探知" name="Detection" />
   <Def id="読書" name="Reading" />
+  <Def id="窃盗" name="Theft" />
   <Def id="火矢" name="Fire Arrow" />
   <Def id="治癒" name="Healing" />
   <Def id="守護" name="Ward" />
   <Def id="魔力充填" name="Recharge" />
   <Def id="鑑定" name="Identify" />
   <Def id="灯明" name="Light" />
-  <Def id="渡りの術" name="Passage" />
+  <Def id="帰還" name="Recall" />
   <Def id="灼熱の息" name="Searing Breath" />
   <Def id="腐炎" name="Corrosive Flame" />
   <Def id="氷結" name="Frost" />

@@ -1,5 +1,5 @@
 <WorldTerrain>
   <Land id="world" islands="12" minRadius="1250" maxRadius="5000" riverPairs="3" spacing="8100"
         centralWidth="9" outerWidth="19" depth="5" fallPeriod="131" seaSlope="9"
-        minTowns="50" maxTowns="70" />
+        minTowns="50" maxTowns="70" minSurvivingTowns="120" maxSurvivingTowns="150" />
 </WorldTerrain>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Survey.Tower">{0}の職人たちが、遠くからも望める塔を築いた。</Text>
+  <Text key="Survey.Hall">{0}の巡礼者が地下の祭壇に石段を通した。</Text>
+  <Text key="Survey.Cave">{0}の猟師が獣の足跡を追い、洞窟を見つけた。</Text>
+  <Text key="Survey.Maze">{0}で古い地図が見つかり、地下への入口が開かれた。</Text>
+  <Text key="Survey.Mine">{0}の鉱夫が鉱脈に沿って坑道を掘り進めた。</Text>
+  <Text key="Survey.Court">{0}の石工が地下の広場へ通じる道を開いた。</Text>
+  <Text key="Survey.Palace">{0}の旅人が石造りの大扉を発見した。</Text>
+  <Text key="Survey.Keep">{0}の守備隊が砦を築いた。</Text>
+  <Text key="Survey.Ruin.0">長引く干ばつ</Text>
+  <Text key="Survey.Ruin.1">井戸の枯渇</Text>
+  <Text key="Survey.Ruin.2">山賊の襲来</Text>
+  <Text key="Survey.Ruin.3">交易路の途絶</Text>
+  <Text key="Survey.Ruin.4">魔獣の群れの襲撃</Text>
+  <Text key="Survey.Ruin.5">疫病の流行</Text>
+</Language>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Mountain.Cave">{0}の猟師が山肌を横切る細道をたどり、冷たい風の吹き出す岩穴を見つけた。</Text>
+  <Text key="Mountain.Goblin">{0}のきこりが山の斜面に掘られた横穴から、ゴブリンの話し声を聞いた。</Text>
+  <Text key="Mountain.Bandit">{0}の商人を襲った盗賊たちは、山腹の岩穴に戦利品を運び込み、旗を立てた。</Text>
+  <Text key="Mountain.Approach"> 坑口は中央から{0}。地表の横穴を通り、奥の階段へ。</Text>
+</Language>

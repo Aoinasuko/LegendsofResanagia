@@ -54,6 +54,7 @@
   <Effect id="Spring" pool="100" name="癒泉" itemName="癒泉" element="神聖" harmful="false" risk="1" description="治癒する泉を湧かせ滞在で解毒もする" />
   <Effect id="Refuge" pool="30" name="結界石" itemName="結界" element="魔法" harmful="false" risk="1" description="壁越しには届かない防護の陣を張る" />
   <Effect id="Glitter" pool="100" name="星屑の霧" itemName="星屑" element="精神" harmful="false" risk="1" description="霧に入った生物を光らせ魔力を与える" />
+  <Effect id="Teleport" pool="60" name="テレポート" itemName="転移" element="魔法" harmful="false" risk="1" description="同じ階の周囲の空きマスへ瞬間移動。強度が高いほど遠くまで届く" />
   <Effect id="Blink" pool="30" name="瞬歩" itemName="瞬歩" element="魔法" harmful="false" risk="1" description="同じ階の空いた床へ短距離転移" />
   <Effect id="Exchange" pool="30" name="場所交換" itemName="入れ替え" element="混沌" harmful="true" risk="3" description="発生者と対象の位置を交換する" />
   <Effect id="Shove" pool="60" name="吹き飛ばし" itemName="突風" element="物理" harmful="true" risk="3" description="発生者から離れる向きに押し障害に衝突すると負傷" />

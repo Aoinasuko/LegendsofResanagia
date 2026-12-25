@@ -29,8 +29,9 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
         {
             // Only sites already built in this year are eligible. Leave the dragon,
             // occupied strongholds and inhabited wizard towers to their own rules.
+            // A small floor may have no cell three spaces from its stairs.
             var homes = g.Sites.Where(s => s.Kind is SiteKind.Dungeon or SiteKind.Fort or SiteKind.Tower &&
-                s.StrongholdId == "" && !s.Wizard && s.Ruined == 0).ToArray();
+                s.StrongholdId == "" && s.Mountainside == MountainDen.None && !s.Wizard && s.Ruined == 0 && !StructureCatalog.Definition(s.Type).Small).ToArray();
             if (homes.Length == 0) return;
             var type = schedule.Dequeue().Type;
             var rng = ModApi.RandomFor(g, "Boss.Home." + type.Name, (int)type.Role, g.Year);

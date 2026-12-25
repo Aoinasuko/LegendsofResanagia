@@ -1,6 +1,7 @@
 <ShopStocks minDays="5" maxDays="7" unknown="30">
   <Stock id="axe" shops="Market Smith" item="loggingAxe" count="1" chance="100"/>
   <Stock id="spade" shops="Market Smith" item="shovel" count="1" chance="100"/>
+  <Stock id="hoe" shops="Market Smith" item="hoe" count="1" chance="100"/>
   <Stock id="pick" shops="Market Smith" item="pickaxe" count="1" chance="100"/>
   <Stock id="rod" shops="Market" item="fishingRod" count="1" chance="100"/>
   <Stock id="bait" shops="Market" item="fishingBait" count="8" chance="100"/>

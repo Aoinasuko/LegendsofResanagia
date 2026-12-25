@@ -21,12 +21,13 @@
 | [Races.xml](../XML/Races.xml) | 人型 6 種族 | [六大能力の初期値](Progression.md)、生成年齢、寿命、遺伝する特徴、婚姻条件。[家族と血統](Family.md) |
 | [Biomes.xml](../XML/Biomes.xml) | 海を含む 10 種 | 気候帯、出現比率、標高、気温、植生、地図の色と文字、動物相。[追加例](GeographyData.md) |
 | [Strongholds.xml](../XML/Strongholds.xml) | 17 系統の群れと 10 種の拠点 | [洞窟・廃墟](Strongholds.md)の種類別生成数、記号、群れの規模、来歴 |
-| [Structures.xml](../XML/Structures.xml) | 45 種の基本形と 25 種の修飾、滅亡都市の廃墟 | 生成バイオーム、レベル範囲、階数、階ごとの命令、歴史上の役割。[生成命令](GeographyData.md) |
+| [Structures.xml](../XML/Structures.xml) | [山の横穴](MountainSettlements.md)を含む 54 種の基本形と 30 種の修飾、滅亡都市の廃墟 | [種類別の生成数](StructureCounts.md)、バイオーム、レベル、階数、[階ごとの命令](GeographyData.md)、歴史上の役割 |
+| [PrimitiveVillage.xml](../XML/PrimitiveVillage.xml) | [原始人の村](World.md#原始人の村) | 村が成立したときの抽選率と木製の柵の記号 |
 | [Geology.xml](../XML/Geology.xml) | 鉱石 8 種、宝石 10 種、石材 10 種、樹木 10 種 | 生成高度、分布、材質と表示。[採掘・伐採](Mining.md) |
 | [Furniture.xml](../XML/Furniture.xml) | 壁、ドア、支柱、橋、床、階段、家具 6 種 | 材質、必要量、追加材料、教師、文字と色、効能。`Floor` と `Stairs` は初期習得。[建築と家具](Construction.md)・[床と階段](Storeys.md)・[橋](Bridges.md) |
 | [Actions.xml](../XML/Actions.xml) | 追加用の空の表 | [キー、対象、確認、行動時間、必要技能](ModJourney.md)。検索、使用条件、お気に入り |
 | [ToolUses.xml](../XML/ToolUses.xml) | 斧、ショベル、つるはし | 用途、効率、耐久消費。[山守の斧](../SampleMods/RangerTools/XML) |
-| [ShopStocks.xml](../XML/ShopStocks.xml) | 12 行 | 店ごとの追加商品、数量、レアリティ、確率、全店の入荷間隔と未鑑定率 |
+| [ShopStocks.xml](../XML/ShopStocks.xml) | 33 行 | 店ごとの追加商品、数量、レアリティ、確率、全店の入荷間隔と未鑑定率 |
 | [Fishing.xml](../XML/Fishing.xml) | 海、川、池 | [釣り](Fishing.md)の道具、魚種別の重み、成功率、必要水面積、池の生成条件と納品依頼 |
 | [CombatVisuals.xml](../XML/CombatVisuals.xml) | 飛翔、光線、範囲 | [攻撃演出](Targeting.md)の色、種類、1 コマの時間 |
 | [Skills.xml](../XML/Skills.xml) | 行動 21 種、武器 16 種、術 26 種と派生技能、6 種族の適性 | 技能ごとの初期 Lv、必要経験、獲得倍率、種族差。[技能の定義](Skills.md) |
@@ -34,7 +35,7 @@
 | [Plants.xml](../XML/Plants.xml) | 固定 50 種と生成数 200 | 温度、成熟日数、収量、食用時の効能、繁殖方法と競争力。[植物の定義](Flora.md) |
 | [Reactions.xml](../XML/Reactions.xml) | 放出経路 9 種と固定種の例外 | 手段ごとの発動条件、植物の飛散率、魔法や薬液の滞在条件。[条件の意味](Alchemy.md) |
 | [Alchemy.xml](../XML/Alchemy.xml) | 液体 8 種、研究の間隔 | 採取地、世界ごとに選ぶ性質と濃さ。[薬と呪文の生成](Alchemy.md) |
-| [Workshop.xml](../XML/Workshop.xml) | 作業台 5 種、素材 6 系統、薬・道具の製法 18 種、魔法書と巻物の製本 | 店と作業台の対応、在庫、材料の個数、製法を教える職種と対応する術。[鍛冶と製作](Workshop.md) |
+| [Workshop.xml](../XML/Workshop.xml) | 作業台 5 種、素材 6 系統、薬・道具の製法 19 種、魔法書と巻物の製本 | 店と作業台の対応、在庫、材料の個数、製法を教える職種と対応する術。[鍛冶と製作](Workshop.md) |
 | [Guilds.xml](../XML/Guilds.xml) | 3 ギルド、25 種類の術 | 支部の出現率、料金、修練時間、在庫、注文可能な術。[支部の編集](Guilds.md) |
 | [Arrows.xml](../XML/Arrows.xml) | 材質 7 種、塗布 9 通り | 矢の束の本数、材質候補、薬効と威力の換算率。[矢の編集](Arrows.md) |
 | [Bodies.xml](../XML/Bodies.xml) | 33 体型、固有種の前肢・後肢各 5 種 | 体型別の部位構成、名称と HP 配分、翼の有無、通常敵の武装。[生物の編集例](Creatures.md) |

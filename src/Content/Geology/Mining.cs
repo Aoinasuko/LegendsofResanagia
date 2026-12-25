@@ -201,6 +201,7 @@ internal static partial class Mining
             var above = p.Z == 0 ? g.Pin(x, y) : g.At(x, y, p.Z);
             above.Mine = tile.Mine = true;
             above.Terrain = Terrain.Chasm;
+            above.Tilled = false;
             tile.Terrain = Terrain.Floor;
             Sim.FlowChanged(g, x, y, z + 1, p);
             verb = $"{Game.LevelName(z)}まで穴を開け、隣に退避した。[B] で穴に階段を造れる";

@@ -164,6 +164,7 @@ internal static partial class Roads
     {
         OpenLinks(g);
         FoundBands(g);
+        MountainCamps(g);
         Dispatch(g, initial: true);
         g.History = g.History.OrderBy(e => e.Year).ToList();
     }

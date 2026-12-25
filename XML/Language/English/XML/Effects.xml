@@ -52,6 +52,7 @@
   <Def id="Spring" itemName="Healing Springs" />
   <Def id="Refuge" itemName="Barriers" />
   <Def id="Glitter" itemName="Stardust" />
+  <Def id="Teleport" name="Teleport" itemName="Teleportation" description="Teleport to an unoccupied tile on this floor. Power increases the maximum distance." />
   <Def id="Blink" itemName="Blinking" />
   <Def id="Exchange" itemName="Swapping" />
   <Def id="Shove" itemName="Repulsion" />
