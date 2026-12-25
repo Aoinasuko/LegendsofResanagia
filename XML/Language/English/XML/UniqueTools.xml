@@ -99,4 +99,8 @@
   <Def id="arcBattery" name="Arcane Battery" />
   <Def id="hearthStone" name="Hearthstone" />
   <Def id="lifeChime" name="Chime of Life" />
+  <Def id="winterChest" name="Coffer of Still Winter"
+       ancientOrigin="While crossing the winter sea, the shipwright {name} sealed the cold of drifting ice inside a cedar chest to keep fruit from home fresh until landfall."
+       siteOrigin="{name}, a keeper of the granaries of {nation}, remembered a summer of famine and built a chest lined with ice that never melted."
+       fallOrigin="On the night {nation} fell, {name}, a cook from {town}, bound the cold of the icehouse to a small chest to save the remaining food." />
 </Language>

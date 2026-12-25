@@ -143,7 +143,7 @@ public static partial class Society
                 g.Catalog.Add(i);
             }
             var best = works.MaxBy(i => i.Rarity)!;
-            string story = Loc.T("Gen.Design", school, person, best.Label);
+            string story = FaithOrigins.Append(g, best, Loc.T("Gen.Design", school, person, best.Label));
             foreach (var item in works)
             {
                 item.WorkshopName = school;

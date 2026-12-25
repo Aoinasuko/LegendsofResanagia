@@ -126,7 +126,8 @@ internal static class Heritage
         bool gathering = use is Facility.Home or Facility.Tavern or Facility.Inn or Facility.Hall;
         Put(gathering ? suite.Table : suite.Rug, midX, midY);
         Put(suite.Emblem, doorX <= midX ? right : left, doorY <= midY ? bottom : top);
-        if (use != Facility.Smith && use != Facility.Barracks) Put(suite.Plant, left, top);
+        if (use != Facility.Smith && use != Facility.Barracks && open.Count > Workstations.ForShop(use).Count() + 1)
+            Put(suite.Plant, left, top);
         if (gathering)
         {
             Put(suite.Rug, doorX, doorY);
@@ -144,6 +145,7 @@ internal static class Heritage
         if (open.Count > 0) Put(suite.Bed, left, bottom);
         if (open.Count >= 3 && use is Facility.Home or Facility.Barracks or Facility.Inn)
             Put(suite.Bed, right, top);
+        if (use == Facility.Church) Altars.Church(g, town, open);
     }
 
     // Add a later commission to an existing room. A change of rulers should
@@ -170,7 +172,7 @@ internal static class Heritage
         {
             if (t.Facility == Facility.None || t.Terrain != Terrain.Floor || t.ShelfId != 0 || t.Pillar != null) continue;
             int score = Score(x, y, t.Facility);
-            if (score <= best) continue;
+            if (score <= best || t.FaithAltar != null || !Workstations.RoomForDecor(g, town, t.Facility)) continue;
             best = score;
             spot = Game.Index(x, y, 0);
         }

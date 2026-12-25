@@ -28,6 +28,7 @@ internal sealed partial class Adventure
             .SelectMany(d => d.Nutrients.Where(n => n.Stat == stat).Select(n => $"{Loc.Label(d.Name)}  +{n.Xp}"));
         string bar = new string('#', xp / 5) + new string('.', 20 - xp / 5);
         string text = Loc.T("UI.Progression.AttributeRow.14", natural, Signed(gear), Signed(mutation)) +
+            (Faiths.Attribute(P, stat) is > 0 and var blessing ? Loc.T("Faith.Bonus", blessing) : "") +
             Loc.T("UI.Progression.AttributeRow.15", bar, Stats.Threshold - xp) +
             Loc.T("UI.Progression.AttributeRow.16", effect, practice) + string.Join("\n", foods) +
             Loc.T("UI.Progression.AttributeRow.17");
@@ -120,34 +121,38 @@ internal sealed partial class Adventure
             return $"{SpellKnowledge.Label(P, name)}    Lv {Talents.SpellLevel(P, name)}\n" +
                 Loc.T("UI.Progression.SpellSummary.01");
         int rank = scroll ?? P.SpellRanks.GetValueOrDefault(name, 1);
+        int rate = scroll == null && name is not ("鑑定" or Recall.Spell) ? SpellAmplification.Rate(P) : 0;
+        string amplification = rate == 0 ? "" : $"   {Loc.T("Gear.CastAmplification")} {Signed(rate)}%";
         if (Discipline.Spell(g, name) is { } spell)
         {
             var study = Arcana.Skill(spell);
+            if (scroll == null) spell = spell with { Cost = Faiths.Cost(P, spell.Cost) };
             int modifier = Talents.SpellBonus(P, study);
             int strength = Math.Max(1, rank + modifier);
+            if (rate != 0) spell = SpellAmplification.ForCast(P, spell, strength, null);
             string outcome = Arcana.Aimed(spell) ? Loc.T("UI.Progression.SpellSummary.02", Talents.SpellChance(P, study)) : "";
             string cost = scroll == null ? "" : Loc.T("UI.Progression.SpellSummary.03");
             return $"{name}  Lv {study.Level(P)}    {study.Progress(P)}\n{study.Describe(P)}\n" +
                 Loc.T("UI.Progression.SpellSummary.04", rank, Signed(modifier), strength) +
-                cost + outcome + Arcana.Summary(g, spell, strength);
+                amplification + cost + outcome + Arcana.Summary(g, spell, strength);
         }
         int power = Talents.Power(P, name, rank);
+        int amount = SpellAmplification.Strength(P, name, power, scroll != null);
         int level = Talents.SpellLevel(P, name);
         var skill = SkillDefinitions.Spell(name);
         string practice = $"{Loc.Label(skill.Name)}  Lv {level}    {skill.Progress(P)}\n{skill.Describe(P)}";
         string result = name switch
         {
             "鑑定" => scroll == null ? Loc.T("UI.Progression.SpellSummary.06", Talents.Cost(P, name)) : Loc.T("UI.Progression.SpellSummary.07"),
-            "灯明" => Loc.T("UI.Progression.SpellSummary.08", 120 + 15 * power),
-            Wands.ChargeSpell => Loc.T("UI.Progression.SpellSummary.09", Wands.Recovery(P, rank)),
+            "灯明" or "守護" => Loc.T("UI.Progression.SpellSummary.08", amount),
+            Wands.ChargeSpell => Loc.T("UI.Progression.SpellSummary.09", amount),
             Recall.Spell => Loc.T("Recall.Description"),
-            "守護" => Loc.T("UI.Progression.SpellSummary.08", 30 + 5 * power),
-            "治癒" => Loc.T("UI.Progression.SpellSummary.10", 8 + 2 * power, (8 + 2 * power) * 2, (8 + 2 * power) * 3),
-            _ => Loc.T("UI.Progression.SpellSummary.11", Talents.SpellChance(P, name), (name == "火矢" ? scroll == null ? 9 + power : 12 + 2 * power : 7 + 2 * power))
+            "治癒" => Loc.T("UI.Progression.SpellSummary.10", amount, amount * 2, amount * 3),
+            _ => Loc.T("UI.Progression.SpellSummary.11", Talents.SpellChance(P, name), amount)
         };
         string formula = name is "鑑定" or Recall.Spell ? "" :
             Loc.T("UI.Progression.SpellSummary.12", rank, Signed(Talents.SpellBonus(P, name)), power);
-        return $"{practice}{formula}\n\n{result}";
+        return $"{practice}{formula}{amplification}\n\n{result}";
     }
 
     void Abilities(int tab = 0, Action? cancel = null)
@@ -158,7 +163,7 @@ internal sealed partial class Adventure
         var spells = allSkills.Where(s => s.Kind == SkillKind.Spell);
         var entries = tab switch
         {
-            0 => Stats.All.Select(AttributeRow),
+            0 => Stats.All.Select(AttributeRow).Concat(FaithInfo()),
             1 => Enum.GetValues<Talent>().Select(TalentRow)
                 .Concat(SkillDefinitions.AdditionalActions.Select(s =>
                     new Row($"{Column(Loc.Label(s.Name), 12)}Lv {s.Level(P),2}    {s.Progress(P)}",

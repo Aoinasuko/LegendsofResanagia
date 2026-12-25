@@ -12,6 +12,7 @@ internal static class ItemPrefixes
     internal static string Label(Item item)
     {
         if (item.Kind == Kind.Gold) return Loc.T("Gold.Amount", item.Coins);
+        if (item.Spoiled) return Loc.T("Freshness.RottenName", item.Identified ? IdentifiedName(item) : KindName(item.Kind));
         if (item.Identified) return IdentifiedName(item);
 
         // Neither a remembered recipe nor a previously seen copy appraises this one.

@@ -93,7 +93,7 @@ public static partial class Society
             };
             if (item == null) return;
             item.WorkshopName = town.Name;
-            item.Origin = g.Pick(rule.Origins).Replace("{nation}", nation.Name).Replace("{town}", town.Name)
+            item.Origin = (Wonders.Tool(item)?.FallOrigin ?? g.Pick(rule.Origins)).Replace("{nation}", nation.Name).Replace("{town}", town.Name)
                 .Replace("{name}", GivenName(g)).Replace("{enemy}", enemy?.Name)
                 .Replace("{product}", research?.Product.Label).Replace("{stage}", research?.Stage.ToString());
             PlaceRelic(g, vault, item, source, sourceId);

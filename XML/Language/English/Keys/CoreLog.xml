@@ -50,4 +50,6 @@
   <Text key="Log.Stats.Gain.01">You</Text>
   <Text key="Log.Arcana.CastAt.04">You</Text>
   <Text key="Log.Wands.Recharge.07">You</Text>
+  <Text key="Log.Construction.Build.02">Placed {0}. [B] + direction to use or dismantle.</Text>
+  <Text key="Log.Markets.BreakWall.01">Use [B] and a direction to dismantle walls or furniture.</Text>
 </Language>

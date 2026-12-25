@@ -39,15 +39,14 @@
   <Text key="UI.Shortcuts.Actions.27">All actions</Text>
   <Text key="UI.Shortcuts.Actions.28">Dig / chop</Text>
   <Text key="UI.Shortcuts.Actions.29">Ore &amp; geology</Text>
-  <Text key="UI.Shortcuts.Actions.30">Build</Text>
-  <Text key="UI.Shortcuts.Actions.31">Furniture / plans</Text>
+  <Text key="UI.Shortcuts.Actions.30">Building and furniture</Text>
   <Text key="UI.Shortcuts.Actions.32">Craft</Text>
   <Text key="UI.Shortcuts.Actions.33">Journal</Text>
   <Text key="UI.Shortcuts.Actions.34">History</Text>
   <Text key="UI.Shortcuts.Actions.35">Log</Text>
   <Text key="UI.Shortcuts.Retire">Retire</Text>
   <Text key="UI.Shortcuts.Actions.36">Save</Text>
-  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 3–9, or Shift + letter (except B C F G H I J O Q S T)</Text>
+  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 2–9, or Shift + letter (except B C F G H I J O Q S T)</Text>
   <Text key="UI.Shortcuts.Label.01">Unbound</Text>
   <Text key="UI.Shortcuts.Assign.01">This action does not support shortcuts.</Text>
   <Text key="UI.Shortcuts.Assign.02">Already assigned to {0}.</Text>
@@ -140,9 +139,8 @@
   <Text key="UI.Actions.AllChoices.24">Find inns, temples, church restoration, town halls and guilds. Settle a companion or destroy a bandit hideout.</Text>
   <Text key="UI.Actions.AllChoices.25">See local jobs near a board or review accepted requests elsewhere.</Text>
   <Text key="UI.Actions.AllChoices.26">Choose a direction to chop trees, dig, mine, remove pillars or break walls.</Text>
-  <Text key="UI.Actions.AllChoices.27">Choose plans and materials to build walls, floors, stairs, bridges, pillars and furniture.</Text>
+  <Text key="UI.Actions.AllChoices.27">Choose a direction to build, use, share or dismantle structures and furniture.</Text>
   <Text key="UI.Actions.AllChoices.28">Browse ores, gems and geology. Refine materials near an anvil.</Text>
-  <Text key="UI.Actions.AllChoices.29">Use, dismantle or share furniture. Change outfits at armor stands or browse plans.</Text>
   <Text key="UI.Actions.AllChoices.30">Cook, farm, gather, forge, brew, craft tools or bind books.</Text>
   <Text key="UI.Actions.AllChoices.31">See rumors, archived clues, practical knowledge and creature records.</Text>
   <Text key="UI.Actions.AllChoices.32">Review chronicles, nations, lands, technology, research and furniture history.</Text>
@@ -314,7 +312,7 @@ Recipe  {2}</Text>
   <Text key="UI.Commands.ItemMenu.09">Dig / chop</Text>
   <Text key="UI.Commands.ItemMenu.10">Butcher an unconscious target</Text>
   <Text key="UI.Commands.ItemMenu.11">Food and cooking</Text>
-  <Text key="UI.Commands.ItemMenu.12">Use a placed cage from [P] Captives.</Text>
+  <Text key="UI.Commands.ItemMenu.12">Use a placed cage from [Shift+P] Captives.</Text>
   <Text key="UI.Commands.ItemMenu.13">Throw or pour</Text>
   <Text key="UI.Commands.ItemMenu.14">Uses one potion. It can affect you and bystanders. Drinking does not trigger lingering effects.
 
@@ -338,7 +336,31 @@ Use one potion to treat the selected bundle.</Text>
   <Text key="UI.Commands.Rest.02">Rest</Text>
   <Text key="UI.Commands.Party.02">Something</Text>
   <Text key="UI.Commands.Party.06">Captives</Text>
+  <Text key="UI.Build.Terrain">= Terrain =</Text>
+  <Text key="UI.Build.Furniture">= Furniture =</Text>
+  <Text key="UI.Build.Short">Need materials</Text>
+  <Text key="UI.Construction.ConstructionMenu.01">Build</Text>
+  <Text key="UI.Construction.ConstructionMenu.02">Select a direction, plan and material. Press [5] or [.] for your tile.</Text>
+  <Text key="UI.Construction.ConstructionMenu.03">{0}{1} / {2}    {3}</Text>
+  <Text key="UI.Construction.ConstructionMenu.04">Talk to a shopkeeper with [T] to learn plans.</Text>
+  <Text key="UI.Construction.ConstructionMenu.05">Learned</Text>
+  <Text key="UI.Construction.ConstructionMenu.06">Unlearned</Text>
+  <Text key="UI.Construction.ConstructionMenu.07">Plans and furniture    /    {0}    /    Crafting Lv {1}</Text>
+  <Text key="UI.Construction.ConstructionMenu.08">[Left/Right/Tab] Switch section    Ask shopkeepers about plans with [T]</Text>
+  <Text key="UI.Construction.BuildAt.01">Place here</Text>
+  <Text key="UI.Construction.BuildAt.02">Build stairs down</Text>
+  <Text key="UI.Construction.BuildAt.03">Build stairs up</Text>
+  <Text key="UI.Construction.BuildAt.04"> - </Text>
+  <Text key="UI.Construction.BuildAt.05">{0,3} min</Text>
+  <Text key="UI.Construction.BuildAt.06">Unavailable</Text>
+  <Text key="UI.Construction.BuildAt.07">&#10;&#10;Work time    {0} min&#10;</Text>
+  <Text key="UI.Construction.BuildAt.08">[Enter] {0}. Taking damage interrupts work.</Text>
+  <Text key="UI.Construction.BuildAt.11">Building and furniture    /    {0}    /    {1}</Text>
+  <Text key="UI.Construction.BuildAt.12">[Left/Right/Tab] Switch section    Select an existing structure to use or dismantle it</Text>
+  <Text key="UI.Construction.StoreyRow.07">Stand on or beside it and press [B], then choose a direction.</Text>
   <Text key="UI.Construction.BridgeRow.11">You</Text>
+  <Text key="UI.Construction.BridgeRow.13">Stand on or beside it and press [B], then choose a direction.</Text>
+  <Text key="UI.Construction.BuildingRow.02">Stand on or beside it and press [B], then choose a direction.</Text>
   <Text key="UI.Construction.FurnitureOptions.04">None</Text>
   <Text key="UI.Containers.GroundItems.01">All</Text>
   <Text key="UI.Containers.GroundActions.01">Open</Text>
@@ -350,8 +372,19 @@ Use one potion to treat the selected bundle.</Text>
   <Text key="UI.Crafting.CraftMenu.11">Collect liquids</Text>
   <Text key="UI.Crafting.CraftMenu.13">Plant guide</Text>
   <Text key="UI.Crafting.CraftMenu.25">Dig / chop</Text>
+  <Text key="UI.Crafting.CraftMenu.29">Building and furniture</Text>
+  <Text key="UI.Crafting.CraftMenu.30">Browse plans. Press [B] and a direction to build, use or dismantle.</Text>
   <Text key="UI.Crafting.CraftMenu.31">Dismantle gear</Text>
   <Text key="UI.Crafting.CraftMenu.33">Find or place workbenches</Text>
+  <Text key="UI.Crafting.CraftMenu.34">Borrow shop equipment during business hours. Press [b] to place or recover your own.</Text>
+  <Text key="UI.Crafting.StationMenu.01">Workbenches    /    Nearby and carried</Text>
+  <Text key="UI.Crafting.StationMenu.02">Carried  [Enter] Set up</Text>
+  <Text key="UI.Crafting.StationMenu.03">Available</Text>
+  <Text key="UI.Crafting.StationMenu.04">Not carried</Text>
+  <Text key="UI.Crafting.StationMenu.05">
+Sold at {0}
+</Text>
+  <Text key="UI.Crafting.StationMenu.06">[b] Place or recover. Learned plans are also available under Design furniture.</Text>
   <Text key="UI.Crafting.Patterns.01">Weaponsmithing</Text>
   <Text key="UI.Crafting.Patterns.02">Armorsmithing</Text>
   <Text key="UI.Crafting.Plans.01">Toolmaking</Text>
@@ -434,10 +467,10 @@ Use one potion to treat the selected bundle.</Text>
   <Text key="UI.Field.Date.01">Y{0}  {1} {2,2}  {3:00}:{4:00}</Text>
   <Text key="UI.Field.Field.01">Inspect   </Text>
   <Text key="UI.Field.Field.02">Chop, dig or break a wall or pillar (auto tool).</Text>
-  <Text key="UI.Field.Field.03">Build where?</Text>
+  <Text key="UI.Field.Field.03">Where do you want to build, use or dismantle?</Text>
   <Text key="UI.Field.Field.04">[Arrows/Numpad] Aim  [5/.] Here  [Esc] Cancel</Text>
   <Text key="UI.Field.Field.05">[1] Refine or view geology</Text>
-  <Text key="UI.Field.Field.06">[2] Furniture and plans</Text>
+  <Text key="UI.Field.Field.06">Select an existing structure or a new plan under Terrain or Furniture.</Text>
   <Text key="UI.Field.Field.07">Run  [Direction] Up to 20 tiles  [Esc] Cancel</Text>
   <Text key="UI.Field.Field.08">Inspect  [Arrows] Move  [Shift+Arrows] 5 tiles  [Home] Here  [Enter] Select  [;/Esc] Back</Text>
   <Text key="UI.FieldTools.SignActions.02">Read</Text>
@@ -658,7 +691,7 @@ Eating plants reveals their effects. Appraisal also reveals how they spread.
 [V] Check a town's facilities. Every layout is different.
 [Shift+B] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
 [Shift+B] In the wild, settle your companions and found a village.
-[P] View party members and give them food.</Text>
+[Shift+P] View party members and give them food.</Text>
   <Text key="UI.Records.Help.20">05   Gear, magic and clues</Text>
   <Text key="UI.UseItems.ConfirmUnidentified.04">&#10;&#10;You'll recognize it next time. Appraise it to learn its name and properties.</Text>
   <Text key="UI.Records.Help.21">[I] Inventory. Use left and right for details and Tab for categories.
@@ -702,7 +735,7 @@ Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press
   <Text key="UI.Records.Help.59">19   Shelves and payment</Text>
   <Text key="UI.Records.Help.61">20   Roads and hideouts</Text>
   <Text key="UI.Records.Help.63">21   Family and succession</Text>
-  <Text key="UI.Records.Help.64">[P] Family tree
+  <Text key="UI.Records.Help.64">[Shift+P] Family tree
 [T] Propose to a close adult friend.
 [R] Rest beside your spouse.
 
@@ -734,10 +767,20 @@ Check active requests with [Shift+J]. The board changes on days 1 and 16 of each
   <Text key="UI.Records.Help.89">34   Witnesses to raids</Text>
   <Text key="UI.Records.Help.91">35   Logging and mining</Text>
   <Text key="UI.Records.Help.93">36   Building and furniture</Text>
+  <Text key="UI.Records.Help.94">[T] Learn plans from shopkeepers.
+[B] Choose a direction. [5] or [.] selects your tile.
+[Left/Right/Tab] Switch between Terrain and Furniture.
+Pick a material to build or select an existing object to use or dismantle.
+
+The last plan is remembered. Time passes while building.</Text>
   <Text key="UI.Records.Help.95">37   HP and unconsciousness</Text>
   <Text key="UI.Records.Help.97">38   Personality and intellect</Text>
   <Text key="UI.Records.Help.99">39   Wands</Text>
   <Text key="UI.Records.Help.101">40   Shared storage</Text>
+  <Text key="UI.Records.Help.102">[I] Carried storage   [G] Ground storage
+[B] → direction → armor stand
+
+New storage is private. Share it to let companions and residents of your settlements use its contents.</Text>
   <Text key="UI.Records.Help.103">41   Local furniture</Text>
   <Text key="UI.Records.Help.105">42   Disputes</Text>
   <Text key="UI.Records.Help.107">43   Building bridges</Text>
@@ -748,6 +791,10 @@ A collapse can bring down more floors and injure anyone caught below.
 [B] Build a pillar you can walk through.</Text>
   <Text key="UI.Records.Help.111">45   Flowing liquids</Text>
   <Text key="UI.Records.Help.113">46   Floors and stairs</Text>
+  <Text key="UI.Records.Help.114">Use [B] and a direction to cover a pit or build stairs down. Build stairs on solid ground and climb with [PgUp]. Support new floors with pillars.
+
+Each floor takes one unit of wood, stone or metal. Stairs take two.
+[PgDn] Descend. Use [B] and a direction to dismantle a floor or stairs.</Text>
   <Text key="UI.Research.Herbarium.01">All</Text>
   <Text key="UI.Research.Herbarium.02">Crop</Text>
   <Text key="UI.Research.Herbarium.03">In pack</Text>
@@ -838,6 +885,7 @@ Research    Potions {0}    Spells {1}</Text>
   <Text key="UI.Travel.InspectText.04">[PgUp] Up</Text>
   <Text key="UI.Travel.InspectText.05">[PgDn] Down</Text>
   <Text key="UI.Travel.InspectText.06">Surface</Text>
+  <Text key="UI.Travel.InspectText.16">  [B] + direction to use or dismantle&#10;</Text>
   <Text key="UI.Travel.LookKey.03"> banner</Text>
   <Text key="UI.UseItems.UseVerb.01">Read</Text>
   <Text key="UI.Floors.LevelSite.01">Your building</Text>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Workshop>
-  <!-- shops は設備を借りられる店。先頭の店で携帯用の設備も販売する。 -->
-  <Bench id="anvil" name="金床" material="iron" weight="5400" price="30" shops="Smith" />
-  <Bench id="lathe" name="木工台" material="oak" weight="3400" price="22" shops="Smith Market" />
-  <Bench id="sewing" name="裁縫台" material="cedar" weight="2300" price="18" shops="Market Smith" />
-  <Bench id="lab" name="調薬台" material="slate" weight="2200" price="24" shops="Magic Market" />
-  <Bench id="desk" name="写本机" material="cedar" weight="2500" price="20" shops="Magic" />
+  <!-- shops は設置・伝授する店。先頭の店で携帯用も販売する。家具の主材は material の Stock を units 個使う。 -->
+  <Bench id="anvil" name="金床" material="iron" weight="5400" price="30" shops="Smith" glyph="n" color="A6C0DA" units="4" />
+  <Bench id="lathe" name="木工台" material="oak" weight="3400" price="22" shops="Smith Market" glyph="w" color="E5B879" units="3" parts="iron:1" />
+  <Bench id="sewing" name="裁縫台" material="cedar" weight="2300" price="18" shops="Market Smith" glyph="s" color="F3A2B5" units="2" parts="cotton:2" />
+  <Bench id="lab" name="調薬台" material="slate" weight="2200" price="24" shops="Magic Market" glyph="!" color="78E2B8" units="2" parts="quartz:1" />
+  <Bench id="desk" name="写本机" material="cedar" weight="2500" price="20" shops="Magic" glyph="d" color="DFBEFA" units="3" parts="ink:1" />
   <!-- 各材質から素材を定義。鍛冶屋は常備品と、毎回各系統一種の入替品を扱う。 -->
   <Stock group="metal" name="地金" bench="anvil" weight="420" price="3" regular="iron steel" />
   <Stock group="stone" name="石材" bench="anvil" weight="480" price="2" regular="slate" />

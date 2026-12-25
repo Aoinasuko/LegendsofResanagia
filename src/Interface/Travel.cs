@@ -90,6 +90,8 @@ internal sealed partial class Adventure
         if (t.Flood != null && t.BridgeMaterial == null)
             feature = (t.Terrain == Terrain.Lava ? Loc.T("UI.Travel.InspectText.07") : Loc.T("UI.Travel.InspectText.08")) + (t.Up ? Loc.T("UI.Travel.InspectText.09") : "");
         if (t.Rope != null) feature += "\n" + Loc.T("UI.Rope.Warning");
+        if (t.FaithAltar is { } altar)
+            feature = $"{Altars.Glyph} {Altars.Name(g, altar)}\n" + Loc.T("Altars.Hint") + "\n" + feature;
         if (Sim.FlowHint(g, lookX, lookY, P.Z) is { Length: > 0 } flow) feature += "\n" + flow;
         string altitude = P.Z == 0 ? Loc.T("UI.Travel.InspectText.10", t.Height) : TravelLayer(t, P.Z);
         string warnings = t.Trap is { Found: true } trap ? Loc.T("UI.Travel.InspectText.11", trap.Name) : "";
@@ -130,6 +132,9 @@ internal sealed partial class Adventure
         if (k == Keys.Enter && Sim.CanSee(g, lookX, lookY))
         {
             List<Row> detail = [new(Loc.T("UI.Travel.LookKey.02") + TileName(g.At(lookX, lookY, P.Z)), InspectText())];
+            if (g.At(lookX, lookY, P.Z).FaithAltar is { } id)
+                detail.Insert(0, new($"{Altars.Glyph}  {Altars.Name(g, id)}", Loc.T("Altars.Hint") + "\n\n" +
+                    FaithDetails(Faiths.ById[id], P.FaithId == id ? P.Devotion : 0), null, Gold));
             if (g.At(lookX, lookY, P.Z).Trap is { Found: true } trap)
                 detail.Insert(0, new("^  " + trap.Name, TrapInfo(trap), null, Coral));
             if (g.At(lookX, lookY, P.Z).BuiltLevel) detail.Insert(0, StoreyRow(lookX, lookY));

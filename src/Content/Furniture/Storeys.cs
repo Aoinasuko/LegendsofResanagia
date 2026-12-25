@@ -50,7 +50,7 @@ internal static class Storeys
             return Loc.T("Text.Storeys.Clear.02");
         if (z == 0 && g.Camps.Any(c => !c.Destroyed && Math.Max(Math.Abs(c.X - x), Math.Abs(c.Y - y)) <= 4))
             return Loc.T("Text.Storeys.Clear.03");
-        if (t.Pillar != null || Construction.At(g, x, y, z) != null || Heritage.At(g, x, y, z) != null)
+        if (t.Pillar != null || t.FaithAltar != null || Construction.At(g, x, y, z) != null || Heritage.At(g, x, y, z) != null)
             return Loc.T("Text.Storeys.Clear.04");
         if (t.BandId != 0 || t.BoardId != 0 || t.ShelfId != 0 || t.Facility != Facility.None ||
             t.SiteId != 0 && !t.Open && !t.BuiltLevel && g.Site(t.SiteId) is not { PlayerFounded: true })

@@ -42,6 +42,9 @@ internal static class XmlData
         Speeds.Load();
         Society.LoadRelics();
         SkillDefinitions.Load();
+        Faiths.Load();
+        FaithOrigins.Load();
+        Altars.Load();
         Cooking.Load();
         Workshop.Load();
         Construction.Load();

@@ -34,7 +34,7 @@ internal sealed partial class Adventure
     {
         int missing = wand.MaxCharges - wand.Charges;
         return mage != null ? missing : Math.Min(missing, Wands.Recovery(P,
-            scroll?.Power ?? P.SpellRanks.GetValueOrDefault(Wands.ChargeSpell, 1)));
+            scroll?.Power ?? P.SpellRanks.GetValueOrDefault(Wands.ChargeSpell, 1), scroll != null));
     }
 
     string ChargeNotes(Item wand, Item? scroll = null, Actor? mage = null)

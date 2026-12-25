@@ -1,0 +1,7 @@
+<Language>
+  <Def id="anvil" name="Anvil" />
+  <Def id="lathe" name="Woodworking bench" />
+  <Def id="sewing" name="Sewing table" />
+  <Def id="lab" name="Alchemy bench" />
+  <Def id="desk" name="Scribe's desk" />
+</Language>

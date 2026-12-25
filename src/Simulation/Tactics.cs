@@ -133,6 +133,7 @@ internal static class Tactics
         }
         if (f.Spell && a.Wits == Intellect.高い && Returned(victim)) return 0;
         int bonus = EffectRisk.Bonus(a, f, source);
+        f = SpellAmplification.ForCast(a, f, bonus, source);
         var risk = new EffectRisk(g);
         if (potion)
         {
@@ -215,7 +216,7 @@ internal static class Tactics
         {
             foreach (var name in a.Skills)
             {
-                if (!a.Schools.ContainsKey(name) || Discipline.Spell(g, name) is not { } f || a.Mp < f.Cost) continue;
+                if (!a.Schools.ContainsKey(name) || Discipline.Spell(g, name) is not { } f || a.Mp < Faiths.Cost(a, f.Cost)) continue;
                 int score = FormulaScore(g, a, foe, f, false);
                 if (score > 0 && score + 4 > best) { spell = f; best = score + 4; }
             }

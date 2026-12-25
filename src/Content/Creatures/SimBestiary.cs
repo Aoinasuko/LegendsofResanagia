@@ -121,7 +121,7 @@ public static partial class Sim
         boss?.Apply(a);
         ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && s.Body.Armed, s);
         if (g.WildWorld) Tactics.Supply(g, a);
-        g.Actors.Add(a);
+        g.AddInhabitant(a);
         return a;
     }
 

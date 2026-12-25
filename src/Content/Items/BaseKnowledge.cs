@@ -11,7 +11,9 @@ internal static class BaseKnowledge
     // unidentified stock or the full world catalogue to populate this list.
     public static void Learn(Actor actor, Item item)
     {
-        if (ItemDefinitions.All.ContainsKey(item.BaseId)) actor.KnownBases.Add(item.BaseId);
+        if (Smithing.IsBench(item) && item.NameKnown && !Markets.Unpaid(item))
+            actor.Blueprints.Add(Construction.Plans[item.BaseId].Lesson);
+        else if (ItemDefinitions.All.ContainsKey(item.BaseId)) actor.KnownBases.Add(item.BaseId);
     }
 
     public static void Observe(Game g)

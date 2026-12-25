@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Text key="Creation.New">Design furniture</Text>
-  <Text key="Creation.Hint">Use one familiar item. Choose a shape and a name. Finish the piece to learn its design.</Text>
-  <Text key="Creation.Base">Choose a base item</Text>
+  <Text key="Creation.Hint">Shape an item you know or build a workbench using a learned plan and materials.</Text>
+  <Text key="Creation.Base">Choose an item or workbench plan</Text>
   <Text key="Creation.Unknown">No suitable items known</Text>
   <Text key="Creation.Missing">Carry a known {0} in your pack. Unpaid, stolen or unique items and filled containers cannot be used.</Text>
   <Text key="Creation.Shape">Choose a shape for the {0}</Text>

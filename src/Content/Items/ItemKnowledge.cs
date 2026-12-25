@@ -40,7 +40,10 @@ internal static class ItemKnowledge
             foreach (var i in camp.Spoils) Track(g, i);
         foreach (var discovery in g.Discoveries) Track(g, discovery.Product);
         foreach (var work in g.Furnishings.Values)
+        {
+            if (work.StationItem != null) Track(g, work.StationItem);
             foreach (var i in work.Suits.Values) Track(g, i);
+        }
     }
 
     // Only a successful action, never a preview, should call this method.

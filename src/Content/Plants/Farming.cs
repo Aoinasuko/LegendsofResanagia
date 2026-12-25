@@ -181,12 +181,13 @@ internal static partial class Farming
     {
         if (!Reach(g, stand) || !stand.Mature(g)) return Fail(g, Loc.T("Log.Farming.Reap.01"));
         var plant = stand.Species;
-        int count = stand.Plot?.Amount ?? 1;
+        int count = stand.Plot is { } cultivated ? cultivated.Amount + Faiths.Gift(g.Player).ExtraCrops : 1;
         int seeds = stand.Plot == null ? 1 : 2;
         var food = Flora.Harvest(g, plant, preview: true);
         var seed = Flora.Seed(g, plant, preview: true);
         var p = g.Player;
         if (!Society.CanCarry(p, [food, seed])) return Fail(g, Inventory.Full);
+        if (stand.Plot == null && !Faiths.Gather(g)) return true;
         if (plant.Touch > 0) Flora.Touch(g, p, plant);
         if (!p.Alive) return true;
         long key = Game.Index(stand.X, stand.Y, 0);

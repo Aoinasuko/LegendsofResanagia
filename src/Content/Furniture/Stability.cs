@@ -116,6 +116,7 @@ internal static class Stability
         if (t.Down) Disconnect(z - 1);
         if (t.Up) Disconnect(z + 1);
         t.Pillar = null;
+        t.FaithAltar = null;
         t.SecretDoor = false;
         t.Trap = null;
         t.Up = t.Down = false;

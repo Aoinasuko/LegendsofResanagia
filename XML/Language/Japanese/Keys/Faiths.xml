@@ -1,0 +1,36 @@
+<Language>
+  <Text key="Faith.Label">信仰</Text>
+  <Text key="Faith.Level">信仰度 {0}</Text>
+  <Text key="Faith.Lives">信仰　{0}</Text>
+  <Text key="Faith.Offer">{0}に捧げる  +{1}</Text>
+  <Text key="Faith.Given">{0}を{1}に捧げた。信仰度 +{2}（{3}）</Text>
+  <Text key="Faith.Growth">加護　{0} +{1}</Text>
+  <Text key="Faith.Discount">（加護で{0}%引き）</Text>
+  <Text key="Faith.Critical">  会心の一撃！</Text>
+  <Text key="Faith.Wants">供物　死体、{0}</Text>
+  <Text key="Faith.Header">信仰度を上げると得られる加護</Text>
+  <Text key="Faith.Line">{0}  +{1}　信仰度{2}ごと</Text>
+  <Text key="Faith.Confirm">{0}を1つ捧げる？（信仰度 +{1}）</Text>
+  <Text key="Faith.Note">供物は失われる。</Text>
+  <Text key="Faith.Guide">持ち物か足元から供物を選ぶ。</Text>
+  <Text key="Faith.Bag">持ち物</Text>
+  <Text key="Faith.Ground">足元</Text>
+  <Text key="Faith.Empty">捧げられる品はない。</Text>
+  <Text key="Faith.Miss">うまく採れなかった。</Text>
+  <Text key="Faith.Chance">採取成功率 {0}%</Text>
+  <Text key="Faith.Bonus">　信仰 +{0}</Text>
+  <Text key="Faith.Action">祈り・祭壇</Text>
+  <Text key="Faith.Hint">祭壇の外で祈る。自分の神の祭壇で奉納、ほかの神の祭壇で改宗。</Text>
+  <Text key="Faith.Convert">{0}に改宗する</Text>
+  <Text key="Faith.Warning">信仰度は0に戻る。神罰で{0}ターン防御が半減し、魔法の効果を1つ受ける。</Text>
+  <Text key="Faith.Converted">{0}に改宗した。神罰で{1}ターン防御が半減する。</Text>
+  <Text key="Faith.Punish">神罰　{0}が直撃した！</Text>
+  <Text key="Faith.Wrath">神罰（防御半減）{0}</Text>
+  <Text key="Faith.End">神罰が解けた。</Text>
+  <Text key="Faith.Ready">祈りを捧げられる。</Text>
+  <Text key="Faith.Today">今日はすでに祈りを捧げた。</Text>
+  <Text key="Faith.NeedsGift">次の祈りには奉納が必要だ。</Text>
+  <Text key="Faith.Ignored">神はあなたを無視した</Text>
+  <Text key="Faith.Answer">{0}は祈りに応えた。</Text>
+  <Text key="Faith.Help">[p] 祈りは1日1回。次の祈りには奉納が必要。祭壇の上なら奉納または改宗。</Text>
+</Language>

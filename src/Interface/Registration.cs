@@ -30,6 +30,12 @@ internal sealed partial class Adventure
     void ChooseField(int field)
     {
         void Return() { cursor = field; page = Page.Create; }
+        if (field == FaithField)
+        {
+            Open(Fields[field], Faiths.All.Select((god, i) => new Row(DivineName(god), FaithDetails(god),
+                () => { choices[field] = i; Return(); })), Return, choices[field]);
+            return;
+        }
         if (field == Fields.Length)
         {
             Open(Loc.T("Scenario.Label"), Scenarios.All.Select((s, i) => new Row(s.Name, Loc.T(s.Background),
@@ -52,15 +58,24 @@ internal sealed partial class Adventure
             bool story = i == Fields.Length;
             if (!FixedField(i)) MenuLetters.Mark(c, 7, y, i, selected);
             c.Print(12, y, story ? Loc.T("Scenario.Label") : Fields[i], selected ? Aqua : Dim);
-            string value = story ? Scenarios.All[storyIndex].Name : i == 2 ? Loc.Label(Value(i)) : Value(i);
+            string value = story ? Scenarios.All[storyIndex].Name : i == FaithField ? DivineName(Faiths.All[choices[i]]) : i == 2 ? Loc.Label(Value(i)) : Value(i);
             c.Print(CreateValueX, y, Grid.Cut(value, 47), FixedField(i) ? Dim : selected ? White : Paper);
         }
         MenuLetters.Mark(c, 7, 32, Last, cursor == Last);
         c.Print(12, 32, Loc.T("UI.Screens.DrawCreate.08"), cursor == Last ? Aqua : Sun);
 
-        c.Print(80, 7, Loc.Label(Value(2)), Aqua);
-        c.Paragraph(80, 9, 50, RaceDetails(SelectedRace), Paper, 12);
-        if (Grid.Width(Value(7)) > 47)
+        if (cursor == FaithField)
+        {
+            God god = Faiths.All[choices[FaithField]];
+            c.Print(80, 7, Grid.Cut(DivineName(god), 50), Gold);
+            c.Paragraph(80, 9, 50, FaithDetails(god), Paper, 27);
+        }
+        else
+        {
+            c.Print(80, 7, Loc.Label(Value(2)), Aqua);
+            c.Paragraph(80, 9, 50, RaceDetails(SelectedRace), Paper, 12);
+        }
+        if (cursor != FaithField && Grid.Width(Value(7)) > 47)
         {
             c.Print(80, 23, Fields[7], Gold);
             c.Paragraph(80, 25, 50, Value(7), Paper, 8);

@@ -7,7 +7,7 @@
   <Text key="Theft.Name">Theft</Text>
   <Text key="Theft.Title">Theft Lv {0}    /    Choose a target or a location</Text>
   <Text key="Theft.Items">Theft    /    {0}</Text>
-  <Text key="Theft.Help">Steal an item here or next to you, including possessions and worn gear.&#10;Strength raises the weight limit. Theft skill lowers the chance of being noticed.</Text>
+  <Text key="Theft.Help">Steal a nearby item, shop workbench, possession or piece of worn gear.&#10;Strength raises the weight limit. Theft skill lowers the chance of being noticed.</Text>
   <Text key="Theft.Limit">Weight limit    {0}</Text>
   <Text key="Theft.Confirm">Steal</Text>
   <Text key="Theft.Warning">If spotted, the owner and witnesses will like you less. In town, guards will be alerted.</Text>

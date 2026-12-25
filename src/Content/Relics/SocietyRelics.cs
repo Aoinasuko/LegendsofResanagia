@@ -105,6 +105,7 @@ public static partial class Society
     {
         item.RelicSource = source;
         item.RelicSourceId = sourceId;
+        item.Origin = FaithOrigins.Append(g, item, item.Origin);
         Cache(g, item, site, site.EndZ);
         g.History.Add(new(item.Year, $"{item.Name}\n{item.Origin}", site.Id, item.Id));
     }
@@ -146,7 +147,7 @@ public static partial class Society
                     .Select(r => r.Basis.Kind).Distinct().ToArray();
                 if (kinds.Length == 0 || CreateWonder(g, g.Pick(kinds), site.Founded) is not { } wonder) return;
                 item = wonder;
-                origin = wonderOrigins[item.Kind];
+                origin = Wonders.Tool(item)?.SiteOrigin ?? wonderOrigins[item.Kind];
             }
             item.WorkshopName = site.Name;
             item.Origin = origin.Replace("{name}", GivenName(g)).Replace("{nation}", nation.Name).Replace("{ruler}", Ruler(nation));

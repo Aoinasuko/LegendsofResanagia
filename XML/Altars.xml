@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 教会には必ず1基。その他は階数によらず、拠点ごとに1度だけ抽選する。 -->
+<Altars glyph="A" dungeonChance="5" ruinChance="10"/>

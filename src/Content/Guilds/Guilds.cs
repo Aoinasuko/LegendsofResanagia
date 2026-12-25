@@ -195,7 +195,7 @@ internal static class Guilds
                 if (!Pay(g, Price(a) + Rules[b.Guild].Fee)) return false;
                 b.People.Remove(a);
                 a.X = a.HomeX = x; a.Y = a.HomeY = y; a.Z = a.HomeZ = 0;
-                g.Actors.Add(a);
+                g.AddInhabitant(a);
                 Detention.Bind(g, a);
                 return true;
             }
@@ -227,6 +227,7 @@ public static partial class Society
         a.Attack = 5 + rank * 4 + rng.Next(3);
         a.Defense = 2 + rank * 2;
         a.Level = 1 + rank * 10;
+        Faiths.Assign(g, a);
         g.State = saved;
         return a;
     }

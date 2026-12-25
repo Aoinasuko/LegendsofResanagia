@@ -58,7 +58,7 @@ public static partial class Society
         ItemLevels.Spawn(g, a, true);
         if (role == Role.Merchant) Restock(g, a);
         if (g.WildWorld) Tactics.Supply(g, a);
-        g.Actors.Add(a);
+        g.AddInhabitant(a);
         return a;
     }
 
@@ -262,11 +262,14 @@ public static partial class Society
         Talents.Train(g, g.Player, Talent.交渉);
         Stats.Gain(g, g.Player, Stat.魅力, 5);
     }
-    static int Price(Game g, Actor a, Item i) => !i.Identified ? 6 :
-        Math.Max(1, i.Price * ((a.Affinity >= 30 ? 80 : 100) - Talents.Discount(g.Player)) / 100);
+    static int Price(Game g, Actor a, Item i)
+    {
+        int price = !i.Identified ? 6 : Math.Max(1, i.Price * ((a.Affinity >= 30 ? 80 : 100) - Talents.Discount(g.Player)) / 100);
+        return Math.Max(1, (int)((long)price * (100 - Faiths.Discount(g, a, i)) / 100));
+    }
     static int Units(Item i) => 1 + i.Price / 50;
     public static string Cost(Game g, Actor npc, Item i) => Tribute(g, npc) is { Length: > 0 } t
-        ? $"{t}×{Units(i)}" : $"{Price(g, npc, i)}G";
+        ? $"{t}×{Units(i)}" : $"{Price(g, npc, i)}G" + (Faiths.Discount(g, npc, i) is > 0 and var rate ? Loc.T("Faith.Discount", rate) : "");
     public static int Sale(Item i) => i.Identified ? Math.Max(1, i.Price / 2) : 3;
 
     public static bool Buy(Game g, Actor npc, Item item)

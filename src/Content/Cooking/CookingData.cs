@@ -44,7 +44,9 @@ internal static partial class Cooking
     public static void Load()
     {
         XElement root = XmlData.Root("Cooking.xml", "Cooking");
-        root.Only("corpsePrice", "bossCorpseMultiplier", "bossCorpsePerLevel");
+        root.Only("corpsePrice", "bossCorpseMultiplier", "bossCorpsePerLevel",
+            "corpseHours", "fleshHours", "harvestHours", "materialHours", "decayHours");
+        Freshness.Load(root);
         corpsePrice = root.IntOr("corpsePrice", 2, 2, 999);
         bossCorpseMultiplier = root.IntOr("bossCorpseMultiplier", 3, 1, 100);
         bossCorpsePerLevel = root.IntOr("bossCorpsePerLevel", 10, 1, 999);

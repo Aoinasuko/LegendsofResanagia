@@ -71,7 +71,7 @@ internal sealed partial class Adventure
         if (ItemDefinitions.Behavior(item) is Item_Usable) return carried && item.Durability > 0;
         if (!item.Identified) return item.Kind == Kind.Container || carried && UseVerb(item.Kind) != null;
         if (item.Kind is Kind.Sign or Kind.Container or Kind.Cage) return true;
-        if (item.Kind == Kind.Corpse) return item.Serving != null && item.Rarity != Rarity.Unique;
+        if (item.Kind == Kind.Corpse) return !item.Spoiled && item.Serving != null && item.Rarity != Rarity.Unique;
         if (Smithing.IsBench(item)) return item.Durability > 0;
         if (Cooking.Knife(item)) return carried && Cooking.ReadyKnife(item);
         if (Fishing.IsTackle(item)) return carried && Fishing.Usable(item);
@@ -83,7 +83,7 @@ internal sealed partial class Adventure
             Kind.Potion when Arrows.Oil(item.Effect) => CanApplyToArrow(item),
             Kind.Arrow => item.ArrowCount > 0,
             Kind.Seed => Farming.FromSeed(g, item) != null,
-            Kind.Ingredient => true,
+            Kind.Ingredient => !item.Spoiled,
             _ => UseVerb(item.Kind) != null
         };
     }

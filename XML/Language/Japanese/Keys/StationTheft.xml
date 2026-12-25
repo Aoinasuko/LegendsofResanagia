@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Theft.ShopStation">店の{0}</Text>
+  <Text key="Theft.Installed">設置中</Text>
+</Language>

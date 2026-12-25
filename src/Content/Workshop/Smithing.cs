@@ -24,15 +24,15 @@ internal static class Smithing
     public static bool IsBench(Item i) => i.Kind == Kind.Tool && i.BaseId.StartsWith("bench-") &&
         Workshop.Benches.ContainsKey(i.BaseId[6..]);
 
-    static bool Working(Actor a) => Markets.Fixed(a) && a.Alive && !a.Hostile && !a.Detained &&
+    internal static bool Working(Actor a) => Markets.Fixed(a) && a.Alive && !a.Hostile && !a.Detained &&
         a.Sleep == 0 && !Detention.Vulnerable(a);
 
     public static bool Available(Game g, WorkshopPart bench)
     {
         var p = g.Player;
-        return g.Actors.Any(a => a.Z == p.Z && bench.Shops!.Contains(a.Facility) && Working(a) && !Justice.Refuses(g, a) &&
-                (a.Distance(p) <= 1 || Markets.InsideShop(g, a))) ||
-            g.Ground.Any(i => p.Distance(i.X, i.Y, i.Z) <= 1 && IsBench(i) && i.BaseId == "bench-" + bench.Id &&
+        string id = bench.BaseId;
+        return g.Furnishings.Values.Any(f => f.PlanId == id && Workstations.CanUse(g, f)) ||
+            g.Ground.Any(i => p.Distance(i.X, i.Y, i.Z) <= 1 && i.BaseId == id && IsBench(i) &&
                 !Markets.Unpaid(i) && i.Durability > 0);
     }
 
@@ -88,7 +88,7 @@ internal static class Smithing
     public static IEnumerable<Item> Supply(Actor p, WorkshopPart part) =>
         p.Bag.Where(i => (part.Id.StartsWith("plant-")
             ? i.Kind == Kind.Food && i.BaseId == part.Id && i.PlantId == part.Id[6..]
-            : i.Kind == Kind.Resource && i.BaseId == "stock-" + part.Id) && i.Identified &&
+            : i.Kind == Kind.Resource && i.BaseId == "stock-" + part.Id) && i.Identified && !i.Spoiled &&
             !Markets.Unpaid(i) && i.Rarity != Rarity.Unique).OrderBy(i => i.Stolen);
 
     static bool Fail(Game g, string reason) { g.Log(reason); return false; }

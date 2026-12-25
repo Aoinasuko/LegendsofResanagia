@@ -13,7 +13,7 @@
 
 ## ファイル一覧
 
-`Items.xml`、`Weapons.xml`、`Armor.xml` に登録する原型は **計 141 種**。内訳は一般の品物と道具の原型 99 種、武器 16 種、防具・装飾品 26 種。調理用の食材や道具、製作資材と作業台、世界ごとに生まれる工房の製法、各地の改良品、唯一品の効能の組み合わせは別に数える。
+`Items.xml`、`Weapons.xml`、`Armor.xml` に登録する原型は **計 145 種**。内訳は一般の品物と道具の原型 103 種、武器 16 種、防具・装飾品 26 種。調理用の食材や道具、製作資材と作業台、世界ごとに生まれる工房の製法、各地の改良品、唯一品の効能の組み合わせは別に数える。
 
 | 定義ファイル | 初期データ | 変更できる主な項目 |
 | --- | --- | --- |
@@ -42,7 +42,7 @@
 | [Speeds.xml](../XML/Speeds.xml) | 12 の役割と種族別の指定 370 件 | 個体ごとの基準速度の範囲。[行動と経過時間](Simulation.md) |
 | [Personality.xml](../XML/Personality.xml) | 10 軸 | 両端の名称、性格と行動・相性の関係。[性格を増やす](Personality.md) |
 | [Wands.xml](../XML/Wands.xml) | 触媒 10 種 | 基本回数、触媒ごとの回数と威力の補正。[魔法杖](Wands.md) |
-| [Items.xml](../XML/Items.xml) | 薬 8、魔法書 6、巻物 7、金貨、旅の手帳、魔法杖、矢、看板、檻、道具 55、食料 7、容器 4、交換品 4、松明、竜の血 | 名称、効能、基礎値、価格、材質、重量、容量、耐水性。[所持品と容器](Inventory.md) |
+| [Items.xml](../XML/Items.xml) | 薬 8、魔法書 7、巻物 8、金貨、旅の手帳、魔法杖、矢、看板、檻、道具 56、食料 7、容器 5、交換品 4、松明、竜の血 | 名称、効能、基礎値、価格、材質、重量、容量、耐水性、保冷、鮮度。[所持品と容器](Inventory.md) |
 | [Weapons.xml](../XML/Weapons.xml) | 剣・短剣・メイス・杖・弓など 16 種 | 攻撃力、表記、材質、重量、価格、必要な手の数、攻撃方法、射程 |
 | [Armor.xml](../XML/Armor.xml) | 盾・兜・鎧・指輪・首輪・獣鎧など 26 種 | 防御力、表記、材質、重量、価格、装備枠。[着脱と部位の対応](Equipment.md) |
 | [Materials.xml](../XML/Materials.xml) | 6 系統 × 10 種、その他 8 種、計 68 種 | 攻防補正、重量倍率、断熱、燃焼・腐食・破損・通電・水損の性質。[全材質と損傷条件](Materials.md) |
@@ -54,9 +54,11 @@
 | [Elements.xml](../XML/Elements.xml) | 9 属性、標準攻撃と派生技を合わせて 25 種 | 傷名、魔法の指定、接触・吸入の効能、煙・蒸気の広がり方、[属性の追加](ModCombat.md) |
 | [Mutations.xml](../XML/Mutations.xml) | 112 種 | 説明、補正先、増減量、部位、属性。[傷と属性、突然変異](Elements.md) |
 | [Relics.xml](../XML/Relics.xml) | 7 種類の事業に装備の来歴 14 通り、薬・巻物・鞄の来歴各 1 通り | 歴史上の製作理由、装備の原型、ゲーム開始後の発生率。[来歴の読み方と編集](Relics.md) |
-| [UniqueTools.xml](../XML/UniqueTools.xml) | 通常 70、古代限定 30 | [道具の種類、ベース ID、能力の参照先と再使用間隔](UniqueTools.md) |
+| [UniqueTools.xml](../XML/UniqueTools.xml) | 通常 71、古代限定 30 | [道具の種類、ベース ID、能力の参照先と再使用間隔](UniqueTools.md) |
 | [AncientToolOrigins.xml](../XML/AncientToolOrigins.xml) | 30 種 × 10 話 | 古代限定の道具ごとの来歴 |
 | [ToolOrigins.xml](../XML/ToolOrigins.xml) | 100 話 | どの道具にも使える来歴と抽選率 |
+| [FaithOrigins.xml](../XML/FaithOrigins.xml) | 共通 50 話、神別 20 話 × 4 | [品物や装備に伝わる信仰の逸話](Relics.md#神々にまつわる逸話)と抽選率 |
+| [Altars.xml](../XML/Altars.xml) | 1 設定 | [祭壇](Altars.md)の記号とダンジョン・遺跡・廃墟での生成率 |
 | [AncientWonders.xml](../XML/AncientWonders.xml) | 4 系列 × 25 話 | 霊薬・巻物・鞄・手帳の来歴と道具の抽選率 |
 | [Wonders.xml](../XML/Wonders.xml) | 霊薬 99、巻物 204、鞄 88、手帳 1、計 392 通り | [頁の尽きない手帳](Journals.md)、祝福、攻撃属性、発動条件、生成物、軽くする荷物の種類。[装備以外の唯一品](Inventory.md) |
 | [Trade.xml](../XML/Trade.xml) | 店・行商（20～30 組） | [行商人の組数、入荷条件、仕入れ優先度、納入先、取引の通知](ModSociety.md) |
@@ -108,6 +110,8 @@
 
 - `nutrition` で [能力ごとの栄養](Nutrition.md) を指定できる。ここでは魔力 10 点、魅力 5 点。満腹度の空きが少ないと獲得する経験値も減る。
 - `rations` は旅立ちの糧食、`meat` は獣肉、`torch` は松明、`immortal` は勝利報酬。これらの ID はゲームから参照する。市場と酒場では料理用の獣肉も入荷する。肉の取れる生物は死体を落とし、Shift＋F から解体できる。松明の `power` は点灯ターン数。
+- [鮮度](Inventory.md#食べ物の鮮度と保冷)の進行は `Cooking.xml` の `corpseHours`（死体）、`fleshHours`（肉・魚）、`harvestHours`（野菜・木の実）、`materialHours`（生の調味料や資材）、`decayHours`（腐敗後に消えるまで）をゲーム内の時間単位で指定する。ゲーム内の詳細画面には段階だけを表示する。
+- `Items.xml` の `Food` と `Tool` は `freshHours` で個別指定できる。0なら通常の鮮度低下を無効化する。容器の `preserve="true"` で中身の鮮度が止まる。
 - 雑貨屋の道具に `butcherKnife`（[と殺用ナイフ](Butchery.md)）、`prosthetic-arm` と `prosthetic-leg`（[義手・義足](Restoration.md)）がある。解体したときに得る内臓の種類は相手の体に残っていた部位で決まる。価格・重量・栄養は `Cooking.xml` の `organ` で指定する。
 - 竜の実を鍋で調理できるようにする場合、`Cooking.xml` の `<Cooking>` の内側に `<Food base="fruit" type="木の実" />` を加える。生食に注意が必要な食材には `raw="true"` を指定する。
 - 容器の `bag`、`dryBag`、`box`、`chest` も必須。品物の ID を変更するときは、`Wonders.xml`・`Relics.xml`・`Cooking.xml` の `base` や `Workshop.xml` の `item` など、その ID を参照する定義も確認する。

@@ -234,7 +234,7 @@
   <Text key="Log.Caravans.Discuss.01">{0}「{1}。地図に印をつけたよ」</Text>
   <Text key="Log.Construction.Learn.01">{0}から{1}の工法を学んだ。[B] 建築</Text>
   <Text key="Log.Construction.Build.01">工法か材料が足りない。</Text>
-  <Text key="Log.Construction.Build.02">{0}を設置した。[2] 利用・解体</Text>
+  <Text key="Log.Construction.Build.02">{0}を設置した。[B] → 方向で利用・解体</Text>
   <Text key="Log.Construction.Dismantle.01">先に防具をすべて外す。</Text>
   <Text key="Log.Construction.Dismantle.02">{0}を解体した。</Text>
   <Text key="Log.Construction.Dismantle.03">{0}を{1}個回収。</Text>
@@ -268,14 +268,14 @@
   <Text key="Log.CreatureLore.BuyCreatureLore.04">【生物の知識】{0}  確信的  −{1} G  [J] 生物</Text>
   <Text key="Log.Detention.Capture.01">拘束できるのは隣の麻痺・気絶者だけだ。</Text>
   <Text key="Log.Detention.Capture.02">連行は一人ずつだ。</Text>
-  <Text key="Log.Detention.Capture.03">{0}を連行中。檻か独房で [P → 捕虜と待遇] から収容。</Text>
+  <Text key="Log.Detention.Capture.03">{0}を連行中。檻か独房で [Shift+P → 捕虜と待遇] から収容。</Text>
   <Text key="Log.Detention.Confine.01">空の檻が必要だ。</Text>
   <Text key="Log.Detention.Confine.02">檻の上に人がいる。</Text>
   <Text key="Log.Detention.Confine.03">壁と扉で囲んだ独房に連行しよう。</Text>
   <Text key="Log.Detention.Confine.04">独房</Text>
   <Text key="Log.Detention.Confine.05">檻</Text>
   <Text key="Log.Detention.Confine.06">{0}を{1}に収容した。</Text>
-  <Text key="Log.Detention.Bind.01">{0}を奴隷にした。反乱度 {1}/100。[P → 捕虜と待遇]</Text>
+  <Text key="Log.Detention.Bind.01">{0}を奴隷にした。反乱度 {1}/100。[Shift+P → 捕虜と待遇]</Text>
   <Text key="Log.Detention.Speak.01">気絶中は面会できない。</Text>
   <Text key="Log.Detention.Speak.02">まだ面会できない。</Text>
   <Text key="Log.Detention.Speak.03">もう抵抗していない。</Text>
@@ -336,7 +336,7 @@
   <Text key="Log.Households.TravelTogether.04">{0}は{1}に定住した。</Text>
   <Text key="Log.Households.Expect.01"> 出産予定は{0}日後。</Text>
   <Text key="Log.Households.OnDeath.01">伴侶の{0}が亡くなった。</Text>
-  <Text key="Log.Households.Deliver.01"> [P] 家系</Text>
+  <Text key="Log.Households.Deliver.01"> [Shift+P] 家系</Text>
   <Text key="Log.Informants.Broker.01">情報料 {0} G が足りない。</Text>
   <Text key="Log.Informants.BuyInformation.01">新しい知恵はない。</Text>
   <Text key="Log.Informants.BuyInformation.02">「{0}」を覚えた。[J] → [Tab] 2回 生活の知恵</Text>
@@ -358,7 +358,7 @@
   <Text key="Log.Markets.Moved.01">未払いで店を出た。商品は盗品になった。</Text>
   <Text key="Log.Markets.Moved.02">泥棒だ</Text>
   <Text key="Log.Markets.BreakPillar.01">柱を壊すな</Text>
-  <Text key="Log.Markets.BreakWall.01">壁や家具は [2] で解体。</Text>
+  <Text key="Log.Markets.BreakWall.01">壁や家具は [B] → 方向で解体。</Text>
   <Text key="Log.Markets.BreakWall.02">壊せる街や塔の壁がない。</Text>
   <Text key="Log.Markets.BreakWall.03">壁を打ち壊した。</Text>
   <Text key="Log.Markets.BreakWall.04">店を壊すな</Text>

@@ -132,7 +132,8 @@ internal static class Wands
     public static bool NeedsCharge(Item i) => i is { Kind: Kind.Wand, Identified: true, Formula.Spell: true } &&
         !Wonders.InfiniteWand(i) && !Markets.Unpaid(i) && i.Charges < i.MaxCharges;
 
-    public static int Recovery(Actor actor, int rank) => 1 + Talents.Power(actor, ChargeSpell, rank);
+    public static int Recovery(Actor actor, int rank, bool fromItem = false) =>
+        SpellAmplification.Strength(actor, ChargeSpell, Talents.Power(actor, ChargeSpell, rank), fromItem);
 
     public static int Price(Item wand) => (wand.MaxCharges - wand.Charges) * Fee;
 
@@ -166,7 +167,7 @@ internal static class Wands
             }
             else if (scroll.Kind != Kind.Scroll || scroll.Effect != ChargeSpell || (!player && !scroll.Identified) ||
                 scroll.WonderId.Length > 0 || Markets.Unpaid(scroll) || !actor.Bag.Remove(scroll)) return false;
-            amount = Math.Min(amount, Recovery(actor, scroll?.Power ?? actor.SpellRanks.GetValueOrDefault(ChargeSpell, 1)));
+            amount = Math.Min(amount, Recovery(actor, scroll?.Power ?? actor.SpellRanks.GetValueOrDefault(ChargeSpell, 1), scroll != null));
             Talents.TrainSpell(g, actor, ChargeSpell);
         }
         wand.Charges += amount;

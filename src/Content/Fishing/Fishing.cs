@@ -3,7 +3,7 @@ namespace Resanagia;
 internal static partial class Fishing
 {
     internal static bool IsTackle(Item item) => item.Kind == Kind.Tool && (rods.Contains(item.BaseId) || baits.Contains(item.BaseId));
-    internal static bool Usable(Item i) => IsTackle(i) && i.Identified && !Markets.Unpaid(i) &&
+    internal static bool Usable(Item i) => IsTackle(i) && i.Identified && !i.Spoiled && !Markets.Unpaid(i) &&
         i.Durability > 0 && (!baits.Contains(i.BaseId) || i.Rarity != Rarity.Unique);
 
     internal readonly record struct Tackle(Item? Rod, Item? Bait, int BaitCount);
@@ -64,7 +64,7 @@ internal static partial class Fishing
     }
 
     internal static int Chance(Actor p, FishingWater water, Tackle gear) =>
-        Math.Clamp(waters[water].Chance + (Skill.Level(p) - 1) * perLevel +
+        Math.Clamp(waters[water].Chance + Faiths.Gift(p).Fishing + (Skill.Level(p) - 1) * perLevel +
             Stats.Delta(p, Stat.器用) * perDexterity + gear.Rod!.EffectivePower + gear.Bait!.EffectivePower, minChance, maxChance);
 
     static List<(WildFood Fish, int Weight)> Candidates(Game g, Pool pool, FishingContext context)

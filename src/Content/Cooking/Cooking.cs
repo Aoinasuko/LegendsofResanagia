@@ -32,7 +32,7 @@ internal static partial class Cooking
         if (eater == g.Player) g.Log(Loc.T("Log.Cooking.Penalty.01", dose));
     }
 
-    static bool Owned(Item item) => item.Identified && !Markets.Unpaid(item) && item.Rarity != Rarity.Unique;
+    static bool Owned(Item item) => !item.Spoiled && item.Identified && !Markets.Unpaid(item) && item.Rarity != Rarity.Unique;
     public static bool Ingredient(Item item) => Owned(item) && Food(item) is { Type: not "料理" };
     public static bool Spice(Item item) => Owned(item) && item.Kind == Kind.Ingredient && item.BaseId.StartsWith(Prefix, StringComparison.Ordinal);
     static bool Fail(Game g, string reason) { g.Log(reason); return false; }
@@ -104,6 +104,7 @@ internal static partial class Cooking
         if (!Bodies(g).Contains(body) || body.Serving is not { } f) return Fail(g, Loc.T("Log.Cooking.Butcher.01"));
         var cut = Cut(g, f);
         cut.Stolen = body.Stolen;
+        Freshness.TransferAge(body, cut);
         if (!Society.CanCarry(g.Player, [cut], [body])) return Fail(g, Inventory.Full);
         g.Ground.Remove(body);
         g.Player.Bag.Remove(body);
@@ -148,6 +149,7 @@ internal static partial class Cooking
         if (!Nearby(g).Contains(h)) return Fail(g, Loc.T("Log.Cooking.Gather.01"));
         var item = Create(g, h.Id, h.Variety);
         if (!Society.CanCarry(g.Player, [item])) return Fail(g, Inventory.Full);
+        if (!Faiths.Gather(g)) return true;
         g.Player.Bag.Add(item);
         g.Regrows[Game.Index(h.X, h.Y, h.Z)] = g.Turn + Game.TurnsPerDay;
         Talents.Train(g, g.Player, Talent.採食);

@@ -121,7 +121,7 @@ public static partial class Society
                             first.Remove(kind);
                             item = CreateWonder(g, kind, 0);
                             if (item == null) { available.Remove(kind); continue; }
-                            item.Origin = Story(() => Draw(ancientWonderOrigins[kind], stories[kind]));
+                            item.Origin = Story(() => Wonders.Tool(item)?.AncientOrigin ?? Draw(ancientWonderOrigins[kind], stories[kind]));
                             break;
                         }
                     }
@@ -132,6 +132,7 @@ public static partial class Society
                         item.Origin = pattern.Origin.Replace("{name}", GivenName(g));
                         item.Identified = g.Roll(4) == 0;
                     }
+                    item.Origin = FaithOrigins.Append(g, item, item.Origin);
                     ancient.Add(item);
                     g.History.Add(AncientRecord(item));
                 }

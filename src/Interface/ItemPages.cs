@@ -28,6 +28,7 @@ internal sealed partial class Adventure
         Kind.Armor => Loc.T("ItemPage.Armor", Gear.Slot(i) == WearSlot.Ring
             ? Loc.T("Text.Gear.Details.06") : Gear.Label(Gear.Slot(i))),
         Kind.Gold => Loc.T("ItemPage.Coin"),
+        Kind.Tool when Smithing.IsBench(i) => Loc.T("ItemPage.Furniture"),
         Kind.Container when i.BaseId is "box" or "chest" => Loc.T("ItemPage.Furniture"),
         _ => Loc.T("ItemPage.Type", ItemPrefixes.KindName(i.Kind))
     };
@@ -39,6 +40,8 @@ internal sealed partial class Adventure
         lines.Add(Loc.T("ItemPage.Price", i.Kind == Kind.Gold ? i.Coins : i.Price, Inventory.Kg(Inventory.Mass(i))));
         if (Markets.Tag(i).Trim() is { Length: > 0 } mark) lines.Add(mark);
         if (i.Trap is { Found: true } trap) lines.Add(TrapInfo(trap));
+        if ((i.Identified || i.Kind != Kind.Container) && Freshness.Description(i) is { Length: > 0 } freshness)
+            lines.Add(freshness);
         if (i.Identified)
         {
             if (i.Durability < 100) lines.Add(Loc.T("ItemPage.Condition", i.Durability));

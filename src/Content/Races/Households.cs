@@ -134,9 +134,10 @@ internal static partial class Family
         Person(g, clerk);
         Speeds.Assign(g, clerk);
         ItemLevels.Spawn(g, clerk, true);
-        g.Actors.Add(clerk);
+        g.AddInhabitant(clerk);
         g.At(shelf.X, shelf.Y, shelf.Z).ShelfId = clerk.Id;
         foreach (var item in Markets.Stock(g, owner)) item.ShopId = clerk.Id;
+        Workstations.TransferShop(g, owner.Id, clerk.Id);
         owner.Shop = null;
         (owner.X, owner.Y) = cell;
         g.History.Add(new(g.Year, $"{clerk.Name}が{owner.Name}から店を引き継いだ。", owner.SiteId));
@@ -253,7 +254,7 @@ internal static partial class Family
         if (former.Distance(next) == 0 && FreeFloor(g, former, 12) is { } spare)
             (former.X, former.Y) = spare;
         (former.HomeX, former.HomeY, former.HomeZ) = (former.X, former.Y, former.Z);
-        g.Actors.Add(former);
+        g.AddInhabitant(former);
     }
 
     static (int X, int Y)? FreeFloor(Game g, Actor origin, int range)
@@ -303,7 +304,7 @@ internal static partial class Family
             Background = $"{date / 120}年、{mother.Name}と{line.FatherName}の間に生まれた。"
         };
         Inherit(g, baby, line);
-        g.Actors.Add(baby);
+        g.AddInhabitant(baby);
         mother.Expected = null;
         mother.DeliveryDay = mother.PregnantDays = 0;
         mother.ChildCount++;

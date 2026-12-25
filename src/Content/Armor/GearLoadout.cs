@@ -131,8 +131,13 @@ public static partial class Society
     });
     internal static int EquipmentPower(Item item) => item.Kind == Kind.Armor ? Guard(item) : item.EffectivePower;
 
-    public static int Defense(Actor a) => Stats.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
-        Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
+    public static int Defense(Actor a)
+    {
+        int bonus = Stats.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
+            Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
+        // Combat and character profiles add the innate value to this modifier.
+        return a.DivineWrath <= 0 ? bonus : bonus - (Math.Max(0, a.Defense + bonus) + 1) / 2;
+    }
 
     internal static int Protection(Item armor)
     {

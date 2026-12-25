@@ -102,4 +102,8 @@
   <Tool id="arcBattery" name="魔力の蓄電器" base="manaCell" source="Charge" ancientOnly="true" power="8" interval="96" />
   <Tool id="hearthStone" name="炉心石" base="worryStone" source="Shelter" ancientOnly="true" power="30" interval="36" />
   <Tool id="lifeChime" name="命の風鈴" base="windChimes" source="Rescue" ancientOnly="true" power="28" interval="84" />
+  <Tool id="winterChest" name="時留めの氷櫃" base="cooler" source="ColdStorage" power="28"
+        ancientOrigin="冬の海を渡った船大工{name}が、帰港の日まで故郷の果実を残そうと、流氷の冷気を杉の櫃に封じた。"
+        siteOrigin="{nation}の倉番{name}は、備蓄を失った年の飢えを忘れず、夏にも解けない氷の櫃を作った。"
+        fallOrigin="{nation}が滅びた夜、{town}の料理人{name}は残った食料を守るため、氷室の冷気を小さな櫃に移した。" />
 </UniqueTools>

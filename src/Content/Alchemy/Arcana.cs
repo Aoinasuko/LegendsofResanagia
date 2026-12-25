@@ -168,7 +168,7 @@ internal static class Arcana
         {
             if (!caster.Skills.Contains(f.Name)) return Fail(Loc.T("Log.Arcana.CastAt.01"));
             if (!SpellStock.Check(g, caster, f.Name)) return false;
-            if (!Mana.CanPay(g, caster, f.Cost)) return Fail(Loc.T("Log.Arcana.CastAt.02", f.Cost));
+            if (!Mana.CanPay(g, caster, Faiths.Cost(caster, f.Cost))) return Fail(Loc.T("Log.Arcana.CastAt.02", Faiths.Cost(caster, f.Cost)));
         }
         else
         {
@@ -193,11 +193,12 @@ internal static class Arcana
         if (player && source != null) ItemKnowledge.Learn(g, source);
         Study(caster, f);
         int power = Talents.Power(caster, f.Name, source?.EffectivePower ?? caster.SpellRanks.GetValueOrDefault(f.Name, 1));
+        f = SpellAmplification.ForCast(caster, f, power, source);
         bool witnessed = Sim.Witnessed(g, caster, aim.Targets.FirstOrDefault() ?? caster);
         // A blast can kill the user and scatter the items. Charge the source
         // after validation, before rolling accuracy or applying any effect.
         int loss = 0;
-        if (source == null) loss = Mana.Reserve(g, caster, f.Name, f.Cost);
+        if (source == null) loss = Mana.Reserve(g, caster, f.Name, Faiths.Cost(caster, f.Cost));
         else if (source.Kind == Kind.Scroll) caster.Bag.Remove(source);
         else if (!Wonders.InfiniteWand(source))
         {

@@ -55,7 +55,7 @@ internal sealed partial class Adventure
         bool unknown = h.Variety is { Type: "木の実" } nut && !PlantKnowledge.KnowsNut(P, nut);
         string risk = !unknown && h.Variety is { Poison: > 0 } ? Loc.T("UI.Cooking.GatherMenu.03", h.Variety.Poison) : "";
         return new Row($"{action}  {h.Name}  {Bearing(h.X, h.Y)}",
-            Loc.T("UI.Cooking.GatherMenu.04", h.Name, Bearing(h.X, h.Y)) + (unknown ? "\n" + Loc.T("Flora.UnknownEffect") : risk),
+            Loc.T("UI.Cooking.GatherMenu.04", h.Name, Bearing(h.X, h.Y)) + (unknown ? "\n" + Loc.T("Flora.UnknownEffect") : risk) + "\n" + Loc.T("Faith.Chance", Faiths.GatheringChance(P)),
             () => Act(() => Cooking.Gather(g, h)), risk == "" ? Moss : Coral);
     }
 

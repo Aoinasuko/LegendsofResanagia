@@ -114,6 +114,7 @@ internal sealed partial class Adventure
         if (stage >= 2)
         {
             text += $"\n{CreatureTraits(a)}\n";
+            if (Faiths.Of(a) is { } god) text += Loc.T("Faith.Lives", Faiths.Name(g, god)) + "\n";
             if (a.Passives.Count > 0)
                 text += Loc.T("UI.CreatureProfiles.CreatureProfile.14", Passives.Describe(a)) + string.Join("\n", Passives.Details(a)) + "\n";
             text += $"\n{CreatureWards(a)}\n";

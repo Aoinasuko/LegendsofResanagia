@@ -4,7 +4,7 @@
   <Journal id="journal" name="旅の手帳" power="1" price="16" material="paper" weight="240" />
   <Scroll id="blankScroll" name="白紙の巻物" effect="白紙" power="1" price="5" material="paper" weight="80" />
   <Tool id="fishingRod" name="釣り竿" appearance="細長い竿" power="3" price="12" material="oak" weight="650" effect="海・川・池の岸で釣り餌を付けて魚を釣る。" />
-  <Tool id="fishingBait" name="釣り餌" appearance="餌の小包" power="1" price="1" material="raw" weight="10" effect="釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。" />
+  <Tool id="fishingBait" freshHours="144" name="釣り餌" appearance="餌の小包" power="1" price="1" material="raw" weight="10" effect="釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。" />
   <Tool id="lantern" name="ランタン" appearance="銅の灯具" power="180" price="24" material="copper" weight="650" effect="銅のランタンを灯す。耐久25で{power}ターン。灯油瓶で補充。" class="Resanagia.Item_Expedition">
     <ModSettings use="Lantern"/>
   </Tool>
@@ -106,6 +106,7 @@
 
   <!-- weight はグラム、容器の power は収納できる個数。 -->
   <Container id="bag" name="旅鞄" power="10" price="10" weight="650" material="leather" />
+  <Container id="cooler" name="クーラーボックス" power="12" price="45" weight="2400" material="cedar" preserve="true" />
   <Container id="dryBag" name="耐水鞄" power="8" price="23" weight="850" material="sharkSkin" waterproof="true" />
   <Container id="box" name="木箱" power="16" price="12" weight="2500" material="cedar" />
   <Container id="chest" name="宝箱" power="28" price="28" weight="12000" material="oak" />
@@ -114,7 +115,7 @@
   <!-- nutrition は 1 食分の経験値。満腹度の空きが少ないときは回復できた割合だけ得る。 -->
   <Food id="rations" weight="350" name="旅の糧食" power="48" price="4" material="grain" nutrition="耐久:14 器用:10" />
   <Food id="bread" weight="280"   name="黒麦パン" power="36" price="3" material="grain" nutrition="耐久:12 筋力:8" />
-  <Food id="pear" weight="140"    name="山梨"     power="18" price="2" material="raw" nutrition="魅力:10 魔力:6" />
+  <Food id="pear" freshHours="72" weight="140"    name="山梨"     power="18" price="2" material="raw" nutrition="魅力:10 魔力:6" />
   <Food id="fish" weight="240"    name="川魚の串焼き" power="42" price="4" material="raw" nutrition="知力:16 器用:12" />
   <Food id="porridge" weight="400" name="蜂蜜の麦粥"  power="58" price="5" material="grain" nutrition="魔力:20 知力:10 魅力:8" />
   <Food id="stew" weight="500"    name="猟師の煮込み" power="72" price="6" material="raw" nutrition="筋力:20 耐久:14 魅力:10" />

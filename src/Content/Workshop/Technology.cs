@@ -108,7 +108,8 @@ internal static class Technology
         string benefit = drug ? Loc.T("Research.Dose", Loc.Label(item.Effect), parent.Power, item.Power) :
             Loc.T("Research.Defense", parent.Weight - item.Weight);
         item.WorkshopName = town.Name;
-        item.WorkshopStory = HistoryStories.Compose(g, year, "Discover", nation.Name, town.Name, item.Label, benefit);
+        item.WorkshopStory = FaithOrigins.Append(g, item,
+            HistoryStories.Compose(g, year, "Discover", nation.Name, town.Name, item.Label, benefit));
         g.History.Add(new(year, item.WorkshopStory, town.Id));
         Society.ResearchRelic(g, nation, town, discovery);
     }

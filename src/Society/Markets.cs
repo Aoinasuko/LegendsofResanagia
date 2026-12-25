@@ -86,6 +86,7 @@ internal static partial class Markets
         var shelf = merchant.Shop = new Shopfront { X = x, Y = y, Z = merchant.HomeZ };
         g.At(x, y, shelf.Z).ShelfId = merchant.Id;
         Receive(g, merchant, shelf, true);
+        Workstations.FitShop(g, town, merchant);
     }
 
     static void Receive(Game g, Actor merchant, Shopfront shelf, bool opening)
@@ -285,6 +286,7 @@ internal static partial class Markets
         if (victim.Shop is not { } shelf) return;
         Theft(g, victim.Id);
         g.At(shelf.X, shelf.Y, shelf.Z).ShelfId = 0;
+        Workstations.TransferShop(g, victim.Id, 0);
         foreach (var item in g.Ground.Where(i => i.ShopId == victim.Id))
         {
             item.ShopId = 0;
@@ -359,6 +361,7 @@ public static partial class Society
         {
             item.ShopId = 0;
             item.ShopMade = false;
+            if (Smithing.IsBench(item)) BaseKnowledge.Learn(p, item);
             if (item.Rarity == Rarity.Unique) Archive(g, item);
         }
         PractiseTrade(g);

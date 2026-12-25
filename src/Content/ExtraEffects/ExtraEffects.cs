@@ -36,6 +36,18 @@ internal static class ExtraEffects
         }
     }
 
+    internal static void ClearHarmful(Actor a)
+    {
+        if (a.Pulses is not { } pulses) return;
+        foreach (var (id, pulse) in pulses.ToArray())
+        {
+            if (!Discipline.Harmful(id)) continue;
+            Clear(a, id, pulse);
+            pulses.Remove(id);
+        }
+        if (pulses.Count == 0) a.Pulses = null;
+    }
+
     static void Begin(Actor a, Essence id, int n, Actor? source)
     {
         var pulses = a.Pulses ??= [];
@@ -382,7 +394,7 @@ internal static class ExtraEffects
                 Sim.Detox(a, fee);
                 break;
             case Essence.DryRation:
-                var meal = goods.FirstOrDefault(i => Cooking.Food(i) is { Raw: true });
+                var meal = goods.FirstOrDefault(i => !i.Spoiled && Cooking.Food(i) is { Raw: true });
                 if (meal == null || Cooking.Food(meal) is not { } fresh) return false;
                 meal.Serving = fresh with { Raw = false, Detox = false, Poison = fresh.Detox ? 0 : fresh.Poison };
                 meal.Weight = Math.Max(1, meal.Weight / 2);

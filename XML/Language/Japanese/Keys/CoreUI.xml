@@ -39,15 +39,14 @@
   <Text key="UI.Shortcuts.Actions.27">全行動</Text>
   <Text key="UI.Shortcuts.Actions.28">伐採・掘削</Text>
   <Text key="UI.Shortcuts.Actions.29">精錬・地質図鑑</Text>
-  <Text key="UI.Shortcuts.Actions.30">建築</Text>
-  <Text key="UI.Shortcuts.Actions.31">家具・工法</Text>
+  <Text key="UI.Shortcuts.Actions.30">建築と家具</Text>
   <Text key="UI.Shortcuts.Actions.32">製作</Text>
   <Text key="UI.Shortcuts.Actions.33">情報一覧</Text>
   <Text key="UI.Shortcuts.Actions.34">歴史</Text>
   <Text key="UI.Shortcuts.Actions.35">ログ</Text>
   <Text key="UI.Shortcuts.Retire">引退</Text>
   <Text key="UI.Shortcuts.Actions.36">保存</Text>
-  <Text key="UI.Shortcuts.Allowed.01">上段 0・3～9 または Shift+英字&#10;B C F G H I J O Q S T を除く</Text>
+  <Text key="UI.Shortcuts.Allowed.01">上段 0・2～9 または Shift+英字&#10;B C F G H I J O Q S T を除く</Text>
   <Text key="UI.Shortcuts.Label.01">未設定</Text>
   <Text key="UI.Shortcuts.Assign.01">この操作には追加キーを設定できません。</Text>
   <Text key="UI.Shortcuts.Assign.02">「{0}」の基本キーは使えません。</Text>
@@ -140,9 +139,8 @@
   <Text key="UI.Actions.AllChoices.24">施設・ギルド・教会の再生・開村・根城の破壊。</Text>
   <Text key="UI.Actions.AllChoices.25">掲示板で募集。野外では受注分。</Text>
   <Text key="UI.Actions.AllChoices.26">伐採・穴掘り・採掘・柱や壁の撤去。</Text>
-  <Text key="UI.Actions.AllChoices.27">壁・床・階段・橋・柱・家具を作る。</Text>
+  <Text key="UI.Actions.AllChoices.27">方向を選んで建築。設置済みの地形や家具を使う・共有する・解体する。</Text>
   <Text key="UI.Actions.AllChoices.28">鉱石・宝石の図鑑。金床で精錬。</Text>
-  <Text key="UI.Actions.AllChoices.29">家具の利用・解体・共有。防具立てで着替える。</Text>
   <Text key="UI.Actions.AllChoices.30">料理・栽培・採取・鍛冶・製薬・道具作り・製本。</Text>
   <Text key="UI.Actions.AllChoices.31">噂・不要な情報・生活の知恵・生物の記録。</Text>
   <Text key="UI.Actions.AllChoices.32">年代記・国・土地・技術・研究・家具の歴史。</Text>
@@ -317,12 +315,12 @@
   <Text key="UI.Captives.PrisonMenu.05">拘束と収容について</Text>
   <Text key="UI.Captives.PrisonMenu.06">隣の人型の成人を麻痺・気絶中に拘束。街では衛兵に注意。
 
-[I] で檻を置くか、壁と扉で囲んだ独房へ連行。[P → 捕虜と待遇] で収容。階を移るか離れると逃げる。
+[I] で檻を置くか、壁と扉で囲んだ独房へ連行。[Shift+P → 捕虜と待遇] で収容。階を移るか離れると逃げる。
 
 面会は1時間おき。意志が尽きると奴隷にできる。待遇次第で反乱が起きる。</Text>
   <Text key="UI.Captives.PrisonMenu.07">捕虜と待遇</Text>
   <Text key="UI.Captives.CaptureOptions.01">拘束して連行する</Text>
-  <Text key="UI.Captives.CaptureOptions.02">拘束後の処遇は [P → 捕虜と待遇] で選ぶ。</Text>
+  <Text key="UI.Captives.CaptureOptions.02">拘束後の処遇は [Shift+P → 捕虜と待遇] で選ぶ。</Text>
   <Text key="UI.Captives.CaptiveMenu.01">檻に入れる    </Text>
   <Text key="UI.Captives.CaptiveMenu.02">独房に収容する</Text>
   <Text key="UI.Captives.CaptiveMenu.03">壁と扉で囲んだ独房に入れる。檻は市場で買い、床に置く。</Text>
@@ -396,7 +394,7 @@
   <Text key="UI.Commands.ItemMenu.09">伐採・採掘</Text>
   <Text key="UI.Commands.ItemMenu.10">意識不明の相手を解体する</Text>
   <Text key="UI.Commands.ItemMenu.11">食材と料理</Text>
-  <Text key="UI.Commands.ItemMenu.12">床に置いた檻は [P → 捕虜と待遇] で使う。</Text>
+  <Text key="UI.Commands.ItemMenu.12">床に置いた檻は [Shift+P → 捕虜と待遇] で使う。</Text>
   <Text key="UI.Commands.ItemMenu.13">投げる・撒く</Text>
   <Text key="UI.Commands.ItemMenu.14">投げると1本消費。自分や中立の人も巻き込む。飲むと滞在効果なし。
 
@@ -551,7 +549,10 @@
   <Text key="UI.Construction.ConstructionMenu.05">習得済</Text>
   <Text key="UI.Construction.ConstructionMenu.06">未習得</Text>
   <Text key="UI.Construction.ConstructionMenu.07">家具と工法    /    {0}    /    道具製作 Lv {1}</Text>
-  <Text key="UI.Construction.ConstructionMenu.08">[T] 工法を学ぶ    [D] 採掘    [B] 建築</Text>
+  <Text key="UI.Construction.ConstructionMenu.08">[←/→/Tab] 地形・家具    店主の隣で [T] 工法を学ぶ</Text>
+  <Text key="UI.Build.Terrain">= 地形 =</Text>
+  <Text key="UI.Build.Furniture">= 家具 =</Text>
+  <Text key="UI.Build.Short">材料不足</Text>
   <Text key="UI.Construction.BuildAt.01">この場所に設置する</Text>
   <Text key="UI.Construction.BuildAt.02">下り階段を作る</Text>
   <Text key="UI.Construction.BuildAt.03">上り階段を作る</Text>
@@ -563,11 +564,8 @@
 作業時間    {0} 分
 </Text>
   <Text key="UI.Construction.BuildAt.08">[Enter] {0}。負傷すると中断。</Text>
-  <Text key="UI.Construction.BuildAt.09">使える材料がない</Text>
-  <Text key="UI.Construction.BuildAt.10">床・階段は木材・石材・金属で作れる。[2] 必要な材料
-ほかの工法は店主に [T] で習う。</Text>
-  <Text key="UI.Construction.BuildAt.11">建築    /    {0}    /    {1}</Text>
-  <Text key="UI.Construction.BuildAt.12">作業時間はゲーム内の時間</Text>
+  <Text key="UI.Construction.BuildAt.11">建築と家具    /    {0}    /    {1}</Text>
+  <Text key="UI.Construction.BuildAt.12">[←/→/Tab] 地形・家具    設置済みのものを選んで利用・解体</Text>
   <Text key="UI.Construction.StoreyRow.01">上り階段</Text>
   <Text key="UI.Construction.StoreyRow.02">下り階段</Text>
   <Text key="UI.Construction.StoreyRow.03">床</Text>
@@ -576,7 +574,7 @@
   <Text key="UI.Construction.StoreyRow.05">床や階段がなくなると、落下や上階の崩落の恐れがある。
 </Text>
   <Text key="UI.Construction.StoreyRow.06">[Enter] {0}を解体する</Text>
-  <Text key="UI.Construction.StoreyRow.07">足元か隣で [2] を押そう。</Text>
+  <Text key="UI.Construction.StoreyRow.07">足元か隣で [B] → 方向。</Text>
   <Text key="UI.Construction.StoreyRow.08">設置済    {0}   {1}  {2}</Text>
   <Text key="UI.Construction.StoreyRow.09">を解体する</Text>
   <Text key="UI.Construction.BridgeRow.01">{0}を1マス壊す。材料は戻らない。</Text>
@@ -599,10 +597,10 @@
   <Text key="UI.Construction.BridgeRow.11">あなた</Text>
   <Text key="UI.Construction.BridgeRow.12">[Enter] 橋を壊す
 </Text>
-  <Text key="UI.Construction.BridgeRow.13">足元か隣で [2] を押そう。</Text>
+  <Text key="UI.Construction.BridgeRow.13">足元か隣で [B] → 方向。</Text>
   <Text key="UI.Construction.BridgeRow.14">橋を壊す</Text>
   <Text key="UI.Construction.BuildingRow.01">[Enter] 利用・解体</Text>
-  <Text key="UI.Construction.BuildingRow.02">足元か隣で [2] を押そう。</Text>
+  <Text key="UI.Construction.BuildingRow.02">足元か隣で [B] → 方向。</Text>
   <Text key="UI.Construction.BuildingRow.03">
 掛けている防具    {0} 点    {1}</Text>
   <Text key="UI.Construction.BuildingRow.04">
@@ -820,11 +818,11 @@
   <Text key="UI.Crafting.CraftMenu.27">精錬と地質図鑑</Text>
   <Text key="UI.Crafting.CraftMenu.28">[1] で鉱脈の分布を確認。鉱石は金床で精錬。</Text>
   <Text key="UI.Crafting.CraftMenu.29">建築と家具</Text>
-  <Text key="UI.Crafting.CraftMenu.30">[B] 方向を選び建築。[2] 家具の使用・解体・工法</Text>
+  <Text key="UI.Crafting.CraftMenu.30">地形と家具の工法一覧。[B] → 方向で建築・利用・解体。</Text>
   <Text key="UI.Crafting.CraftMenu.31">装備を解体する</Text>
   <Text key="UI.Crafting.CraftMenu.32">装備を素材に戻す。未鑑定・未払い・装着中・ユニーク品は不可。</Text>
   <Text key="UI.Crafting.CraftMenu.33">作業台を探す・設置する</Text>
-  <Text key="UI.Crafting.CraftMenu.34">営業中の店の設備は無料。作業台は地面に置き、足元か隣で使う。[G] で回収。</Text>
+  <Text key="UI.Crafting.CraftMenu.34">店の設備は営業中に借りられる。自分の作業台は [b] で設置・回収。</Text>
   <Text key="UI.Crafting.StationMenu.01">作業台    /    周囲と持ち物</Text>
   <Text key="UI.Crafting.StationMenu.02">携帯中  [Enter] 設置</Text>
   <Text key="UI.Crafting.StationMenu.03">利用可能</Text>
@@ -833,7 +831,7 @@
 販売店    {0}
 
 </Text>
-  <Text key="UI.Crafting.StationMenu.06">野外では作業台を地面に置く。足元で [G] 回収。</Text>
+  <Text key="UI.Crafting.StationMenu.06">[b] で設置・回収。工法を覚えたら「家具を創作」でも作れる。</Text>
   <Text key="UI.Crafting.SmithingLesson.01">武器</Text>
   <Text key="UI.Crafting.SmithingLesson.02">防具</Text>
   <Text key="UI.Crafting.SmithingLesson.03">{0}の製法を教わる    {1} 種</Text>
@@ -1444,10 +1442,10 @@ v 生育中  V 収穫期
   <Text key="UI.Field.Date.01">{0}年  {1}節 {2,2}日  {3:00}:{4:00}</Text>
   <Text key="UI.Field.Field.01">調査   </Text>
   <Text key="UI.Field.Field.02">伐採・採掘・柱の撤去・壁の破壊（道具自動）</Text>
-  <Text key="UI.Field.Field.03">建築場所は？</Text>
+  <Text key="UI.Field.Field.03">建築・利用・解体する場所は？</Text>
   <Text key="UI.Field.Field.04">[方向] 指定  [5/.] 足元  [Esc] 取消</Text>
   <Text key="UI.Field.Field.05">[1] 精錬・地質図鑑</Text>
-  <Text key="UI.Field.Field.06">[2] 家具の利用・解体・工法一覧</Text>
+  <Text key="UI.Field.Field.06">地形と家具の一覧で、設置済みのものも選べる。</Text>
   <Text key="UI.Field.Field.07">連続歩行  [方向] 最長20歩  [Esc] 取消</Text>
   <Text key="UI.Field.Field.08">調査  [方向] 移動  [Shift+方向] 5歩  [Home] 自分  [Enter] 選択  [;/Esc] 戻る</Text>
   <Text key="UI.FieldTools.SignActions.01">何も書かれていない。</Text>
@@ -1597,7 +1595,7 @@ v 生育中  V 収穫期
 
 </Text>
   <Text key="UI.GuildMenu.ThievesHall.08">購入後は隣に現れる。待遇次第で反乱。
-管理は [P → 捕虜と待遇]。
+管理は [Shift+P → 捕虜と待遇]。
 
 </Text>
   <Text key="UI.GuildMenu.ThievesHall.09">を購入する</Text>
@@ -2280,7 +2278,7 @@ o  食卓    h  腰掛け
 [Shift+I] → 方向で隣の相手に干渉。ペットの命名や攻撃もここから。
 [V] 街案内
 [Shift+B] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
-[P] 仲間の状態・食事</Text>
+[Shift+P] 仲間の状態・食事</Text>
   <Text key="UI.Records.Help.20">05   装備・魔法・情報</Text>
   <Text key="UI.Records.Help.21">[I] 持ち物。左右で詳細、Tabで分類を切り替える。
 未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
@@ -2420,7 +2418,7 @@ R 鉱石  ◆ 宝石  O 支柱
 
 盗賊は遺体から装備を奪う。根城を破壊すれば周囲の安全が戻る。</Text>
   <Text key="UI.Records.Help.63">21   家族と継承</Text>
-  <Text key="UI.Records.Help.64">[P] 家系
+  <Text key="UI.Records.Help.64">[Shift+P] 家系
 [T] 親しい成人に求婚
 [R] 伴侶のそばで特別な休息
 
@@ -2437,7 +2435,7 @@ R 鉱石  ◆ 宝石  O 支柱
 盗賊     盗品の買取、奴隷の取引。</Text>
   <Text key="UI.Records.Help.67">23   捕虜と反乱</Text>
   <Text key="UI.Records.Help.68">[Shift+I] → 方向 → 攻撃する。全体HPが0になると気絶。致命部位を失うと死亡する。
-[P] 捕虜と待遇。隣で気絶・麻痺した成人を拘束。独房か檻に収容する。
+[Shift+P] 捕虜と待遇。隣で気絶・麻痺した成人を拘束。独房か檻に収容する。
 
 面会は1時間おき。意志が尽きると従う。待遇が悪いと反乱を招く。</Text>
   <Text key="UI.Records.Help.69">24   六大能力と成長</Text>
@@ -2515,8 +2513,9 @@ R 鉱石  ◆ 宝石  O 支柱
 掘っても梯子はできない。[B] で階段を作る。</Text>
   <Text key="UI.Records.Help.93">36   建築と家具</Text>
   <Text key="UI.Records.Help.94">[T] 店主に工法を習う
-[B] → 方向 → 工法・材質を選択
-[5] [.] 足元   [2] 利用・解体
+[B] → 方向   [5] [.] 足元
+[←/→/Tab] 地形・家具
+工法と材質を選んで建築。設置済みのものを選んで利用・解体。
 
 前の工法を記憶。作業中も時間は進む。</Text>
   <Text key="UI.Records.Help.95">37   全体HPと気絶</Text>
@@ -2538,7 +2537,7 @@ R 鉱石  ◆ 宝石  O 支柱
 MPの代わりに使用回数を消費。残り0回なら [m] の魔力充填か魔術師に頼む。</Text>
   <Text key="UI.Records.Help.101">40   収納の共有</Text>
   <Text key="UI.Records.Help.102">[I] 手持ちの収納   [G] 足元の収納
-[2] 防具立て
+[B] → 方向 → 防具立て
 
 自作品は初め非共有。共有すると仲間や自分の村の住民が中身を使う。</Text>
   <Text key="UI.Records.Help.103">41   郷土の家具</Text>
@@ -2568,7 +2567,7 @@ MPの代わりに使用回数を消費。残り0回なら [m] の魔力充填か
 平地の足元に階段を作り、[PgUp] で上る。隣に床を張り、下から柱で支える。
 
 木・石・金属のいずれかを床に1個、階段に2個。
-[PgDn] 下りる   [2] 解体</Text>
+[PgDn] 下りる   [B] → 方向 → 設置済みの床・階段を解体</Text>
   <Text key="UI.Research.SupplyPlace.01">採取・栽培</Text>
   <Text key="UI.Research.SupplyPlace.02">{0}・市場</Text>
   <Text key="UI.Research.SourceName.01">草地（4～10時）</Text>
@@ -2813,7 +2812,7 @@ MPの代わりに使用回数を消費。残り0回なら [m] の魔力充填か
 </Text>
   <Text key="UI.Travel.InspectText.15">  [Enter] 詳細
 </Text>
-  <Text key="UI.Travel.InspectText.16">  [2] 建築と家具
+  <Text key="UI.Travel.InspectText.16">  [B] → 方向で利用・解体
 </Text>
   <Text key="UI.Travel.InspectText.17">{0}
 {1}年   [Enter] 家具の来歴

@@ -134,6 +134,7 @@ public static partial class WorldGen
             PlacePillars(g, s, z);
             if (z < 0 && s.Kind != SiteKind.Lair) PlaceMechanisms(g, s, z);
         }
+        Altars.Dungeon(g, s);
     }
 
     static void PlacePillars(Game g, Site site, int z)

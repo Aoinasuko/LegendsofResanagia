@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Station.Portable">[i] で足元に設置。[Shift+F] で製作。[b] で回収。</Text>
+  <Text key="Station.Description">足元か隣で [Shift+F] 製作。現物の入手でも工法を覚える。</Text>
+  <Text key="Station.Shop">店の作業台。営業中に借りられる。持ち出しは窃盗になる。</Text>
+  <Text key="Station.Own">足元か隣で [Shift+F] 製作。[b] で回収できる。</Text>
+  <Text key="Station.Closed">今は利用できない。</Text>
+  <Text key="Station.Use">作業台を使う</Text>
+  <Text key="Station.Recover">{0}を回収する</Text>
+  <Text key="Station.Place">{0}を設置する</Text>
+</Language>

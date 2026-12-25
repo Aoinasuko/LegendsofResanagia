@@ -143,7 +143,13 @@ public static partial class Sim
             armor = CombatRules.Modify(g, strike, CombatStat.Armor, armor);
         }
         int hp = defender.Hp[slot];
-        Harm(g, attacker, defender, slot, Math.Max(1, attack - armor), source, "物理", blade ? "切傷" : "打撲", contest: result, strike: strike);
+        int damage = Math.Max(1, attack - armor);
+        if (Faiths.Critical(g, attacker))
+        {
+            damage *= 2;
+            result += Loc.T("Faith.Critical");
+        }
+        Harm(g, attacker, defender, slot, damage, source, "物理", blade ? "切傷" : "打撲", contest: result, strike: strike);
         if (strike != null) ModHooks.Strike(g, strike, true, Math.Max(0, hp - defender.Hp[slot]));
         if (defender.Alive && defender.Hp[slot] < hp)
         {

@@ -34,6 +34,7 @@
   <Text key="Gear.Evasion">Evasion</Text>
   <Text key="Gear.Regen">Regeneration</Text>
   <Text key="Gear.SpellPower">Spell power</Text>
+  <Text key="Gear.CastAmplification">Spell amplification</Text>
   <Text key="Gear.Detection">Detect invisible  {0} {1} steps</Text>
   <Text key="Gear.Infrared">Infrared</Text>
   <Text key="Gear.Telepathy">Telepathy</Text>

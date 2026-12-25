@@ -271,6 +271,7 @@ internal sealed partial class Adventure
             new(Loc.T("UI.Records.Help.59"),Loc.T("UI.Records.Help.60")),
             new(Loc.T("UI.Records.Help.61"),Loc.T("UI.Records.Help.62")),
             new(Loc.T("UI.Records.Help.63"),Loc.T("UI.Records.Help.64")),
+            new(Loc.T("Faith.Action"), Loc.T("Faith.Help") + "\n" + Loc.T("Faith.Warning", Faiths.WrathDuration)),
             new(Loc.T("UI.Records.Help.65"),Loc.T("UI.Records.Help.66")),
             new(Loc.T("UI.Records.Help.67"),Loc.T("UI.Records.Help.68")),
             new(Loc.T("UI.Records.Help.69"),Loc.T("UI.Records.Help.70")),

@@ -75,7 +75,7 @@ internal sealed partial class Adventure
                 var entries = new List<Row>();
                 PlacedRows(entries, x, y);
                 foreach (var row in entries)
-                    if (row.Choose != null) Add(row.Name.Replace(Bearing(x, y), "").Trim(), Keys.D2, row.Text, row.Choose, x, y);
+                    if (row.Choose != null) Add(row.Name.Replace(Bearing(x, y), "").Trim(), Keys.B, row.Text, row.Choose, x, y);
                 if (Farming.At(g, x, y, P.Z) is { } stand)
                 {
                     var plant = PlantRow(stand, () => ActionMenu(false));
@@ -135,13 +135,13 @@ internal sealed partial class Adventure
                 Keys.Shift | Keys.O => (2, Loc.T("UI.Actions.AllChoices.21")),
                 Keys.T => (3, Loc.T("UI.Actions.AllChoices.22")),
                 Keys.Shift | Keys.I => (3, Loc.T("Interaction.Help")),
-                Keys.P => (3, Loc.T("UI.Actions.AllChoices.23")),
+                Keys.Shift | Keys.P => (3, Loc.T("UI.Actions.AllChoices.23")),
+                Keys.P => (3, Loc.T("Faith.Hint")),
                 Keys.Shift | Keys.B => (3, Loc.T("UI.Actions.AllChoices.24")),
                 Keys.Shift | Keys.J => (3, Loc.T("UI.Actions.AllChoices.25")),
                 Keys.D => (4, Loc.T("UI.Actions.AllChoices.26")),
                 Keys.B => (4, Loc.T("UI.Actions.AllChoices.27")),
                 Keys.D1 => (4, Loc.T("UI.Actions.AllChoices.28")),
-                Keys.D2 => (4, Loc.T("UI.Actions.AllChoices.29")),
                 Keys.Shift | Keys.G => (4, Loc.T("Action.Angle.Help")),
                 Keys.Shift | Keys.T => (1, Loc.T("Action.Lock.Help")),
                 Keys.Shift | Keys.F => (4, Loc.T("UI.Actions.AllChoices.30")),
@@ -177,7 +177,7 @@ internal sealed partial class Adventure
         Extra("guild", 3, Loc.T("UI.Actions.AllChoices.50"), Shortcut(Keys.Shift | Keys.B), Loc.T("UI.Actions.AllChoices.51"), GuildMenu,
             !inTown ? Loc.T("UI.Actions.AllChoices.52") : Justice.Wanted(g, Local!.Id) ? Loc.T("UI.Actions.AllChoices.53") :
             !Guilds.Branches(g, Local).Any() ? Loc.T("UI.Actions.AllChoices.54") : "");
-        Extra("custody", 3, Loc.T("UI.Actions.AllChoices.55"), Shortcut(Keys.P), Loc.T("UI.Actions.AllChoices.56"), PrisonMenu);
+        Extra("custody", 3, Loc.T("UI.Actions.AllChoices.55"), Shortcut(Keys.Shift | Keys.P), Loc.T("UI.Actions.AllChoices.56"), PrisonMenu);
         Extra("cooking", 4, Loc.T("UI.Actions.AllChoices.57"), work, Loc.T("UI.Actions.AllChoices.58"), CookingMenu);
         Extra("garden", 4, Loc.T("UI.Actions.AllChoices.59"), work, Loc.T("UI.Actions.AllChoices.60"), FarmingMenu);
         Extra("liquid", 4, Loc.T("UI.Actions.AllChoices.61"), work, Loc.T("UI.Actions.AllChoices.62"), GatherLiquids);

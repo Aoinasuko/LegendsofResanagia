@@ -71,6 +71,7 @@
   <Text key="Gear.Evasion">回避</Text>
   <Text key="Gear.Regen">再生</Text>
   <Text key="Gear.SpellPower">術威力</Text>
+  <Text key="Gear.CastAmplification">詠唱増幅</Text>
   <Text key="Gear.Detection">透明看破  {0} {1}歩</Text>
   <Text key="Gear.Infrared">赤外線</Text>
   <Text key="Gear.Telepathy">テレパシー</Text>
@@ -428,7 +429,7 @@
   <Text key="Text.SocietyEquipment.Describe.06">携帯調理器具。[Shift+F] で焚火なしで調理。</Text>
   <Text key="Text.SocietyEquipment.Describe.07">食材2点と合わせて [Shift+F] で試作。</Text>
   <Text key="Text.SocietyEquipment.Describe.08">空の看板。[A] で書く。</Text>
-  <Text key="Text.SocietyEquipment.Describe.09">1人用。地面に置き [P → 捕虜と待遇] で管理。</Text>
+  <Text key="Text.SocietyEquipment.Describe.09">1人用。地面に置き [Shift+P → 捕虜と待遇] で管理。</Text>
   <Text key="Text.SocietyEquipment.Describe.10">矢に塗る薬液。 </Text>
   <Text key="Text.SocietyEquipment.Describe.11">白紙。魔力なし。</Text>
   <Text key="Text.SocietyEquipment.Describe.12">{0}ターン照らす。</Text>

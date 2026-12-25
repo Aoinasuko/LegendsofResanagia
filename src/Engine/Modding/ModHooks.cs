@@ -42,6 +42,10 @@ internal static partial class ModHooks
         contexts.Clear();
         Register(typeof(Item_Torch));
         Register(typeof(Item_Hoe));
+        Register(typeof(Faith_Strife));
+        Register(typeof(Faith_Magic));
+        Register(typeof(Faith_Skill));
+        Register(typeof(Faith_Harvest));
         Register(typeof(Request_Courier));
         Register(typeof(Request_Expedition));
         Register(typeof(Item_Expedition));

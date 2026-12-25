@@ -99,7 +99,7 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
     public int Points(Actor a) => Counters(a)?.GetValueOrDefault(id) ?? 0;
     int Fraction(Actor a) => a.SkillFractions?.GetValueOrDefault(Key) ?? 0;
     public bool Practiced(Actor a) => Points(a) > 0 || Fraction(a) > 0;
-    public int Level(Actor a) => Math.Min(Society.MaxWeaponLevel, For(a).Start + Gains(Points(a)));
+    public int Level(Actor a) => Math.Min(Society.MaxWeaponLevel, For(a).Start + Gains(Points(a)) + Faiths.Skill(a, Key));
 
     public void Practice(Game g, Actor a, int multiplier = 1)
     {
@@ -123,7 +123,7 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
 
         int gained = Gains(next) - Gains(earned);
         if (gained == 0) return;
-        if (a == g.Player) g.Log(Loc.T("Log.SkillDefinitions.Practice.01", Loc.Label(name), ability.Start + Gains(next)));
+        if (a == g.Player) g.Log(Loc.T("Log.SkillDefinitions.Practice.01", Loc.Label(name), Level(a)));
         if (Reward > 0) Stats.Gain(g, a, Attribute, Reward * gained);
         if (Behavior is { } handler && ModHooks.Enabled(handler))
             try { handler.OnLevel(g, a, ability.Start + Gains(earned), ability.Start + Gains(next)); }

@@ -179,7 +179,7 @@ internal sealed partial class Adventure
         return game;
     }
     CreatureDefinitions.People SelectedRace => CreatureDefinitions.Playable[choices[2]];
-    static readonly string[] Fields = [Loc.T("UI.Adventure.Fields.Name"), Loc.T("UI.Adventure.Fields.Age"), Loc.T("UI.Adventure.Fields.Race"), Loc.T("UI.Adventure.Fields.Eyes"), Loc.T("UI.Adventure.Fields.Skin"), Loc.T("UI.Adventure.Fields.Hair"), Loc.T("UI.Adventure.Fields.Features"), Loc.T("UI.Adventure.Fields.Background"), Loc.T("UI.Adventure.Fields.Seed"), Loc.T("UI.Adventure.Fields.Sex")];
+    static readonly string[] Fields = [Loc.T("UI.Adventure.Fields.Name"), Loc.T("UI.Adventure.Fields.Age"), Loc.T("UI.Adventure.Fields.Race"), Loc.T("UI.Adventure.Fields.Eyes"), Loc.T("UI.Adventure.Fields.Skin"), Loc.T("UI.Adventure.Fields.Hair"), Loc.T("UI.Adventure.Fields.Features"), Loc.T("UI.Adventure.Fields.Background"), Loc.T("UI.Adventure.Fields.Seed"), Loc.T("UI.Adventure.Fields.Sex"), Loc.T("Faith.Label")];
     readonly string[][] options = [
         [Loc.T("UI.Adventure.DefaultName")],["22"],CreatureDefinitions.Playable.Select(r => r.Type.Name).ToArray(),
         [Loc.T("UI.Adventure.options.01"),Loc.T("UI.Adventure.options.02"),Loc.T("UI.Adventure.options.03"),Loc.T("UI.Adventure.options.04"),Loc.T("UI.Adventure.options.05"),Loc.T("UI.Adventure.options.06")],
@@ -187,9 +187,9 @@ internal sealed partial class Adventure
         [Loc.T("UI.Adventure.options.13"),Loc.T("UI.Adventure.options.14"),Loc.T("UI.Adventure.options.15"),Loc.T("UI.Adventure.options.16"),Loc.T("UI.Adventure.options.17"),Loc.T("UI.Adventure.options.18")],
         [Loc.T("UI.Adventure.options.19"),Loc.T("UI.Adventure.options.20"),Loc.T("UI.Adventure.options.21"),Loc.T("UI.Adventure.options.22"),Loc.T("UI.Adventure.options.23"),Loc.T("UI.Adventure.options.24"),Loc.T("UI.Adventure.options.25"),Loc.T("UI.Adventure.options.26")],
         [Loc.T("UI.Adventure.options.27")],
-        ["1"], [Loc.T("UI.Adventure.options.28"), Loc.T("UI.Adventure.options.29")]
+        ["1"], [Loc.T("UI.Adventure.options.28"), Loc.T("UI.Adventure.options.29")], Faiths.All.Select(god => god.Id).ToArray()
     ];
-    readonly int[] choices = new int[10];
+    readonly int[] choices = new int[Fields.Length];
     string Value(int n) => n == 9 && SelectedRace.Type.FixedSex is { } sex
         ? Family.SexName(sex) + Loc.T("UI.Adventure.Value.01") : options[n][choices[n]];
     int storyIndex;
@@ -241,6 +241,7 @@ internal sealed partial class Adventure
         {
             for (int i = 2; i <= 6; i++) choices[i] = Random.Shared.Next(options[i].Length);
             choices[9] = Random.Shared.Next(2);
+            choices[FaithField] = Random.Shared.Next(Faiths.All.Length);
             return;
         }
         if (k is >= Keys.A and <= Keys.Z)
@@ -270,7 +271,7 @@ internal sealed partial class Adventure
             return;
         }
         if (FixedField(cursor)) return;
-        if (k == Keys.Enter && (cursor == Fields.Length || options[cursor].Length > 1))
+        if (k == Keys.Enter && (cursor == Fields.Length || cursor == FaithField || options[cursor].Length > 1))
         {
             ChooseField(cursor);
             return;
@@ -281,7 +282,7 @@ internal sealed partial class Adventure
             return;
         }
 
-        if (options[cursor].Length == 1) { if (k == Keys.Enter) Editing = true; }
+        if (options[cursor].Length == 1 && cursor != FaithField) { if (k == Keys.Enter) Editing = true; }
         else if (dx != 0) choices[cursor] = Cycle(choices[cursor] + dx, options[cursor].Length);
     }
     void Start()
@@ -308,6 +309,7 @@ internal sealed partial class Adventure
             p.X = spot.X; p.Y = spot.Y;
         }
         SelectedRace.Type.Apply(p);
+        p.FaithId = Value(FaithField);
         Family.Player(g, p, choices[9] == 0 ? Sex.Female : Sex.Male);
         Speeds.Assign(g, p);
         g.PendingTime = 0;
@@ -344,6 +346,7 @@ internal sealed partial class Adventure
         g.Generation++; g.AwaitingHeir = true; g.MarkX = -1;
         g.BattleUntil = 0;
         g.StudyNotes.Clear();
+        Freshness.Advance(g, 2 * Game.TurnsPerYear / Game.TurnsPerHour);
         for (int n = 0; n < 2; n++) WorldGen.AdvanceYear(g);
         Markets.Day(g);
         Guilds.Advance(g);

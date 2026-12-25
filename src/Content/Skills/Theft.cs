@@ -16,11 +16,18 @@ public static partial class Society
     static bool Purse(Actor? a, Item i) => a != null && i is { Kind: Kind.Gold, Coins: > 0, Id: 0 } &&
         i.Coins == a.Gold && !a.Bag.Contains(i);
 
-    internal static string TheftProblem(Game g, Actor? carrier, Item item)
+    internal static string TheftProblem(Game g, Actor? carrier, Item item) => TheftProblem(g, carrier, item, out _);
+
+    static string TheftProblem(Game g, Actor? carrier, Item item, out Furnishing? station)
     {
         var p = g.Player;
+        // Resolve the exact fixture again when confirming. The workshop can
+        // also have loose goods at the same coordinates.
+        station = carrier == null && Construction.At(g, item.X, item.Y, item.Z) is { ShopOwnerId: > 0 } fixture &&
+            fixture.StationItem == item ? fixture : null;
         bool reachable = carrier == null
-            ? p.Distance(item.X, item.Y, item.Z) <= 1 && Sim.CanSee(g, item.X, item.Y, item.Z) && g.Ground.Contains(item)
+            ? p.Distance(item.X, item.Y, item.Z) <= 1 && Sim.CanSee(g, item.X, item.Y, item.Z) &&
+                (station != null || g.Ground.Contains(item))
             : carrier != p && carrier.Alive && carrier.Distance(p) <= 1 && Sim.CanSee(g, carrier) && g.Actors.Contains(carrier)
                 && (carrier.Bag.Contains(item) || Gear.Equipped(carrier).Contains(item) || Purse(carrier, item));
         if (!reachable) return Loc.T("Theft.Gone");
@@ -45,11 +52,12 @@ public static partial class Society
 
     internal static bool Steal(Game g, Actor? carrier, Item item)
     {
-        string problem = TheftProblem(g, carrier, item);
+        string problem = TheftProblem(g, carrier, item, out var station);
         if (problem.Length != 0) return Fail(g, problem);
         var p = g.Player;
         int x = carrier?.X ?? item.X, y = carrier?.Y ?? item.Y;
-        var owner = carrier ?? (Markets.Unpaid(item) ? g.Actors.Find(a => a.Id == item.ShopId && a.Alive) : null);
+        int ownerId = station?.ShopOwnerId ?? item.ShopId;
+        var owner = carrier ?? (ownerId != 0 ? g.Actors.Find(a => a.Id == ownerId && a.Alive) : null);
         bool worn = carrier != null && Gear.Equipped(carrier).Contains(item);
         int grams = Inventory.Mass(item);
         var witnesses = new HashSet<Actor>();
@@ -61,6 +69,7 @@ public static partial class Society
                 witnesses.Add(a);
         }
 
+        if (station != null && !Workstations.Take(g, station)) return Fail(g, Loc.T("Theft.Gone"));
         var source = carrier?.Bag ?? g.Ground;
         var oldShop = item.ShopId;
         bool wasStolen = item.Stolen;
@@ -86,7 +95,7 @@ public static partial class Society
                 Stats.Refresh(carrier!);
                 ModHooks.Equipment(g, carrier!, item, slot, false);
             }
-            else
+            else if (station == null)
             {
                 source.Remove(item);
                 if (carrier != null && carrier.QuiverId == item.Id) carrier.QuiverId = 0;
@@ -94,6 +103,7 @@ public static partial class Society
             foreach (var inside in item.Contents) inside.Stolen = true;
             ItemKnowledge.Track(g, item);
             p.Bag.Add(item);
+            if (Smithing.IsBench(item)) BaseKnowledge.Learn(p, item);
             if (item.Rarity == Rarity.Unique) Archive(g, item);
         }
         item.ShopMade = false;

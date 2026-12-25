@@ -34,7 +34,7 @@ internal static class Inventory
         items.Where(i => i.Kind is not (Kind.Blood or Kind.Gold)).Select(StackKey).Distinct().Count();
 
     public static IEnumerable<(Item Item, int Count)> Stacks(IEnumerable<Item> items) =>
-        items.GroupBy(i => (StackKey(i), i.Identified, i.Label, i.Identified ? i.Level : 0, i.Power, i.Rarity, i.Identity, i.ShopId, i.Stolen,
+        items.GroupBy(i => (StackKey(i), i.Identified, i.Label, i.Identified ? i.Level : 0, i.Power, i.Rarity, i.Identity, i.ShopId, i.Stolen, Freshness.Stage(i),
             Uses: i.Kind == Kind.Book ? (i.ReadsLeft, i.MaxReads) :
                 i.Kind == Kind.Tool && ItemDefinitions.Behavior(i) is Item_Expedition { Wear: > 0 } ? (i.Durability, 100) : default))
             .Select(group => (group.First(), group.Count()));

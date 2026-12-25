@@ -301,7 +301,7 @@ internal static class Errands
     public static IEnumerable<Item> Goods(Actor player, Errand q) => player.Bag.Where(item => Matches(q, item));
 
     public static bool Matches(Errand q, Item item) =>
-        item.Identified && !Markets.Unpaid(item) && !item.Stolen && item.Rarity != Rarity.Unique &&
+        item.Identified && !item.Spoiled && !Markets.Unpaid(item) && !item.Stolen && item.Rarity != Rarity.Unique &&
             q.Kind switch
             {
                 ErrandKind.Herb => item.Kind == Kind.Food && item.PlantId == q.Key &&

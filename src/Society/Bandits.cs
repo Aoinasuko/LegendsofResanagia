@@ -61,7 +61,7 @@ internal static partial class Roads
         ItemLevels.Spawn(g, a, role != Role.Animal);
         Speeds.Assign(g, a);
         if (g.WildWorld) Tactics.Supply(g, a);
-        g.Actors.Add(a);
+        g.AddInhabitant(a);
         return a;
     }
 

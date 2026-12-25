@@ -276,9 +276,9 @@ public static partial class Sim
         int bonus = Society.SpellPower(g.Player);
         if (bonus <= 0) { g.Log(Loc.T("Log.SimCombat.Cast.01")); return false; }
         if (!SpellStock.Check(g, g.Player, "火矢")) return false;
-        if (!Mana.CanPay(g, g.Player, 4)) { g.Log(Loc.T("Log.SimCombat.Cast.02")); return false; }
-        if (!Magic(g, target, 9 + bonus, true)) return false;
-        return Mana.Pay(g, g.Player, "火矢", 4);
+        if (!Mana.CanPay(g, g.Player, Talents.Cost(g.Player, "火矢"))) { g.Log(Loc.T("Log.SimCombat.Cast.02")); return false; }
+        if (!Magic(g, target, SpellAmplification.Strength(g.Player, "火矢", bonus, false), true)) return false;
+        return Mana.Pay(g, g.Player, "火矢", Talents.Cost(g.Player, "火矢"));
     }
 
     public static bool Magic(Game g, Actor target, int power, bool practice = false)
@@ -321,7 +321,7 @@ public static partial class Sim
     {
         int distance = caster.Distance(target);
         if (Perception.Hidden(caster, target) || caster.Unconscious || caster.Silenced > 0 || caster.Cooldown > 0 || caster.Skills.Count == 0 || caster.Z != target.Z ||
-            caster.Mp < EnemySkills.Default.Cost && !caster.Skills.Any(s => caster.Mp >= EnemySkills.Get(s).Cost) ||
+            caster.Mp < Faiths.Cost(caster, EnemySkills.Default.Cost) && !caster.Skills.Any(s => caster.Mp >= Faiths.Cost(caster, EnemySkills.Get(s).Cost)) ||
             distance > Math.Max(EnemySkills.MaxRange, caster.Schools == null ? 0 : 10) || !Clear(g, caster.X, caster.Y, target.X, target.Y, caster.Z)) return false;
         bool boss = caster.Role == Role.Boss;
         bool tactical = !boss && caster.Wits == Intellect.高い;
@@ -355,10 +355,11 @@ public static partial class Sim
                 Tactics.SharedScore(g, caster, target, known, trait) == 0) return false;
             var victim = Discipline.Harmful(trait) ? target : caster;
             caster.Cooldown = rule.Cooldown(g);
-            caster.Mp -= rule.Cost;
+            caster.Mp -= Faiths.Cost(caster, rule.Cost);
             if (Witnessed(g, caster, victim)) g.Log(Loc.T("Log.SimCombat.Skill.01", Who(g, caster), Flora.Label(trait)));
             CombatVisuals.Spell(g, caster, victim, known);
-            Flora.Apply(g, victim, trait, g.Roll(4, 9) / (AnatomyRules.Lost(caster, BodySlot.Gland) ? 2 : 1), caster, true, SharedEffects.Seed(g, known, caster.Id));
+            int amount = g.Roll(4, 9) / (AnatomyRules.Lost(caster, BodySlot.Gland) ? 2 : 1);
+            Flora.Apply(g, victim, trait, SpellAmplification.Apply(caster, amount), caster, true, SharedEffects.Seed(g, known, caster.Id));
             return true;
         }
         if (skill == "火矢") skill = "火炎";
@@ -374,7 +375,7 @@ public static partial class Sim
         caster.Cooldown = rule.Cooldown(g);
         if (!boss)
         {
-            caster.Mp -= rule.Cost;
+            caster.Mp -= Faiths.Cost(caster, rule.Cost);
             int rank = caster.SpellRanks.GetValueOrDefault(known, 1);
             power += Talents.Power(caster, known, rank) - 1;
             if (skill == "治癒の歌") Talents.TrainSpell(g, caster, known);
@@ -396,13 +397,13 @@ public static partial class Sim
                 break;
             case "吸血":
                 CombatVisuals.Spell(g, caster, target, skill);
-                Harm(g, caster, target, 1, power, source, "魔法");
+                Harm(g, caster, target, 1, SpellAmplification.Apply(caster, power), source, "魔法");
                 // Stealing blood sustains vampires without applying a healing spell.
                 if (caster.Alive) Heal(caster, 2);
                 break;
             case "治癒の歌":
                 CombatVisuals.Spell(g, caster, caster, skill);
-                Heal(g, caster, Math.Max(4, power));
+                Heal(g, caster, SpellAmplification.Apply(caster, Math.Max(4, power)));
                 if (!caster.Passives.Contains("Undead") && Witnessed(g, caster, target)) g.Log(source + Loc.T("Log.SimCombat.Skill.03"));
                 break;
             case "地響き":
@@ -426,6 +427,8 @@ public static partial class Sim
                     _ => power
                 };
                 if (skill == "麻痺毒の矢" && caster.Passives.Contains("Sniper")) intensity += 4;
+                if (known == "火矢" || ElementData.Attacks[skill].Magic)
+                    intensity = SpellAmplification.Apply(caster, intensity);
                 CombatVisuals.Spell(g, caster, target, known);
                 ElementHit(g, caster, target, slot, intensity, skill, source, known == "火矢");
                 break;

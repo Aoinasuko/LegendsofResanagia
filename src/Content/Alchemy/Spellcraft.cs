@@ -105,14 +105,14 @@ internal static class Spellcraft
         if (!p.Alive || p.Unconscious || !Attack(skill)) return false;
         if (scroll == null && !p.Skills.Contains(skill)) return Fail(Loc.T("Log.Spellcraft.Cast.01"));
         if (scroll == null && !SpellStock.Check(g, p, skill)) return false;
-        if (scroll == null && !Mana.CanPay(g, p, 4)) return Fail(Loc.T("Log.Spellcraft.Cast.02"));
+        if (scroll == null && !Mana.CanPay(g, p, Talents.Cost(p, skill))) return Fail(Loc.T("Log.Spellcraft.Cast.02"));
         if (target == null || target == p || !target.Alive || target.Distance(p) > 8 || !Sim.CanSee(g, target))
             return Fail(Loc.T("Log.Spellcraft.Cast.03"));
         int power = scroll == null ? p.SpellRanks.GetValueOrDefault(skill, 1) : scroll.Power;
-        int loss = scroll == null ? Mana.Reserve(g, p, skill, 4) : 0;
+        int loss = scroll == null ? Mana.Reserve(g, p, skill, Talents.Cost(p, skill)) : 0;
         CombatVisuals.Spell(g, p, target, skill);
         Sim.Provoke(g, target);
-        int hit = 7 + Talents.Power(p, skill, power) * 2;
+        int hit = SpellAmplification.Strength(p, skill, Talents.Power(p, skill, power), scroll != null);
         if (Talents.AimSpell(g, p, skill))
             Sim.ElementHit(g, p, target, 1, Math.Max(1, hit), skill, skill, true);
         return Mana.Complete(g, loss);

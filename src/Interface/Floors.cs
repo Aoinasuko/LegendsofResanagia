@@ -163,9 +163,11 @@ internal sealed partial class Adventure
         }
         string legend = Loc.T("UI.Floors.DrawFloors.07");
         string ropeLegend = "< > ↕ " + Loc.T("UI.Rope.Name");
-        int leftEdge = (Grid.W - Grid.Width(legend) - Grid.Width(ropeLegend) - 3) / 2;
+        string altarLegend = Altars.Glyph + " " + Loc.T("Altars.Legend");
+        int leftEdge = (Grid.W - Grid.Width(legend) - Grid.Width(ropeLegend) - Grid.Width(altarLegend) - 6) / 2;
         c.Print(leftEdge, 28, legend, Dim);
         c.Print(leftEdge + Grid.Width(legend) + 3, 28, ropeLegend, RopeColor);
+        c.Print(leftEdge + Grid.Width(legend) + Grid.Width(ropeLegend) + 6, 28, altarLegend, Gold);
         if (steps.Count == 0) c.Center(0, 33, Grid.W, Loc.T("UI.Floors.DrawFloors.08"), Dim);
         int firstStep = MenuLetters.Start(stair, StairPage);
         if (steps.Count > StairPage) c.Print(99, 31, $"{stair + 1} / {steps.Count}", Dim);

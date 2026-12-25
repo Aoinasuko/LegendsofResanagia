@@ -30,7 +30,7 @@ public static partial class Society
             return Discipline.Describe(medicine, Discipline.Bonus(item)) +
                 (Effect_Enhance.Targeted(medicine) ? "\n" + Arcana.AimHint(medicine) : Loc.T("Text.SocietyEquipment.Describe.04"));
         if (item.Kind == Kind.Corpse)
-            return item.Serving == null ? Loc.T("Corpse.NoMeat") :
+            return item.Spoiled || item.Serving == null ? Loc.T("Corpse.NoMeat") :
                 Cooking.Warning(item.Serving) + Loc.T("Text.SocietyEquipment.Describe.05");
         if (item.BaseId.StartsWith(Cooking.Prefix, StringComparison.Ordinal) && item.Kind is Kind.Tool or Kind.Ingredient)
             return item.Kind == Kind.Tool ? Loc.T("Text.SocietyEquipment.Describe.06") :
@@ -106,6 +106,7 @@ public static partial class Society
             g.Log(Loc.T("Log.SocietyEquipment.Pickup.02", item.Label));
             return true;
         }
+        if (Smithing.IsBench(item)) BaseKnowledge.Learn(p, item);
         item.ShopMade = false; // Claimed before a raid ended, even if later dropped in the shop.
         if (item.Rarity == Rarity.Unique) Archive(g, item);
         g.Log(Loc.T("Log.SocietyEquipment.Pickup.03", item.Label));
@@ -172,7 +173,7 @@ public static partial class Society
     static bool Invoke(Game g, string effect, int power, Item? scroll = null)
     {
         Actor p = g.Player;
-        power = Talents.Power(p, effect, power);
+        int strength = SpellAmplification.Strength(p, effect, Talents.Power(p, effect, power), scroll != null);
         switch (effect)
         {
             case "鑑定":
@@ -180,19 +181,19 @@ public static partial class Society
                 return unknown != null ? Reveal(g, unknown) : Fail(g, scroll is { Identified: false } ? NoScrollTarget : Loc.T("Log.SocietyEquipment.Invoke.01"));
             case "火矢":
                 var target = g.PreferredEnemy(8);
-                return target != null ? Sim.Magic(g, target, scroll != null ? 12 + power * 2 : 9 + power, true) : Fail(g, Loc.T("Log.SocietyEquipment.Invoke.02"));
+                return target != null ? Sim.Magic(g, target, strength, true) : Fail(g, Loc.T("Log.SocietyEquipment.Invoke.02"));
             case "治癒":
-                Sim.Heal(g, p, 8 + power * 2);
+                Sim.Heal(g, p, strength);
                 CombatVisuals.Spell(g, p, p, effect);
                 g.Log(Loc.T("Log.SocietyEquipment.Invoke.03"));
                 return true;
             case "守護":
-                Sim.Ward(p, 30 + power * 5);
+                Sim.Ward(p, strength);
                 CombatVisuals.Spell(g, p, p, effect);
                 g.Log(Loc.T("Log.SocietyEquipment.Invoke.04"));
                 return true;
             case "灯明":
-                p.Torch += 120 + 15 * power;
+                p.Torch += strength;
                 CombatVisuals.Spell(g, p, p, effect);
                 g.Log(Loc.T("Log.SocietyEquipment.Invoke.05"));
                 return true;

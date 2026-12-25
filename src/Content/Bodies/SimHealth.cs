@@ -274,6 +274,7 @@ public static partial class Sim
     public static string Statuses(Actor a, bool includeVitals = true)
     {
         List<string> text = [];
+        if (a.DivineWrath > 0) text.Add(Loc.T("Faith.Wrath", a.DivineWrath));
         if (a.Hallucination > 0) text.Add(Loc.T("Hallucination.Status", a.Hallucination));
         if (includeVitals && AnatomyRules.Failing(a)) text.Add(Loc.T("Text.SimHealth.Statuses.01", AnatomyRules.LossPerTurn(a)));
         if (a.MindLimb > 0) text.Add(Loc.T("Text.SimHealth.Statuses.02", a.MindLimb));

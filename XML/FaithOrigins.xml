@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FaithOrigins relicChance="30" workshopChance="15" sharedChance="40">
+  <Origin id="Common01" origin="{god}を祀る坂道の百段目で、これを運んだ巡礼の足跡がふっつり途切れている。"/>
+  <Origin id="Common02" origin="{god}の祭壇にこれを置くと、焼け落ちたはずの鐘楼から鐘の音がした。"/>
+  <Origin id="Common03" origin="{god}の祭りで迷った子がこれを抱いていた。名乗った母親は三年前に死んだ人だった。"/>
+  <Origin id="Common04" origin="{god}に願をかけた石工は、神殿の礎にこれと自分の乳歯を納めた。"/>
+  <Origin id="Common05" origin="{god}の巡礼宿では、路銀の尽きた客がこれを預けると、誰でも一晩泊まれた。"/>
+  <Origin id="Common06" origin="{god}の巫女は神託を一度だけ書き損じた。削り残した一行にこの品の名がある。"/>
+  <Origin id="Common07" origin="大水の朝、{god}の社から流れ着いた箱には、これと濡れていない子猫がいた。"/>
+  <Origin id="Common08" origin="{god}の神官が七つの偽物を並べたところ、盲目の灯守だけが香りで本物を選んだ。"/>
+  <Origin id="Common09" origin="{god}の祭列の最後尾には空の輿があった。坂を下りきると中にこれがあった。"/>
+  <Origin id="Common10" origin="行方知れずの船乗りを待つ家族は、毎晩これを窓辺に置いて{god}へ灯を捧げた。"/>
+  <Origin id="Common11" origin="{god}の聖堂に住む白鳩が、巣の中でこれを卵のように温めていた。"/>
+  <Origin id="Common12" origin="{god}に仕えた写字生が余白に描いたいたずら絵に、この品を抱えて逃げる本人がいる。"/>
+  <Origin id="Common13" origin="{god}の縁日でこれを当てた老人は、毎年同じくじを引けるよう一本だけ木を植えた。"/>
+  <Origin id="Common14" origin="{god}の神像が握っていたこの品を外すと、掌から砂浜の小さな貝がこぼれた。"/>
+  <Origin id="Common15" origin="双子の神官がこれの所有を争い、{god}の前で日向と日陰を境に持ち主を決めた。"/>
+  <Origin id="Common16" origin="雪に閉ざされた{god}の庵で、春まで火を絶やさなかった少年への褒美だ。"/>
+  <Origin id="Common17" origin="{god}に帰郷を願った旅人は、故郷の井戸からこれを釣り上げて旅の終わりを知った。"/>
+  <Origin id="Common18" origin="{god}の神殿を移す折、これを積んだ荷車だけが古い参道に轍を残した。"/>
+  <Origin id="Common19" origin="{god}に仕える老犬が、息を引き取る前に掘り返した最後の宝だ。"/>
+  <Origin id="Common20" origin="婚礼の日、{god}の前で花嫁がこれを掲げると、遠くの山が二人の誓いを繰り返した。"/>
+  <Origin id="Common21" origin="{god}に捧げる合唱で、声を失った歌い手はこれを膝に置いて拍を取った。"/>
+  <Origin id="Common22" origin="疫病の村を訪ねた{god}の僧が、村に残った最後の墓掘りにこれを託した。"/>
+  <Origin id="Common23" origin="{god}への奉納品を売り払った盗人は、翌朝これで宿代を支払われたという。"/>
+  <Origin id="Common24" origin="夕暮れに{god}の祠の影が一番長く伸びる日、その先を掘った姉妹がこれを見つけた。"/>
+  <Origin id="Common25" origin="{god}の聖泉から水を汲む者は、先にこれを水面へ映すのが習わしだった。"/>
+  <Origin id="Common26" origin="{god}の神官に化けた狐が、正体を見抜いた娘に口止めの礼としてこれを渡した。"/>
+  <Origin id="Common27" origin="{god}に奉仕する渡し守は、名も知らぬ死者の舟賃としてこれを受け取った。"/>
+  <Origin id="Common28" origin="月のない晩、{god}の祭壇からこれを盗み出した者の影だけが石畳に取り残された。"/>
+  <Origin id="Common29" origin="{god}の祈祷所でこれを包んだ布は、代々の子供たちのおくるみに仕立て直された。"/>
+  <Origin id="Common30" origin="火事で聖堂を失った{god}の信徒は、再建の費用が集まるまでこれを質に入れた。"/>
+  <Origin id="Common31" origin="{god}を祀る島では、潮が引く一刻の間にだけこれを陸へ運ぶことが許された。"/>
+  <Origin id="Common32" origin="初めて文字を覚えた孤児が、これの包み紙に{god}への礼状を綴った。"/>
+  <Origin id="Common33" origin="王の葬列が通り過ぎるまで、{god}の小さな祠でこれが王冠の代わりを務めた。"/>
+  <Origin id="Common34" origin="{god}に沈黙を誓った修道士がただ一度声を出したのは、これを井戸に落とした時だ。"/>
+  <Origin id="Common35" origin="{god}の信徒が残した遺言には、この品を、自分を初めて笑わせてくれた道化へ譲るとあった。"/>
+  <Origin id="Common36" origin="{god}の門前で雨宿りをした旅人たちは、これの由来を一人一行ずつ作って夜を明かした。"/>
+  <Origin id="Common37" origin="山中で道を失った一行は、この品を担ぐ者が夢に見た{god}の足跡をたどって生還した。"/>
+  <Origin id="Common38" origin="{god}の聖堂の屋根裏で、古い風見鶏の向く先からこれが見つかった。"/>
+  <Origin id="Common39" origin="{god}の祭壇に並べられた百の贈り物のうち、差出人が明かされなかったのはこれ一つだ。"/>
+  <Origin id="Common40" origin="追放された{god}の神官は、国境を越えるとき故郷の土とこれだけを携えていた。"/>
+  <Origin id="Common41" origin="{god}の社の前でこれを拾った者は七歩歩くたびに振り向いた。背後に幼い足音がついてきたのだ。"/>
+  <Origin id="Common42" origin="{god}の神殿で百夜を徹した灯明の芯には、この品を結んでいた紐が使われた。"/>
+  <Origin id="Common43" origin="二つの村が一年交代でこれを迎え、受け渡しの日には{god}を讃える芝居を打った。"/>
+  <Origin id="Common44" origin="{god}の名を忘れた老人が、これに手を触れると幼い頃の祈りをすらすらと唱えた。"/>
+  <Origin id="Common45" origin="{god}の神官がこれを包む結び目を教えたのは、木の上で暮らす一匹の猿だけだった。"/>
+  <Origin id="Common46" origin="地震で祭壇が傾いた夜、これを抱いた{god}の神像だけは町のほうを向いていた。"/>
+  <Origin id="Common47" origin="{god}に供えたこれを持ち帰る役は、祭りの朝に最初に生まれた子の親が務めた。"/>
+  <Origin id="Common48" origin="砂に埋もれた{god}の門を掘り出すと、この品まで続く裸足の足跡が現れた。"/>
+  <Origin id="Common49" origin="{god}の巡礼を終えた老夫婦は、足を悪くして家に残った友のためにこれを持ち帰った。"/>
+  <Origin id="Common50" origin="冬至の朝、{god}の社でこれを授かった者は、その日から少しずつ影を取り戻した。"/>
+  <Origin id="Strife01" faith="Strife" origin="{god}の名に懸けた一騎打ちの賞品だ。両者が同時に倒れたので、審判が持ち帰った。"/>
+  <Origin id="Strife02" faith="Strife" origin="武器を失った殿軍はこれを旗印に踏みとどまり、夜明けまで{god}の軍歌を歌った。"/>
+  <Origin id="Strife03" faith="Strife" origin="{god}を奉じる老将は、降伏を勧める矢文にこれの在りかを添え、敵将の心を動かした。"/>
+  <Origin id="Strife04" faith="Strife" origin="{god}の武闘祭で十人抜きを果たした片腕の拳士が、これを最初の対手に贈った。"/>
+  <Origin id="Strife05" faith="Strife" origin="籠城の七日目、{god}の軍僧は城壁の上でこれを賭け、敵の弓兵と的当てをした。"/>
+  <Origin id="Strife06" faith="Strife" origin="{god}の闘士がこれを手に入れた晩、勝利を告げる太鼓は敗者の数だけ鳴らされた。"/>
+  <Origin id="Strife07" faith="Strife" origin="{god}の戦車隊が谷を渡った折、最後の一台にこれと両軍の負傷者が乗せられた。"/>
+  <Origin id="Strife08" faith="Strife" origin="決闘に遅れた剣士がこれを{god}に捧げて詫びた。待ちくたびれた相手とは生涯の友になった。"/>
+  <Origin id="Strife09" faith="Strife" origin="{god}の陣幕で軍議のたびに敵の本陣を表した品。これを倒す役は新兵に譲られた。"/>
+  <Origin id="Strife10" faith="Strife" origin="{god}の祭壇で剣を折った傭兵は、最後の給金の代わりにこれを受け取って戦場を去った。"/>
+  <Origin id="Strife11" faith="Strife" origin="二つの騎士団がこれを巡って争った末、{god}の前で互いの盾に相手の紋章を描いた。"/>
+  <Origin id="Strife12" faith="Strife" origin="{god}を信奉する斥候が敵陣から持ち帰った。報告書には「犬は寝ていた」とだけある。"/>
+  <Origin id="Strife13" faith="Strife" origin="城門を破った巨人が挑戦の証にこれを置いた。{god}の神官は子供用の木剣を送り返した。"/>
+  <Origin id="Strife14" faith="Strife" origin="{god}の競技場で名を上げた奴隷が、この品と引き換えにかつての仲間を買い戻した。"/>
+  <Origin id="Strife15" faith="Strife" origin="{god}に初陣の無事を願った母親が、帰還した息子に戦利品の数を聞かずこれを渡した。"/>
+  <Origin id="Strife16" faith="Strife" origin="{god}の戦士が負けるたびに結んだ赤い紐が、ついにはこの品を覆い尽くした。"/>
+  <Origin id="Strife17" faith="Strife" origin="敵の旗手と味方の槍兵が雪崩の下でこれを見つけ、{god}に誓って助け合い生還した。"/>
+  <Origin id="Strife18" faith="Strife" origin="{god}の闘技場の地下で、出番を待つ剣闘士たちがこれを回し持ち、故郷の名を告げ合った。"/>
+  <Origin id="Strife19" faith="Strife" origin="遠征のたび、{god}の軍旗を守る兵はこれを兜に入れて橋の強さを占った。"/>
+  <Origin id="Strife20" faith="Strife" origin="{god}の神前試合で負けを認めた最初の竜が、勝者の小さな手にこれを載せた。"/>
+  <Origin id="Magic01" faith="Magic" origin="{god}の魔術師が百年に一度だけ開く扉をくぐり、一息のうちにこれを持ち帰った。"/>
+  <Origin id="Magic02" faith="Magic" origin="{god}の書庫では、これを探す呪文だけが本の外へ逃げて廊下をさまよっている。"/>
+  <Origin id="Magic03" faith="Magic" origin="{god}の弟子が初めて召喚陣を描いた夜、現れたのは師匠の寝間着とこの品だった。"/>
+  <Origin id="Magic04" faith="Magic" origin="{god}の神殿で文字を凍らせる術が試された。春になるとこの品の名から先に溶けた。"/>
+  <Origin id="Magic05" faith="Magic" origin="鏡の向こうで暮らす{god}の信徒が、左右の区別を教わった礼にこれを寄越した。"/>
+  <Origin id="Magic06" faith="Magic" origin="{god}の星読みが星座を一つ消し、その空白にこれを隠すための座標を書いた。"/>
+  <Origin id="Magic07" faith="Magic" origin="{god}の導師が夢を瓶に詰めたとき、どうしても口を通らずに残ったのがこの品だ。"/>
+  <Origin id="Magic08" faith="Magic" origin="{god}の秘術で昨夜をやり直した者は、二度目の朝にだけこれを覚えていた。"/>
+  <Origin id="Magic09" faith="Magic" origin="{god}の術師たちが最も短い呪文を競った。これを浮かせた優勝者は一度まばたきをしただけだ。"/>
+  <Origin id="Magic10" faith="Magic" origin="魔力を使い果たした{god}の見習いが、この品に宿るかすかな熱で最後の灯をともした。"/>
+  <Origin id="Magic11" faith="Magic" origin="{god}の祭壇で封を解いた手紙に、まだ生まれていない術師からこの品の返却依頼があった。"/>
+  <Origin id="Magic12" faith="Magic" origin="ある{god}の司書はこれの真名を知り、口にせぬよう舌に忘却の術をかけた。"/>
+  <Origin id="Magic13" faith="Magic" origin="{god}の塔で使い魔の相続争いが起きた。これを継いだのは一番字のうまい鴉だった。"/>
+  <Origin id="Magic14" faith="Magic" origin="月食の一刻だけ重力を逆にした{god}の術師は、天井に積もった塵の中からこれを拾った。"/>
+  <Origin id="Magic15" faith="Magic" origin="{god}の魔法学校で開かれた最後の授業は、この品に施された封印を一人一つ解くことだった。"/>
+  <Origin id="Magic16" faith="Magic" origin="火の精霊と氷の精霊を同時に招いた{god}の巫女は、二人のあいだでこれを冷ました。"/>
+  <Origin id="Magic17" faith="Magic" origin="{god}に祈った人形師は、命を得た最初の木偶から「これは誰の夢か」と尋ねられた。"/>
+  <Origin id="Magic18" faith="Magic" origin="七人の魔女がこの品にまつわる記憶を一つずつ分け、{god}の月夜にだけ集まって語った。"/>
+  <Origin id="Magic19" faith="Magic" origin="{god}の塔を包む結界が一瞬だけ消えた。外から投げ込まれたのはこの品だった。"/>
+  <Origin id="Magic20" faith="Magic" origin="{god}を信じる魔術師は百の言葉でこれを鑑定し、最後に「母のものだ」と付け加えた。"/>
+  <Origin id="Skill01" faith="Skill" origin="{god}の神官は師匠の仕掛けた七重の錠を針一本で開け、最後の鍵の代わりにこれを見つけた。"/>
+  <Origin id="Skill02" faith="Skill" origin="二人の商人が{god}の市でこれを朝から値切った。日暮れには互いに店ごと交換していた。"/>
+  <Origin id="Skill03" faith="Skill" origin="{god}を祀る木彫師はこれを寸分違わず彫り上げたが、自分の手の震えで本物を見分けた。"/>
+  <Origin id="Skill04" faith="Skill" origin="罠師が{god}に捧げた難問だ。これを取るには、床板を鳴らして番人を起こす必要があった。"/>
+  <Origin id="Skill05" faith="Skill" origin="耳の聞こえない調律師が{god}の鐘を直した。指先で音を確かめた職人への謝礼がこれだ。"/>
+  <Origin id="Skill06" faith="Skill" origin="{god}の見習いがこの品を忍ばせた隠し戸は、師匠さえ見つけられず、工房ごと売りに出された。"/>
+  <Origin id="Skill07" faith="Skill" origin="{god}を信じる使節が両国の通訳にこれを渡した。たった一語の訳し直しで戦は避けられた。"/>
+  <Origin id="Skill08" faith="Skill" origin="目方の合わない天秤を直した{god}の細工師が、左右の皿の重さをそろえるために使った。"/>
+  <Origin id="Skill09" faith="Skill" origin="{god}の祭りの綱渡りで、これを頭に載せた芸人が半ばで一礼し、客席の全員を黙らせた。"/>
+  <Origin id="Skill10" faith="Skill" origin="{god}の信徒が素手で暴いた落とし穴の底で、ばねを押さえていたのがこの品だ。"/>
+  <Origin id="Skill11" faith="Skill" origin="{god}の門前で値を尋ねた旅人は、三日間の問答の末に店主からこれと暖簾を譲られた。"/>
+  <Origin id="Skill12" faith="Skill" origin="{god}の職人競べでは、これを包む紙を一度も破らずに中身を当てた仕立屋が勝った。"/>
+  <Origin id="Skill13" faith="Skill" origin="夜盗が{god}にこれを奉納した翌朝、宝物庫の警備を任された。最初の仕事は自分の抜け道を塞ぐことだった。"/>
+  <Origin id="Skill14" faith="Skill" origin="{god}の宮大工は釘を使わずにこの品を納める箱を組んだ。蓋を開けると箱は板に戻った。"/>
+  <Origin id="Skill15" faith="Skill" origin="市で言葉の通じない二人が、{god}の印を砂に描き、指折り数えてこの品の値を決めた。"/>
+  <Origin id="Skill16" faith="Skill" origin="{god}に仕える曲芸師は、舞台で投げたこれを客席の少年が受け止めた日に弟子を取った。"/>
+  <Origin id="Skill17" faith="Skill" origin="百の偽印を見破った鑑定人が、一つだけ読めない刻印の礼にこれを{god}へ捧げた。"/>
+  <Origin id="Skill18" faith="Skill" origin="{god}の交渉人が交わした契約には、この品を貸す間だけ相手の悪口を言わぬという一条がある。"/>
+  <Origin id="Skill19" faith="Skill" origin="{god}の織り手は、これを隠した場所までの道順を花模様に織り込み、娘に持たせた。"/>
+  <Origin id="Skill20" faith="Skill" origin="古い金庫を開けた{god}の鍵師は、これを依頼人に返したあと、元の錠に自分の名を彫った。"/>
+  <Origin id="Harvest01" faith="Harvest" origin="飢えた村で{god}に最後の種を捧げた農夫が、翌朝かかしに抱かせていたのがこの品だ。"/>
+  <Origin id="Harvest02" faith="Harvest" origin="{god}の祭りの大鍋をかき回した子供が、百人分の粥の底からこれをすくい上げた。"/>
+  <Origin id="Harvest03" faith="Harvest" origin="{god}の名を唱えて網を引いた漁師の話では、魚たちはこれを囲んで輪になっていた。"/>
+  <Origin id="Harvest04" faith="Harvest" origin="{god}に初穂を供えた村では、この品を一晩納屋に置いてから翌年の種籾を選んだ。"/>
+  <Origin id="Harvest05" faith="Harvest" origin="百年に一度花をつける果樹の根元で、{god}の庭師がこれと小さな木の匙を掘り当てた。"/>
+  <Origin id="Harvest06" faith="Harvest" origin="{god}を祀る牧場の乳牛が、この品を積んだ荷車にだけ毎朝ついてきた。"/>
+  <Origin id="Harvest07" faith="Harvest" origin="干ばつの年、{god}の巫女がこれを地面に置いた場所から蟹がはい出し、井戸の場所を教えた。"/>
+  <Origin id="Harvest08" faith="Harvest" origin="{god}の茸狩りの朝、籠いっぱいに集めた茸を分けていくと、底にこの品が残った。"/>
+  <Origin id="Harvest09" faith="Harvest" origin="{god}の水車小屋で暮らした粉ひきは、ひと袋の麦を挽く間にこれを巡る歌を歌い切った。"/>
+  <Origin id="Harvest10" faith="Harvest" origin="春の市で{god}の養蜂家がこれを手に入れた。巣箱から飛び出した蜂の群れが代金を蜜で払った。"/>
+  <Origin id="Harvest11" faith="Harvest" origin="{god}の葡萄園で最後の一房を摘んだ者は、冬のあいだこれを預かる権利を得た。"/>
+  <Origin id="Harvest12" faith="Harvest" origin="{god}の畑を荒らす猪を追った姉弟が、森の奥の古い塩場でこれを拾った。"/>
+  <Origin id="Harvest13" faith="Harvest" origin="{god}の豊年祭で一番大きな南瓜を割ると、種に埋もれたこの品が転がり出た。"/>
+  <Origin id="Harvest14" faith="Harvest" origin="凍った湖で{god}に祈り続けた釣り人は、春の最初の一投でこれを釣った。"/>
+  <Origin id="Harvest15" faith="Harvest" origin="{god}の神殿へパンを焼く一家は、朝一番に膨らんだ生地のそばへこれを置いた。"/>
+  <Origin id="Harvest16" faith="Harvest" origin="刈り入れを終えた{god}の信徒が、鎌を置いてこれを手渡すと、隣村との水争いが終わった。"/>
+  <Origin id="Harvest17" faith="Harvest" origin="{god}の薬草園で種を選り分けていた老婆が、名もない草を育てた礼にこれを授かった。"/>
+  <Origin id="Harvest18" faith="Harvest" origin="{god}に捧げる酒の最初の一滴をこれに垂らした蔵では、冬でも仕込み桶から歌が聞こえた。"/>
+  <Origin id="Harvest19" faith="Harvest" origin="{god}の神田を耕した老馬が引退する日、村人は花輪と一緒にこれを鞍に載せた。"/>
+  <Origin id="Harvest20" faith="Harvest" origin="{god}の果樹園に住む小鳥が、孵った雛の数だけこの品のそばに赤い実を並べた。"/>
+</FaithOrigins>

@@ -6,6 +6,7 @@
   <Def id="normalBonusSpeed" itemName="Speed" />
   <Def id="normalBonusRegeneration" itemName="Regeneration" />
   <Def id="normalBonusSpellPower" itemName="Spell Power" />
+  <Def id="normalCastAmplification" itemName="Spell Amplification" />
   <Def id="normalBonusAttackDown" itemName="Weak Blows" />
   <Def id="normalBonusDefenseDown" itemName="Frailty" />
   <Def id="normalBonusAccuracyDown" itemName="Inaccuracy" />
@@ -69,6 +70,7 @@
   <Def id="specialBonusEvasion" itemName="Elusion" />
   <Def id="specialBonusSpeed" itemName="Swiftness" />
   <Def id="specialBonusSpellPower" itemName="Sorcery" />
+  <Def id="specialCastAmplification" itemName="Archmage" />
   <Def id="specialBonusRegeneration" itemName="Renewal" />
   <Def id="specialBonusAttackDown" itemName="Powerlessness" />
   <Def id="specialBonusDefenseDown" itemName="Ruin" />

@@ -15,6 +15,8 @@ internal sealed partial class Adventure
     // Picking up an object must never automatically consume a field resource.
     IEnumerable<Row> GatheringRows(Action cancel)
     {
+        if (Construction.At(g, P.X, P.Y, P.Z) is { ShopOwnerId: 0, StationItem: not null } station)
+            yield return RecoverStation(station);
         foreach (var (x, y) in Farming.Nearby(g))
             if (Farming.At(g, x, y, 0) is { } stand && stand.Mature(g) && Sim.CanSee(g, x, y))
                 yield return PlantRow(stand, cancel);

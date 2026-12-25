@@ -45,10 +45,11 @@ internal sealed partial class Adventure
             }
             var risk = new AttackRisk(g);
             int bonus = EffectRisk.Bonus(P, f, item);
+            var preview = SpellAmplification.ForCast(P, f, bonus, item);
             foreach (var target in trace.Targets)
             {
                 if (f.Offensive) risk.Direct(target);
-                risk.Dose(target, f, Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell, bonus);
+                risk.Dose(target, preview, Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell, bonus);
             }
             string title = concealed ? SpellKnowledge.Label(P, f.Name) + Loc.T("UI.ArcaneAim.AimKey.01") : f.Name + (f.Spell ? Loc.T("UI.ArcaneAim.AimKey.02") : Loc.T("UI.ArcaneAim.AimKey.03"));
             risk.Resolve(this, title, Prepare, Back, !f.Spell && f.Effects.Any(d => Discipline.Harmful(d.Effect)), concealed);
@@ -82,7 +83,7 @@ internal sealed partial class Adventure
         string mode = !f.Spell ? Loc.T("UI.ArcaneAim.DrawAim.01") :
             item != null && Wonders.InfiniteWand(item) ? Loc.T("Eternal.Aiming") :
             item?.Kind == Kind.Wand ? Loc.T("UI.ArcaneAim.DrawAim.02", item.Charges, item.MaxCharges) :
-            item != null ? Loc.T("UI.ArcaneAim.DrawAim.03") : Loc.T("UI.ArcaneAim.DrawAim.04", CastPrice(f.Cost));
+            item != null ? Loc.T("UI.ArcaneAim.DrawAim.03") : Loc.T("UI.ArcaneAim.DrawAim.04", CastPrice(Faiths.Cost(P, f.Cost)));
         string action = concealed ? Loc.T("UI.ArcaneAim.DrawAim.05") : !f.Spell ? Loc.T("UI.ArcaneAim.DrawAim.06") : f.Form == Shape.罠 ? Loc.T("UI.ArcaneAim.DrawAim.07") : Loc.T("UI.ArcaneAim.DrawAim.08");
         int color = trace.Error.Length != 0 ? Coral : Aqua;
         c.Print(103, 20, Grid.Cut(concealed ? mode : $"{mode}   /   {f.Form}", 30), Gold);
@@ -113,9 +114,8 @@ internal sealed partial class Adventure
             return;
         }
         int line = 35;
-        int rank = item?.EffectivePower ?? P.SpellRanks.GetValueOrDefault(f.Name, 1);
-        int power = f.Spell ? Math.Max(1, rank + Talents.SpellBonus(P, Arcana.Skill(f))) : Discipline.Bonus(item!);
-        foreach (var dose in f.Effects.Take(5))
+        int power = EffectRisk.Bonus(P, f, item);
+        foreach (var dose in SpellAmplification.ForCast(P, f, power, item).Effects.Take(5))
             c.Print(3, line++, Grid.Cut(Exposure.Description(dose, power), 128), Discipline.Harmful(dose.Effect) ? Coral : Moss);
         string chance = Arcana.Aimed(f) ? Loc.T("UI.ArcaneAim.DrawAim.21", Talents.SpellChance(P, Arcana.Skill(f))) : "";
         string linger = f.Duration > 0 ? Loc.T("UI.ArcaneAim.DrawAim.22", f.Duration) : "";

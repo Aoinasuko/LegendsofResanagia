@@ -3,7 +3,7 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
-internal enum BuildingKind { Wall, Door, Bed, Sconce, Rack, Mana, Antidote, Ward, Bridge, Pillar, Floor, Stairs, Shrine, Ornament }
+internal enum BuildingKind { Wall, Door, Bed, Sconce, Rack, Mana, Antidote, Ward, Bridge, Pillar, Floor, Stairs, Shrine, Ornament, Workstation }
 
 public abstract class Furniture_Behavior : DefinitionBehavior
 {
@@ -17,6 +17,8 @@ public abstract class Furniture_Behavior : DefinitionBehavior
 internal sealed record BuildingPlan(string Id, string Name, BuildingKind Kind, char Glyph, int Color,
     WorkshopPart[] Choices, int Units, PartCost[] Extras, Facility[] Teachers, int Power, int Interval)
 {
+    public WorkshopPart? Station { get; init; }
+    public bool IsTerrain => Kind is BuildingKind.Wall or BuildingKind.Door or BuildingKind.Pillar or BuildingKind.Bridge || IsStorey;
     public Essence? CustomEffect { get; init; }
     public int Light { get; init; }
     public bool Bearing { get; init; }
@@ -38,6 +40,7 @@ internal sealed record BuildingPlan(string Id, string Name, BuildingKind Kind, c
         BuildingKind.Bed => Loc.T("Text.Construction.Description.07"),
         BuildingKind.Sconce => Light == 5 ? Loc.T("Text.Construction.Description.08") : Loc.T("Extension.WallLight", Light),
         BuildingKind.Rack => Loc.T("Text.Construction.Description.09"),
+        BuildingKind.Workstation => Loc.T("Station.Description"),
         BuildingKind.Ornament => Loc.T("Creation.Ornament"),
         _ => Loc.T("Text.Construction.Description.10", Flora.Amount(Effect, Power), Interval)
     };
@@ -55,7 +58,8 @@ public sealed class Furnishing
 {
     public string PlanId = "", MaterialId = "";
     public FurnitureDesign? Design;
-    public int BuilderId;
+    public int BuilderId, ShopOwnerId;
+    public Item? StationItem;
     public bool Shared;
     public int X, Y, Z, FacingX, FacingY;
     public Terrain Original;
@@ -63,8 +67,9 @@ public sealed class Furnishing
     public Furnishing? Support;
     public Dictionary<WearSlot, Item> Suits = [];
     internal BuildingPlan Plan => Design?.Style ?? Construction.Plans[PlanId];
-    internal string Name => Design?.Name ?? MaterialDefinitions.All[MaterialId].Name + Loc.T("Text.Construction.Name.01") + Plan.Name;
-    internal string Description => Design?.Description ?? Plan.Description;
+    internal string Name => StationItem?.Label ?? Design?.Name ?? MaterialDefinitions.All[MaterialId].Name + Loc.T("Text.Construction.Name.01") + Plan.Name;
+    internal string Description => StationItem != null ? Loc.T(ShopOwnerId != 0 ? "Station.Shop" : "Station.Own") :
+        Design?.Description ?? Plan.Description;
     internal char Glyph => Plan.Glyph;
     internal int Color => Plan.Color;
 }
@@ -97,6 +102,7 @@ internal static class Construction
             var id = e.Required("id");
             if (recipes.ContainsKey(id) || styles.ContainsKey(id)) throw e.Error($"家具の ID「{id}」が重複しています。");
             var kind = e.Choice<BuildingKind>("kind");
+            if (kind == BuildingKind.Workstation) throw e.Error("作業台は Workshop.xml の Bench で定義してください。");
             char symbol = e.Glyph();
             string color = e.Required("color");
             if (color.Length != 6 ||
@@ -163,6 +169,9 @@ internal static class Construction
             recipes.Add(id, plan);
         }
         if (recipes.Count == 0) throw root.Error("工法がありません。");
+        foreach (var plan in Workshop.Fixtures)
+            if (styles.ContainsKey(plan.Id) || !recipes.TryAdd(plan.Id, plan))
+                throw root.Error($"家具の ID「{plan.Id}」は作業台と重複しています。");
         Stability.Radius = radius;
         Styles = styles;
         Plans.Clear();
@@ -231,6 +240,7 @@ internal static class Construction
         if (tile.FloorMaterial != null && tile.Flood != null) return Loc.T("Text.Construction.Obstruction.04");
         var existing = At(g, x, y, p.Z);
         if (tile.Pillar != null) return Loc.T("Text.Construction.Obstruction.05");
+        if (tile.FaithAltar is { } altar) return Loc.T("Text.Construction.Obstruction.08", Altars.Name(g, altar));
         if (plan.Kind == BuildingKind.Sconce)
             return existing?.Plan.Kind == BuildingKind.Wall && tile.Terrain == Terrain.Wall ?
                 "" : Loc.T("Text.Construction.Obstruction.06");
@@ -306,10 +316,11 @@ internal static class Construction
     {
         var p = g.Player;
         var tile = p.Z == 0 ? g.Pin(x, y) : g.At(x, y, p.Z);
-        var work = new Furnishing { BuilderId = p.Id, PlanId = plan.Id, Design = design, MaterialId = materialId, X = x, Y = y, Z = p.Z, Original = tile.Terrain };
+        var work = plan.Station != null ? Workstations.Install(g, plan.Station.Create(g), x, y, p.Z, p.Id, 0) :
+            new Furnishing { BuilderId = p.Id, PlanId = plan.Id, Design = design, MaterialId = materialId, X = x, Y = y, Z = p.Z, Original = tile.Terrain };
         long key = Game.Index(x, y, p.Z);
         if (plan.Kind == BuildingKind.Bridge) Bridges.Cover(tile, materialId);
-        else
+        else if (plan.Station == null)
         {
             if (plan.Kind == BuildingKind.Sconce)
             {
@@ -341,6 +352,7 @@ internal static class Construction
     public static bool Dismantle(Game g, Furnishing f)
     {
         if (!Reach(g, f)) return false;
+        if (f.StationItem != null) return Workstations.Recover(g, f);
         if (f.Suits.Count > 0) return Fail(g, Loc.T("Log.Construction.Dismantle.01"));
         int salvage = f.Plan.Units / 2;
         if (salvage > 0 && !Society.CanCarry(g.Player, [new() { Kind = Kind.Resource, BaseId = "stock-" + f.MaterialId }]))
@@ -392,7 +404,7 @@ internal static class Construction
         if (work.Support != null) Removed(g, work.Support, true);
     }
 
-    static void Removed(Game g, Furnishing f, bool destroyed)
+    internal static void Removed(Game g, Furnishing f, bool destroyed)
     {
         if (f.Plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnRemoved(g, f, destroyed));
     }

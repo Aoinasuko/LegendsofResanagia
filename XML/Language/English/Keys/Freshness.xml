@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Freshness.Fresh">It is fresh.</Text>
+  <Text key="Freshness.Fading">It is starting to spoil.</Text>
+  <Text key="Freshness.Spoiled">It is rotten.</Text>
+  <Text key="Freshness.RottenName">Rotten {0}</Text>
+  <Text key="Freshness.Cooler">Keeps its contents from spoiling.</Text>
+  <Text key="Freshness.Aura">Preserves its contents. Carry it after identification to preserve everything in your pack.</Text>
+  <Text key="Freshness.RotLog">{0} items spoiled in your pack.</Text>
+  <Text key="Freshness.LostLog">{0} rotten items crumbled away.</Text>
+</Language>

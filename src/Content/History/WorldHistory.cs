@@ -193,6 +193,7 @@ public static partial class WorldGen
                 else if (tile.Terrain == Terrain.Door || tile.Terrain == Terrain.Wall && g.Roll(StructureCatalog.WallSurvival) != 0)
                     tile.Terrain = Terrain.Ground;
             }
+        Altars.Ruin(g, site);
         if (playerAction) Justice.Flee(g, site);
         else
         {
@@ -297,6 +298,7 @@ public static partial class WorldGen
         g.State = unchecked((uint)g.Seed * 2654435761u + 0x9E3779B9u);
         if (g.State == 0) g.State = 1;
         g.Name = Name(g);
+        Faiths.Initialize(g);
         Landscape(g);
         Flora.Generate(g);
         Discipline.Start(g);

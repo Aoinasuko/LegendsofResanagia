@@ -177,6 +177,6 @@ internal static class Reading
             if (unknown != null) Society.Reveal(g, unknown);
         }
         else if (spell == Wands.ChargeSpell && p.Bag.Find(Wands.NeedsCharge) is { } wand)
-            wand.Charges = Math.Min(wand.MaxCharges, wand.Charges + Wands.Recovery(p, power));
+            wand.Charges = Math.Min(wand.MaxCharges, wand.Charges + Wands.Recovery(p, power, fromItem: true));
     }
 }

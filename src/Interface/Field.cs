@@ -22,11 +22,12 @@ internal sealed partial class Adventure
     static int Hue(Item i) => i.Kind == Kind.Gold ? Gold : i.Identified ? DisplayRules.Colors[i.Rarity] : Dim;
     internal static (char Glyph, int Color) FacilityMark(Facility f) =>
         DisplayRules.Facilities.GetValueOrDefault(f, (' ', Dim));
-    internal static char Symbol(Item i) => DisplayRules.Symbols[i.Kind];
+    internal static char Symbol(Item i) => Smithing.IsBench(i) ? Construction.Plans[i.BaseId].Glyph : DisplayRules.Symbols[i.Kind];
     const int RopeColor = Moss;
     static char StairGlyph(Tile t) => t.Up && t.Down ? '↕' : t.Up ? '<' : t.Down ? '>' : '=';
     internal static (char Ch, int Ink) TileStyle(Tile t, int hash)
     {
+        if (t.FaithAltar != null) return (Altars.Glyph, Gold);
         if (t.Rope != null && t.Terrain == Terrain.Stairs) return (StairGlyph(t), RopeColor);
         if (t.Pillar != null) return ('O', MaterialDefinitions.All[t.Pillar].Group == "wood" ? 0xe3ae70 : 0xd5dae9);
         int hue = Tints[(int)t.Biome];
@@ -136,6 +137,7 @@ internal sealed partial class Adventure
                 }
                 else
                 {
+                    if (t.FaithAltar != null) bg = 0x493111;
                     if (Farming.At(g, x, y, P.Z) is { } stand)
                     {
                         (glyph, fg) = PlantGlyph(g, stand);

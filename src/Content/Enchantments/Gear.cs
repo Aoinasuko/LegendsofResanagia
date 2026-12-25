@@ -29,7 +29,7 @@ internal static class Gear
     static readonly Dictionary<string, Shape> shapes = [];
     static readonly Dictionary<Rarity, Count> counts = [];
     static Pattern[] normal = [], special = [];
-    static readonly string[] bonuses = ["攻撃", "防御", "命中", "回避", "速度", "再生", "魔力"];
+    static readonly string[] bonuses = ["攻撃", "防御", "命中", "回避", "速度", "再生", "魔力", SpellAmplification.Target];
 
     public static void Load()
     {
@@ -305,7 +305,8 @@ internal static class Gear
             var (kind, target) = group.Key;
             string name = kind == AffixKind.Stat && Enum.TryParse<Stat>(target, out var attribute)
                 ? Stats.Label(attribute) : BonusLabel(target);
-            lines.Add($"{name} {group.Sum(f => f.Value):+0;-0;±0}");
+            string unit = target == SpellAmplification.Target ? "%" : "";
+            lines.Add($"{name} {group.Sum(f => f.Value):+0;-0;±0}{unit}");
         }
         foreach (var scope in item.Affixes.Where(f => f.Kind == AffixKind.Resist).GroupBy(f => f.Whole).OrderBy(g => g.Key))
         {
@@ -335,6 +336,7 @@ internal static class Gear
         "速度" => Loc.T("UI.Sidebar.Speed"),
         "再生" => Loc.T("Gear.Regen"),
         "魔力" => Loc.T("Gear.SpellPower"),
+        SpellAmplification.Target => Loc.T("Gear.CastAmplification"),
         _ => Loc.Label(target)
     };
 }

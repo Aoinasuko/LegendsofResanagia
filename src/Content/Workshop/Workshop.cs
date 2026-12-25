@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml.Linq;
 
 namespace Resanagia;
@@ -5,14 +6,15 @@ namespace Resanagia;
 internal sealed record WorkshopPart(string Id, string Name, MaterialDef Material, int Weight, int Price,
     string Bench = "", Facility[]? Shops = null)
 {
+    public string BaseId => (Shops == null ? "stock-" : "bench-") + Id;
     public Item Create(Game g) => new()
     {
         Id = g.Id(),
-        BaseId = (Shops == null ? "stock-" : "bench-") + Id,
+        BaseId = this.BaseId,
         Name = Name,
         Appearance = Name,
         Kind = Shops == null ? Kind.Resource : Kind.Tool,
-        Effect = Shops == null ? "[Shift+F] 製作で使う材料。" : "[I] で設置し、隣か足元で [Shift+F] 製作。[G] で回収。",
+        Effect = Shops == null ? "[Shift+F] 製作で使う材料。" : Loc.T("Station.Portable"),
         MaterialId = Material.Id,
         Material = Material.Name,
         Power = 1,
@@ -50,6 +52,7 @@ internal static class Workshop
 {
     public static readonly Dictionary<string, WorkshopPart> Benches = [], Parts = [];
     public static readonly Dictionary<string, CraftPlan> Plans = [];
+    public static readonly List<BuildingPlan> Fixtures = [];
     public static readonly Dictionary<Facility, PartCost[]> Deliveries = [];
     public static readonly List<WorkshopPart[]> Rotating = [];
 
@@ -106,7 +109,9 @@ internal static class Workshop
     static WorkshopPart Read(XElement e)
     {
         var mat = MaterialDefinitions.All.GetValueOrDefault(e.Required("material")) ?? throw e.Error("不明な材質です。");
-        return new(e.Required("id"), e.Required("name"), mat, e.Number("weight", 1, 100000),
+        string id = e.Required("id");
+        string name = e.Name == "Bench" ? Loc.Xml("Workshop", id, "name", e.Required("name")) : e.Required("name");
+        return new(id, name, mat, e.Number("weight", 1, 100000),
             e.Number("price", 1, 9999), Shops: e.Name == "Bench" ? Shops(e, "shops") : null);
     }
 
@@ -114,13 +119,13 @@ internal static class Workshop
     internal static void Load(XElement root)
     {
         root.Only();
-        Benches.Clear(); Parts.Clear(); Deliveries.Clear(); Rotating.Clear(); Plans.Clear();
+        Benches.Clear(); Fixtures.Clear(); Parts.Clear(); Deliveries.Clear(); Rotating.Clear(); Plans.Clear();
         foreach (var e in root.Elements())
         {
             if (e.HasElements) throw e.Error("子要素は指定できません。");
             if (e.Name == "Bench")
             {
-                e.Only("id", "name", "material", "weight", "price", "shops");
+                e.Only("id", "name", "material", "weight", "price", "shops", "glyph", "color", "units", "parts", "class");
                 var entry = Read(e);
                 if (!Benches.TryAdd(entry.Id, entry)) throw e.Error("作業台 ID の重複です。");
             }
@@ -155,6 +160,24 @@ internal static class Workshop
             foreach (var m in d.Materials)
                 if (Parts.GetValueOrDefault(m.Id)?.Bench is null or "")
                     throw root.Error($"{d.Name} の材質「{m.Id}」に対応する Stock がありません。");
+        // Resolve the recipe after Stock so each bench has one portable and one installed form.
+        foreach (var e in root.Elements("Bench"))
+        {
+            var bench = Benches[e.Required("id")];
+            if (!Parts.TryGetValue(bench.Material.Id, out var main) || main.Bench == "")
+                throw e.Error("作業台の材質に対応する Stock が必要です。");
+            var extras = e.Attribute("parts") == null ? [] : Costs(e);
+            if (extras.Any(c => c.Part == main)) throw e.Error("作業台の主材は units にまとめてください。");
+            string rgb = e.Required("color");
+            if (rgb.Length != 6 || !int.TryParse(rgb, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var color))
+                throw e.Error("color は RGB ６桁で指定してください。");
+            Fixtures.Add(new(bench.BaseId, bench.Name, BuildingKind.Workstation, e.Glyph(), color,
+                [main], e.Number("units", 1, 99), extras, bench.Shops!, 0, 0)
+            {
+                Station = bench,
+                Behavior = ModHooks.Bind<Furniture_Behavior>(e)
+            });
+        }
         Deliveries.Add(Facility.Smith, regular.ToArray());
         foreach (var e in root.Elements("Delivery"))
         {

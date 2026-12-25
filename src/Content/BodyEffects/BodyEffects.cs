@@ -86,6 +86,16 @@ internal static class BodyEffects
         b.Grounded = 0;
     }
 
+    internal static void ClearCurses(Actor a, bool restoreFlight = false)
+    {
+        if (a.BodyClock is not { } b) return;
+        if (b.Wither > 0) Stats.Mutate(a, Stat.筋力, 5);
+        b.Doom = b.Still = b.Fever = b.Wither = 0;
+        b.DoomSource = b.FeverSource = null;
+        if (restoreFlight && b.Grounded > 0) RestoreFlight(a, b);
+        if (b.Empty) a.BodyClock = null;
+    }
+
     static void ReleaseShield(Actor a, BodyClock b)
     {
         int prior = a.Innate.GetValueOrDefault("魔法") - b.Barrier;
@@ -215,11 +225,7 @@ internal static class BodyEffects
                 Erase(g, a, source, magic, seed);
                 return;
             case Essence.BreakCurse:
-                if (a.BodyClock is not { } cursed) return;
-                if (cursed.Wither > 0) Stats.Mutate(a, Stat.筋力, 5);
-                cursed.Doom = cursed.Still = cursed.Fever = cursed.Wither = 0;
-                cursed.DoomSource = cursed.FeverSource = null;
-                if (cursed.Empty) a.BodyClock = null;
+                ClearCurses(a);
                 break;
             case Essence.Staunch:
                 foreach (var w in a.Wounds.Where(w => w.Bleeding)) w.Name = "縫合傷";
@@ -471,12 +477,8 @@ internal static class BodyEffects
                 Society.DropAt(g, a, Arrows.Make(g, Index(seed, int.MaxValue)));
                 break;
             case Essence.SpoilFood:
-                if (Pick(bag.Where(i => i.Kind == Kind.Food && !i.Name.StartsWith("腐敗した", StringComparison.Ordinal))) is not { } meal) return false;
-                var portion = Cooking.Food(meal) ?? new Portion("料理", meal.Name, false, false, 0);
-                meal.Serving = portion with { Poison = portion.Poison + n };
-                meal.Power = Math.Max(1, meal.Power / 2);
-                meal.Name = "腐敗した" + meal.Name;
-                meal.Appearance = "異臭のする食料";
+                if (Pick(bag.Where(i => i.Kind == Kind.Food && !i.Spoiled)) is not { } meal) return false;
+                Freshness.Spoil(meal, n);
                 break;
             case Essence.HoneBlade:
                 if (Pick(worn.Where(i => i.Kind == Kind.Weapon && Gear.Cuts(i) && !Gear.Bow(i) &&

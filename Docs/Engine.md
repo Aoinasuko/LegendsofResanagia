@@ -160,7 +160,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 [部位別の身体](Anatomy.md)は個体ごとに部位の種類・名前・HP と最大 HP、外層と内層の対応・損傷確率、脳と首の位置、義肢の位置、臓器不全の原因となった攻撃者を保存する。欠損は部位 HP が 0 かどうかで判定する。
 
-v0.06 の保存形式 30 は識別子 `LOR30` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-30.lor` を置き換える。直前の保存は `world-30.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-30.lor` という名前で戻す。v0.05 の `world-27.lor` など旧版の記録はそのまま残す。
+v0.07 の保存形式 31 は識別子 `LOR31` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-31.lor` を置き換える。直前の保存は `world-31.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-31.lor` という名前で戻す。v0.06 の `world-30.lor` など旧版の記録はそのまま残す。
 
 [博物館](Museum.md) は別ファイルの `museum.json` を用いる。登録時に現物のデータと表示文を保存する。新しい世界を生成するときに発行する `Game.WorldId` と品物の ID で展示を区別し、種が同じ世界も別に扱う。
 
@@ -215,6 +215,11 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | [HudChecks](../Test/HudChecks.cs) | 右欄の配置、全体HP・頭部HP・コア部位HP、視界と表示上限、画面端の調査、座標の非表示 |
 | GlyphChecks | XML の記号と生成した物の検査、地図・階層図の描画セルに漢字が混じらないこと |
 | BridgeChecks | 橋幅・材質、仲間との渡河、水中、橋上の建物と収納、橋の破壊と再建 |
+| FaithChecks / FaithUiChecks | 四柱の加護、作成時の選択、NPCの知性、祈りと奉納、日付の境界、改宗・神罰と保存 |
+| AltarChecks / PrayerHealingChecks | 教会、遺跡、ダンジョンの祭壇、状態異常と欠損部位の回復 |
+| FaithStoryChecks | 信仰由来の来歴130話、神と品の整合性 |
+| CompoundChecks | 複合効能の抽選、詠唱増幅、魔法書と巻物への継承 |
+| FreshnessChecks / FreshSuccessionChecks | 鮮度、食中毒、保冷と世代交代 |
 | RecallChecks | 未踏地点への転移防止、巻物と魔法の消費、地下からの帰還、5ターンの経過、近距離転移の範囲 |
 | StoreyChecks | 穴をふさぐ床、上下からの階段施工、複数階の増築、階段と橋の解体、保存・帰還 |
 | StabilityChecks | 斜めを含む 6 歩と 7 歩の境界、採掘・柱・階段・連鎖崩落と押し出し、材質別の被害 |
@@ -266,8 +271,9 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | MaterialChecks | 材質の断熱・燃焼・腐食・割れの条件、破損後の効果と再装備の制限 |
 | TimeChecks | 速度による行動回数、空腹と時刻、過積載、睡眠、個体差 |
 | TechnologyChecks | 薬と鎧の世代をまたぐ改良、発明国と普及年、地域限定の商品、旅立ち後の発展 |
-| ArtifactChecks、EternalChecks、DailyChecks | 道具100種、古代限定30種、専用・汎用の来歴、壺の変換と取消、灯り・照準・無限使用と保存、日用品20種、ロープの設置・往復・焼失・複数生物の落下と保存再開。`--check-tools --preview` で個別実行 |
-| InventoryChecks | 所持枠、材質と重量、収納、耐水性、唯一品の 392 通りの組み合わせ |
+| ArtifactChecks、EternalChecks、DailyChecks | 道具101種、古代限定30種、専用・汎用の来歴、壺の変換と取消、灯り・照準・無限使用と保存、日用品20種、ロープの設置・往復・焼失・複数生物の落下と保存再開。`--check-tools --preview` で個別実行 |
+| InventoryChecks | 所持枠、材質と重量、収納、耐水性、唯一品の 393 通りの組み合わせ |
+| FreshnessChecks、FreshSuccessionChecks | 生ものの鮮度、腐敗と食中毒、腐敗後の消滅、保冷の中断と再開、世代交代後の保管 |
 | EquipmentChecks | 装備の競合、ペット、射線と熟練度、付与数、重複耐性、専用効果 |
 | ElementChecks | 9 属性、煙と蒸気、通電、出血、個別治療と凍傷、変異 |
 | ItemChecks | 原型から製法・在庫・現物への反映、材質名と性能、食料、持ち物と情報一覧から年代記への移動、博物館の登録・再読込・削除 |

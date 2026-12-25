@@ -63,7 +63,7 @@ internal static class EnemySkills
 
     internal static bool CanCast(Game g, Actor a, Actor foe, Technique r, bool requireMp = true)
     {
-        if (requireMp && a.Mp < r.Cost || a.Distance(foe) > r.Range || r.Hurt && !Tactics.Hurt(a)) return false;
+        if (requireMp && a.Mp < Faiths.Cost(a, r.Cost) || a.Distance(foe) > r.Range || r.Hurt && !Tactics.Hurt(a)) return false;
         if (r.Handler is not { } handler) return true;
         if (!ModHooks.Enabled(handler)) return false;
         try { return handler.CanCast(g, a, r.Self ? a : foe); }
@@ -80,7 +80,7 @@ internal static class EnemySkills
     internal static void Cast(Game g, Actor a, Actor foe, Technique r)
     {
         var target = r.Self ? a : foe;
-        a.Mp -= r.Cost;
+        a.Mp -= Faiths.Cost(a, r.Cost);
         a.Cooldown = r.Cooldown(g);
         CombatVisuals.Spell(g, a, target, r.Id);
         if (target != a) CreatureLore.Engage(g, a, target);

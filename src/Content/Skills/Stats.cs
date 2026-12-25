@@ -49,7 +49,7 @@ internal static class Stats
         foreach (var item in Gear.Equipped(a)) sum += Contribution(item, stat, name);
         return sum;
     }
-    static int Raw(Actor a, Stat stat) => Base(a, stat) + Mutation(a, stat) + Equipment(a, stat) +
+    static int Raw(Actor a, Stat stat) => Base(a, stat) + Mutation(a, stat) + Equipment(a, stat) + Faiths.Attribute(a, stat) +
         (a.Passives.Count == 0 ? 0 : Passives.Bonus(a, PassiveKind.Stat, stat.ToString()));
     public static int Value(Actor a, Stat stat) => Math.Max(1, Raw(a, stat));
     public static int Delta(Actor a, Stat stat) => Value(a, stat) - 10;

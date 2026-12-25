@@ -22,7 +22,8 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.14"), Keys.C),
         (Loc.T("UI.Shortcuts.Actions.15"), Keys.W),
         (Loc.T("UI.Shortcuts.Actions.16"), Keys.N),
-        (Loc.T("UI.Shortcuts.Actions.17"), Keys.P),
+        (Loc.T("UI.Shortcuts.Actions.17"), Keys.Shift | Keys.P),
+        (Loc.T("Faith.Action"), Keys.P),
         (Loc.T("UI.Shortcuts.Actions.18"), Keys.Shift | Keys.M),
         (Loc.T("UI.Shortcuts.Actions.19"), Keys.U),
         (Loc.T("UI.Shortcuts.Actions.20"), Keys.V),
@@ -36,7 +37,6 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.28"), Keys.D),
         (Loc.T("UI.Shortcuts.Actions.29"), Keys.D1),
         (Loc.T("UI.Shortcuts.Actions.30"), Keys.B),
-        (Loc.T("UI.Shortcuts.Actions.31"), Keys.D2),
         (Loc.T("UI.Shortcuts.Actions.32"), Keys.Shift | Keys.F),
         (Loc.T("UI.Shortcuts.Actions.33"), Keys.J),
         (Loc.T("UI.Shortcuts.Actions.34"), Keys.Shift | Keys.H),
@@ -65,7 +65,7 @@ internal static class Shortcuts
         if (key == Keys.None) return Loc.T("UI.Shortcuts.Label.01");
         if (key == Keys.X) return ";";
         if (key == Keys.L) return "/";
-        if (key is Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M) return key.ToString().ToLowerInvariant();
+        if (key is Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M or Keys.P) return key.ToString().ToLowerInvariant();
         if (key == Keys.PageUp) return "PgUp";
         if (key == Keys.PageDown) return "PgDn";
         var code = key & Keys.KeyCode;

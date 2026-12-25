@@ -50,7 +50,6 @@ internal sealed partial class Adventure
             case Keys.Oemcomma: case Keys.G: GroundItems(); break;
             case Keys.Shift | Keys.J: ErrandMenu(); break;
             case Keys.D1: MiningMenu(); break;
-            case Keys.D2: ConstructionMenu(); break;
             case Keys.H: Health(); break;
             case Keys.S: Act(() => Traps.Search(g)); break;
             case Keys.C: case Keys.Shift | Keys.C: DisarmMenu(); break;
@@ -77,27 +76,29 @@ internal sealed partial class Adventure
             case Keys.U: if (P.Z != 0) TowardSurface(); else if (g.MarkX >= 0) Travel(g.MarkX, g.MarkY); else g.Log(Loc.T("Log.Commands.ExecuteField.01")); break;
             case Keys.Shift | Keys.H: History(); break;
             case Keys.J: Journal(); break;
-            case Keys.P: Party(); break;
+            case Keys.P: Worship(); break;
+            case Keys.Shift | Keys.P: Party(); break;
             case Keys.N: Abilities(); break;
             case Keys.L: OpenLog(); break;
             case Keys.X: StartInspect(P.X, P.Y); break;
             case Keys.Escape: Pause(); break;
         }
     }
-    void Act(Func<bool> command, bool tick = true, int cost = 1)
+    void Act(Func<bool> command, bool tick = true, int cost = 1, bool prayer = false)
     {
         bool wasWon = g.Won;
 
         CloseMenu();
         int speed = Sim.Speed(P);
-        if (P.Sleep > 0) route.Clear();
-        else if (Sim.Immobilized(P))
+        // Silent prayer can be made even while the body cannot move.
+        if (!prayer && P.Sleep > 0) route.Clear();
+        else if (!prayer && Sim.Immobilized(P))
         {
             route.Clear();
             g.Log(P.Unconscious ? Sim.VitalStatus(P) + Loc.T("Log.Commands.Act.01") : Loc.T("Log.Commands.Act.02"));
             Sim.Tick(g);
         }
-        else if (Sim.Controlled(P)) route.Clear();
+        else if (!prayer && Sim.Controlled(P)) route.Clear();
         else if (command())
         {
             BaseKnowledge.Observe(g);
@@ -111,7 +112,7 @@ internal sealed partial class Adventure
                 }
             Scenarios.Evaluate(g);
         }
-        if (Sim.Controlled(P) && g.Won == wasWon)
+        if (!prayer && Sim.Controlled(P) && g.Won == wasWon)
         {
             route.Clear();
             Sim.ResolveCharm(g);
@@ -214,7 +215,7 @@ internal sealed partial class Adventure
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.04"), details, () => ItemSubmenu(() => PlantSeedMenu(i)), Moss));
         else if (i.Kind == Kind.Arrow) AddArrowOptions(i, actions);
         else if (Smithing.IsBench(i))
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), OnOverview(details, Loc.T("UI.Commands.ItemMenu.06")), () => Act(() => Society.Drop(g, i)), Gold));
+            actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), OnOverview(details, Loc.T("UI.Commands.ItemMenu.06")), () => Act(() => Workstations.Place(g, i, P.X, P.Y)), Gold));
         else if (i.Kind == Kind.Resource)
         {
             if (Discipline.Contents(g, i) is { } liquid)
@@ -222,7 +223,7 @@ internal sealed partial class Adventure
                     () => Act(() => Discipline.Drink(g, i)), Aqua));
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.08"), details, () => ItemSubmenu(CraftMenu), Gold));
         }
-        else if (Fishing.IsTackle(i))
+        else if (Fishing.IsTackle(i) && !i.Spoiled)
             actions.Add(new(Loc.T("Action.Angle"), details, () => ItemSubmenu(() => FishingMenu(i)), Aqua));
         else if (Mining.IsTool(i)) actions.Add(new(Loc.T("UI.Commands.ItemMenu.09"), details, StartDig, Gold));
         else if (Restoration.IsProsthesis(i)) ProsthesisActions(i, actions, details);
@@ -231,10 +232,12 @@ internal sealed partial class Adventure
                 () => KnifeMenu(i, ResumeItemMenu()) : null, Cooking.ReadyKnife(i) ? Coral : Dim));
         else if (i.Kind == Kind.Corpse)
         {
-            if (i.Serving != null) ButcherAction(i, actions);
+            if (!i.Spoiled && i.Serving != null) ButcherAction(i, actions);
         }
         else if (i.Kind is Kind.Tool or Kind.Ingredient)
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.11"), details, () => ItemSubmenu(CookingMenu), Gold));
+        {
+            if (!i.Spoiled) actions.Add(new(Loc.T("UI.Commands.ItemMenu.11"), details, () => ItemSubmenu(CookingMenu), Gold));
+        }
         else if (i.Kind == Kind.Sign) SignActions(i, actions);
         else if (i.Kind == Kind.Cage) actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), Loc.T("UI.Commands.ItemMenu.12"), () => Act(() => Society.Drop(g, i)), Gold));
         else if (i.Kind is not (Kind.Blood or Kind.Material or Kind.Gold) && !Arrows.Oil(i.Effect) && i.Effect != "白紙")

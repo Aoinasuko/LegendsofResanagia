@@ -6,11 +6,18 @@ internal sealed partial class Adventure
 {
     void CreationRows(List<Row> entries, int x, int y, ref int previous)
     {
-        if (Construction.Styles.Count == 0) return;
-        BaseKnowledge.Observe(g);
+        foreach (var item in P.Bag.Where(i => Smithing.IsBench(i) && !Markets.Unpaid(i) && i.Durability > 0).DistinctBy(i => i.BaseId))
+        {
+            var plan = Construction.Plans[item.BaseId];
+            string reason = Construction.Obstruction(g, plan, x, y);
+            entries.Add(new($"{plan.Glyph}   " + Loc.T("Station.Place", item.Label),
+                reason == "" ? Loc.T("Station.Own") : reason,
+                reason == "" ? () => Act(() => Workstations.Place(g, item, x, y)) : null, reason == "" ? plan.Color : Dim));
+        }
+        if (Construction.Styles.Count == 0 && !Workshop.Fixtures.Any(f => f.Learned(P))) return;
         // Every Design is free-standing floor furniture. A blocked tile stops
         // the whole group before the player is asked for a name.
-        string blocked = Construction.Obstruction(g, Construction.Styles.Values.First(), x, y);
+        string blocked = Construction.Obstruction(g, Construction.Styles.Values.FirstOrDefault() ?? Workshop.Fixtures.First(), x, y);
         entries.Add(new(Loc.T("Creation.New"), blocked == "" ? Loc.T("Creation.Hint") : blocked,
             blocked == "" ? () => CreationBases(x, y) : null, blocked == "" ? Gold : Dim));
         foreach (var design in P.Designs)
@@ -35,6 +42,7 @@ internal sealed partial class Adventure
             entries.Add(new($"{def.Label}   ×{count}", count > 0 ? Loc.T("Creation.Hint") : Loc.T("Creation.Missing", def.Label),
                 count > 0 ? () => CreationStyles(def, x, y) : null, count > 0 ? Paper : Dim));
         }
+        StationCreationRows(entries, x, y);
         if (entries.Count == 0) entries.Add(new(Loc.T("Creation.Unknown"), Loc.T("Creation.Hint"), null, Dim));
         Open(Loc.T("Creation.Base"), entries.OrderBy(r => r.Choose == null), () => BuildAt(x, y));
     }

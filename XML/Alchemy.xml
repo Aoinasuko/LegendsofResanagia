@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Alchemy interval="5" spells="罠 発射物 接触 光線 自己中心 霧" potions="霧 飛散 液溜まり 塗布">
+<Alchemy interval="5" doubleSpell="30" tripleSpell="10" spells="罠 発射物 接触 光線 自己中心 霧" potions="霧 飛散 液溜まり 塗布">
+  <!-- 歴史上で生まれる呪文のうち、2効能と3効能の割合（％）。残りは単一効能。 -->
   <!-- 蒸留水は既存の調薬素材を使用。各地の水の性質と濃さは創世時に決定。 -->
   <Liquid id="water" name="蒸留水" source="店" effects="Antidote" min="1" max="2" />
   <Liquid id="river" name="川水" source="川" effects="Heal Mana Light Food Antidote Frost" min="1" max="5" />

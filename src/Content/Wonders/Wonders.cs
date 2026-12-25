@@ -30,7 +30,7 @@ internal static partial class Wonders
         item.Name = ItemNames.Unique(g, item, rule.Tool?.Name ?? rule.Basis.Label);
         item.Recipe = rule.Title;
         item.Appearance = item.Kind switch { Kind.Journal => rule.Title, Kind.Potion => "泡立つ薬瓶",
-            Kind.Container => "刺繍のある鞄", Kind.Scroll => "金縁の巻物", _ => rule.Basis.Label };
+            Kind.Container => rule.Basis.Preserve ? rule.Basis.Label : "刺繍のある鞄", Kind.Scroll => "金縁の巻物", _ => rule.Basis.Label };
         item.Effect = "奇跡";
         item.Price = 450;
         item.Rarity = Rarity.Unique;
@@ -79,6 +79,7 @@ internal static partial class Wonders
         var rule = Of(item);
         if (rule?.Tool is { AncientOnly: true } tool) return DescribeArtifact(item, tool);
         string capacity = Loc.T("Text.Wonders.Describe.03", (item.Waterproof ? Loc.T("Text.Wonders.Describe.01") : Loc.T("Text.Wonders.Describe.02")), item.Contents.Count, item.Power);
+        if (Freshness.Cooled(item)) capacity += "\n" + Freshness.Description(item);
         if (rule == null) return item.Kind == Kind.Container ? Loc.T("Text.Wonders.Describe.04", capacity) : Loc.T("Text.Wonders.Describe.05");
         return item.Kind switch
         {

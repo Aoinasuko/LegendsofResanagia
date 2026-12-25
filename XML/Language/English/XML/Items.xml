@@ -101,4 +101,5 @@
   <Def id="manaCell" name="Capacitor" effect="Ancient vessel" />
   <Def id="worryStone" name="Polished Stone" effect="Ancient vessel" />
   <Def id="windChimes" name="Wind Chime" effect="Ancient vessel" />
+  <Def id="cooler" name="Cooler box" />
 </Language>

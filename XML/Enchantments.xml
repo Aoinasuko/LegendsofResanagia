@@ -18,6 +18,7 @@
     <Bonus id="normalBonusSpeed" target="速度" min="1" max="4" weight="11" itemName="俊足" />
     <Bonus id="normalBonusRegeneration" target="再生" min="1" max="1" weight="6" itemName="再生" />
     <Bonus id="normalBonusSpellPower" target="魔力" min="1" max="3" weight="10" itemName="魔法増幅" />
+    <Bonus id="normalCastAmplification" target="詠唱増幅" min="5" max="15" weight="8" itemName="詠唱増幅" />
     <Bonus id="normalBonusAttackDown" target="攻撃" min="-2" max="-1" weight="6" itemName="鈍撃" />
     <Bonus id="normalBonusDefenseDown" target="防御" min="-2" max="-1" weight="6" itemName="脆弱" />
     <Bonus id="normalBonusAccuracyDown" target="命中" min="-5" max="-1" weight="6" itemName="手ぶれ" />
@@ -88,6 +89,7 @@
     <Bonus id="specialBonusEvasion" target="回避" min="10" max="18" weight="5" itemName="見切り" />
     <Bonus id="specialBonusSpeed" target="速度" min="12" max="24" weight="6" itemName="神速" />
     <Bonus id="specialBonusSpellPower" target="魔力" min="6" max="12" weight="5" itemName="魔導" />
+    <Bonus id="specialCastAmplification" target="詠唱増幅" min="25" max="45" weight="4" itemName="大魔導" />
     <Bonus id="specialBonusRegeneration" target="再生" min="2" max="4" weight="5" itemName="超再生" />
     <Bonus id="specialBonusAttackDown" target="攻撃" min="-8" max="-4" weight="5" itemName="無力" />
     <Bonus id="specialBonusDefenseDown" target="防御" min="-8" max="-4" weight="5" itemName="崩壊" />

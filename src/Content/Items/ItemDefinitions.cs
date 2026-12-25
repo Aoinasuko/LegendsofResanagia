@@ -8,6 +8,8 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
     string Effect, string Appearance, MaterialDef[] Materials, int Weight, bool Waterproof)
 {
     public string Label => Loc.Xml(Kind switch { Kind.Weapon => "Weapons", Kind.Armor => "Armor", _ => "Items" }, Id, "name", Name);
+    public int? FreshHours { get; init; }
+    public bool Preserve { get; init; }
     public Nutrient[] Nutrients { get; init; } = [];
     public Item_Behavior? Behavior { get; init; }
 
@@ -95,9 +97,9 @@ internal static class ItemDefinitions
                 if (kind is Kind.Arrow or Kind.Wand) e.Only("id", "name", "class", "power", "price", "materials", "weight");
                 else if (gear) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "slot", "hands", "style", "range");
                 else if (magic) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight");
-                else if (kind == Kind.Tool) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "appearance");
-                else if (kind == Kind.Container) e.Only("id", "name", "class", "power", "price", "material", "weight", "waterproof");
-                else if (kind == Kind.Food) e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight", "nutrition");
+                else if (kind == Kind.Tool) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "appearance", "freshHours");
+                else if (kind == Kind.Container) e.Only("id", "name", "class", "power", "price", "material", "weight", "waterproof", "preserve");
+                else if (kind == Kind.Food) e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight", "nutrition", "freshHours");
                 else e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight");
                 string id = e.Required("id"), name = e.Required("name");
                 string effect = magic || kind == Kind.Tool ? e.Required("effect") :
@@ -112,6 +114,8 @@ internal static class ItemDefinitions
                     e.Number("power", 1, 9999), e.Number("price", kind == Kind.Blood ? 0 : 1, 9999),
                     effect, (string?)e.Attribute("appearance") ?? name, Resolve(e, gear || kind is Kind.Arrow or Kind.Wand), e.Number("weight", 1, 1000000), e.Flag("waterproof"))
                 {
+                    FreshHours = e.Attribute("freshHours") != null ? e.Number("freshHours", 0, 8760) : null,
+                    Preserve = e.Flag("preserve"),
                     Nutrients = ReadNutrients(e),
                     Behavior = ModHooks.Bind<Item_Behavior>(e) ?? (kind == Kind.Torch ? new Item_Torch { Id = id } : null)
                 };

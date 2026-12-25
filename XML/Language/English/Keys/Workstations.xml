@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Station.Portable">Set up here with [i]. Craft with [Shift+F]. Pack up with [b].</Text>
+  <Text key="Station.Description">Stand on or beside it and press [Shift+F]. Obtaining one teaches its design.</Text>
+  <Text key="Station.Shop">Shop equipment. Free to use during business hours. Removing it is theft.</Text>
+  <Text key="Station.Own">Craft with [Shift+F] from here or one step away. Pack up with [b].</Text>
+  <Text key="Station.Closed">Unavailable right now.</Text>
+  <Text key="Station.Use">Use workbench</Text>
+  <Text key="Station.Recover">Pack up {0}</Text>
+  <Text key="Station.Place">Set up {0}</Text>
+</Language>

@@ -47,13 +47,13 @@ internal static class Talents
         return hit;
     }
 
-    public static int Cost(Actor a, string name) => name switch
+    public static int Cost(Actor a, string name) => Faiths.Cost(a, name switch
     {
         "鑑定" => Math.Clamp(3 - (SpellLevel(a, name) - 1 + Stats.Delta(a, Stat.知力)) / 5, 1, 3),
         "灯明" => 2,
         Recall.Spell => 6,
         _ => a.Schools?.GetValueOrDefault(name)?.Cost ?? 4
-    };
+    });
 
     public static int Rapport(Actor a) => Math.Max(-1, (Level(a, Talent.交渉) - 1 + Stats.Delta(a, Stat.魅力)) / 3);
     public static int Discount(Actor a) => Math.Clamp(Level(a, Talent.交渉) - 1 + Stats.Delta(a, Stat.魅力), 0, 20);

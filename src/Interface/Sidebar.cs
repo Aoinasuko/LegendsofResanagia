@@ -22,13 +22,14 @@ internal sealed partial class Adventure
         SidebarPair(c, 1, g.Name, Gold, $"{Sim.Temperature(g, P.X, P.Y)}℃", Paper);
         c.Print(SidebarX, 2, Date, Aqua);
         SidebarPair(c, 3, place, White, level, P.Z == 0 ? Dim : Gold);
-        string terrain = tile.Flood != null && tile.Aquatic ? Loc.T("UI.Sidebar.DrawSidebar.01") :
+        string terrain = tile.FaithAltar is { } altar ? $"{Altars.Glyph} {Altars.Name(g, altar)}" :
+            tile.Flood != null && tile.Aquatic ? Loc.T("UI.Sidebar.DrawSidebar.01") :
             water ? Loc.T("UI.Sidebar.DrawSidebar.02", TileName(tile), tile.Depth) :
             tile.Rope != null ? $"{StairGlyph(tile)}  {TileName(tile)}" :
             tile.Up && tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.03") : tile.Up ? Loc.T("UI.Sidebar.DrawSidebar.04") : tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.05") :
             tile.BridgeMaterial != null ? Bridges.Name(tile) :
             tile.Facility != Facility.None ? Facilities[(int)tile.Facility] : TileName(tile);
-        int terrainColor = tile.Rope != null && !tile.Aquatic ? RopeColor : Dim;
+        int terrainColor = tile.FaithAltar != null ? Gold : tile.Rope != null && !tile.Aquatic ? RopeColor : Dim;
         if (tile.Trap is { Found: true } floorTrap)
             c.Print(SidebarX, 4, Grid.Cut("^  " + floorTrap.Name, SidebarWidth), Coral);
         else if (g.Ground.FirstOrDefault(i => AtFeet(i) && i.Trap is { Found: true }) is { } chest)

@@ -346,6 +346,7 @@ public static partial class Sim
         g.Turn++;
         if (ModHooks.Active) ModHooks.Start(g);
         g.Minute += Game.MinutesPerTurn;
+        if (g.Turn % Game.TurnsPerHour == 0) Freshness.Advance(g, 1);
         if (g.Minute >= 1440)
         {
             g.Minute -= 1440;
@@ -381,6 +382,7 @@ public static partial class Sim
             Justice.ResolveRaids(g);
             if (g.Turn % 64 == 0) g.TrimTerrain();
         }
+        if (g.Player.DivineWrath > 0 && --g.Player.DivineWrath == 0) g.Log(Loc.T("Faith.End"));
         if (ModHooks.Active) ModHooks.End(g);
         if (!plannedSleep && g.Player.Rest == Actor.MaxRest) g.Player.Sleep = 0;
     }

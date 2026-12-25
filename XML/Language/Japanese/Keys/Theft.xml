@@ -7,7 +7,7 @@
   <Text key="Theft.Name">窃盗</Text>
   <Text key="Theft.Title">窃盗 Lv {0}    /    相手か場所を選ぶ</Text>
   <Text key="Theft.Items">窃盗    /    {0}</Text>
-  <Text key="Theft.Help">足元か隣の品物、相手の持ち物や装備を盗む。&#10;筋力が高いほど重い品を盗める。窃盗技能で発覚しにくくなる。</Text>
+  <Text key="Theft.Help">足元か隣の品物・店の作業台・相手の持ち物や装備を盗む。&#10;筋力が高いほど重い品を盗める。窃盗技能で発覚しにくくなる。</Text>
   <Text key="Theft.Limit">盗める重さ    {0} まで</Text>
   <Text key="Theft.Confirm">盗む</Text>
   <Text key="Theft.Warning">見つかると持ち主と目撃者の好感度が下がり、街では衛兵を呼ばれる。</Text>

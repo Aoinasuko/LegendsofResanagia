@@ -41,11 +41,12 @@ internal sealed partial class Adventure
         var plot = stand.Plot;
         string location = $"{Biomes[(int)g.At(stand.X, stand.Y).Biome]}  {Bearing(stand.X, stand.Y)}    {Sim.Temperature(g, stand.X, stand.Y, 0)} ℃";
         string state = plot == null ? Loc.T("UI.Farming.FarmDescription.01") :
-            Loc.T("UI.Farming.FarmDescription.04", plot.Amount, (plot.Watered ? Loc.T("UI.Farming.FarmDescription.02") : Loc.T("UI.Farming.FarmDescription.03"))) +
+            Loc.T("UI.Farming.FarmDescription.04", plot.Amount + Faiths.Gift(P).ExtraCrops, (plot.Watered ? Loc.T("UI.Farming.FarmDescription.02") : Loc.T("UI.Farming.FarmDescription.03"))) +
             (stand.Mature(g) ? Loc.T("UI.Farming.FarmDescription.05") : Loc.T("UI.Farming.FarmDescription.06") + FarmDate(plot.Ready));
         if (stand.Patch is { } patch)
             state = (PlantKnowledge.KnowsEcology(P, plant) ? Loc.T("UI.Farming.FarmDescription.07", Game.BearingFrom(stand.X, stand.Y, patch.FromX, patch.FromY)) : "") +
                 (stand.Mature(g) ? state : Loc.T("UI.Farming.FarmDescription.08") + FarmDate(patch.Ready));
+        if (plot == null) state += "\n" + Loc.T("Faith.Chance", Faiths.GatheringChance(P));
         if (Farming.HarvestOwner(g, stand) is { } owner)
             state += "\n" + Loc.T("Fields.Owned", owner.Name) + "  " + Loc.T("Fields.Theft");
         if (plot != null && g.At(stand.X, stand.Y).Tilled)

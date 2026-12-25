@@ -1,0 +1,36 @@
+<Language>
+  <Text key="Faith.Label">Faith</Text>
+  <Text key="Faith.Level">Devotion {0}</Text>
+  <Text key="Faith.Lives">Faith   {0}</Text>
+  <Text key="Faith.Offer">Offer to {0}  +{1}</Text>
+  <Text key="Faith.Given">Offered {0} to {1}. Devotion +{2} ({3})</Text>
+  <Text key="Faith.Growth">Blessing   {0} +{1}</Text>
+  <Text key="Faith.Discount"> ({0}% off by grace)</Text>
+  <Text key="Faith.Critical">  Critical hit!</Text>
+  <Text key="Faith.Wants">Offerings    Corpses, {0}</Text>
+  <Text key="Faith.Header">Bonuses from offerings</Text>
+  <Text key="Faith.Line">{0} +{1} per {2} devotion</Text>
+  <Text key="Faith.Confirm">Offer one {0}? (+{1} devotion)</Text>
+  <Text key="Faith.Note">The offering is consumed.</Text>
+  <Text key="Faith.Guide">Choose an offering in your pack or on the ground.</Text>
+  <Text key="Faith.Bag">Pack</Text>
+  <Text key="Faith.Ground">Ground</Text>
+  <Text key="Faith.Empty">No offerings available.</Text>
+  <Text key="Faith.Miss">You couldn't gather anything.</Text>
+  <Text key="Faith.Chance">Gathering chance {0}%</Text>
+  <Text key="Faith.Bonus">   Faith +{0}</Text>
+  <Text key="Faith.Action">Pray / altar</Text>
+  <Text key="Faith.Hint">Pray away from altars. Offer gifts at your altar, or convert at another.</Text>
+  <Text key="Faith.Convert">Convert to {0}</Text>
+  <Text key="Faith.Warning">Devotion resets. Your defense is halved for {0} turns and a random spell effect strikes you.</Text>
+  <Text key="Faith.Converted">You converted to {0}. Divine wrath halves defense for {1} turns.</Text>
+  <Text key="Faith.Punish">Divine wrath strikes you with {0}!</Text>
+  <Text key="Faith.Wrath">Wrath (half defense) {0}</Text>
+  <Text key="Faith.End">Divine wrath has ended.</Text>
+  <Text key="Faith.Ready">You may pray.</Text>
+  <Text key="Faith.Today">You have already prayed today.</Text>
+  <Text key="Faith.NeedsGift">Make an offering before praying again.</Text>
+  <Text key="Faith.Ignored">Your god ignored you.</Text>
+  <Text key="Faith.Answer">{0} answered your prayer.</Text>
+  <Text key="Faith.Help">[p] Pray once per day. Give an offering before your next prayer. Stand on an altar to offer or convert.</Text>
+</Language>

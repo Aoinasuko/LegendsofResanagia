@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Faiths>
+  <!-- every は +1 ごとに必要な累積信仰度の間隔。likes は Kind、items はベース品の ID。 -->
+  <God id="Strife" name="闘争の神" names="アグリオス ヴァルガン ログナ ダルケス ルグレア" class="Resanagia.Faith_Strife"
+       likes="Weapon Armor Arrow" description="近接・射撃が命中すると5％で会心。物理ダメージが2倍になる。">
+    <Stat id="筋力" every="15"/><Stat id="耐久" every="20"/>
+    <Stat id="器用" every="35"/><Stat id="魅力" every="45"/><Stat id="知力" every="60"/>
+    <Skill id="Action:格闘" every="10"/><Skill id="Action:回避" every="12"/>
+    <Skill id="Weapon:sword" every="20"/><Skill id="Weapon:bow" every="25"/><Skill id="Action:受け身" every="30"/>
+  </God>
+  <God id="Magic" name="魔法の神" names="セレノア ルミネス イスタリア リュシカ エウディス" class="Resanagia.Faith_Magic"
+       likes="Book Scroll Wand" description="自分で唱える魔法の消費MPを半減する。端数切り上げ。">
+    <Stat id="魔力" every="15"/><Stat id="知力" every="20"/>
+    <Stat id="器用" every="35"/><Stat id="耐久" every="45"/><Stat id="魅力" every="60"/>
+    <Skill id="Action:読書" every="10"/><Skill id="Action:製本" every="12"/>
+    <Skill id="Spell:火矢" every="20"/><Skill id="Spell:治癒" every="25"/><Skill id="Spell:鑑定" every="30"/>
+  </God>
+  <God id="Skill" name="技量の神" names="オルベル シディア メルヴァン ゼノリス アクラル" class="Resanagia.Faith_Skill"
+       likes="Tool Material Resource" description="商店や行商人との取引で、時折さらに2割引きになる。">
+    <Stat id="器用" every="15"/><Stat id="魅力" every="20"/>
+    <Stat id="知力" every="35"/><Stat id="筋力" every="45"/><Stat id="耐久" every="60"/>
+    <Skill id="Action:探知" every="10"/><Skill id="Action:交渉" every="12"/>
+    <Skill id="Action:窃盗" every="20"/><Skill id="Action:道具製作" every="25"/><Skill id="Action:調合" every="30"/>
+  </God>
+  <God id="Harvest" name="豊穣の神" names="ミノーラ ティリエ ラシュナ エルメリ セナフィ" class="Resanagia.Faith_Harvest"
+       likes="Food Seed Ingredient" description="釣りと野外採取が成功しやすくなり、畑の収穫が1個増える。">
+    <Stat id="耐久" every="15"/><Stat id="器用" every="20"/>
+    <Stat id="知力" every="35"/><Stat id="筋力" every="45"/><Stat id="魅力" every="60"/>
+    <Skill id="Action:農業" every="10"/><Skill id="Action:fishing" every="12"/>
+    <Skill id="Action:採食" every="20"/><Skill id="Action:料理" every="25"/><Skill id="Action:製薬" every="30"/>
+  </God>
+</Faiths>

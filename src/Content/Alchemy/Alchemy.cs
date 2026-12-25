@@ -5,7 +5,7 @@ internal static partial class Discipline
     sealed record Source(string Id, string Name, string Habitat, Essence[] Effects, int Min, int Max);
     static readonly List<Source> sources = [];
     static SpellShapes.Profile[] spellForms = [], potionForms = [];
-    static int interval;
+    static int interval, doubleSpell, tripleSpell;
     static string[] Colours => Vocabulary.Get("Alchemy.Colours");
     static string[] Omens => Vocabulary.Get("Alchemy.Omens");
     static string[] Methods => Vocabulary.Get("Alchemy.Methods");
@@ -16,7 +16,11 @@ internal static partial class Discipline
     public static void Load()
     {
         var root = XmlData.Root("Alchemy.xml", "Alchemy");
-        root.Only("interval", "spells", "potions");
+        root.Only("interval", "spells", "potions", "doubleSpell", "tripleSpell");
+        doubleSpell = root.IntOr("doubleSpell", 30, 0, 100);
+        tripleSpell = root.IntOr("tripleSpell", 10, 0, 100);
+        if (doubleSpell + tripleSpell > 100)
+            throw root.Error("2効能と3効能の呪文の合計確率は100％以下にしてください。");
         SpellShapes.Load(XmlData.Root("SpellShapes.xml", "SpellShapes"));
         SpellShapes.Profile[] FormsFor(string key, bool spell) =>
             root.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries)
@@ -103,6 +107,30 @@ internal static partial class Discipline
         return effects.ToArray();
     }
 
+    internal static int SpellEffectCount(int draw) =>
+        draw < tripleSpell ? 3 : draw < tripleSpell + doubleSpell ? 2 : 1;
+
+    // Roll once per historical discovery. Books, scrolls and descendants
+    // that refer to this school must not reroll its list of effects.
+    static Dose[] ResearchSpell(Random rng, Formula parent, bool offensive)
+    {
+        int count = SpellEffectCount(rng.Next(100));
+        var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive)
+            .Select(d => d.Effect).Distinct().ToList();
+        // A newly discovered regeneration or enhancement remedy must still
+        // produce its corresponding spell even on a single-effect roll.
+        int rare = related.FindIndex(e => e is Essence.Regrow or Essence.Enhance);
+        if (rare >= count) (related[count - 1], related[rare]) = (related[rare], related[count - 1]);
+        while (related.Count < count)
+        {
+            var candidates = SharedEffects.Pool.Where(e => Harmful(e) == offensive && !related.Contains(e)).ToArray();
+            related.Add(SharedEffects.Pick(rng, candidates));
+        }
+        return related.Take(count).Select((op, index) => new Dose(op,
+            Math.Clamp((parent.Effects.FirstOrDefault(d => d.Effect == op)?.Power ?? rng.Next(3, 8)) + rng.Next(-1, 4), 2, 18),
+            index == 0 ? 100 : rng.Next(3, 10) * 10)).ToArray();
+    }
+
     // Use a separate per-year stream. Existing cities, discoveries and the
     // local biome influence research without moving the political simulation RNG.
     public static void Year(Game g)
@@ -125,12 +153,7 @@ internal static partial class Discipline
             var parent = prior.Length > 0 && rng.Next(4) == 0 ? Pick(rng, prior) : baseDrug;
             if (!baseDrug.Offensive && baseDrug.Effects.Any(d => d.Effect is Essence.Regrow or Essence.Enhance)) parent = baseDrug;
             bool offensive = Harmful(parent.Effects[0].Effect);
-            var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive).Select(d => d.Effect).ToList();
-            var pool = SharedEffects.Pool.Where(e => Harmful(e) == offensive && !related.Contains(e));
-            if ((related.Count == 1 || rng.Next(3) == 0) && SharedEffects.Draw(rng, pool) is { } extra) related.Add(extra);
-            var doses = related.Take(3).Select((op, index) => new Dose(op,
-                Math.Clamp((parent.Effects.FirstOrDefault(d => d.Effect == op)?.Power ?? rng.Next(3, 8)) + rng.Next(-1, 4), 2, 18),
-                index == 0 ? 100 : rng.Next(3, 10) * 10)).ToArray();
+            var doses = ResearchSpell(rng, parent, offensive);
             var signature = doses.Any(d => d.Effect == Essence.Enhance) ? Essence.Enhance : doses[0].Effect;
             string title = Title(g, Pick(rng, Omens) + "・" + Flora.Label(signature) +
                 Pick(rng, offensive ? Curses : Blessings));
