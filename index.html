@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060e18">
+  <title>Legends of Resanagia | リザナギアの伝説</title>
+  <meta name="description" content="約500年の歴史を経た世界を、金色の @ で旅するローグライク。竜リザナギアを探し、不老不死の血を手に入れよう。Windows 64ビット版のダウンロードとプレイ画面10点。">
+  <link rel="canonical" href="https://aoinasuko.github.io/LegendsofResanagia/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Legends of Resanagia | リザナギアの伝説">
+  <meta property="og:description" content="歴史を重ねる世界で、不老不死の竜を探す。色付きの文字で描くターン制ローグライク。">
+  <meta property="og:image" content="https://aoinasuko.github.io/LegendsofResanagia/screens/tavern.png">
+  <meta property="og:url" content="https://aoinasuko.github.io/LegendsofResanagia/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3 0-6-1-10 2Zm0 0v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4 10 2.8V11H1Zm11-1.5L23 1V11H12ZM1 13h9v8.2L1 20Zm11 0h11v10l-11-1.5Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip">本文へ移動</a>
+  <aside>
+    <a href="#about" class="brand" aria-label="リザナギアの伝説 トップへ">
+      <span class="seal" aria-hidden="true"><b>@</b></span>
+      <span>リザナギアの伝説</span>
+    </a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#about" aria-current="location"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>ゲームの説明</a>
+      <a href="#download"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
+      <a href="#gallery"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</a>
+    </nav>
+    <div class="aside-end">
+      <a href="https://github.com/Aoinasuko/LegendsofResanagia" class="repo"><span aria-hidden="true">&lt;/&gt;</span> GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      <small>Legends of Resanagia<br>v0.01</small>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="terrain" aria-hidden="true"></div>
+    <section id="about" aria-labelledby="name">
+      <header class="hero">
+        <pre class="dragon" aria-hidden="true">                                                                 __..--^^
+                                                            _.-^'   .-'
+                                            ,            .-' . . .-'      _,.-
+                                           /|         .-' . : : /   _,.-^' .'
+                         _,/             .'/       .-' . : : :/_.--' . . .'
+                      .-' /       /    .' /      .'/ . : : .-' . : : : ./
+            /\    _.-'  ./    _.-/   .'/ /     .' / . : .-' . : : : : :/
+           / /..-' ..-^'__.-^'  /  .' / /    .'  / . .-' . : : : : : :/
+          /.'-==+*#**=-.  _..-'  .' ./ /   .' . /_.-' . : : : : : : :|
+       _.'##%#%%##+=+*#*=^'--.._'  / ./  .' . .-' . : : : : : : : : |
+      /#%DD##***#%##**=--...--^'../ ./ .' . .-' . : : : : : : : :  /
+   _.=#*#*o***+D%##***+-. . _.-'  .:/.'_..-' . : : : : : : : : : ./
+ .-+###**==++*#%#*+=+*##*=:' . _.-'...-^ . : : : : : : : :__..--'__
+/=.%D#*-^^\.-+*#*-. :=+*#%*:-.'  .-' . : : : : : __..--^' . .     '--.._
+'--^\/      \#*+-  '  :=+#%%=:-^' . : : : : _.--^' . . . . . . . . . . '.
+     /    _-'++:       -+#%D#= . : : : :.-' . . . . .: : : : : : : : :  \
+    /_-^^\/--'          :=#%%#+_: : .-' . . . .: : : : : : : : : : : :  \
+     '--'               .:+#%#*=-. ' _..--^^^---..._: : : : : : : : : : :\
+                         :=#%#*+=-' '                \: : : : : : : : : : \
+                       .-=#%%#*+= : .                 \: : : : : : : _..--^
+                      .-+#%%#***+=.:.                 |: : : .--^^^'
+                     .-=#%D#*++***+=-._          _     : :.-'            /|
+                    .-+#%D#*+==+***###*=-..___..' /      \'             / |
+                   .-+#%D#*+==+**++**#%%%#*++=--.'__                 .'/ /
+                   :=#%%##+==-=+#**+**##%%##*+=--..-^              .' /./
+                   -+*#%#*+=--=*%%#*+*###%%%##**+=-._             /_.-:|
+                   -+*##**+=-.::+*#%*+=++***#%%%%+-. '._             :*|
+               __..-=+**#***+=-.:=*%%#+=-:=++*##%#*=:..-'           .=#|
+           .-+*****--+*#***+++==:-+#D%#*=:::-=*#%%#*+=-._          .-+#|
+          /#=:/\/  .:--=+*##*+===*%#*+=+*#+-:-+##%##*+-. '         -=##/
+         /.-'      |:/   :-=+**#%*=-...:=#%#*=-:=+***##*=._     .-+*#/
+                   '    .-+#%#**+:    .-+#%##*+=---=+**##*+====++##*'
+                  ___.-+##*=--'    .-+***+-:::-==+*+===+*#######*+'
+                .-+*###*+-'      .-+**=-'          '---..______.-'
+               /:/\/\.-'        .-+*+:.\
+               '      \        /.-'/.-\|
+                                '  '</pre>
+        <div class="mast">
+          <h1 id="name" lang="en"><span>Legends <i>of</i></span> Resanagia</h1>
+          <div class="subtitle"><span>リザナギアの伝説</span></div>
+          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.01/LegendsOfResanagia-v0.01-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
+          <div class="version">Windows 64bit <b>◆</b> v0.01 <b>◆</b> ZIP 48.6 MiB</div>
+        </div>
+      </header>
+      <div class="wrap intro">
+        <h2><svg aria-hidden="true" class="icon"><use href="#book"/></svg>ゲームの説明</h2>
+        <div class="intro-grid">
+          <div>
+            <h3>五百年の歴史を旅する。</h3>
+            <p>国が興り、戦争で村が滅び、名もなき職人が伝説の剣を鍛える。世界が約500年の歴史を刻んだところで、あなたの旅が始まります。</p>
+            <p>金色の <b class="player">@</b> があなたです。酒場で噂を集め、水色の <b class="boss">D</b> で示される竜リザナギアを探しましょう。竜に力を認められ、「不老不死の血」を授かれば<strong>＊勝利＊</strong>です。</p>
+            <p>旅の途中で命を落としても、世界は続きます。2年後、子供や新たな旅人として、かつての自分が宝箱にしまった手帳を探しに行けます。</p>
+          </div>
+          <figure>
+            <a class="frame feature" href="screens/tavern.png" data-shot="0" aria-label="酒場で竜の噂を聞く画面を拡大">
+              <img src="screens/tavern.png" width="1632" height="1056" alt="ダカス市の酒場で住民から竜の噂を聞く画面">
+              <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+            </a>
+            <figcaption>酒場で竜の噂を聞く <a href="#gallery">画像をもっと見る <svg aria-hidden="true" class="icon"><use href="#next"/></svg></a></figcaption>
+          </figure>
+        </div>
+        <p class="credit">ChatGPTを用いて制作した、色付きの文字で遊ぶターン制ローグライクです。</p>
+      </div>
+    </section>
+    <section class="wrap" id="download" aria-labelledby="download-title">
+      <h2 id="download-title"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</h2>
+      <div class="install">
+        <div>
+          <h3>Windows 64ビット版</h3>
+          <p>v0.01　/　ZIP 48.6 MiB　/　.NET 同梱</p>
+          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.01/LegendsOfResanagia-v0.01-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
+          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.01">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="steps">
+          <h3>最初の旅に出るには</h3>
+          <ol>
+            <li>ZIPをすべて展開し、<code>LegendsOfResanagia.exe</code> を起動します。<code>CoreData</code> と <code>Mods</code> は実行ファイルと同じ場所に置いてください。</li>
+            <li><kbd>B</kbd> で新しい世界を選び、名前や種族を決めて <kbd>Shift</kbd> + <kbd>Enter</kbd> で出発します。</li>
+            <li>矢印キーかテンキーで移動します。<kbd>Enter</kbd> で行動一覧、<kbd>F1</kbd> で手引きを開けます。</li>
+          </ol>
+          <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.01/Docs/README.md">旅の手引きを読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</h2>
+      <p class="guide">プレイ画面は全10枚。画像を選ぶと拡大できます。</p>
+      <div class="gallery">
+        <figure>
+          <a href="screens/tavern.png" class="frame" data-shot="0" aria-label="酒場の噂を拡大">
+            <img src="screens/tavern.png" width="1632" height="1056" loading="lazy" alt="二人の証言がつながり、竜の噂が「曖昧」から「明確」に変わった。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>01</span>酒場の噂</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/errands.png" class="frame" data-shot="1" aria-label="街の依頼掲示板を拡大">
+            <img src="screens/errands.png" width="1360" height="880" loading="lazy" alt="薬草を探す依頼。引き受ける前に、報酬と期限を確かめよう。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>02</span>街の依頼掲示板</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/inventory.png" class="frame" data-shot="2" aria-label="旅の装備を拡大">
+            <img src="screens/inventory.png" width="1632" height="1056" loading="lazy" alt="海銀の大剣を選び、攻撃力や耐性、製法を確かめる。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>03</span>旅の装備</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/river.png" class="frame" data-shot="3" aria-label="草原の大橋を拡大">
+            <img src="screens/river.png" width="1360" height="880" loading="lazy" alt="筏に乗って、橋のそばを流れる川を進む。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>04</span>草原の大橋</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/herbarium.png" class="frame" data-shot="4" aria-label="植物図鑑を拡大">
+            <img src="screens/herbarium.png" width="1360" height="880" loading="lazy" alt="火山に生える翡翠葉。効能を知ってから採取に向かおう。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>05</span>植物図鑑</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/townruins.png" class="frame" data-shot="5" aria-label="村の廃墟を拡大">
+            <img src="screens/townruins.png" width="1360" height="880" loading="lazy" alt="かつて人が暮らした村で、未鑑定の兜を拾った。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>06</span>村の廃墟</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/relichistory.png" class="frame" data-shot="6" aria-label="名品の来歴を拡大">
+            <img src="screens/relichistory.png" width="1360" height="880" loading="lazy" alt="杖『ほほえむ一角獣』が生まれた経緯を年代記でたどる。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>07</span>名品の来歴</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/ray.png" class="frame" data-shot="7" aria-label="光線の魔法を拡大">
+            <img src="screens/ray.png" width="1360" height="880" loading="lazy" alt="斜めに放った光線が、オークに向かって伸びていく。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>08</span>光線の魔法</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/ravine.png" class="frame" data-shot="8" aria-label="吹き抜けからの転落を拡大">
+            <img src="screens/ravine.png" width="1360" height="880" loading="lazy" alt="吹き抜けから転落。傷を負い、武器も壊れてしまった。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>09</span>吹き抜けからの転落</figcaption>
+        </figure>
+        <figure>
+          <a href="screens/dragon.png" class="frame" data-shot="9" aria-label="不老不死の竜の住処を拡大">
+            <img src="screens/dragon.png" width="1360" height="880" loading="lazy" alt="地下4階。水色の D、リザナギアが行く手を阻む。">
+            <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
+          </a>
+          <figcaption><span>10</span>不老不死の竜の住処</figcaption>
+        </figure>
+      </div>
+    </section>
+    <footer><span>Legends of Resanagia　v0.01</span><a href="https://github.com/Aoinasuko/LegendsofResanagia">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><a href="#about">ページの先頭へ ↑</a></footer>
+  </main>
+  <dialog aria-labelledby="slide-title" aria-describedby="caption">
+    <div class="viewer">
+      <div class="viewer-head">
+        <span id="count"></span><h3 id="slide-title" aria-live="polite"></h3>
+        <a id="original" target="_blank" rel="noopener">原寸で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        <button aria-label="閉じる" id="exit" autofocus><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+      </div>
+      <img id="full" alt="">
+      <div class="viewer-foot">
+        <button aria-label="前の画像" id="previous"><svg aria-hidden="true" class="icon"><use href="#next"/></svg></button>
+        <p id="caption"></p>
+        <button aria-label="次の画像" id="next-slide"><svg aria-hidden="true" class="icon"><use href="#next"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
