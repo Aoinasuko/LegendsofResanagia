@@ -33,14 +33,17 @@ internal static partial class Discipline
         g.Formulas.Find(f => f.Spell && f.Year <= g.Year && f.Name == name) ?? FixedFormulas.Spell(g, name);
     public static IEnumerable<Formula> Potions(Game g) => g.Formulas.Where(f => !f.Spell && f.Year <= g.Year);
 
-    public static string Describe(Formula f, int bonus = 0, bool fromWand = false)
+    public static string Describe(Formula f, int bonus = 0, bool fromWand = false) =>
+        DeliveryNotes(f, fromWand) + "\n" + string.Join("\n", f.Effects.Select(d => Exposure.Description(d, bonus)));
+
+    internal static string DeliveryNotes(Formula f, bool noMana)
     {
         string area = f.Form == Shape.光線 ? Loc.T("Text.Discipline.Describe.01") : f.Radius > 0 ? Loc.T("Text.Discipline.Describe.02", f.Radius) : Loc.T("Text.Discipline.Describe.03");
-        string text = f.Spell ? Loc.T("Text.Discipline.Describe.04", f.Form, (fromWand ? 0 : f.Cost), f.Range, area) : Loc.T("Text.Discipline.Describe.05", f.Form, f.Range, area);
+        string text = f.Spell ? Loc.T("Text.Discipline.Describe.04", f.Form, (noMana ? 0 : f.Cost), f.Range, area) : Loc.T("Text.Discipline.Describe.05", f.Form, f.Range, area);
         if (f.Duration > 0) text += Loc.T("Text.Discipline.Describe.06", f.Duration) + (f.Form == Shape.罠 ? Loc.T("Text.Discipline.Describe.07") : "");
         if (f.Effects.Any(d => d.When == Trigger.滞在))
             text += Loc.T("Text.Discipline.Describe.08");
-        return text + "\n" + string.Join("\n", f.Effects.Select(d => Exposure.Description(d, bonus)));
+        return text;
     }
 
     public static void Apply(Game g, Actor target, Formula f, int bonus, Actor? source = null)

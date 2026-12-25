@@ -78,7 +78,7 @@ internal sealed partial class Adventure
                 bool last = P.LastPlan == plan.Id && P.LastMaterial == part.Id;
                 if (!last && !Construction.Stock(P, part).Any()) continue;
                 string reason = Construction.Requirements(g, plan, part, x, y);
-                int minutes = Fieldwork.BuildTime(P, plan, part) * 5;
+                int minutes = Fieldwork.BuildTime(P, plan, part) * Game.MinutesPerTurn;
                 bool down = plan.Kind == BuildingKind.Stairs && g.At(x, y, P.Z).Open;
                 string action = plan.Kind != BuildingKind.Stairs ? Loc.T("UI.Construction.BuildAt.01") :
                     down ? Loc.T("UI.Construction.BuildAt.02") : Loc.T("UI.Construction.BuildAt.03");

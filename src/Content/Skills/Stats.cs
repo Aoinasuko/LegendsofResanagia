@@ -20,26 +20,41 @@ internal static class Stats
     public static int Base(Actor a, Stat stat) => a.Attributes[(int)stat];
     public static int Xp(Actor a, Stat stat) => a.AttributeXp[(int)stat];
     public static int Mutation(Actor a, Stat stat) => a.MutationBonus?[(int)stat] ?? 0;
+    static int Contribution(Item item, Stat stat, string name)
+    {
+        if (item.Durability <= 0) return 0;
+        var bonus = ItemLevels.Attribute(item);
+        int sum = stat == bonus.Stat ? bonus.Amount : 0;
+        foreach (var effect in item.Affixes)
+            if (effect.Kind == AffixKind.Stat && effect.Target == name) sum += effect.Value;
+        return sum;
+    }
+
     public static int Equipment(Actor a, Stat stat)
     {
         if (a.Weapon == null && a.Armor == null && a.OtherGear.Count == 0) return 0;
         int sum = 0;
         string name = stat.ToString();
-        foreach (var item in Gear.Equipped(a))
-            if (item.Durability > 0)
-            {
-                var bonus = ItemLevels.Attribute(item);
-                if (stat == bonus.Stat) sum += bonus.Amount;
-                foreach (var effect in item.Affixes)
-                    if (effect.Kind == AffixKind.Stat && effect.Target == name) sum += effect.Value;
-            }
+        foreach (var item in Gear.Equipped(a)) sum += Contribution(item, stat, name);
         return sum;
     }
-    public static int Value(Actor a, Stat stat) => Math.Max(1, Base(a, stat) + Mutation(a, stat) + Equipment(a, stat) +
-        (a.Passives.Count == 0 ? 0 : Passives.Bonus(a, PassiveKind.Stat, stat.ToString())));
+    static int Raw(Actor a, Stat stat) => Base(a, stat) + Mutation(a, stat) + Equipment(a, stat) +
+        (a.Passives.Count == 0 ? 0 : Passives.Bonus(a, PassiveKind.Stat, stat.ToString()));
+    public static int Value(Actor a, Stat stat) => Math.Max(1, Raw(a, stat));
     public static int Delta(Actor a, Stat stat) => Value(a, stat) - 10;
-    public static int Attack(Actor a) => Delta(a, Stat.筋力) / 2;
-    public static int Defense(Actor a) => Delta(a, Stat.耐久) / 3;
+    static int CombatBonus(Stat stat, int raw) => (Math.Max(1, raw) - 10) / (stat == Stat.筋力 ? 2 : 3);
+    public static int Attack(Actor a) => CombatBonus(Stat.筋力, Raw(a, Stat.筋力));
+    public static int Defense(Actor a) => CombatBonus(Stat.耐久, Raw(a, Stat.耐久));
+
+    // Compare the same character with and without this item's attributes,
+    // retaining rounding and stat floors. Never equip an item for a preview.
+    internal static int CombatContribution(Actor a, Item item, Stat stat)
+    {
+        int gain = Contribution(item, stat, stat.ToString());
+        if (gain == 0) return 0;
+        int before = Raw(a, stat) - (Gear.Equipped(a).Contains(item) ? gain : 0);
+        return CombatBonus(stat, before + gain) - CombatBonus(stat, before);
+    }
 
     // Called only after the underlying body HP and MP have been assigned.
     public static void Initialize(Actor a, int[] values)

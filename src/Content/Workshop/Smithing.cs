@@ -119,6 +119,8 @@ internal static class Smithing
         {
             products[n] = produce();
             products[n].Stolen = stolen;
+            products[n].WorkshopName = g.Site(g.At(p.X, p.Y, p.Z).SiteId)?.Name ?? g.Name;
+            products[n].WorkshopStory = Loc.T("ItemPage.Maker", p.Name, bench.Name);
         }
         foreach (var i in inputs) p.Bag.Remove(i);
         p.Bag.AddRange(products);

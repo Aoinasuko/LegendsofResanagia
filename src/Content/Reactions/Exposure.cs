@@ -123,13 +123,16 @@ internal static class Exposure
         }).ToArray();
     }
 
-    public static string Description(Dose d, int bonus = 0)
+    public static string Description(Dose d, int bonus = 0) =>
+        DeliveryText(d, Flora.Amount(d.Effect, Math.Clamp(d.Power + bonus, 1, 35)));
+
+    internal static string DeliveryText(Dose d, string effect)
     {
         string route = d.Method == Delivery.直接 ? "" : $"{d.Method} → {d.When} → ";
         string content = d.Content is { } op ? Loc.T("Text.Exposure.Description.01", Flora.Label(op)) :
             d.Effect == Essence.EraseSpecies ? Loc.T("Text.Exposure.Description.02", BodyEffects.Species(d.Seed)) :
             d.Effect == Essence.TrainTalent ? Loc.T("Text.Exposure.Description.01", BodyEffects.Skill(d.Seed)) : "";
-        return $"{route}{Flora.Amount(d.Effect, Math.Clamp(d.Power + bonus, 1, 35))}{content}  {d.Chance}%";
+        return $"{route}{effect}{content}  {d.Chance}%";
     }
     public static string Describe(Plant plant) => string.Concat(plant.Reactions.Select(d => "\n" + Description(d)));
 

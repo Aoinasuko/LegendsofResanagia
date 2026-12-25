@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="Journal.Count">記録 {0} / {1} 件</Text>
+  <Text key="Journal.Count">（{0}/{1}件）</Text>
   <Text key="Journal.Unlimited">無制限</Text>
   <Text key="Journal.Hint">知識やメモを書き残す。後の旅人が読めば知識を学べる。</Text>
   <Text key="Journal.Reference">同じ品の記録（参考）&#10;{0}</Text>

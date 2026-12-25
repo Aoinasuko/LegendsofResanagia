@@ -190,8 +190,8 @@ internal static partial class Roads
     public static void Tick(Game g)
     {
         if (g.Corpses.Count != 0)
-            g.Corpses.RemoveAll(body => g.Turn - body.Turn > 288 * 30 || body.Items.Count == 0);
-        if (g.Turn % 288 == 0)
+            g.Corpses.RemoveAll(body => g.Turn - body.Turn > Game.TurnsPerDay * 30 || body.Items.Count == 0);
+        if (g.Turn % Game.TurnsPerDay == 0)
         {
             Reinforce(g);
             Dispatch(g);

@@ -134,7 +134,7 @@ public static partial class Society
     public static int Defense(Actor a) => Stats.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
         Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
 
-    static int Protection(Item armor)
+    internal static int Protection(Item armor)
     {
         int warmth = armor.Power * 2 + (MaterialDefinitions.Of(armor)?.Insulation ?? 0);
         return Gear.Slot(armor) switch

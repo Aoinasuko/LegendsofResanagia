@@ -110,7 +110,7 @@ public static partial class Sim
                 Roads.Exchange(g, party, a, horse, destination);
                 party.Direction = -party.Direction;
                 party.Next = party.Direction > 0 ? 1 : way.Points.Count - 2;
-                party.RestUntil = g.Turn + 24;
+                party.RestUntil = g.Turn + 2 * Game.TurnsPerHour;
                 return;
             }
             if (!destination.IsTown)

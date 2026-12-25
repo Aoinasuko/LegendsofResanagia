@@ -138,7 +138,7 @@
 | 29 | 会話・噂・情報屋　優先 | [会話メニュー](../src/Interface/Commands.cs)と[情報の種類](../src/Society/Informants.cs#L11)が固定。[生物情報](../src/Content/Creatures/CreatureLore.cs#L82)は価格がレベル×5、上限は情報屋のレベル＋10 | 話題 ID、選択肢、好感度、知識段階、代金、手がかり、翻訳キー | 話題の可否、選択後の処理。依頼や新施設も同じ入口を利用。未発見の対象や未鑑定の性能を漏らさない |
 | 30 | 冒険の目標・結末　次 | [ボスの死亡](../src/Simulation/SimCombat.cs#L170)で勝利と血の入手が結びつき、[行動後の画面](../src/Interface/Commands.cs#L80)が勝利状態を確認する | 選択式シナリオ、開始条件、達成目標、報酬、結末の文章 | 討伐以外の目標判定と達成通知。標準シナリオではリザナギアと不老不死の血を維持する |
 | 31 | 記号・配色・画面　次 | [施設・品種・希少度の記号と色](../src/Interface/Field.cs#L14)、[右欄](../src/Interface/Sidebar.cs)、[設定タブ](../src/Interface/Pause.cs#L75)が本体依存 | 記号、配色、表示順、ヘルプ、MOD ごとの設定項目。記号は `XmlData.Glyph` の 1 文字検査を共用 | 一覧行・調査欄・状態表示を返す。キー入力、領域の切り詰め、不可視情報の扱いは本体に残す |
-| 32 | 難易度と時間　次 | [所持 27 種](../src/Content/Items/Inventory.cs#L16)、[重量基準](../src/Content/Speeds/Speed.cs#L55)、[レベル補正](../src/Content/Items/ItemLevels.cs#L15)、[1 ターン 5 分・年 120 日](../src/Simulation/SimEnvironment.cs#L299)が複数箇所にある | まず積載量、負荷曲線、獲得経験、難易度別の数値。暦は日付計算を共通化してから扱う | 条件付きの補正だけ。時間進行・日付の繰り上げ・行動コストの確定は本体で一度だけ処理する |
+| 32 | 難易度と時間　次 | [所持 27 種](../src/Content/Items/Inventory.cs#L16)、[重量基準](../src/Content/Speeds/Speed.cs#L55)、[レベル補正](../src/Content/Items/ItemLevels.cs#L15)、[1 ターン 2 分・年 120 日](../src/Engine/Model.cs#L89)を `Game` で定義 | まず積載量、負荷曲線、獲得経験、難易度別の数値。時間の換算には `Game.MinutesPerTurn`・`TurnsPerHour`・`TurnsPerDay`・`TurnsPerYear` を使う | 条件付きの補正だけ。時間進行・日付の繰り上げ・行動コストの確定は本体で一度だけ処理する |
 
 ## 実装順と合格条件の提案
 

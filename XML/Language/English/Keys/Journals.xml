@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="Journal.Count">Entries   {0} / {1}</Text>
+  <Text key="Journal.Count">({0}/{1} entries)</Text>
   <Text key="Journal.Unlimited">Unlimited</Text>
   <Text key="Journal.Hint">Leave notes and lessons for future travellers.</Text>
   <Text key="Journal.Reference">Previous sample of this item&#10;{0}</Text>

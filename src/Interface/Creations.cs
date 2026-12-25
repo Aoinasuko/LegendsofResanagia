@@ -60,7 +60,7 @@ internal sealed partial class Adventure
         var stock = Inventory.Stacks(Creations.Stock(g, ItemDefinitions.All[design.BaseId])).ToArray();
         void Decide(Item item, Action back)
         {
-            int minutes = Fieldwork.BuildTime(P, design.Style, MaterialDefinitions.Of(item)!) * 5;
+            int minutes = Fieldwork.BuildTime(P, design.Style, MaterialDefinitions.Of(item)!) * Game.MinutesPerTurn;
             string cost = Loc.T(item.Kind == Kind.Arrow ? "Creation.Arrow" : "Creation.Consume", item.Label, minutes);
             string warning = cost + "\n\n" + design.Description + "\n\n" + ItemText(item, true);
             Confirm(Loc.T("Creation.Confirm", design.Name), warning, () => Act(() => Creations.Build(g, design, item, x, y), false), back);

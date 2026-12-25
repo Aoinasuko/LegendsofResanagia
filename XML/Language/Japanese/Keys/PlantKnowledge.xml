@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Flora.UnknownEffect">効能    不明</Text>
+  <Text key="Flora.UnknownHabit">繁殖方法    不明</Text>
+  <Text key="Flora.Study">食べると効能が、鑑定で繁殖方法も分かる。</Text>
+  <Text key="Flora.StudyFood">鑑定するか、食べると分かる。</Text>
+  <Text key="Flora.Harmless">毒性なし</Text>
+  <Text key="Flora.Note">植物誌    {0}</Text>
+  <Text key="Flora.Taste">食べた植物    {0}</Text>
+  <Text key="Flora.Tasted">【植物誌】{0}の効能を知った。{1}</Text>
+  <Text key="Flora.Appraised">【植物誌】{0}の効能と繁殖方法を知った。</Text>
+  <Text key="Flora.Parent">親株から{0}</Text>
+</Language>

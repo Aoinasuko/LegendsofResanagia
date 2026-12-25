@@ -270,7 +270,7 @@ internal static class Gear
         foreach (var item in a.OtherGear.Values) yield return item;
     }
 
-    public static string Details(Item item)
+    public static string Details(Item item, bool includeStrikes = true)
     {
         if (!item.Identified || item.Kind is not (Kind.Weapon or Kind.Armor)) return "";
         string usage = item.Kind == Kind.Weapon && shapes.TryGetValue(item.BaseId, out var shape)
@@ -326,6 +326,7 @@ internal static class Gear
             resists.Add($"{(group.Any(e => e.Special) ? "★" : "")}{group.Key} {scope}{Signed(total)}{other}");
         }
         if (resists.Count > 0) AddGroups("耐性", resists);
+        if (!includeStrikes) return string.Join("\n", lines);
         foreach (var f in item.Affixes.Where(f => f.Kind is AffixKind.Slayer or AffixKind.Burst))
             lines.Add((f.Special ? "★" : "") + (f.Kind == AffixKind.Slayer ? $"{f.Target}特効  攻撃+{f.Value}" :
                 $"{(f.Target == "火炎" ? "火柱" : SharedEffects.SkillName(f.Target))}  命中時 {f.Chance}%  威力 {f.Value}"));

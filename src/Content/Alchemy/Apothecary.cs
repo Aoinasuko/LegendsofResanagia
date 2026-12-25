@@ -156,7 +156,7 @@ internal static partial class Discipline
             g.Log(Inventory.Full); return false;
         }
         p.Bag.Add(Bottle(g, spot.Liquid));
-        g.Regrows[Game.Index(spot.X, spot.Y, spot.Z)] = g.Turn + 288;
+        g.Regrows[Game.Index(spot.X, spot.Y, spot.Z)] = g.Turn + Game.TurnsPerDay;
         Talents.Train(g, p, Talent.採食);
         g.Log(Loc.T("Log.Apothecary.Collect.01", spot.Liquid.Name));
         return true;

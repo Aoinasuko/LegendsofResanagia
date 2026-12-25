@@ -7,7 +7,7 @@
   <Text key="UI.Errands.Hideout">Hideout</Text>
   <Text key="UI.Shortcuts.Actions.01">Inventory</Text>
   <Text key="UI.Shortcuts.Actions.02">Use item</Text>
-  <Text key="UI.Shortcuts.Actions.03">Pick up / open</Text>
+  <Text key="UI.Shortcuts.Actions.03">Pick up / open / gather</Text>
   <Text key="UI.Shortcuts.Actions.04">Inspect</Text>
   <Text key="UI.Shortcuts.Actions.05">Talk</Text>
   <Text key="UI.Shortcuts.Actions.06">Forage</Text>
@@ -119,7 +119,7 @@
   <Text key="UI.Actions.AllChoices.10">Select a known trap on the floor or a container. Failure triggers the trap.</Text>
   <Text key="UI.Actions.AllChoices.11">Use, identify, equip, store, share, drop or return an item, or keep a museum record.</Text>
   <Text key="UI.Actions.AllChoices.12">Use tools. Write a sign, drink or throw potions, read scrolls and books, wave a wand or sow seeds.</Text>
-  <Text key="UI.Actions.AllChoices.13">Check items, shelves, chests, bags and signs. Comma also picks things up.</Text>
+  <Text key="UI.Actions.AllChoices.13">Pick up items, open containers or gather nearby plants, food and liquids.</Text>
   <Text key="UI.Actions.AllChoices.14">Equip weapons, armor, accessories or pet gear. Check proficiency and resistances.</Text>
   <Text key="UI.Actions.AllChoices.15">Check your HP, body parts, wounds, lost limbs, resistances and mutations.</Text>
   <Text key="UI.Actions.AllChoices.16">Review attributes, skills, spell mastery and racial aptitudes.</Text>
@@ -143,7 +143,7 @@
   <Text key="UI.Actions.AllChoices.34">Save your journey and continue playing.</Text>
   <Text key="UI.Actions.AllChoices.35">No known trap nearby or on a carried container.</Text>
   <Text key="UI.Actions.AllChoices.36">No usable items.</Text>
-  <Text key="UI.Actions.AllChoices.37">Nothing underfoot.</Text>
+  <Text key="UI.Actions.AllChoices.37">Nothing to pick up or gather.</Text>
   <Text key="UI.Actions.AllChoices.38">Set a map marker first.</Text>
   <Text key="UI.Actions.AllChoices.39">Stand on stairs going up or use underwater.</Text>
   <Text key="UI.Actions.AllChoices.40">Stand on stairs going down or beside deep water.</Text>
@@ -152,7 +152,7 @@
   <Text key="UI.Actions.AllChoices.43">You are full.</Text>
   <Text key="UI.Actions.AllChoices.44">Nothing edible grows here.</Text>
   <Text key="UI.Actions.AllChoices.45">Wait one turn</Text>
-  <Text key="UI.Actions.AllChoices.46">Wait five minutes regardless of speed.</Text>
+  <Text key="UI.Actions.AllChoices.46">Wait two minutes regardless of speed.</Text>
   <Text key="UI.Actions.AllChoices.47">Run</Text>
   <Text key="UI.Actions.AllChoices.48">Shift+dir</Text>
   <Text key="UI.Actions.AllChoices.49">Choose a direction and travel up to 20 steps. Stops near enemies, forks and hazards.</Text>
@@ -282,7 +282,7 @@ History    {0}
 [Enter] View origin</Text>
   <Text key="UI.Records.History.10">{0,9}  {1}</Text>
   <Text key="UI.Commands.ItemText.02">
-Readings    {0} / {1} left</Text>
+({0} reads left)</Text>
   <Text key="UI.Commands.ItemText.03">
 Appearance    </Text>
   <Text key="UI.Commands.ItemText.04">{0}    Item Lv {1}</Text>
@@ -631,8 +631,9 @@ Choose a confirmed clue in [J] to see its location on the map.</Text>
 
 [.] Wait one turn. [Space] Wait one action.
 [;] or [X] Inspect. Move the cursor, press Enter to select and [;] to leave.
-[G] Pick up or open what lies at your feet.
-[F] Eat grass or berries.
+[g] Pick up, open, gather or forage.
+Eating plants reveals their effects. Appraisal also reveals how they spread.
+[f] Fire your bow.
 [/] or [L] Toggle the log. Up and Down scroll.</Text>
   <Text key="UI.Records.Help.18">04   Towns and companions</Text>
   <Text key="UI.Records.Help.19">[T] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
@@ -642,7 +643,8 @@ Choose a confirmed clue in [J] to see its location on the map.</Text>
 [P] View party members and give them food.</Text>
   <Text key="UI.Records.Help.20">05   Gear, magic and clues</Text>
   <Text key="UI.UseItems.ConfirmUnidentified.04">&#10;&#10;You'll recognize it next time. Appraise it to learn its name and properties.</Text>
-  <Text key="UI.Records.Help.21">[I] Appraise an unidentified item to see its name and properties.
+  <Text key="UI.Records.Help.21">[I] Inventory. Use left and right for details and Tab for categories.
+Appraise items to reveal their properties.
 Common through Epic items list up to two effects in the name.
 [W] Equip gear. [K] Cast spells. Cast an unknown spell once to learn its name.
 [J] Compare clues. [Shift+H] History. [Tab] Change tabs.</Text>
@@ -664,7 +666,7 @@ After death, two years pass. Continue in the same world as a surviving child or 
   <Text key="UI.Records.Help.57">18   Arrows and potions</Text>
   <Text key="UI.Records.Help.58">Buy arrows at a smithy. Use [Shift+O] to choose a stack. Material affects weight and damage. One potion coats the remaining arrows in a stack.
 
-Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press [Enter] to select. Fire with [O]. Even a miss costs one arrow.</Text>
+Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press [Enter] to select. Fire with [f]. Even a miss costs one arrow.</Text>
   <Text key="UI.Records.Help.59">19   Shelves and payment</Text>
   <Text key="UI.Records.Help.61">20   Roads and hideouts</Text>
   <Text key="UI.Records.Help.63">21   Family and succession</Text>

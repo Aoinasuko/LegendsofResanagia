@@ -107,7 +107,9 @@ internal static class Technology
         g.Discoveries.Add(discovery);
         string benefit = drug ? Loc.T("Research.Dose", Loc.Label(item.Effect), parent.Power, item.Power) :
             Loc.T("Research.Defense", parent.Weight - item.Weight);
-        g.History.Add(new(year, HistoryStories.Compose(g, year, "Discover", nation.Name, town.Name, item.Label, benefit), town.Id));
+        item.WorkshopName = town.Name;
+        item.WorkshopStory = HistoryStories.Compose(g, year, "Discover", nation.Name, town.Name, item.Label, benefit);
+        g.History.Add(new(year, item.WorkshopStory, town.Id));
         Society.ResearchRelic(g, nation, town, discovery);
     }
 

@@ -67,7 +67,8 @@ internal sealed partial class Adventure
                 if (field.Armed) return Loc.T("UI.Walking.WalkHazard.02");
                 if (field.Formula.Effects.Any(d => Discipline.Harmful(d.Effect))) return Loc.T("UI.Walking.WalkHazard.03");
             }
-        if (Farming.At(g, x, y, z) is { Dangerous: true } plant && plant.Mature(g)) return Loc.T("UI.Walking.WalkHazard.04");
+        if (Farming.At(g, x, y, z) is { Dangerous: true } plant && plant.Mature(g) &&
+            PlantKnowledge.KnowsEffect(P, plant.Species)) return Loc.T("UI.Walking.WalkHazard.04");
         return null;
     }
 
@@ -101,7 +102,7 @@ internal sealed partial class Adventure
         if (g.PlayerHits != walkHits) return Loc.T("UI.Walking.WalkInterruption.03");
         if (Sim.Immobilized(P) || P.Sleep > 0) return Loc.T("UI.Walking.WalkInterruption.04");
         if (P.Hunger <= 15) return Loc.T("UI.Walking.WalkInterruption.05");
-        if (P.Rest <= 12) return Loc.T("Fatigue.Stop");
+        if (P.Rest <= Game.TurnsPerHour) return Loc.T("Fatigue.Stop");
         if (Here.Aquatic && P.Z < 0) return Loc.T("UI.Walking.WalkInterruption.06");
         if (Visible(8).FirstOrDefault(a => a.Hostile) is { } enemy)
             return Loc.T("UI.Walking.WalkInterruption.07", Bearing(enemy.X, enemy.Y));

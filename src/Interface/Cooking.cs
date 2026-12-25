@@ -49,16 +49,19 @@ internal sealed partial class Adventure
         Open(Loc.T("UI.Cooking.CookingMenu.17", level, hearth), options, () => CraftMenu());
     }
 
+    Row GatherFoodRow(Cooking.Harvest h)
+    {
+        string action = Loc.T("UI.Cooking.GatherMenu.02");
+        bool unknown = h.Variety is { Type: "木の実" } nut && !PlantKnowledge.KnowsNut(P, nut);
+        string risk = !unknown && h.Variety is { Poison: > 0 } ? Loc.T("UI.Cooking.GatherMenu.03", h.Variety.Poison) : "";
+        return new Row($"{action}  {h.Name}  {Bearing(h.X, h.Y)}",
+            Loc.T("UI.Cooking.GatherMenu.04", h.Name, Bearing(h.X, h.Y)) + (unknown ? "\n" + Loc.T("Flora.UnknownEffect") : risk),
+            () => Act(() => Cooking.Gather(g, h)), risk == "" ? Moss : Coral);
+    }
+
     void GatherMenu()
     {
-        var options = Cooking.Nearby(g).Select(h =>
-        {
-            string action = Loc.T("UI.Cooking.GatherMenu.02");
-            string risk = h.Variety is { Poison: > 0 } ? Loc.T("UI.Cooking.GatherMenu.03", h.Variety.Poison) : "";
-            return new Row($"{action}  {h.Name}  {Bearing(h.X, h.Y)}",
-                Loc.T("UI.Cooking.GatherMenu.04", h.Name, Bearing(h.X, h.Y)) + risk,
-                () => Act(() => Cooking.Gather(g, h)), risk == "" ? Moss : Coral);
-        }).ToList();
+        var options = Cooking.Nearby(g).Select(GatherFoodRow).ToList();
         if (options.Count == 0) options.Add(new(Loc.T("UI.Cooking.GatherMenu.05"), Loc.T("UI.Cooking.GatherMenu.06"), CookingMenu, Dim));
         Open(Loc.T("UI.Cooking.GatherMenu.07"), options, CookingMenu);
     }
@@ -127,7 +130,9 @@ internal sealed partial class Adventure
             string details = meal == null ? chosen + ItemText(item) : Loc.T("UI.Cooking.PickFood.05") + meal.Label + "\n" + meal.Recipe + "\n\n" + Nutrition.Describe(meal);
             if (roast || seasoning)
                 details += Cooking.Heat(g) == "" ? Loc.T("UI.Cooking.PickFood.06") : Loc.T("UI.Cooking.PickFood.07");
-            return new Row(label, details, Pick, (meal ?? item).Serving is { Human: true } or { Poison: > 0 } ? Coral : Paper);
+            var dish = meal ?? item;
+            bool danger = dish.Serving is { Human: true } || !PlantKnowledge.Hidden(dish) && dish.Serving is { Poison: > 0 };
+            return new Row(label, details, Pick, danger ? Coral : Paper);
         }).ToList();
         if (options.Count == 0)
             options.Add(new(need + Loc.T("UI.Cooking.PickFood.08"), chosen + (d == null ? "" : Cooking.Ingredients(d) + "\n\n") +

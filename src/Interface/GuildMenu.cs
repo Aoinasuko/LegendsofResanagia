@@ -91,13 +91,11 @@ internal sealed partial class Adventure
         {
             foreach (var item in b.Goods)
             {
-                string use = item.Kind == Kind.Book ?
-                    Loc.T("UI.GuildMenu.SpellHall.07", item.ReadsLeft, item.MaxReads, ReadingNotes(item)) :
-                    Loc.T("UI.GuildMenu.SpellHall.08");
-                var details = Loc.T("UI.GuildMenu.SpellHall.09", timing, Learned(item.Effect), item.Power, use) +
-                    (item.Formula is { Spell: true } f ? Arcana.Summary(g, f, item.Power) : SpellUse(item.Effect)) + Loc.T("UI.GuildMenu.SpellHall.10", Inventory.Kg(item.Weight));
-                choices.Add(new($"{Column(item.Label, 32)}{item.Price,3} G", item.Identified ? details : ItemText(item),
-                    () => Act(() => Guilds.Buy(g, b, item)), Hue(item)));
+                string use = Loc.T(item.Kind == Kind.Book ? "UI.GuildMenu.SpellHall.07" : "UI.GuildMenu.SpellHall.08");
+                string notes = item.Identified
+                    ? Loc.T("UI.GuildMenu.SpellHall.09", timing, Learned(item.Effect), item.Power, use) : timing;
+                choices.Add(new($"{Column(item.Label + ItemSuffix(item), 32)}{item.Price,3} G", ItemText(item, extra: notes),
+                    () => Act(() => Guilds.Buy(g, b, item)), Hue(item), ItemOnly: true));
             }
             if (choices.Count == 0) choices.Add(new(Loc.T("UI.GuildMenu.SpellHall.11"), timing + Loc.T("UI.GuildMenu.SpellHall.12")));
         }
@@ -130,7 +128,7 @@ internal sealed partial class Adventure
             {
                 int value = Guilds.Value(item);
                 string details = Loc.T("UI.GuildMenu.ThievesHall.01", value) + ItemText(item, true);
-                choices.Add(new($"{Markets.Tag(item)}{item.Label}   {value} G", details, () =>
+                choices.Add(new($"{Markets.Tag(item)}{item.Label}{ItemSuffix(item)}   {value} G", details, () =>
                     Confirm(item.Label + Loc.T("UI.GuildMenu.ThievesHall.02"), details, () => Act(() => Guilds.Fence(g, b, item)), Back), Hue(item)));
             }
             if (choices.Count == 0)

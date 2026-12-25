@@ -55,7 +55,7 @@
   <Text key="Text.Gear.SlotLabel.01">両手</Text>
   <Text key="Text.Gear.Details.01">両手</Text>
   <Text key="Text.Gear.Details.02">片手</Text>
-  <Text key="Text.Gear.Details.03">  [O] 射程 {0}</Text>
+  <Text key="Text.Gear.Details.03">  [f] 射程 {0}</Text>
   <Text key="Text.Gear.Details.04">  斬撃</Text>
   <Text key="Text.Gear.Details.05">  打撃</Text>
   <Text key="Text.Gear.Details.06">左右の指</Text>
@@ -259,7 +259,7 @@
   <Text key="Text.Arrows.Describe.04">{0}    追加威力 {1}</Text>
   <Text key="Text.Arrows.Describe.05">
 
-弓を装備し [Shift+O] 矢を選ぶ  [O] 撃つ。外れても1本消費。</Text>
+弓を装備し [Shift+O] 矢を選ぶ  [f] 撃つ。外れても1本消費。</Text>
   <Text key="Text.Arrows.Preview.01">命中時に体内へ。滞在効果なし。
 </Text>
   <Text key="Text.Arrows.Preview.02">基礎</Text>

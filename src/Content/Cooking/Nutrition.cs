@@ -27,19 +27,20 @@ internal static class Nutrition
         return string.Join("、", values.Select(n => $"{n.Stat} +{n.Xp}"));
     }
 
-    public static string Describe(Item food)
+    public static string Describe(Item food, bool includeDoses = true)
     {
+        if (PlantKnowledge.Hidden(food)) return Loc.T("Flora.UnknownEffect") + "\n" + Loc.T("Flora.StudyFood");
         var nutrients = Of(food);
         string description = Loc.T("Text.Nutrition.Describe.01", Math.Min(100, food.Power));
         if (Cooking.Food(food) is { } f)
-            description = Cooking.Warning(f) + "\n" + description;
+            description = Cooking.Warning(includeDoses ? f : f with { Doses = null }) + "\n" + description;
         if (nutrients.Length == 0) return description;
         return description + Loc.T("Text.Nutrition.Describe.02") + Amounts(nutrients, 100, food.Power);
     }
 
     public static string Preview(Actor eater, Item food)
     {
-        if (food.Kind != Kind.Food || !food.Identified || Markets.Unpaid(food)) return "";
+        if (food.Kind != Kind.Food || !food.Identified || Markets.Unpaid(food) || PlantKnowledge.Hidden(food)) return "";
         int room = 100 - eater.Hunger;
         if (room <= 0) return Loc.T("Text.Nutrition.Preview.01");
         if (room >= Math.Min(100, food.Power)) return "";
@@ -68,6 +69,7 @@ internal static class Nutrition
     public static void Eat(Game g, Actor eater, Item food, bool fill = false, Actor? source = null)
     {
         if (food.Kind != Kind.Food || eater.Hunger >= 100) return;
+        if (eater == g.Player) PlantKnowledge.Learn(g, food, appraisal: false);
         Consume(g, eater, Of(food), food.Power, fill, food.Label);
         var portion = Cooking.Food(food);
         Cooking.Penalty(g, eater, portion, source);
@@ -85,7 +87,10 @@ internal static class Nutrition
         var nutrients = terrain switch { Terrain.Berry => berries, Terrain.Tree => fruit, _ => grass };
         Consume(g, eater, nutrients, amount, false, "野の恵み");
         if (terrain is Terrain.Berry or Terrain.Tree && Cooking.Variety(g, "木の実", eater.X, eater.Y, eater.Z) is { } nut)
+        {
+            if (eater == g.Player) PlantKnowledge.LearnNut(g, nut);
             Cooking.Penalty(g, eater, new("木の実", nut.Name, true, false, nut.Poison));
+        }
     }
 
     public static void Hunt(Game g, Actor eater, Actor? prey = null)

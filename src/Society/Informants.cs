@@ -53,7 +53,7 @@ public static partial class Society
     internal static bool Appraise(Game g, Actor a, Item i)
     {
         if (!Broker(g, a, SocialServices.Appraisal) || (!g.Player.Bag.Contains(i) && !Equipped(g.Player).Contains(i)) ||
-            i.Identified || Markets.Unpaid(i)) return false;
+            !PlantKnowledge.NeedsAppraisal(g, i) || Markets.Unpaid(i)) return false;
         g.Player.Gold -= SocialServices.Appraisal;
         a.Gold += SocialServices.Appraisal;
         if (!Reveal(g, i)) return false;
@@ -78,7 +78,7 @@ public static partial class Society
         {
             var note = TeachTip(g);
             if (note == null) return Fail(g, Loc.T("Log.Informants.BuyInformation.01"));
-            p.FieldNotes.Add(note with { Text = note.Text + $"\n\n情報屋   {a.DisplayName(g)}    {g.Site(a.SiteId)?.Name}" });
+            PlantKnowledge.Record(p, note with { Text = note.Text + $"\n\n情報屋   {a.DisplayName(g)}    {g.Site(a.SiteId)?.Name}" });
             g.Log(Loc.T("Log.Informants.BuyInformation.02", note.Title));
         }
         else
@@ -109,7 +109,7 @@ public static partial class Society
         if (plants.Length != 0) lessons.Add(() =>
         {
             var plant = g.Pick(plants);
-            return new(plant.Id, "植物誌    " + plant.Name, Flora.Describe(plant));
+            return PlantKnowledge.Note(plant);
         });
         var food = Cooking.Current(g).Where(r => !p.KnownRecipes.Contains(r.Id)).ToArray();
         if (food.Length != 0) lessons.Add(() =>

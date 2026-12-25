@@ -30,10 +30,10 @@ public static partial class Sim
                 return;
             case Essence.Conduct: Conduct(g, source, a, power, magic); return;
             case Essence.Identify:
-                if (a.Bag.Concat(Society.Equipped(a)).FirstOrDefault(i => !i.Identified && !Markets.Unpaid(i)) is { } item)
+                if (a.Bag.Concat(Society.Equipped(a)).FirstOrDefault(i => !Markets.Unpaid(i) &&
+                    (a == g.Player ? PlantKnowledge.NeedsAppraisal(g, i) : !i.Identified)) is { } item)
                 {
-                    item.Identified = true;
-                    if (a == g.Player) ItemKnowledge.Learn(g, item);
+                    Society.RecallName(g, a, item);
                 }
                 return;
             case Essence.Charge:

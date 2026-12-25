@@ -205,6 +205,8 @@ internal static partial class Cooking
             Id = g.Id(),
             Names = g.KnownItems,
             BaseId = Prefix + id + (variety == null ? "" : "-" + name),
+            PlantIngredients = variety is { Type: "木の実" } ? [PlantKnowledge.NutId(variety)] : null,
+            FloraWorld = variety is { Type: "木の実" } ? g : null,
             Kind = kind,
             Identified = true,
             Name = name,

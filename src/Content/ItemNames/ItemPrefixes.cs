@@ -6,7 +6,7 @@ internal static class ItemPrefixes
 {
     internal static string Effect(Essence effect) => SharedEffects.Of(effect).ItemName;
 
-    static string KindName(Kind kind) => kind is Kind.Book or Kind.Scroll or Kind.Potion
+    internal static string KindName(Kind kind) => kind is Kind.Book or Kind.Scroll or Kind.Potion
         ? Loc.T("Items.Formula." + kind) : Loc.T("Items.Kind." + kind);
 
     internal static string Label(Item item)
@@ -41,7 +41,7 @@ internal static class ItemPrefixes
             case Kind.Arrow when item.Coating.Length > 0:
                 var material = Loc.Xml("Materials", item.MaterialId, "name", item.Material);
                 return Compose(Loc.T("Items.ArrowBundle", material, item.ArrowCount), Magic(item, item.Coating));
-            case Kind.Food when Cooking.Food(item) is { } food && (food.Poison > 0 || food.Doses is { Length: > 0 }):
+            case Kind.Food when !PlantKnowledge.Hidden(item) && Cooking.Food(item) is { } food && (food.Poison > 0 || food.Doses is { Length: > 0 }):
                 return Compose(food.Type == "パン" ? Loc.T("Items.Bread") : Original(), Food(food));
             default:
                 return Original();

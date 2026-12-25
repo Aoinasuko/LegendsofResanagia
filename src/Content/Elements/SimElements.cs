@@ -84,7 +84,7 @@ public static partial class Sim
                 Frozen = frozen,
                 Magic = magic,
                 Start = g.Turn + 1,
-                End = g.Turn + (frozen ? 288 : attack.Turns)
+                End = g.Turn + (frozen ? Game.TurnsPerDay : attack.Turns)
             });
             if (g.Frames != null && !frozen && attack.Radius > 0)
             {

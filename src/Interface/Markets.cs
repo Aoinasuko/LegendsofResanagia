@@ -35,7 +35,7 @@ internal sealed partial class Adventure
             menu.Add(new(Loc.T("UI.Markets.MarketActions.11"), Loc.T("UI.Markets.MarketActions.12"), () =>
             {
                 var choices = P.Bag.Where(i => !Markets.Unpaid(i) && i.Kind is not (Kind.Blood or Kind.Gold)).Select(i =>
-                    new Row(i.Label + "    " + SaleLabel(a, i),
+                    new Row(i.Label + "    " + SaleLabel(a, i) + ItemSuffix(i),
                         ItemText(i), () => Act(() => Society.Sell(g, a, i)), Hue(i)));
                 Open(Loc.T("UI.Markets.MarketActions.14", a.Name, P.Gold), choices, () => Meet(a));
             }, Gold));

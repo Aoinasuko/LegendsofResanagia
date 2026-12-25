@@ -148,6 +148,7 @@ public static partial class Society
                 item = wonder;
                 origin = wonderOrigins[item.Kind];
             }
+            item.WorkshopName = site.Name;
             item.Origin = origin.Replace("{name}", GivenName(g)).Replace("{nation}", nation.Name).Replace("{ruler}", Ruler(nation));
             PlaceRelic(g, site, item, source, site.Id);
         });

@@ -7,7 +7,7 @@ public partial class Actor
 
 internal static class Fieldwork
 {
-    // Tasks take whole five-minute intervals. Keep the clock used for
+    // Tasks take whole world ticks. Keep the clock used for
     // fractional movement intact and never spend an extra action on success.
     static int Duration(Actor p, int work, int rate) =>
         Math.Max(1, (int)Math.Ceiling(work * 100.0 / (Math.Max(50, rate) * Sim.Speed(p))));
@@ -54,14 +54,14 @@ internal static class Fieldwork
             if (!p.Alive) return false;
             if (Sim.Immobilized(p) || p.Sleep > 0 || p.Hp.Sum() < health || start != (p.X, p.Y, p.Z))
             {
-                g.Log(Loc.T("Log.Fieldwork.Complete.01", task, turn * 5));
+                g.Log(Loc.T("Log.Fieldwork.Complete.01", task, turn * Game.MinutesPerTurn));
                 return false;
             }
             health = p.Hp.Sum();
         }
         // Re-check the cell and supplies at completion. Someone may have
         // stepped onto a building site during the work.
-        g.Log(Loc.T("Log.Fieldwork.Complete.02", task, duration * 5));
+        g.Log(Loc.T("Log.Fieldwork.Complete.02", task, duration * Game.MinutesPerTurn));
         return commit();
     }
 

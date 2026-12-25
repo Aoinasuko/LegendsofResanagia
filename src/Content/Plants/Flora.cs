@@ -179,12 +179,15 @@ internal static partial class Flora
         return Loc.T("Text.Flora.Habit.11", method, plant.Range, plant.Vigor);
     }
 
-    public static string Describe(Plant plant)
+    public static string Describe(Plant plant, Actor? reader = null, bool tasted = false)
     {
         string range = string.Join("・", plant.Biomes.Select(b => BiomeData.Of(b).Name));
         string text = Loc.T("Text.Flora.Describe.03", plant.Type, (plant.Fixed ? Loc.T("Text.Flora.Describe.01") : Loc.T("Text.Flora.Describe.02")), range) +
-            Loc.T("Text.Flora.Describe.04", plant.MinTemp, plant.MaxTemp, plant.Days, plant.Yield) +
-            Loc.T("Text.Flora.Describe.05", Habit(plant), Amount(plant.Effect, plant.Power));
+            Loc.T("Text.Flora.Describe.04", plant.MinTemp, plant.MaxTemp, plant.Days, plant.Yield);
+        string habit = reader == null || PlantKnowledge.KnowsEcology(reader, plant) ? Habit(plant) : Loc.T("Flora.UnknownHabit");
+        if (!tasted && reader != null && !PlantKnowledge.KnowsEffect(reader, plant))
+            return text + habit + "\n" + Loc.T("Flora.UnknownEffect") + "\n" + Loc.T("Flora.Study");
+        text += Loc.T("Text.Flora.Describe.05", habit, Amount(plant.Effect, plant.Power));
         if (plant.Detox) text += Loc.T("Text.Flora.Describe.06");
         else if (plant.Effect == Essence.Poison) text += Loc.T("Text.Flora.Describe.07");
         if (plant.Reactions.Any(r => r is { Method: Delivery.分泌液, When: Trigger.体内 }))
@@ -200,6 +203,7 @@ internal static partial class Flora
             Id = preview ? 0 : g.Id(),
             BaseId = "seed-" + plant.Id,
             PlantId = plant.Id,
+            FloraWorld = g,
             Kind = Kind.Seed,
             Name = name,
             Appearance = name,
@@ -208,8 +212,7 @@ internal static partial class Flora
             Material = MaterialDefinitions.All["grain"].Name,
             Weight = 15,
             Price = 1 + plant.Days / 2 + plant.Power / 4,
-            Power = 1,
-            Effect = Describe(plant)
+            Power = 1
         };
     }
 
@@ -243,6 +246,7 @@ internal static partial class Flora
             Id = preview ? 0 : g.Id(),
             BaseId = "plant-" + plant.Id,
             PlantId = plant.Id,
+            FloraWorld = g,
             Kind = Kind.Food,
             Name = plant.Name,
             Appearance = plant.Name,

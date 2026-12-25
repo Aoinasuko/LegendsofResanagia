@@ -64,7 +64,7 @@ internal static class Detention
         a.Facility = Facility.None;
         a.SiteId = 0;
         a.NextAudience = g.Turn;
-        a.ReviewAt = g.Turn + 36;
+        a.ReviewAt = g.Turn + 3 * Game.TurnsPerHour;
         (g.EscortX, g.EscortY, g.EscortZ) = (g.Player.X, g.Player.Y, g.Player.Z);
         g.Log(Loc.T("Log.Detention.Capture.03", a.DisplayName(g)));
         return true;
@@ -133,7 +133,7 @@ internal static class Detention
         a.Hostile = false;
         a.Will = 0;
         a.Unrest = Math.Max(15, a.Unrest);
-        a.ReviewAt = g.Turn + 36;
+        a.ReviewAt = g.Turn + 3 * Game.TurnsPerHour;
         a.CaredUntil = 0;
         g.Log(Loc.T("Log.Detention.Bind.01", a.DisplayName(g), a.Unrest));
     }
@@ -144,7 +144,7 @@ internal static class Detention
         if (a.Unconscious) return Fail(g, Loc.T("Log.Detention.Speak.01"));
         if (g.Turn < a.NextAudience) return Fail(g, Loc.T("Log.Detention.Speak.02"));
         if (a.Will <= 0) return Fail(g, Loc.T("Log.Detention.Speak.03"));
-        a.NextAudience = g.Turn + 12;
+        a.NextAudience = g.Turn + Game.TurnsPerHour;
         a.Will = Math.Max(0, a.Will - (force ? 35 : 15));
         a.Unrest = Math.Clamp(a.Unrest + (force ? 19 : -3), 0, 100);
         g.Log(Loc.T("Log.Detention.Speak.04", a.DisplayName(g), a.Will, a.Unrest) + (a.Will == 0 ? Loc.T("Log.Detention.Speak.05") : Loc.T("Log.Detention.Speak.06")));
@@ -165,7 +165,7 @@ internal static class Detention
         {
             if (g.Player.Gold < 5) return Fail(g, Loc.T("Log.Detention.Care.01"));
             g.Player.Gold -= 5;
-            a.CaredUntil = Math.Max(g.Turn, a.CaredUntil) + 144;
+            a.CaredUntil = Math.Max(g.Turn, a.CaredUntil) + 12 * Game.TurnsPerHour;
             a.Unrest = Math.Max(0, a.Unrest - 20);
         }
         else
@@ -234,7 +234,7 @@ internal static class Detention
                 continue;
             }
             if (g.Turn < a.ReviewAt) continue;
-            a.ReviewAt = g.Turn + 36;
+            a.ReviewAt = g.Turn + 3 * Game.TurnsPerHour;
             a.Unrest = Math.Clamp(a.Unrest + (a.CaredUntil >= g.Turn ? -3 : 9) +
                 (a.Hunger <= 25 ? 12 : 0) + (a.Wounds.Count > 0 ? 4 : 0), 0, 100);
             if (a.Unrest >= 100) Free(g, a, true);

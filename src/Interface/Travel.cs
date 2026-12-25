@@ -278,7 +278,7 @@ internal sealed partial class Adventure
         string price = penalty == 0 ? $"{cost} MP" : Loc.T("UI.Travel.OfferPassage.01", P.Mp, penalty);
         string warning = penalty == 0 ? "" : $"\n{Sim.VitalStatus(P)}" +
             (penalty >= P.VitalHp ? Loc.T("UI.Travel.OfferPassage.02") : "") + Loc.T("UI.Travel.OfferPassage.03");
-        Confirm(Loc.T("UI.Travel.OfferPassage.04", name, Bearing(x, y)), Loc.T("UI.Travel.OfferPassage.05", Talents.SpellLevel(P, "渡りの術"), range, price, turns * 5, warning), () => Act(() =>
+        Confirm(Loc.T("UI.Travel.OfferPassage.04", name, Bearing(x, y)), Loc.T("UI.Travel.OfferPassage.05", Talents.SpellLevel(P, "渡りの術"), range, price, turns * Game.MinutesPerTurn, warning), () => Act(() =>
         {
             int loss = Mana.Reserve(g, P, "渡りの術", cost);
             for (int i = 0; i < turns; i++)

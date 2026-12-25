@@ -329,7 +329,7 @@ internal sealed partial class Adventure
         for (int n = 0; n < 2; n++) WorldGen.AdvanceYear(g);
         Markets.Day(g);
         Guilds.Advance(g);
-        g.Turn += 2L * 120 * 24 * 12;
+        g.Turn += 2L * Game.TurnsPerYear;
         Farming.CatchUp(g);
         Errands.Refresh(g);
         Discipline.Tick(g);

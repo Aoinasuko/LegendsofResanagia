@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Text key="Log.SkillDefinitions.Practice.01">【熟練】{0}  Lv {1}</Text>
   <Text key="Log.Adventure.Key.01">旅を再開した。</Text>
@@ -23,7 +23,7 @@
   <Text key="Log.FieldTools.Write.02">看板に「{0}」と記した。</Text>
   <Text key="Log.FieldTools.ConfirmBreach.01">壊せる街や塔の壁がない。</Text>
   <Text key="Log.FieldTools.Quiver.01">矢がない。鍛冶屋で買える。</Text>
-  <Text key="Log.FieldTools.AddArrowOptions.01">を選んだ。[O] 射撃</Text>
+  <Text key="Log.FieldTools.AddArrowOptions.01">を選んだ。[f] 射撃</Text>
   <Text key="Log.Fieldwork.DigAt.01">壁は上下左右から壊せる。</Text>
   <Text key="Log.Floors.TowardSurface.01">地表への階段がない。[B] 建築</Text>
   <Text key="Log.Floors.TowardSurface.02">地表への階段は未発見だ。</Text>

@@ -7,7 +7,7 @@
   <Text key="UI.Errands.Hideout">根城</Text>
   <Text key="UI.Shortcuts.Actions.01">持ち物</Text>
   <Text key="UI.Shortcuts.Actions.02">道具を使う</Text>
-  <Text key="UI.Shortcuts.Actions.03">拾う・開く</Text>
+  <Text key="UI.Shortcuts.Actions.03">拾う・開く・採取</Text>
   <Text key="UI.Shortcuts.Actions.04">調査</Text>
   <Text key="UI.Shortcuts.Actions.05">会話</Text>
   <Text key="UI.Shortcuts.Actions.06">草と実を食べる</Text>
@@ -119,7 +119,7 @@
   <Text key="UI.Actions.AllChoices.10">床・容器の罠を解除。失敗で作動。</Text>
   <Text key="UI.Actions.AllChoices.11">使う・装備・収納・共有・置く・返品・博物館登録。</Text>
   <Text key="UI.Actions.AllChoices.12">薬を飲む・投げる。本や巻物を読む。杖を振る。種をまく。看板・道標に書く。</Text>
-  <Text key="UI.Actions.AllChoices.13">足元の品を拾う。棚・箱・鞄を開く。</Text>
+  <Text key="UI.Actions.AllChoices.13">足元の品を拾う。棚や箱を開く。周囲の植物や液体を採取する。</Text>
   <Text key="UI.Actions.AllChoices.14">武具と装飾品の着脱。ペットの防具、熟練度、耐性。</Text>
   <Text key="UI.Actions.AllChoices.15">部位HP・傷・欠損・耐性・変異。</Text>
   <Text key="UI.Actions.AllChoices.16">六大能力・技能・呪文・種族適性。</Text>
@@ -143,7 +143,7 @@
   <Text key="UI.Actions.AllChoices.34">今の冒険をセーブして続ける。</Text>
   <Text key="UI.Actions.AllChoices.35">解除できる罠がない。</Text>
   <Text key="UI.Actions.AllChoices.36">使える道具がない。</Text>
-  <Text key="UI.Actions.AllChoices.37">足元に品がない。</Text>
+  <Text key="UI.Actions.AllChoices.37">拾える品や採れるものがない。</Text>
   <Text key="UI.Actions.AllChoices.38">地図に目印が必要。</Text>
   <Text key="UI.Actions.AllChoices.39">上り階段か水中で使う。</Text>
   <Text key="UI.Actions.AllChoices.40">下り階段か潜れる水辺で使う。</Text>
@@ -152,7 +152,7 @@
   <Text key="UI.Actions.AllChoices.43">満腹だ。</Text>
   <Text key="UI.Actions.AllChoices.44">食べられる植物がない。</Text>
   <Text key="UI.Actions.AllChoices.45">１ターン待機</Text>
-  <Text key="UI.Actions.AllChoices.46">速度に関係なく5分待つ。</Text>
+  <Text key="UI.Actions.AllChoices.46">速度に関係なく2分待つ。</Text>
   <Text key="UI.Actions.AllChoices.47">連続歩行</Text>
   <Text key="UI.Actions.AllChoices.48">Shift+方向</Text>
   <Text key="UI.Actions.AllChoices.49">最長20歩。敵・分岐・危険で停止。</Text>
@@ -363,7 +363,7 @@
 来歴    {0}
 {1}</Text>
   <Text key="UI.Commands.ItemText.02">
-読める回数    残り {0} / {1} 回</Text>
+（残り{0}回）</Text>
   <Text key="UI.Commands.ItemText.03">
 外見    </Text>
   <Text key="UI.Commands.ItemText.04">{0}    品物 Lv {1}</Text>
@@ -376,13 +376,13 @@
 {0}{1}
 製法  {2}</Text>
   <Text key="UI.Commands.Pack.01">装 </Text>
-  <Text key="UI.Commands.Pack.02">   {0}/{1}回</Text>
+  <Text key="UI.Commands.Pack.02"> （残り{0}回）</Text>
   <Text key="UI.Commands.Pack.03">◆ 選択中の矢
 </Text>
   <Text key="UI.Commands.Pack.04">
 合計  {0}</Text>
   <Text key="UI.Commands.Pack.05">持ち物  {0}/{4}   {1} / {5}    速度 {2}    {3} G</Text>
-  <Text key="UI.Commands.Pack.06">装  装備中    Enter  操作・来歴・博物館</Text>
+  <Text key="UI.Commands.Pack.06">装  装備中    [Enter] 操作・来歴・博物館</Text>
   <Text key="UI.Commands.ItemMenu.01">使う</Text>
   <Text key="UI.Commands.ItemMenu.02">開く</Text>
   <Text key="UI.Commands.ItemMenu.03">読む</Text>
@@ -730,7 +730,7 @@
   <Text key="UI.Cooking.CookingMenu.12">野菜・木の実を採る</Text>
   <Text key="UI.Cooking.CookingMenu.13">足元か隣の草地・木で採取。
 木の実の種類と毒性は世界ごとに異なる。
-再採取まで288ターン。</Text>
+再採取まで720ターン。</Text>
   <Text key="UI.Cooking.CookingMenu.14">作る  </Text>
   <Text key="UI.Cooking.CookingMenu.15">未習得の郷土料理</Text>
   <Text key="UI.Cooking.CookingMenu.16">住民に「料理を教わる」か、調味料で試作する。</Text>
@@ -1070,7 +1070,7 @@
 
 命中は器用と筋力、弓は器用と知力で決まる。二刀流の2撃目は命中 −10、防御を引く前の威力は約2/3。</Text>
   <Text key="UI.Equipment.Equipment.09">
-弓を装備し [Shift+O] で矢を選ぶと [O] で射撃できる。</Text>
+弓を装備し [Shift+O] で矢を選ぶと [f] で射撃できる。</Text>
   <Text key="UI.Equipment.Equipment.10">全身    {0:+0;-0;±0} 段階
 
 装備の合計（全身と局所）
@@ -1461,7 +1461,7 @@ v 生育中  V 収穫期
 上階が崩落すると、がれきに巻き込まれる。
 </Text>
   <Text key="UI.FieldTools.ConfirmBreach.02">壁を壊す</Text>
-  <Text key="UI.FieldTools.Quiver.01">矢の準備    /    [O] 射撃</Text>
+  <Text key="UI.FieldTools.Quiver.01">矢の準備    /    [f] 射撃</Text>
   <Text key="UI.FieldTools.AddArrowOptions.01">この矢を使う</Text>
   <Text key="UI.FieldTools.AddArrowOptions.02">薬を塗る</Text>
   <Text key="UI.FieldTools.AddArrowOptions.03">薬1本を束の残り全てに塗る。以後この束から撃つ。</Text>
@@ -1552,8 +1552,7 @@ v 生育中  V 収穫期
   <Text key="UI.GuildMenu.SpellHall.06">   予約中  {0}の{1}</Text>
   <Text key="UI.GuildMenu.Learned.01">習得済み   強さ {0}</Text>
   <Text key="UI.GuildMenu.Learned.02">未習得</Text>
-  <Text key="UI.GuildMenu.SpellHall.07">読める回数    残り {0} / {1} 回
-{2}[I] で読み、[K] で唱える。</Text>
+  <Text key="UI.GuildMenu.SpellHall.07">[I] で読み、[K] で唱える。</Text>
   <Text key="UI.GuildMenu.SpellHall.08">[I] で一度だけ使える。MP は消費しない。</Text>
   <Text key="UI.GuildMenu.SpellHall.09">{0}
 
@@ -1956,7 +1955,7 @@ v 生育中  V 収穫期
   <Text key="UI.Progression.TalentRow.07">[T] 動物に餌を与えて手なずける。</Text>
   <Text key="UI.Progression.TalentRow.08">懐きやすさ {0}
 餌 1 個で友好 +{1} ～ +{2}</Text>
-  <Text key="UI.Progression.TalentRow.09">[F] 草や木の実を食べる。</Text>
+  <Text key="UI.Progression.TalentRow.09">[g] 草や木の実を採る・食べる。</Text>
   <Text key="UI.Progression.TalentRow.10">満腹度の回復量 {0}</Text>
   <Text key="UI.Progression.TalentRow.11">[Shift+O] 矢の束に鑑定済みの薬を塗る。</Text>
   <Text key="UI.Progression.TalentRow.12">塗布する薬の威力 {0}</Text>
@@ -2045,7 +2044,7 @@ v 生育中  V 収穫期
 </Text>
   <Text key="UI.Progression.SpellSummary.05">
 
-5 分あたり {0:N0} 歩
+2 分あたり {0:N0} 歩
 [M] 地図で陸地を選び [G]。到着すると経験を得る。</Text>
   <Text key="UI.Progression.SpellSummary.06">鑑定 1 回 {0} MP</Text>
   <Text key="UI.Progression.SpellSummary.07">未鑑定品1点を鑑定。</Text>
@@ -2265,9 +2264,10 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Help.17">矢印・テンキーで移動。敵に当たると攻撃。
 斜めは 7・9・1・3。Q・E・Z も使える。
 
-[.] 1ターン待機   [Space] 1行動待機
+[.] 1ターン待機（2分）   [Space] 1行動待機
 [;] 調査   [Enter] 対象を選ぶ
-[G] 拾う・開く   [F] 草や木の実を食べる
+[g] 拾う・開く・採取・採食   [f] 射撃
+植物は食べると効能、鑑定すると繁殖方法も分かる。
 [/] ログ</Text>
   <Text key="UI.Records.Help.18">04   街と仲間</Text>
   <Text key="UI.Records.Help.19">[T] 会話・売買・鑑定・救出・餌付け
@@ -2275,7 +2275,8 @@ o  食卓    h  腰掛け
 [Shift+B] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
 [P] 仲間の状態・食事</Text>
   <Text key="UI.Records.Help.20">05   装備・魔法・情報</Text>
-  <Text key="UI.Records.Help.21">[I] 未鑑定品は種類だけ表示。鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
+  <Text key="UI.Records.Help.21">[I] 持ち物。左右で詳細、Tabで分類を切り替える。
+未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
 [W] 装備
 [K] 魔法。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
 [J] 情報。証言を集めて確度を上げる。入手済みの品は「不要な情報」へ。
@@ -2344,7 +2345,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.44">[M] で既知の陸地を選び [G]。消費6 MP。
 400歩を超す目印なら [U] からも使える。
 
-敵のいない陸上で詠唱。初期は1,000歩につき5分。負傷や敵の接近で中断。
+敵のいない陸上で詠唱。初期は1,000歩につき2分。負傷や敵の接近で中断。
 5歩以内の仲間も渡れる。</Text>
   <Text key="UI.Records.Help.45">12   地下と追跡</Text>
   <Text key="UI.Records.Help.46">地下1～30階    浅層
@@ -2356,7 +2357,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.47">13   持ち物と速度</Text>
   <Text key="UI.Records.Help.48">[I] 持ち物は{0}種類まで。装備込みで{1}を超すと減速。
 
-速度100で1行動5分。速度50は10分、200は2行動で5分。
+速度100で1行動2分。速度50は4分、200は2行動で2分。
 
 [G] 足元の容器を開く
 [I] 手持ちの容器を開く
@@ -2372,7 +2373,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.51">15   武具と熟練度</Text>
   <Text key="UI.Records.Help.52">[W] 部位を選んで装備。隣のペットにも装備可。
 [Tab] 熟練度・耐性
-[Shift+O] 矢を選ぶ   [O] 射撃
+[Shift+O] 矢を選ぶ   [f] 射撃
 
 片手武器は二刀流か盾を併用可。
 弓と両手武器には両腕と両手が必要。
@@ -2394,7 +2395,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.58">鍛冶屋で矢を買う。材質で重さと威力が変わる。
 
 [Shift+O] 矢を選択。薬1本で束全体に塗布。
-[O] 射撃。火油は火炎、雷油は電撃。</Text>
+[f] 射撃。火油は火炎、雷油は電撃。</Text>
   <Text key="UI.Records.Help.59">19   棚と支払い</Text>
   <Text key="UI.Records.Help.60">金色の = は商品棚。
 [G] 品を取る   [T] 店主の隣で支払う
@@ -2566,7 +2567,7 @@ MPの代わりに使用回数を消費。残り0回なら [K] の魔力充填か
   <Text key="UI.Research.GatherLiquids.05">蒸留水は市場・魔法店で買える。</Text>
   <Text key="UI.Research.GatherLiquids.06">足元か隣の{0}で採取。市場・魔法店でも買える。
 
-同じ場所では採食と合わせて288ターンに1回。</Text>
+同じ場所では採食と合わせて720ターンに1回。</Text>
   <Text key="UI.Research.GatherLiquids.07">
 
 [Enter] ここで 1 本くむ  {0}</Text>
@@ -2847,7 +2848,7 @@ MPの代わりに使用回数を消費。残り0回なら [K] の魔力充填か
   <Text key="UI.Travel.OfferPassage.03">
 中断しても代償は戻らない。</Text>
   <Text key="UI.Travel.OfferPassage.04">渡りの術   /   {0}   {1}</Text>
-  <Text key="UI.Travel.OfferPassage.05">渡りの術 Lv {0}  5分ごとに{1}歩
+  <Text key="UI.Travel.OfferPassage.05">渡りの術 Lv {0}  2分ごとに{1}歩
 {2}を使い{3}分間詠唱。{4}
 詠唱中も時間は進む。敵が近づくと中断。
 
@@ -2859,7 +2860,7 @@ MPの代わりに使用回数を消費。残り0回なら [K] の魔力充填か
   <Text key="UI.UseItems.UseVerb.05">火をつける</Text>
   <Text key="UI.UseItems.ConfirmUnidentified.01">
 
-あと{0}回読める。失敗しても1回消費。混乱や魔法の暴走の恐れ。</Text>
+（残り{0}回）失敗しても1回消費。混乱や魔法の暴走の恐れ。</Text>
   <Text key="UI.UseItems.ConfirmUnidentified.02">
 
 効果不明。品物の消費や、自分・周囲の人が負傷する恐れ。</Text>

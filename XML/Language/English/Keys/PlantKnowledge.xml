@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Flora.UnknownEffect">Effects    Unknown</Text>
+  <Text key="Flora.UnknownHabit">Propagation    Unknown</Text>
+  <Text key="Flora.Study">Eating reveals effects. Appraisal also reveals propagation.</Text>
+  <Text key="Flora.StudyFood">Appraise or eat it to learn its effects.</Text>
+  <Text key="Flora.Harmless">Not poisonous</Text>
+  <Text key="Flora.Note">Botany    {0}</Text>
+  <Text key="Flora.Taste">Tasted    {0}</Text>
+  <Text key="Flora.Tasted">[Botany] You learned the effects of {0}. {1}</Text>
+  <Text key="Flora.Appraised">[Botany] You learned the effects and propagation of {0}.</Text>
+  <Text key="Flora.Parent">{0} from the parent plant</Text>
+</Language>

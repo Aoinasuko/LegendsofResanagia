@@ -67,7 +67,7 @@ public static partial class Sim
         return Math.Clamp(speed - AnatomyRules.Movement(a), 10, 300);
     }
 
-    // Calendar, hunger, status duration and sleep run on five-minute world ticks.
+    // Calendar, hunger, status duration and sleep run on the same world ticks.
     // Carry fractional action costs across speed changes and save boundaries.
     public static void SpendAction(Game g, int speed)
     {

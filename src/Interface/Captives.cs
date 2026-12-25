@@ -52,7 +52,7 @@ internal sealed partial class Adventure
         }
         if (a.CustodyState is Custody.Cage or Custody.Cell)
         {
-            string timing = g.Turn < a.NextAudience ? Loc.T("UI.Captives.CaptiveMenu.04", (a.NextAudience - g.Turn) * 5) : Loc.T("UI.Captives.CaptiveMenu.05");
+            string timing = g.Turn < a.NextAudience ? Loc.T("UI.Captives.CaptiveMenu.04", (a.NextAudience - g.Turn) * Game.MinutesPerTurn) : Loc.T("UI.Captives.CaptiveMenu.05");
             if (a.Unconscious) rows.Add(new(Loc.T("UI.Captives.CaptiveMenu.06"), status + Loc.T("UI.Captives.CaptiveMenu.07"), null, Dim));
             else if (a.Will > 0)
             {
@@ -63,7 +63,7 @@ internal sealed partial class Adventure
             else rows.Add(new(Loc.T("UI.Captives.CaptiveMenu.13"), status + Loc.T("UI.Captives.CaptiveMenu.14"),
                 () => Act(() => Detention.Enslave(g, a)), Gold));
         }
-        string care = status + Loc.T("UI.Captives.CaptiveMenu.15", Math.Max(0, a.CaredUntil - g.Turn) * 5);
+        string care = status + Loc.T("UI.Captives.CaptiveMenu.15", Math.Max(0, a.CaredUntil - g.Turn) * Game.MinutesPerTurn);
         rows.Add(new(Loc.T("UI.Captives.CaptiveMenu.16"), care + Loc.T("UI.Captives.CaptiveMenu.17"), () => Act(() => Detention.Care(g, a, false))));
         rows.Add(new(Loc.T("UI.Captives.CaptiveMenu.18"), care + Loc.T("UI.Captives.CaptiveMenu.19"), () => Act(() => Detention.Care(g, a, true))));
         rows.Add(new(Loc.T("UI.Captives.CaptiveMenu.20"), Loc.T("UI.Captives.CaptiveMenu.21"), () => Act(() => Detention.Release(g, a)), Aqua));

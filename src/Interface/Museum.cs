@@ -13,7 +13,7 @@ internal sealed partial class Adventure
     {
         try
         {
-            notice = store.Museum.Register(g, item, Symbol(item), ItemText(item, true))
+            notice = store.Museum.Register(g, item, Symbol(item), ItemText(item, true).Replace("\f", "\n\n"))
                 ? Loc.T("UI.Museum.RegisterItem.01") : Loc.T("UI.Museum.RegisterItem.02");
         }
         catch (Exception ex) { notice = Loc.T("UI.Museum.RegisterItem.03") + ex.Message; }

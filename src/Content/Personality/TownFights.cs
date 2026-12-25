@@ -107,7 +107,7 @@ public static partial class Sim
             {
                 // Check a pair once per game hour, in ID order. Keep the usual
                 // simulation random stream untouched when nobody has a rival.
-                if ((g.Turn + a.Id) % 12 != 0 || a.Bonds == null || !CanBrawl(a, town)) return false;
+                if ((g.Turn + a.Id) % Game.TurnsPerHour != 0 || a.Bonds == null || !CanBrawl(a, town)) return false;
                 other = Nearest(a, 3, b => a.Id < b.Id &&
                     a.Bonds.GetValueOrDefault(b.Id) <= Personality.FeudThreshold && CanBrawl(b, town));
                 if (other == null) return false;

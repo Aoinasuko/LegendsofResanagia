@@ -65,7 +65,7 @@ internal static partial class Passives
             catch (Exception ex) { ModHooks.Failed(g, handler, ex); }
             if (!a.Alive) return;
         }
-        if (a.Passives.Contains("Photosynthesis") && a.Z == 0 && g.Minute is >= 360 and < 1080 && g.Turn % 4 == 0)
+        if (a.Passives.Contains("Photosynthesis") && a.Z == 0 && g.Minute is >= 360 and < 1080 && g.HungerTick)
             a.Hunger = Math.Min(100, a.Hunger + 2);
         if (a.Passives.Contains("VenomBlood") && a.Poison > 0)
         {

@@ -56,12 +56,11 @@ internal sealed partial class Adventure
             case Keys.W: Equipment(); break;
             case Keys.Shift | Keys.T: TargetMenu(); break;
             case Keys.Shift | Keys.G: FishingMenu(); break;
-            case Keys.O: ShootBow(); break;
+            case Keys.F: ShootBow(); break;
             case Keys.Shift | Keys.O: Quiver(); break;
             case Keys.Shift | Keys.F: CraftMenu(); break;
             case Keys.Shift | Keys.S: SaveAtExit(); break;
             case Keys.Y: Act(() => Sim.ToggleBoat(g)); break;
-            case Keys.F: Act(() => Sim.Forage(g)); break;
             case Keys.K: Spells(); break;
             case Keys.R: RestOptions(false); break;
             case Keys.Enter: ActionMenu(false); break;
@@ -121,38 +120,18 @@ internal sealed partial class Adventure
             SaveAtExit();
         }
     }
-    static string ItemText(Item i, bool carried = false)
+    // Form feeds separate logical pages. Keep contextual information such as
+    // a stack's mass on the overview, ahead of effects and provenance.
+    string ItemText(Item item, bool carried = false, string extra = "")
     {
-        string origin = i.Origin.Length > 0 && (carried || i.Identified)
-            ? Loc.T("UI.Commands.ItemText.01", Society.HistoryDate(i.Year), i.Origin) : "";
-        string mass = (i.Trap is { Found: true } trap ? TrapInfo(trap) + "\n\n" : "") +
-            Markets.Tag(i) + Inventory.Kg(Inventory.Mass(i));
-        if (i.Kind == Kind.Book && i.Effect != "白紙") mass += Loc.T("UI.Commands.ItemText.02", i.ReadsLeft, i.MaxReads);
-        if (!i.Identified)
-        {
-            string appearance = i.Appearance.Length > 0 && i.Appearance != i.Name && i.Appearance != i.Label
-                ? Loc.T("UI.Commands.ItemText.03") + i.Appearance : "";
-            return mass + appearance + "\n" + Society.Describe(i) + origin;
-        }
-        string text = Loc.T("UI.Commands.ItemText.04", Rarities[(int)i.Rarity], i.Level);
-        if (i.Kind is Kind.Weapon or Kind.Armor && MaterialDefinitions.Of(i) is { } m &&
-            ItemDefinitions.All.TryGetValue(i.BaseId, out var def))
-        {
-            string alternate = def.FullName(m, i.Rarity == Rarity.Unique || i.Name.EndsWith(m.Kana + def.Kana, StringComparison.Ordinal) ? 0 : 2);
-            text += Loc.T("UI.Commands.ItemText.05", alternate, i.Effect, i.MaterialBonus);
-        }
-        else if (i.Material.Length > 0) text += Loc.T("UI.Commands.ItemText.06", Loc.Label(i.Material));
-        text += "    " + mass + "\n\n" + Society.Describe(i);
-        if (Enhancement.Details(i) is { Length: > 0 } protection) text += "\n" + protection;
-        if (i.Rarity != Rarity.Unique && ItemDefinitions.Behavior(i) is Item_Expedition { Wear: > 0 } tool)
-            text += "\n" + Loc.T("Daily.Uses", (i.Durability + tool.Wear - 1) / tool.Wear + (i.Durability > 0 ? i.Enhancement : 0));
-        if (i.Kind is Kind.Weapon or Kind.Armor) text += "\n" + Gear.Details(i);
-        if (i.Recipe.Length > 0 && i.Effect is not ("水" or "毒液" or "白紙"))
-        {
-            string year = i.Origin.Length == 0 ? Loc.T("UI.Commands.ItemText.07", i.Year) : "";
-            text += Loc.T("UI.Commands.ItemText.08", year, i.Appearance, i.Recipe);
-        }
-        return text + origin;
+        return OnOverview(ItemPages(item, carried), extra);
+    }
+
+    static string OnOverview(string pages, string extra)
+    {
+        if (string.IsNullOrWhiteSpace(extra)) return pages;
+        int split = pages.IndexOf('\f');
+        return pages.Insert(split < 0 ? pages.Length : split, "\n" + extra.Trim());
     }
     void Pack(int index = 0)
     {
@@ -162,13 +141,10 @@ internal sealed partial class Adventure
             var item = entry.Item;
             string prefix = P.Bag.Contains(item) ? "   " : Loc.T("UI.Commands.Pack.01");
             string label = prefix + Symbol(item) + "  " + item.Label + (entry.Count > 1 ? $"  ×{entry.Count}" : "");
-            if (Journals.IsPage(item)) label += "    " + Journals.Count(item);
-            if (item.Kind == Kind.Book && item.Effect != "白紙") label += Loc.T("UI.Commands.Pack.02", item.ReadsLeft, item.MaxReads);
-            string details = ReadingNotes(item) + ItemText(item, true) + Nutrition.Preview(P, item) + ScrollPreview(item);
-            if (item.Kind == Kind.Arrow && P.QuiverId == item.Id) details = Loc.T("UI.Commands.Pack.03") + details;
-            if (entry.Count > 1) details += Loc.T("UI.Commands.Pack.04", Inventory.Kg(entry.Count * item.Weight));
-            if (!P.Bag.Contains(item)) details = Gear.SlotLabel(P, item) + "\n" + details;
-            return new Row(label, details, () => ItemMenu(item, j), Hue(item));
+            string note = !P.Bag.Contains(item) ? Gear.SlotLabel(P, item) : "";
+            if (item.Kind == Kind.Arrow && P.QuiverId == item.Id) note += Loc.T("UI.Commands.Pack.03");
+            if (entry.Count > 1) note += Loc.T("UI.Commands.Pack.04", Inventory.Kg(entry.Count * item.Weight));
+            return new Row(label + ItemSuffix(item), ItemText(item, true, note), () => ItemMenu(item, j), Hue(item), ItemOnly: true);
         });
         Open(Loc.T("UI.Commands.Pack.05", Society.StackCount(P), Inventory.Kg(Society.LoadGrams(P)), Sim.Speed(P), P.Gold, Inventory.Limit, Inventory.Kg(Sim.FreeLoad)),
             entries, null, index, Loc.T("UI.Commands.Pack.06"));
@@ -179,7 +155,7 @@ internal sealed partial class Adventure
         if (useOnly && (!P.Bag.Contains(i) || !UsableItem(i, true))) { UseItems(); return; }
         if (Markets.Unpaid(i)) { ReturnMerchandise(i, index); return; }
         var actions = new List<Row>();
-        string details = ReadingNotes(i) + ItemText(i, true) + Nutrition.Preview(P, i) + ScrollPreview(i);
+        string details = ItemText(i, true);
         void Use()
         {
             if (i.Kind == Kind.Scroll && i.Formula is { Spell: true } scroll && i.WonderId.Length == 0 && i.Effect == scroll.Name)
@@ -237,11 +213,11 @@ internal sealed partial class Adventure
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.04"), details, () => ItemSubmenu(() => PlantSeedMenu(i)), Moss));
         else if (i.Kind == Kind.Arrow) AddArrowOptions(i, actions);
         else if (Smithing.IsBench(i))
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), details + Loc.T("UI.Commands.ItemMenu.06"), () => Act(() => Society.Drop(g, i)), Gold));
+            actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), OnOverview(details, Loc.T("UI.Commands.ItemMenu.06")), () => Act(() => Society.Drop(g, i)), Gold));
         else if (i.Kind == Kind.Resource)
         {
             if (Discipline.Contents(g, i) is { } liquid)
-                actions.Add(new(Loc.T("UI.Commands.ItemMenu.07"), details + "\n\n" + Flora.Amount(liquid.Effect, liquid.Power),
+                actions.Add(new(Loc.T("UI.Commands.ItemMenu.07"), OnOverview(details, Flora.Amount(liquid.Effect, liquid.Power)),
                     () => Act(() => Discipline.Drink(g, i)), Aqua));
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.08"), details, () => ItemSubmenu(CraftMenu), Gold));
         }
@@ -269,7 +245,7 @@ internal sealed partial class Adventure
             Open(i.Label, actions, () => UseItems(i));
             return;
         }
-        if (!i.Identified)
+        if (PlantKnowledge.NeedsAppraisal(g, i))
         {
             if (KnowsSpell("鑑定"))
             {
@@ -303,11 +279,11 @@ internal sealed partial class Adventure
         string tribute = a.CaravanId != 0 ? "" : g.Site(a.SiteId)?.Tribute ?? "";
         var funds = tribute.Length == 0 ? $"{P.Gold} G" : Loc.T("UI.Commands.Shop.01", tribute, P.Bag.Count(i => i.Name == tribute));
         Open($"{a.DisplayName(g)}    /    {(selling ? Loc.T("UI.Commands.Shop.02") : tribute == "" ? Loc.T("UI.Commands.Shop.03") : Loc.T("UI.Commands.Shop.04"))}    /    {funds}", (selling ? P.Bag : a.Bag).Where(i => i.Kind != Kind.Gold).Select(i =>
-            new Row(i.Label + "    " + (selling ? SaleLabel(a, i) : Society.Cost(g, a, i)), ReadingNotes(i) + ItemText(i),
+            new Row(i.Label + ItemSuffix(i) + "    " + (selling ? SaleLabel(a, i) : Society.Cost(g, a, i)), ItemText(i),
                 () => Act(() => selling ? Society.Sell(g, a, i) : Society.Buy(g, a, i)), Hue(i))), () => Meet(a), 0,
             tribute == "" ? Loc.T("UI.Commands.Shop.05") : Loc.T("UI.Commands.Shop.06"), tribute == "" ? () => Shop(a, !selling) : null);
     }
-    IEnumerable<Item> Appraisable() => P.Bag.Concat(Gear.Equipped(P)).Where(i => !i.Identified && !Markets.Unpaid(i));
+    IEnumerable<Item> Appraisable() => P.Bag.Concat(Gear.Equipped(P)).Where(i => !Markets.Unpaid(i) && PlantKnowledge.NeedsAppraisal(g, i));
 
     void Identify(bool magic, Action cancel)
     {
@@ -425,7 +401,7 @@ internal sealed partial class Adventure
         string Preview(int hours)
         {
             if (P.Tireless) return Loc.T("Rest.Tireless");
-            int after = Actor.RestPercentage(P.Rest + hours * 12 * gain);
+            int after = Actor.RestPercentage(P.Rest + hours * Game.TurnsPerHour * gain);
             return Loc.T("Rest.Preview", P.RestPercent, after);
         }
         Open(inn ? Loc.T("UI.Commands.Rest.01") : Loc.T("UI.Commands.Rest.02"), new[] { 1, 3, 6, 8, 12 }.Select(hours =>

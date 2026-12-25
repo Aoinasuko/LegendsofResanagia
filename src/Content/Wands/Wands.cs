@@ -119,14 +119,15 @@ internal static class Wands
     }
 
     public static string Describe(Item wand, Formula f) =>
+        MountNotes(wand, f) + Discipline.Describe(f, wand.EffectivePower, fromWand: true);
+
+    internal static string MountNotes(Item wand, Formula f) =>
         Wonders.InfiniteWand(wand)
         ? Loc.T("Eternal.Description", f.Name, wand.EffectivePower, Loc.Label(wand.Material),
-            Loc.Label(MaterialDefinitions.All[wand.CatalystId].Name), Arcana.AimHint(f)) +
-            Discipline.Describe(f, wand.EffectivePower, fromWand: true)
+            Loc.Label(MaterialDefinitions.All[wand.CatalystId].Name), Arcana.AimHint(f))
         :
         Loc.T("Text.Wands.Describe.01", wand.Charges, wand.MaxCharges, wand.EffectivePower, Loc.Label(wand.Material), Loc.Label(MaterialDefinitions.All[wand.CatalystId].Name)) +
-        Loc.T("Text.Wands.Describe.02", Arcana.AimHint(f)) +
-        Discipline.Describe(f, wand.EffectivePower, fromWand: true);
+        Loc.T("Text.Wands.Describe.02", Arcana.AimHint(f));
 
     public static bool NeedsCharge(Item i) => i is { Kind: Kind.Wand, Identified: true, Formula.Spell: true } &&
         !Wonders.InfiniteWand(i) && !Markets.Unpaid(i) && i.Charges < i.MaxCharges;

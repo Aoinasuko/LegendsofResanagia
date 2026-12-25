@@ -19,7 +19,7 @@ internal sealed partial class Adventure
                 return;
             }
             string previous = Gear.At(P, slot) is { } old ? Loc.T("UI.Equipment.Option.02") + old.Label : "";
-            actions.Add(new(name, details + previous, () => TryItem(item, () => Society.Equip(g, item, slot)), Hue(item)));
+            actions.Add(new(name, OnOverview(details, previous), () => TryItem(item, () => Society.Equip(g, item, slot)), Hue(item)));
         }
         switch (Gear.Slot(item))
         {
@@ -32,7 +32,7 @@ internal sealed partial class Adventure
                 Option(Loc.T("UI.Equipment.AddEquipActions.05"), WearSlot.LeftRing);
                 break;
             case WearSlot.Pet:
-                actions.Add(new(Loc.T("UI.Equipment.AddEquipActions.06"), details + Loc.T("UI.Equipment.AddEquipActions.07"), () =>
+                actions.Add(new(Loc.T("UI.Equipment.AddEquipActions.06"), OnOverview(details, Loc.T("UI.Equipment.AddEquipActions.07")), () =>
                     Open(Loc.T("UI.Equipment.AddEquipActions.08"), NearbyPets().Select(pet => new Row(pet.Name,
                         Profile(pet) + Loc.T("UI.Equipment.AddEquipActions.09") + (Gear.At(pet, WearSlot.Pet)?.Label ?? Loc.T("UI.Equipment.AddEquipActions.10")),
                         () => TryItem(item, () => Society.Equip(g, item, WearSlot.Pet, pet)))), () => ItemMenu(item, index))));
@@ -101,7 +101,7 @@ internal sealed partial class Adventure
                         int aim = Sim.AimScore(P, unarmed ? null : item, second);
                         string style = unarmed ? Loc.T("UI.Equipment.SlotRow.07", Talents.Level(P, Talent.格闘)) :
                             second ? Loc.T("UI.Equipment.SlotRow.08") : Gear.Range(item) > 1 ? Loc.T("UI.Equipment.SlotRow.09") : Loc.T("UI.Equipment.SlotRow.10");
-                        details = Loc.T("UI.Equipment.SlotRow.11", style, aim, Sim.Evasion(P)) + details;
+                        details = OnOverview(details, Loc.T("UI.Equipment.SlotRow.11", style, aim, Sim.Evasion(P)));
                     }
                 }
                 int selected = entries.Count;

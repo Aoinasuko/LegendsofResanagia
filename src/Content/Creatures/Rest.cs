@@ -4,8 +4,8 @@ public enum ActivityCycle { Diurnal, Nocturnal, Tireless }
 
 public partial class Actor
 {
-    // A point is five minutes of waking time. Keep the remainder across saves.
-    public const int MaxRest = 16 * 12;
+    // A point is one world tick of waking time. Keep the remainder across saves.
+    public const int MaxRest = 16 * Game.TurnsPerHour;
     public ActivityCycle Cycle
     {
         get => Role == Role.Demon ? ActivityCycle.Tireless : field;
@@ -43,7 +43,7 @@ public static partial class Sim
             if (a == g.Player) g.Log(Loc.T("Fatigue.Collapse"));
             else if (a.Companion && CanSee(g, a)) g.Log(Loc.T("Fatigue.Companion", a.DisplayName(g)));
         }
-        else if (a == g.Player && a.Rest is Actor.MaxRest / 4 or 12)
+        else if (a == g.Player && a.Rest is Actor.MaxRest / 4 or Game.TurnsPerHour)
             g.Log(Loc.T("Fatigue.Low", a.RestPercent));
     }
 
@@ -55,7 +55,7 @@ public static partial class Sim
         long start = g.Turn;
         while (p.Alive && p.Sleep > 0 && p.Rest < Actor.MaxRest) Tick(g);
         if (p.Alive && !p.Unconscious)
-            g.Log(p.Rest == Actor.MaxRest ? Loc.T("Fatigue.Wake", (g.Turn - start) * 5) :
+            g.Log(p.Rest == Actor.MaxRest ? Loc.T("Fatigue.Wake", (g.Turn - start) * Game.MinutesPerTurn) :
                 Loc.T("Log.SimEnvironment.Sleep.02"));
         p.Sleep = 0;
     }

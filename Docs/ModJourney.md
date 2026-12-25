@@ -99,4 +99,4 @@
 </Difficulty>
 ```
 
-標準は 27 種・30 kg、超過重量の係数 `penalty` は 200%。`skillRate` は技能、`statRate` は六大能力の経験倍率。主人公の獲得経験に適用し、端数は別々に繰り越す。速度 100 なら行動 1 回の経過時間は `actionTime` ÷ 100 ターンで、端数は次回に持ち越す。`Difficulty_Behavior.Experience` と `TimePercent` で条件付き補正ができる。1 ターンは 5 分、1 年は 120 日のまま。
+標準は 27 種・30 kg、超過重量の係数 `penalty` は 200%。`skillRate` は技能、`statRate` は六大能力の経験倍率。主人公の獲得経験に適用し、端数は別々に繰り越す。速度 100 なら行動 1 回の経過時間は `actionTime` ÷ 100 ターンで、端数は次回に持ち越す。`Difficulty_Behavior.Experience` と `TimePercent` で条件付き補正ができる。1 ターンは 2 分、1 年は 120 日。DLL では [Game](../src/Engine/Model.cs) の `MinutesPerTurn`（2）、`TurnsPerHour`（30）、`TurnsPerDay`（720）、`TurnsPerYear`（86,400）で換算できる。

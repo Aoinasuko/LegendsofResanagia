@@ -108,7 +108,7 @@ public static partial class Sim
             if (sleeping && a.Rest < Actor.MaxRest / 4) return true;
             bool tracking = a.Pursuit is { } last && last.Hero == p.Id && g.Turn - last.Turn <= MemoryTurns;
             if (a.Alert > 0 || a.Flight != null || a.Quarry != 0 || a.ChargingSkill != null || tracking ||
-                (!inactive || foraging) && a.Rest > 12)
+                (!inactive || foraging) && a.Rest > Game.TurnsPerHour)
             {
                 a.Sleep = 0;
                 return false;
@@ -300,7 +300,7 @@ public static partial class Sim
 
         void Companion(Actor a)
         {
-            if (a.Hunger <= 20 && g.Turn % 4 == 0)
+            if (a.Hunger <= 20 && g.HungerTick)
             {
                 if (a.Diet == Diet.Herbivore && Edible(g, a.X, a.Y, a.Z, true)) EatPlant(g, a);
                 else if (a.Hunger == 20) g.Log(Loc.T("Log.SimAi.Companion.01", a.DisplayName(g)));

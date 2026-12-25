@@ -140,9 +140,9 @@ internal static partial class Cooking
         var item = Create(g, h.Id, h.Variety);
         if (!Society.CanCarry(g.Player, [item])) return Fail(g, Inventory.Full);
         g.Player.Bag.Add(item);
-        g.Regrows[Game.Index(h.X, h.Y, h.Z)] = g.Turn + 288;
+        g.Regrows[Game.Index(h.X, h.Y, h.Z)] = g.Turn + Game.TurnsPerDay;
         Talents.Train(g, g.Player, Talent.採食);
-        g.Log(Loc.T("Log.Cooking.Gather.02", item.Label, Warning(item.Serving)));
+        g.Log(Loc.T("Log.Cooking.Gather.02", item.Label, PlantKnowledge.Hidden(item) ? Loc.T("Flora.UnknownEffect") : Warning(item.Serving)));
         return true;
     }
 
@@ -221,7 +221,8 @@ internal static partial class Cooking
         p.Bag.AddRange(meals);
         if (dish?.Behavior is { } hook) WorldMod.Notify(g, hook, () => hook.OnProduced(g, p, parts, meals));
         if (chosen != null && p.KnownRecipes.Add(chosen.Id)) g.Log(Loc.T("Log.Cooking.Cook.06", meal.Label));
-        g.Log(Loc.T("Log.Cooking.Cook.07", meal.Label + (meals.Length > 1 ? $" × {meals.Length}" : ""), Bonus(p, chosen), Warning(meal.Serving)));
+        g.Log(Loc.T("Log.Cooking.Cook.07", meal.Label + (meals.Length > 1 ? $" × {meals.Length}" : ""), Bonus(p, chosen),
+            PlantKnowledge.Hidden(meal) ? Loc.T("Flora.UnknownEffect") : Warning(meal.Serving)));
         Talents.Train(g, p, Talent.料理);
         return true;
     }
@@ -237,9 +238,12 @@ internal static partial class Cooking
         // Heat destroys only the unstable toxins in a mixed meal.
         int toxins = cuts.Sum(f => f.Detox ? 0 : f.Poison);
         var doses = cuts.SelectMany(f => f.Doses ?? []).ToArray();
+        var plants = parts.SelectMany(PlantKnowledge.Species).Distinct().ToArray();
         return new()
         {
             BaseId = Prefix + (chosen?.Id ?? "roast"),
+            PlantIngredients = plants.Length > 0 ? plants : null,
+            FloraWorld = plants.Length > 0 ? g : null,
             Kind = Kind.Food,
             Identified = true,
             Name = name,

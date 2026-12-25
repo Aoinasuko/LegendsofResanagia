@@ -1,7 +1,7 @@
 namespace Resanagia;
 
 public sealed record Colony(int X, int Y, string PlantId, long Ready, int FromX, int FromY);
-public sealed record PlantChange(int X, int Y, string Name, string Text);
+public sealed record PlantChange(int X, int Y, string PlantId, string Text, int FromX, int FromY);
 
 public partial class Game
 {
@@ -71,7 +71,7 @@ internal static partial class Farming
     // climate, crop maturity, suppression after harvest and barrier expiry.
     public static void CatchUp(Game g)
     {
-        long midnight = g.Turn - g.Minute / 5;
+        long midnight = g.Turn - g.Minute / Game.MinutesPerTurn;
         for (int daysAgo = 239; daysAgo >= 0; --daysAgo)
             Propagate(g, midnight - daysAgo * Day, (g.Day + 240 - daysAgo) % 120);
     }
@@ -209,8 +209,7 @@ internal static partial class Farming
                     WorldMod.Notify(g, behavior, () => behavior.OnRooted(g, plant, tx, ty, day));
                 string result = prior.HasValue ? $"{prior.Value.Species.Name}の区画に侵食" : "新たに定着";
                 string date = $"{"春夏秋冬"[day / 30]}節 {day % 30 + 1}日";
-                g.PlantChanges.Add(new(tx, ty, plant.Name,
-                    $"{date}    {result}\n親株から{Game.BearingFrom(x, y, tx, ty)}\n{Flora.Habit(plant)}"));
+                g.PlantChanges.Add(new(tx, ty, plant.Id, $"{date}    {result}", x, y));
                 if (g.PlantChanges.Count > 24) g.PlantChanges.RemoveAt(0);
                 if (--offspring == 0) break;
             }

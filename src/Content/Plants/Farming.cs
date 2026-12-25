@@ -19,8 +19,8 @@ internal static partial class Farming
         public bool Dangerous => Species.Touch > 0 || Species.Airborne;
     }
 
-    public const int Day = 288;
-    const int Hour = 12;
+    public const int Day = Game.TurnsPerDay;
+    const int Hour = Game.TurnsPerHour;
     public static int GrowthHours(Plant species, int level) =>
         (species.Days * 24 * (100 - (level - 1) / 2) + 99) / 100;
     public static int Yield(Plant species, int level) => species.Yield + (level - 1) / 25;
@@ -108,7 +108,7 @@ internal static partial class Farming
         while (target > 0)
         {
             end += Hour;
-            int moment = (int)((start + (end - g.Turn) * 5) % year);
+            int moment = (int)((start + (end - g.Turn) * Game.MinutesPerTurn) % year);
             if (moment < 0) moment += year;
             if (Suitable(species, Sim.SurfaceTemperature(tile, moment / 1440, moment % 1440)) &&
                 PlantHabitat.Accepts(g, species, x, y, moment / 1440))

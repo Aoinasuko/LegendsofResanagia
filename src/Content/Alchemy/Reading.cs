@@ -173,7 +173,7 @@ internal static class Reading
         else if (spell == "鑑定")
         {
             var unknown = p.Bag.Concat(Society.Equipped(p)).Concat(g.Ground.Where(i => p.Distance(i.X, i.Y, i.Z) <= 3))
-                .FirstOrDefault(i => i != book && !i.Identified && !Markets.Unpaid(i));
+                .FirstOrDefault(i => i != book && !Markets.Unpaid(i) && PlantKnowledge.NeedsAppraisal(g, i));
             if (unknown != null) Society.Reveal(g, unknown);
         }
         else if (spell == Wands.ChargeSpell && p.Bag.Find(Wands.NeedsCharge) is { } wand)

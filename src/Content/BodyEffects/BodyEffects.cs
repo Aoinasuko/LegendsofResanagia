@@ -415,7 +415,8 @@ internal static class BodyEffects
                 return AlterRune(e => e.Value > 0, _ => null);
             case Essence.Appraise:
                 var learned = a.Bag.Concat(Gear.Equipped(a))
-                    .Where(i => !Markets.Unpaid(i) && !i.Identified && i.NameKnown).ToArray();
+                    .Where(i => !Markets.Unpaid(i) && i.NameKnown &&
+                        (a == g.Player ? PlantKnowledge.NeedsAppraisal(g, i) : !i.Identified)).ToArray();
                 foreach (var i in learned) Society.RecallName(g, a, i);
                 return learned.Length > 0;
             case Essence.BlankPage:

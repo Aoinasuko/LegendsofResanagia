@@ -105,7 +105,7 @@ internal sealed partial class Adventure
 
     const int ListRows = 26;
     bool confirming;
-    sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper);
+    sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper, bool ItemOnly = false);
     List<Row> rows = [];
     string title = "", hint = "";
     Action? back, toggle;
@@ -116,7 +116,7 @@ internal sealed partial class Adventure
         if (entries.Count == 0) entries.Add(new(Loc.T("UI.Screens.Open.01"), Loc.T("UI.Screens.Open.02"), null, Dim));
         confirming = false;
         rows = entries; title = name; cursor = Math.Clamp(selected, 0, rows.Count - 1);
-        detailOffset = 0;
+        detailOffset = detailPage = 0;
         page = Page.List; back = cancel ?? CloseMenu; toggle = tab; hint = footer;
     }
     void Confirm(string heading, string warning, Action yes, Action? no = null)
@@ -125,7 +125,21 @@ internal sealed partial class Adventure
         Open(heading, [new(Loc.T("UI.Screens.Confirm.01"), warning, cancel), new(Loc.T("UI.Screens.Confirm.02"), warning, yes, Coral)], cancel);
         confirming = true;
     }
-    int detailOffset;
+    int detailOffset, detailPage;
+    const int DetailWidth = 59, DetailHeight = 26;
+    Row? preparedRow;
+    string[][] detailPages = [];
+    string[][] DetailPages(Row row)
+    {
+        if (ReferenceEquals(row, preparedRow)) return detailPages;
+        preparedRow = row;
+        // A translated paragraph, a MOD or a shop's extra notes can take more
+        // space than the original page. Wrap by display cells before paging.
+        detailPages = row.ItemOnly || row.Text.Contains('\f')
+            ? row.Text.Split('\f').SelectMany(p => Grid.Lines(p.TrimEnd(), DetailWidth).Chunk(DetailHeight)).ToArray()
+            : [];
+        return detailPages;
+    }
     int TabStep { get; set; } = 1;
     int LetterRow(Keys k)
     {
@@ -141,8 +155,20 @@ internal sealed partial class Adventure
         {
             int row = LetterRow(k);
             if (row < 0) return;
+            if (cursor != row) detailPage = 0;
             cursor = row;
             k = Keys.Enter;
+        }
+        var pages = DetailPages(rows[cursor]);
+        if (pages.Length > 1 && k is Keys.Left or Keys.Right or Keys.NumPad4 or Keys.NumPad6)
+        {
+            detailPage = Cycle(detailPage + Direction(k).X, pages.Length);
+            return;
+        }
+        if (pages.Length > 0 && shift && k is Keys.PageUp or Keys.PageDown)
+        {
+            detailPage = Math.Clamp(detailPage + (k == Keys.PageUp ? -1 : 1), 0, pages.Length - 1);
+            return;
         }
         if (inspectingDetails && rows.Count == 1 && Direction(k).Y != 0)
         {
@@ -168,10 +194,12 @@ internal sealed partial class Adventure
             if (rows[cursor].Choose is { } select) { MenuSignal(); select(); }
             return;
         }
+        int previous = cursor;
         if (k == Keys.Home) cursor = 0;
         if (k == Keys.End) cursor = rows.Count - 1;
         if (k is Keys.PageUp or Keys.PageDown) cursor = Math.Clamp(cursor + (k == Keys.PageDown ? ListRows : -ListRows), 0, rows.Count - 1);
         if (dy != 0) cursor = Cycle(cursor + dy, rows.Count);
+        if (cursor != previous) detailPage = 0;
     }
 
     void DrawList(Grid c)
@@ -189,18 +217,34 @@ internal sealed partial class Adventure
             MenuLetters.Mark(c, 6, y, j, i == cursor);
             c.Print(11, y, Grid.Cut(row.Name, 53), i == cursor && row.Color == Paper ? Aqua : row.Color);
         }
-        int next = 7;
-        if (!confirming)
-            next = c.Paragraph(70, next, 59, current.Name, current.Color == Paper ? Aqua : current.Color, 4) + 1;
-        if (current.Text.Length != 0 && !current.Name.EndsWith(current.Text, StringComparison.Ordinal))
+        var pages = DetailPages(current);
+        if (pages.Length > 0)
         {
-            var lines = Grid.Lines(current.Text, 59).ToArray();
-            int space = 34 - next;
-            detailOffset = Math.Clamp(detailOffset, 0, Math.Max(0, lines.Length - space));
-            for (int j = 0; j < space && j + detailOffset < lines.Length; j++)
-                c.Print(70, next + j, lines[j + detailOffset], confirming ? Sun : Paper);
-            if (lines.Length > space)
-                c.Print(70, 35, Loc.T("UI.Screens.DrawList.01", detailOffset + 1, detailOffset + space, lines.Length), Dim);
+            detailPage = Math.Clamp(detailPage, 0, pages.Length - 1);
+            var lines = pages[detailPage];
+            for (int j = 0; j < lines.Length; j++)
+            {
+                string line = lines[j];
+                int color = confirming ? Sun : line.StartsWith('【') || line.StartsWith('[') ? Gold :
+                    j == 0 && detailPage == 0 ? (current.Color == Paper ? Aqua : current.Color) : Paper;
+                c.Print(70, 7 + j, line, color);
+            }
+            if (pages.Length > 1)
+                c.Print(70, 35, Loc.T("UI.Details.Page", detailPage + 1, pages.Length), Aqua);
+        }
+        else
+        {
+            int next = confirming ? 7 : c.Paragraph(70, 7, DetailWidth, current.Name, current.Color == Paper ? Aqua : current.Color, 4) + 1;
+            if (current.Text.Length != 0 && !current.Name.EndsWith(current.Text, StringComparison.Ordinal))
+            {
+                var lines = Grid.Lines(current.Text, DetailWidth).ToArray();
+                int space = 34 - next;
+                detailOffset = Math.Clamp(detailOffset, 0, Math.Max(0, lines.Length - space));
+                for (int j = 0; j < space && j + detailOffset < lines.Length; j++)
+                    c.Print(70, next + j, lines[j + detailOffset], confirming ? Sun : Paper);
+                if (lines.Length > space)
+                    c.Print(70, 35, Loc.T("UI.Screens.DrawList.01", detailOffset + 1, detailOffset + space, lines.Length), Dim);
+            }
         }
         if (hint.Length > 0) c.Print(6, 37, Grid.Cut(hint, 124), Aqua);
         bool selectable = current.Choose != null;

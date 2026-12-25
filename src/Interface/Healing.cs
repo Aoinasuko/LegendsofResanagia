@@ -45,7 +45,7 @@ internal sealed partial class Adventure
     }
 
     string InjuryDetail(Wound w) =>
-        Loc.T("UI.Healing.InjuryDetail.01", w.Source, Math.Max(0, g.Turn - w.Turn) * 5) +
+        Loc.T("UI.Healing.InjuryDetail.01", w.Source, Math.Max(0, g.Turn - w.Turn) * Game.MinutesPerTurn) +
         $"{Loc.Label(Sim.BodyPart(P, w.Slot))}    HP {P.Hp[w.Slot]}/{P.MaxHp[w.Slot]}\n\n" +
         (w.Permanent ? Loc.T("UI.Healing.InjuryDetail.02") :
          w.Bleeding && P.Hp[w.Slot] > 0 ? Loc.T("UI.Healing.InjuryDetail.03") :

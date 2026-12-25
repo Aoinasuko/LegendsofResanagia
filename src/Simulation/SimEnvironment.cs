@@ -217,7 +217,7 @@ public static partial class Sim
         if (a.Diet == Diet.Herbivore) amount += 30;
         if (a == g.Player) amount += Talents.Harvest(a);
         Nutrition.Forage(g, a, terrain, amount);
-        g.Regrows[Game.Index(a.X, a.Y, a.Z)] = g.Turn + 288;
+        g.Regrows[Game.Index(a.X, a.Y, a.Z)] = g.Turn + Game.TurnsPerDay;
     }
 
     public static bool Forage(Game g)
@@ -244,7 +244,7 @@ public static partial class Sim
     {
         Tile tile = g.At(a.X, a.Y, a.Z);
         Breathe(g, a, tile);
-        if (a.Alive && a.Z == 0 && g.Turn % 12 == 0) Farming.EmitSpores(g, a);
+        if (a.Alive && a.Z == 0 && g.Turn % Game.TurnsPerHour == 0) Farming.EmitSpores(g, a);
         if (!a.Alive) return;
         if (tile.Terrain == Terrain.Lava)
         {
@@ -283,7 +283,7 @@ public static partial class Sim
         if (!a.Alive) return;
         Environment(g, a);
         if (!a.Alive) return;
-        if (g.Turn % 4 == 0 && (a.Diet != Diet.None || a == g.Player))
+        if (g.HungerTick && (a.Diet != Diet.None || a == g.Player))
         {
             a.Hunger = Math.Max(0, a.Hunger - 1 - AnatomyRules.MissingPair(a, BodySlot.Stomach, BodySlot.Gut));
             if (a.Hunger == 20 && a == g.Player) g.Log(Loc.T("Log.SimEnvironment.Metabolize.02"));
@@ -294,17 +294,17 @@ public static partial class Sim
         if (!a.Alive) return;
         if (a.Sleep > 0 && a.Hunger > 0)
         {
-            if (g.Turn % 3 == 0)
+            if (g.CrossedMinutes(15))
             {
                 NaturalHeal(a);
                 if (inn || RestingPlace(g, a)) NaturalHeal(a);
             }
-            a.Mp = Math.Min(a.MaxMp, a.Mp + 1);
+            if (g.CrossedMinutes(5)) a.Mp = Math.Min(a.MaxMp, a.Mp + 1);
         }
         else
         {
             if (g.Turn % 10 == 0) a.Mp = Math.Min(a.MaxMp, a.Mp + 1);
-            if (g.Turn % 36 == 0 && a.Hunger >= 20 && a.Alert == 0 && a.Exposure == 0) NaturalHeal(a);
+            if (g.Turn % (3 * Game.TurnsPerHour) == 0 && a.Hunger >= 20 && a.Alert == 0 && a.Exposure == 0) NaturalHeal(a);
         }
     }
 
@@ -316,10 +316,10 @@ public static partial class Sim
         Farming.Observe(g);
         g.Turn++;
         if (ModHooks.Active) ModHooks.Start(g);
-        g.Minute += 5;
+        g.Minute += Game.MinutesPerTurn;
         if (g.Minute >= 1440)
         {
-            g.Minute = 0;
+            g.Minute -= 1440;
             if (++g.Day == 120)
             {
                 g.Day = 0;
@@ -363,9 +363,9 @@ public static partial class Sim
         if (!p.Alive || p.Unconscious || hours <= 0) return;
         p.Sleep = 1;
         long start = g.Turn;
-        for (int i = 0; i < hours * 12 && p.Sleep > 0 && p.Alive; i++) TickWorld(g, true, inn);
+        for (int i = 0; i < hours * Game.TurnsPerHour && p.Sleep > 0 && p.Alive; i++) TickWorld(g, true, inn);
         if (p.Alive && !p.Unconscious)
-            g.Log(p.Sleep > 0 ? Loc.T("Log.SimEnvironment.Sleep.01", (g.Turn - start) * 5) : Loc.T("Log.SimEnvironment.Sleep.02"));
+            g.Log(p.Sleep > 0 ? Loc.T("Log.SimEnvironment.Sleep.01", (g.Turn - start) * Game.MinutesPerTurn) : Loc.T("Log.SimEnvironment.Sleep.02"));
         p.Sleep = 0;
     }
 }

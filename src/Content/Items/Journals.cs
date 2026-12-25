@@ -32,8 +32,10 @@ internal static class Journals
         _ => 0
     };
 
-    internal static string Count(Item item) => Loc.T("Journal.Count", item.Entries?.Count ?? 0,
-        Capacity(item) == int.MaxValue ? Loc.T("Journal.Unlimited") : Capacity(item).ToString());
+    internal static string Count(Item item) =>
+        item.Kind == Kind.Scroll && item.Entries is not { Count: > 0 } ? "" :
+        Loc.T("Journal.Count", item.Entries?.Count ?? 0,
+            Capacity(item) == int.MaxValue ? Loc.T("Journal.Unlimited") : Capacity(item).ToString());
 
     internal static bool Accessible(Game g, Item item) => IsPage(item) && g.Player.Alive && !g.Player.Unconscious &&
         g.Player.Bag.Contains(item) && !Markets.Unpaid(item);
@@ -54,7 +56,10 @@ internal static class Journals
         page.Name = page.Appearance = ItemDefinitions.All[page.BaseId].Name;
     }
 
+    // Plant knowledge is copied as a species entry (Field), never as an
+    // uninformative "unknown" item report or a second note for every dish.
     static bool Reportable(Item item) => item.Identified && !IsPage(item) &&
+        item.PlantId.Length == 0 && item.PlantIngredients == null &&
         item.Kind is Kind.Potion or Kind.Book or Kind.Scroll or Kind.Wand or Kind.Food or Kind.Weapon or Kind.Armor or Kind.Arrow;
 
     static JournalEntry Observation(Item item) =>
@@ -186,9 +191,7 @@ internal static class Journals
                 p.SpellStocks[id] = 0;
                 return true;
             case JournalTopic.Field:
-                if (p.FieldNotes.Any(n => n.Topic == id)) return false;
-                p.FieldNotes.Add(new(id, entry.Title, entry.Text));
-                return true;
+                return PlantKnowledge.Record(p, new(id, entry.Title, entry.Text));
             default: return false;
         }
     }

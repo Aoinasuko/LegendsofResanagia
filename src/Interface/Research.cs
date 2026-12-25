@@ -51,11 +51,12 @@ internal sealed partial class Adventure
             int count = inventory.Count(i => i.Kind == Kind.Seed);
             int type = Array.IndexOf(types, p.Type);
             string label = Column(Loc.Label(p.Name), 26) + Column(type < 0 ? Loc.Label(p.Type) : names[type + 1], 10) + (p.Fixed ? Loc.T("UI.Research.Herbarium.05") : Loc.T("UI.Research.Herbarium.07"));
-            string detail = Flora.Describe(p) + Loc.T("UI.Research.Herbarium.08", count, inventory.Count(i => i.Kind == Kind.Food)) +
+            bool known = PlantKnowledge.KnowsEffect(P, p);
+            string detail = Flora.Describe(p, P) + Loc.T("UI.Research.Herbarium.08", count, inventory.Count(i => i.Kind == Kind.Food)) +
                 Loc.T("UI.Research.Herbarium.09", research[p.Id].Count(f => !f.Spell), research[p.Id].Count(f => f.Spell)) +
-                (research.Contains(p.Id) ? Loc.T("UI.Research.Herbarium.10") : "");
-            return new Row(label, detail, !research.Contains(p.Id) ? null : () => PlantResearch(p, tab, n),
-                p.Touch > 0 || p.Airborne ? Coral : p.Type == "キノコ" ? Sun : Moss);
+                (known && research.Contains(p.Id) ? Loc.T("UI.Research.Herbarium.10") : "");
+            return new Row(label, detail, !known || !research.Contains(p.Id) ? null : () => PlantResearch(p, tab, n),
+                known && (p.Touch > 0 || p.Airborne) ? Coral : p.Type == "キノコ" ? Sun : Moss);
         }), CraftMenu, selected, Loc.T("UI.Research.Herbarium.11"), () => Herbarium(Cycle(tab + TabStep, names.Length)));
     }
 
@@ -91,7 +92,7 @@ internal sealed partial class Adventure
             line.Add(new(Loc.T("UI.Research.ResearchLine.01", f.Year, f.Name), ResearchNotes(f), null, f.Spell ? Aqua : Moss));
         }
         if (g.Plants.Find(p => p.Id == selected.PlantId) is { } plant)
-            line.Add(new(Loc.T("UI.Research.ResearchLine.02") + plant.Name, Flora.Describe(plant), null, Gold));
+            line.Add(new(Loc.T("UI.Research.ResearchLine.02") + plant.Name, Flora.Describe(plant, P), null, Gold));
         if (g.Liquids.Find(l => l.Id == selected.LiquidId) is { } liquid)
             line.Add(new(Loc.T("UI.Research.ResearchLine.03") + liquid.Name, SourceName(liquid) + "\n" + Flora.Amount(liquid.Effect, liquid.Power), null, Sky));
         Open(Loc.T("UI.Research.ResearchLine.04") + selected.Name, line, cancel);

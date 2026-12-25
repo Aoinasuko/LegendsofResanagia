@@ -437,7 +437,7 @@ internal static class ExtraEffects
                     {
                         if (!p.Watered) continue;
                         long remaining = p.Ready - g.Turn;
-                        g.Plots[k] = p with { Watered = false, Ready = p.Ready + Math.Min((long)p.Hours * 4, remaining / 3) };
+                        g.Plots[k] = p with { Watered = false, Ready = p.Ready + Math.Min((long)p.Hours * Game.TurnsPerHour / 3, remaining / 3) };
                     }
                     changed = true;
                 }

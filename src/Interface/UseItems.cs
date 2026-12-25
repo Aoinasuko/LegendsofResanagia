@@ -100,11 +100,10 @@ internal sealed partial class Adventure
                 if (count > 1) label += $" ×{count}";
                 if (item.Identified && item.Kind == Kind.Wand)
                     label += Wonders.InfiniteWand(item) ? Loc.T("Eternal.Charges") : Loc.T("UI.UseItems.Include.03", item.Charges, item.MaxCharges);
-                if (Journals.IsPage(item)) label += "    " + Journals.Count(item);
-                if (item.Kind == Kind.Book) label += Loc.T("UI.UseItems.Include.03", item.ReadsLeft, item.MaxReads);
-                string details = ReadingNotes(item) + ItemText(item, carried) + Nutrition.Preview(P, item) + ScrollPreview(item);
+                label += ItemSuffix(item);
+                string details = ItemText(item, carried);
                 entries.Add(new(label, details, carried ? () => ItemMenu(item, FromUseList) :
-                    () => GroundItem(item, () => UseItems(item), useOnly: true), Hue(item)));
+                    () => GroundItem(item, () => UseItems(item), useOnly: true), Hue(item), ItemOnly: true));
             }
         }
         Include(P.Bag, true);

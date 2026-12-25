@@ -53,7 +53,7 @@ internal sealed partial class Adventure
         foreach (var item in g.Ground.Where(AtFeet))
         {
             string name = Markets.Unpaid(item) ? Loc.T("UI.Actions.NearbyChoices.13") : item.Kind == Kind.Sign ? Loc.T("UI.Actions.NearbyChoices.14") : item.Kind == Kind.Container ? Loc.T("UI.Actions.NearbyChoices.15") : Loc.T("UI.Actions.NearbyChoices.16");
-            Add(name + "  " + item.Label, Keys.G, ItemText(item), () => GroundItem(item, () => ActionMenu(false)), P.X, P.Y);
+            Add(name + "  " + item.Label + ItemSuffix(item), Keys.G, ItemText(item).Split('\f', 2)[0], () => GroundItem(item, () => ActionMenu(false)), P.X, P.Y);
         }
         if (Errands.Nearby(g) is { } board)
             Add(Loc.T("UI.Actions.NearbyChoices.17"), Keys.Shift | Keys.J, Loc.T("UI.Actions.NearbyChoices.18"), ErrandMenu, board.BoardX, board.BoardY);
@@ -75,7 +75,7 @@ internal sealed partial class Adventure
                 if (Farming.At(g, x, y, P.Z) is { } stand)
                 {
                     var plant = PlantRow(stand, () => ActionMenu(false));
-                    if (plant.Choose != null) Add(plant.Name.Replace(Bearing(x, y), "").Trim(), Keys.Shift | Keys.F, plant.Text, plant.Choose, x, y);
+                    if (plant.Choose != null) Add(plant.Name.Replace(Bearing(x, y), "").Trim(), Keys.G, plant.Text, plant.Choose, x, y);
                 }
                 int tx = x, ty = y;
                 foreach (var sign in g.Ground.Where(i => i.Kind == Kind.Sign && i.X == tx && i.Y == ty && i.Z == P.Z && !AtFeet(i)))
@@ -83,8 +83,8 @@ internal sealed partial class Adventure
             }
         if (Fishing.Select(P).Rod != null) HereAction(Loc.T("Action.Angle"), Keys.Shift | Keys.G, Loc.T("Action.Angle.Help"));
         if (Visible().Any(a => a.Hostile)) HereAction(Loc.T("Action.Lock"), Keys.Shift | Keys.T, Loc.T("Action.Lock.Help"));
-        if (Sim.Edible(g, P.X, P.Y, P.Z) && P.Hunger < 100)
-            HereAction(Loc.T("UI.Actions.NearbyChoices.23"), Keys.F, Loc.T("UI.Actions.NearbyChoices.24"));
+        if (GatheringRows(CloseMenu).Any())
+            HereAction(Loc.T("UI.Shortcuts.Actions.03"), Keys.G, Loc.T("UI.Actions.AllChoices.13"));
         if (Traps.Nearby(g).Any())
             HereAction(Loc.T("UI.Actions.NearbyChoices.25"), Keys.C, Loc.T("UI.Actions.NearbyChoices.26"));
         if (P.Z < 0 || g.Ground.Any(i => AtFeet(i) && i.Kind == Kind.Container))
@@ -121,10 +121,9 @@ internal sealed partial class Adventure
                 Keys.W => (2, Loc.T("UI.Actions.AllChoices.14")),
                 Keys.H => (2, Loc.T("UI.Actions.AllChoices.15")),
                 Keys.N => (2, Loc.T("UI.Actions.AllChoices.16")),
-                Keys.F => (2, Loc.T("UI.Actions.AllChoices.17")),
                 Keys.R => (2, Loc.T("UI.Actions.AllChoices.18")),
                 Keys.K => (2, Loc.T("UI.Actions.AllChoices.19")),
-                Keys.O => (2, Loc.T("UI.Actions.AllChoices.20")),
+                Keys.F => (2, Loc.T("UI.Actions.AllChoices.20")),
                 Keys.Shift | Keys.O => (2, Loc.T("UI.Actions.AllChoices.21")),
                 Keys.T => (3, Loc.T("UI.Actions.AllChoices.22")),
                 Keys.P => (3, Loc.T("UI.Actions.AllChoices.23")),
@@ -147,14 +146,12 @@ internal sealed partial class Adventure
             {
                 Keys.C when !Traps.Nearby(g).Any() => Loc.T("UI.Actions.AllChoices.35"),
                 Keys.A when !HasUsableItem() => Loc.T("UI.Actions.AllChoices.36"),
-                Keys.G when !g.Ground.Any(AtFeet) => Loc.T("UI.Actions.AllChoices.37"),
+                Keys.G when !g.Ground.Any(AtFeet) && !GatheringRows(CloseMenu).Any() => Loc.T("UI.Actions.AllChoices.37"),
                 Keys.U when g.MarkX < 0 && P.Z == 0 => Loc.T("UI.Actions.AllChoices.38"),
                 Keys.PageUp when !Here.Up && !(Here.Aquatic && P.Z < 0) => Loc.T("UI.Actions.AllChoices.39"),
                 Keys.PageDown when !Here.Down && !(Here.Aquatic && Here.Depth + P.Z > 0) => Loc.T("UI.Actions.AllChoices.40"),
-                Keys.O when Gear.Range(P.Weapon) <= 1 => Loc.T("UI.Actions.AllChoices.41"),
-                Keys.O or (Keys.Shift | Keys.O) when !Shafts().Any() => Loc.T("UI.Actions.AllChoices.42"),
-                Keys.F when P.Hunger >= 100 => Loc.T("UI.Actions.AllChoices.43"),
-                Keys.F when !Sim.Edible(g, P.X, P.Y, P.Z) => Loc.T("UI.Actions.AllChoices.44"),
+                Keys.F when Gear.Range(P.Weapon) <= 1 => Loc.T("UI.Actions.AllChoices.41"),
+                Keys.F or (Keys.Shift | Keys.O) when !Shafts().Any() => Loc.T("UI.Actions.AllChoices.42"),
                 _ => ""
             };
             result.Add(new(cmd.ToString(), group, name, Shortcut(cmd), info, () => ExecuteField(cmd), why));

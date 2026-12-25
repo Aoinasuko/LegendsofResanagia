@@ -1,0 +1,4 @@
+<Language>
+  <Text key="UI.Details.Page">[← →] 詳細    {0} / {1} 頁</Text>
+  <Text key="UI.Gather.Liquid">採取  {0}  {1}</Text>
+</Language>

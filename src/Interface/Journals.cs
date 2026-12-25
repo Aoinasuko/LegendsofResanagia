@@ -7,7 +7,7 @@ internal sealed partial class Adventure
     void JournalMenu(Item item, Action back)
     {
         if (!Journals.Accessible(g, item)) { back(); return; }
-        string heading = item.Label + "    " + Journals.Count(item);
+        string heading = item.Label + ItemSuffix(item);
         bool full = (item.Entries?.Count ?? 0) >= Journals.Capacity(item);
         string Topic(JournalTopic t) => Loc.T("Journal.Topic." + t);
         void Menu() => JournalMenu(item, back);

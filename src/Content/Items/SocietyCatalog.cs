@@ -8,6 +8,10 @@ public partial class Actor
 
 public partial class Item
 {
+    // Copies retain the birthplace of their design, even when the original
+    // settlement is gone or they are later sold in another country.
+    public string WorkshopName = "", WorkshopStory = "";
+
     internal Item MakeCopy(Game game, bool known)
     {
         var copy = MakeCopy(game.Id(), known);
@@ -139,7 +143,13 @@ public static partial class Society
                 g.Catalog.Add(i);
             }
             var best = works.MaxBy(i => i.Rarity)!;
-            g.History.Add(new(year, Loc.T("Gen.Design", school, person, best.Label)));
+            string story = Loc.T("Gen.Design", school, person, best.Label);
+            foreach (var item in works)
+            {
+                item.WorkshopName = school;
+                item.WorkshopStory = story;
+            }
+            g.History.Add(new(year, story));
         }
     }
 

@@ -16,7 +16,7 @@ public static partial class Society
         if (item.Kind == Kind.Gold) return Loc.T("Gold.Description");
         if (Journals.IsPage(item))
         {
-            string summary = Journals.Count(item) + "\n" + Loc.T("Journal.Hint");
+            string summary = (Journals.Count(item) is { Length: > 0 } count ? count + "\n" : "") + Loc.T("Journal.Hint");
             return item.Entries is { Count: > 0 } notes
                 ? summary + "\n\n" + string.Join("\n", notes.Take(3).Select(n => Grid.Cut(n.Title, 44)))
                 : summary;
@@ -24,6 +24,8 @@ public static partial class Society
         if (!item.Identified) return (item.NameKnown ? Loc.T("Text.SocietyEquipment.Describe.01") : Loc.T("Text.SocietyEquipment.Describe.02")) +
             Loc.T("Text.SocietyEquipment.Describe.03", SocialServices.Appraisal) + Journals.Reference(item);
         if (item.Kind == Kind.Arrow) return Arrows.Describe(item);
+        if (item.Kind == Kind.Seed && item.FloraWorld is { } world)
+            return PlantKnowledge.Details(world, item);
         if (item.Kind == Kind.Potion && item.Formula is { Spell: false } medicine)
             return Discipline.Describe(medicine, Discipline.Bonus(item)) +
                 (Effect_Enhance.Targeted(medicine) ? "\n" + Arcana.AimHint(medicine) : Loc.T("Text.SocietyEquipment.Describe.04"));
@@ -129,6 +131,7 @@ public static partial class Society
     internal static bool Reveal(Game g, Item item)
     {
         item.Identified = true;
+        PlantKnowledge.Learn(g, item, appraisal: true);
         ItemKnowledge.Learn(g, item);
         if (item.Rarity == Rarity.Unique) Archive(g, item);
         g.Log(Loc.T("Log.SocietyEquipment.Reveal.01", item.Label, Describe(item)));
@@ -139,7 +142,7 @@ public static partial class Society
     {
         Actor p = g.Player;
         if ((!p.Bag.Contains(item) && !Equipped(p).Contains(item)) || Markets.Unpaid(item)) return false;
-        if (item.Identified) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.01"));
+        if (!PlantKnowledge.NeedsAppraisal(g, item)) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.01"));
         int loss = 0;
         if (magic)
         {
@@ -171,7 +174,7 @@ public static partial class Society
         switch (effect)
         {
             case "鑑定":
-                var unknown = p.Bag.Concat(Equipped(p)).FirstOrDefault(i => i != scroll && !i.Identified && !Markets.Unpaid(i));
+                var unknown = p.Bag.Concat(Equipped(p)).FirstOrDefault(i => i != scroll && !Markets.Unpaid(i) && PlantKnowledge.NeedsAppraisal(g, i));
                 return unknown != null ? Reveal(g, unknown) : Fail(g, scroll is { Identified: false } ? NoScrollTarget : Loc.T("Log.SocietyEquipment.Invoke.01"));
             case "火矢":
                 var target = g.PreferredEnemy(8);

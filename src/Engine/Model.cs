@@ -86,8 +86,15 @@ public partial class Game
 {
     public string[] ContentOrder = [];
     public const int W = 100_000, H = 100_000, MinZ = -100, MaxZ = 100;
+    public const int MinutesPerTurn = 2;
+    public const int TurnsPerHour = 60 / MinutesPerTurn;
+    public const int TurnsPerDay = 24 * TurnsPerHour;
+    public const int TurnsPerYear = 120 * TurnsPerDay;
     public int Seed, Year = 1, Day = 0, Minute = 480, Generation = 1; // Day 0..119, minute of day
     public long Turn;
+    // A two-minute tick can cross, rather than land on, a five- or fifteen-minute boundary.
+    internal bool CrossedMinutes(int period) => Turn * MinutesPerTurn % period < MinutesPerTurn;
+    internal bool HungerTick => CrossedMinutes(20);
     public string Name = "";
     public int NextId = 1;
     public int Id() => NextId++;
