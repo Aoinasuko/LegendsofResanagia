@@ -1,11 +1,19 @@
 namespace Resanagia;
 
+public sealed record HeardStory(long Turn, string Topic, string Text);
+
+public partial class Game
+{
+    public Dictionary<int, HeardStory> LastStories = [];
+}
+
 public partial class Rumor
 {
     // Witnesses know the subject. Sources are those already interviewed.
     public List<int> Witnesses = [];
     public string Subject = "";
     public int EventYear;
+    public bool IsDragon;
     public string DisplayName(Game g) => Perception.Hidden(g, ActorId) ? Loc.T("Text.SocietyRumors.DisplayName.01") : Name;
 }
 
@@ -14,7 +22,7 @@ public static partial class Society
     static void RecordLegends(Game g, Site? site = null)
     {
         foreach (var a in g.Actors.Where(a => a.Alive && (site == null || a.SiteId == site.Id)
-            && a.Role is Role.Boss or Role.Giant or Role.Demon or Role.Beast)
+            && (a.IsBoss || a.Role is Role.Boss or Role.Giant or Role.Demon or Role.Beast))
             .OrderByDescending(a => a.Role == Role.Boss))
         {
             if (g.Rumors.Any(r => r.ActorId == a.Id)) continue;
@@ -22,14 +30,17 @@ public static partial class Society
             string subject = dragon ? "不老不死の竜" : a.Species;
             g.Rumors.Add(new()
             {
-                Name = $"{subject}・{a.Name}",
+                Name = subject == a.Name ? a.SpeciesLabel : $"{subject}・{a.Name}",
                 Subject = subject,
+                IsDragon = dragon,
+                EventYear = a.BossYear,
                 ActorId = a.Id,
                 SiteId = a.SiteId,
                 X = a.X,
                 Y = a.Y,
                 Z = a.Z,
                 Detail = dragon ? "水色のＤ。ブレスは耐性を無視して部位を傷つける。"
+                    : a.IsBoss ? Loc.T("Boss.Rumor", a.BossYear, g.Site(a.SiteId)?.Name, a.SpeciesLabel)
                     : $"{a.Resist}に強い。技は{string.Join("・", a.Skills.Select(SharedEffects.SkillName))}。"
             });
         }
@@ -116,7 +127,7 @@ public static partial class Society
         int next = g.Roll(people.Count);
         foreach (var r in g.Rumors.Skip(start))
         {
-            if (r.Subject == "不老不死の竜")
+            if (r.IsDragon)
             {
                 foreach (var p in people) r.Witnesses.Add(p.Id);
                 continue;
@@ -169,6 +180,47 @@ public static partial class Society
         return $"{origin}  {floor}{bearing}\n{date}{detail}";
     }
 
+    public const int GossipInterval = 2 * Game.TurnsPerDay;
+    public const int DragonWait = 10 * Game.TurnsPerDay;
+
+    public static int DragonStage(Game g) => g.Rumors.Find(r => r.IsDragon) switch
+    {
+        null => 0,
+        { Obsolete: true } => 3,
+        var report => report.Level
+    };
+
+    // The main clues are milestones in this world's journey. Neither expertise
+    // nor extra witnesses can advance them before the player meets the condition.
+    static Rumor? NextDragonClue(Game g, Actor npc)
+    {
+        var dragon = g.Rumors.Find(r => r.IsDragon && !r.Obsolete && r.Level < 3);
+        if (dragon == null) return null;
+        bool resident = npc.Role is Role.Resident or Role.Merchant or Role.Guard or Role.Recruit &&
+            g.Site(npc.SiteId)?.IsTown == true && g.At(npc.X, npc.Y, npc.Z).SiteId == npc.SiteId;
+        if (!resident && !dragon.Witnesses.Contains(npc.Id)) return null;
+        return dragon.Level switch
+        {
+            0 => dragon,
+            1 when g.Turn >= DragonWait => dragon,
+            2 when resident && Errands.CompletedIn(g, npc.SiteId) >= Errands.DragonClueThreshold => dragon,
+            _ => null
+        };
+    }
+
+    internal static string ConversationHint(Game g, Actor npc)
+    {
+        var clue = NextDragonClue(g, npc);
+        if (clue is { Level: 2 }) return Loc.T("Talk.Thanks", g.Site(npc.SiteId)!.Name);
+        if (clue != null) return Loc.T("Talk.Dragon");
+        if (g.LastStories.TryGetValue(npc.Id, out var story) && g.Turn - story.Turn < GossipInterval)
+        {
+            long remaining = (story.Turn + GossipInterval - g.Turn) * Game.MinutesPerTurn;
+            return Loc.T("Talk.Repeat", remaining / 60, remaining % 60);
+        }
+        return Loc.T("Talk.New");
+    }
+
     public static bool Talk(Game g, Actor npc)
     {
         if (!CanSpeak(g, npc)) return false;
@@ -178,28 +230,61 @@ public static partial class Society
         int previous = npc.Affinity;
         int welcome = Math.Clamp(2 + Personality.Change(npc, TraitEffect.Conversation), 1, 10);
         npc.Affinity = Math.Min(100, previous + welcome + Talents.Rapport(g.Player));
-        var topic = g.Rumors.FirstOrDefault(r => !r.Obsolete && r.Level < 3 &&
-            r.Witnesses.Contains(npc.Id) && !r.Sources.Contains(npc.Id));
-        if (topic != null || npc.Affinity > previous)
+        var dragon = NextDragonClue(g, npc);
+        var last = g.LastStories.GetValueOrDefault(npc.Id);
+        bool repeat = dragon == null && last != null && g.Turn - last.Turn < GossipInterval;
+        if (!repeat || npc.Affinity > previous)
         {
             Talents.Train(g, g.Player, Talent.交渉);
             Stats.Gain(g, g.Player, Stat.魅力, 4);
         }
+        if (repeat)
+        {
+            g.Log(last!.Text);
+            return true;
+        }
+
+        var topic = dragon;
         if (topic == null)
+        {
+            var pool = g.Rumors.Where(r => !r.IsDragon && !r.Obsolete && r.Level < 3 &&
+                r.Witnesses.Contains(npc.Id) && !r.Sources.Contains(npc.Id)).ToArray();
+            if (pool.Length > 0) topic = g.Pick(pool);
+        }
+        string key = last?.Topic ?? "";
+        string text = "";
+        if (topic != null)
+        {
+            if (!topic.Sources.Contains(npc.Id)) topic.Sources.Add(npc.Id);
+            int weight = topic.IsDragon ? 1 : npc.Knowledge == 3 ? 3 :
+                Math.Clamp(npc.Knowledge + (npc.Affinity >= 30 ? 1 : 0), 1, 2);
+            topic.Level = Math.Min(3, topic.Level + weight);
+            string certainty = Loc.T("Talk.Stage." + topic.Level);
+            if (topic.IsDragon && topic.Level == 3) text = Loc.T("Talk.Thanks", g.Site(npc.SiteId)!.Name) + "\n";
+            text += Loc.T("Log.SocietyRumors.Talk.04", npc.DisplayName(g), certainty, topic.DisplayName(g)) + "\n" +
+                RumorText(g, topic);
+        }
+        if (dragon == null)
+        {
+            var lesson = TownGossip.Learn(g, npc, key);
+            if (lesson.Key != "")
+            {
+                key = lesson.Key;
+                text += (text.Length == 0 ? "" : "\n") + lesson.Text;
+            }
+        }
+        if (text.Length == 0)
         {
             var home = g.Site(npc.SiteId);
             var local = g.History.Where(e => home != null && e.Text.Contains(home.Name)).ToList();
             string tale = local.Count == 0 || g.Roll(2) == 0 ? npc.Background : g.Pick(local).Text;
-            g.Log($"{npc.DisplayName(g)}「{tale}」");
-            return true;
+            text = $"{npc.DisplayName(g)}「{tale}」";
         }
-        topic.Sources.Add(npc.Id);
-        Stats.Gain(g, g.Player, Stat.知力, 4);
-        int weight = npc.Knowledge == 3 ? 3 : Math.Clamp(npc.Knowledge + (npc.Affinity >= 30 ? 1 : 0), 1, 2);
-        topic.Level = Math.Min(3, topic.Level + weight);
-        string certainty = topic.Level switch { 1 => "曖昧", 2 => "明確", _ => "確実" };
-        g.Log(Loc.T("Log.SocietyRumors.Talk.04", npc.DisplayName(g), certainty, topic.DisplayName(g)));
-        g.Log(RumorText(g, topic));
+        else Stats.Gain(g, g.Player, Stat.知力, 4);
+        // The one-off dragon clues do not replace a speaker's ordinary gossip
+        // or start a second cooldown. A repeat must never replay the dragon clue.
+        if (dragon == null) g.LastStories[npc.Id] = new(g.Turn, key, text);
+        g.Log(text);
         return true;
     }
 

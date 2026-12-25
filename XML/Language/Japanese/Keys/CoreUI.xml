@@ -10,7 +10,10 @@
   <Text key="UI.Shortcuts.Actions.03">拾う・開く・採取</Text>
   <Text key="UI.Shortcuts.Actions.04">調査</Text>
   <Text key="UI.Shortcuts.Actions.05">会話</Text>
-  <Text key="UI.Shortcuts.Actions.06">草と実を食べる</Text>
+  <Text key="UI.Shortcuts.Actions.06">食事</Text>
+  <Text key="UI.Eat.Title">食事    /    満腹度 {0}/100</Text>
+  <Text key="UI.Eat.Empty">手持ちに食べられる物がない</Text>
+  <Text key="UI.Eat.Hint">[g] 拾う・採取・採食    [T] 未払い品を精算</Text>
   <Text key="UI.Shortcuts.Actions.07">休息</Text>
   <Text key="UI.Shortcuts.Actions.08">待機</Text>
   <Text key="UI.Shortcuts.Actions.09">魔法</Text>
@@ -41,7 +44,7 @@
   <Text key="UI.Shortcuts.Actions.34">歴史</Text>
   <Text key="UI.Shortcuts.Actions.35">ログ</Text>
   <Text key="UI.Shortcuts.Actions.36">保存</Text>
-  <Text key="UI.Shortcuts.Allowed.01">上段 0・3～9 または Shift+英字&#10;B C E F G H J O Q S T Z を除く</Text>
+  <Text key="UI.Shortcuts.Allowed.01">上段 0・3～9 または Shift+英字&#10;B C F G H I J O Q S T Z を除く</Text>
   <Text key="UI.Shortcuts.Label.01">未設定</Text>
   <Text key="UI.Shortcuts.Assign.01">この操作には追加キーを設定できません。</Text>
   <Text key="UI.Shortcuts.Assign.02">「{0}」の基本キーは使えません。</Text>
@@ -123,7 +126,7 @@
   <Text key="UI.Actions.AllChoices.14">武具と装飾品の着脱。ペットの防具、熟練度、耐性。</Text>
   <Text key="UI.Actions.AllChoices.15">部位HP・傷・欠損・耐性・変異。</Text>
   <Text key="UI.Actions.AllChoices.16">六大能力・技能・呪文・種族適性。</Text>
-  <Text key="UI.Actions.AllChoices.17">足元の草や木の実を食べる。毒に注意。</Text>
+  <Text key="UI.Actions.AllChoices.17">手持ちの食料を選んで1つ食べる。</Text>
   <Text key="UI.Actions.AllChoices.18">休息・睡眠。安全な場所を選ぶ。</Text>
   <Text key="UI.Actions.AllChoices.19">呪文を唱える。鑑定・治癒・魔力充填など。</Text>
   <Text key="UI.Actions.AllChoices.20">矢を選んで弓で撃つ。</Text>
@@ -315,14 +318,6 @@
   <Text key="UI.Captives.PrisonMenu.07">捕虜と待遇</Text>
   <Text key="UI.Captives.CaptureOptions.01">拘束して連行する</Text>
   <Text key="UI.Captives.CaptureOptions.02">拘束後の処遇は [P → 捕虜と待遇] で選ぶ。</Text>
-  <Text key="UI.Captives.CaptureOptions.03">不明</Text>
-  <Text key="UI.Captives.CaptureOptions.04">{0}以上</Text>
-  <Text key="UI.Captives.CaptureOptions.05">最大値の半分以上</Text>
-  <Text key="UI.Captives.CaptureOptions.06">気絶を試みる</Text>
-  <Text key="UI.Captives.CaptureOptions.07">制圧 Lv {0}    成功率 {1}
-
-部位を傷つけず全体HPを0にする。{2}に戻るまで意識不明。失敗しても相手や衛兵が敵対。</Text>
-  <Text key="UI.Captives.CaptureOptions.08">相手や街の衛兵が敵対する。</Text>
   <Text key="UI.Captives.CaptiveMenu.01">檻に入れる    </Text>
   <Text key="UI.Captives.CaptiveMenu.02">独房に収容する</Text>
   <Text key="UI.Captives.CaptiveMenu.03">壁と扉で囲んだ独房に入れる。檻は市場で買い、床に置く。</Text>
@@ -1911,7 +1906,7 @@ v 生育中  V 収穫期
   <Text key="UI.Pause.DrawShortcuts.11">[Del] 解除   [Shift+R] 全て解除   [Home/End] 先頭/末尾</Text>
   <Text key="UI.Progression.AttributeRow.01">{0}   {1,3}   {2,4}      経験 {3,3} / {4}</Text>
   <Text key="UI.Progression.AttributeRow.02">物理威力 {0}   近接命中 {1}
-気絶させる確率にも影響。</Text>
+拘束時の反乱度にも影響。</Text>
   <Text key="UI.Progression.AttributeRow.03">近接攻撃の命中、制圧、武器鍛冶</Text>
   <Text key="UI.Progression.AttributeRow.04">胴の最大HP {0}   他の各部位 {1}
 防御 {2}   回避 {3}
@@ -1959,9 +1954,9 @@ v 生育中  V 収穫期
   <Text key="UI.Progression.TalentRow.10">満腹度の回復量 {0}</Text>
   <Text key="UI.Progression.TalentRow.11">[Shift+O] 矢の束に鑑定済みの薬を塗る。</Text>
   <Text key="UI.Progression.TalentRow.12">塗布する薬の威力 {0}</Text>
-  <Text key="UI.Progression.TalentRow.13">[P → 捕虜と待遇] 気絶を試みる。</Text>
-  <Text key="UI.Progression.TalentRow.14">気絶率補正 {0}ポイント
-相手の防御・負傷・回避で変化。</Text>
+  <Text key="UI.Progression.TalentRow.13">[Shift+I] で気絶・麻痺した相手を拘束。</Text>
+  <Text key="UI.Progression.TalentRow.14">拘束時の反乱度 {0}
+制圧と筋力が高いほど低下。</Text>
   <Text key="UI.Progression.TalentRow.15">水中で潜る、浮上する。</Text>
   <Text key="UI.Progression.TalentRow.16">息の上限 {0}。水面で補充。</Text>
   <Text key="UI.Progression.TalentRow.17">高所から落下し、衝撃に耐える。</Text>
@@ -2198,7 +2193,7 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Civic.18">の国と開戦する。</Text>
   <Text key="UI.Records.Civic.19"> に話しかける</Text>
   <Text key="UI.Records.Civic.20">街の案内</Text>
-  <Text key="UI.Records.ControlGuide.01">矢印・テンキーで移動と近接攻撃。右下はテンキー3。</Text>
+  <Text key="UI.Records.ControlGuide.01">矢印・テンキーで移動。敵は攻撃、友好なら交代。</Text>
   <Text key="UI.Records.ControlGuide.02">一覧は英字で選択。Tabで全行動、/で検索。</Text>
   <Text key="UI.Records.ControlGuide.03">Esc  一時停止 → オプション → キーコンフィグ</Text>
   <Text key="UI.Records.ControlGuide.04">追加キーを優先。元のキーも有効。</Text>
@@ -2261,16 +2256,17 @@ o  食卓    h  腰掛け
 [I] 鑑定の魔法書を読む
 [J] 確実な情報を選んで地図を開く</Text>
   <Text key="UI.Records.Help.16">03   歩く・調べる</Text>
-  <Text key="UI.Records.Help.17">矢印・テンキーで移動。敵に当たると攻撃。
-斜めは 7・9・1・3。Q・E・Z も使える。
+  <Text key="UI.Records.Help.17">矢印・テンキーで移動。敵なら攻撃、友好的な相手とは位置を入れ替える。
+斜めはテンキー 7・9・1・3。左上は Q、左下は Z も使える。
 
 [.] 1ターン待機（2分）   [Space] 1行動待機
 [;] 調査   [Enter] 対象を選ぶ
-[g] 拾う・開く・採取・採食   [f] 射撃
+[g] 拾う・開く・採取・採食   [e] 食事   [f] 射撃
 植物は食べると効能、鑑定すると繁殖方法も分かる。
 [/] ログ</Text>
   <Text key="UI.Records.Help.18">04   街と仲間</Text>
   <Text key="UI.Records.Help.19">[T] 会話・売買・鑑定・救出・餌付け
+[Shift+I] → 方向で隣の相手に干渉。ペットの命名や攻撃もここから。
 [V] 街案内
 [Shift+B] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
 [P] 仲間の状態・食事</Text>
@@ -2421,7 +2417,8 @@ R 鉱石  ◆ 宝石  O 支柱
 魔術師   魔法書と巻物。次回入荷分を注文可。
 盗賊     盗品の買取、奴隷の取引。</Text>
   <Text key="UI.Records.Help.67">23   捕虜と反乱</Text>
-  <Text key="UI.Records.Help.68">[P] 捕虜と待遇。隣で気絶・麻痺した成人を拘束。独房か檻に収容する。
+  <Text key="UI.Records.Help.68">[Shift+I] → 方向 → 攻撃する。全体HPが0になると気絶。致命部位を失うと死亡する。
+[P] 捕虜と待遇。隣で気絶・麻痺した成人を拘束。独房か檻に収容する。
 
 面会は1時間おき。意志が尽きると従う。待遇が悪いと反乱を招く。</Text>
   <Text key="UI.Records.Help.69">24   六大能力と成長</Text>

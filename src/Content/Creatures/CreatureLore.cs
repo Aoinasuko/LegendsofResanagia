@@ -42,7 +42,8 @@ internal static class CreatureLore
         _ => Loc.T("Text.CreatureLore.Label.04")
     };
 
-    static bool Awake(Game g) => !g.AwaitingHeir && g.Player.Alive && !g.Player.Unconscious && g.Player.Sleep == 0;
+    static bool Awake(Game g) => !g.AwaitingHeir && g.Player.Alive && !g.Player.Unconscious &&
+        g.Player.Sleep == 0 && g.Player.Hallucination == 0;
 
     public static void Observe(Game g, Actor a)
     {
@@ -76,7 +77,7 @@ internal static class CreatureLore
         if (record.LastClash == g.Turn) return;
         record.LastClash = g.Turn;
         record.Stage++;
-        g.Log(Loc.T("Log.CreatureLore.Engage.01", a.Name, Label(g, a)));
+        g.Log(Loc.T("Log.CreatureLore.Engage.01", a.DisplayName(g), Label(g, a)));
     }
 
     public static int Price(Actor subject) => SocialServices.PerLevel * subject.Level;
@@ -98,7 +99,7 @@ public static partial class Society
         broker.Gold += price;
         record.Stage = 3;
         if (ModHooks.Active) ModHooks.Information(g, broker, "Creature", price);
-        g.Log(Loc.T("Log.CreatureLore.BuyCreatureLore.04", subject.Name, price));
+        g.Log(Loc.T("Log.CreatureLore.BuyCreatureLore.04", subject.DisplayName(g), price));
         return true;
     }
 }

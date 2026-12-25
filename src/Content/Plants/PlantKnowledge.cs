@@ -55,6 +55,9 @@ internal static class PlantKnowledge
     internal static FieldNote Note(Plant plant) =>
         new(plant.Id, Loc.T("Flora.Note", Loc.Label(plant.Name)), Flora.Describe(plant));
 
+    internal static FieldNote EffectNote(Actor reader, Plant plant) =>
+        new(Taste(plant.Id), Loc.T("Flora.Taste", Loc.Label(plant.Name)), Flora.Describe(plant, reader, tasted: true));
+
     // A complete entry supersedes an earlier taste report. Reading an older
     // field journal must not put the incomplete report back into the index.
     internal static bool Record(Actor reader, FieldNote note)
@@ -85,8 +88,7 @@ internal static class PlantKnowledge
             }
             else if (!KnowsEffect(g.Player, plant))
             {
-                g.Player.FieldNotes.Add(new(Taste(id), Loc.T("Flora.Taste", Loc.Label(plant.Name)),
-                    Flora.Describe(plant, g.Player, tasted: true)));
+                g.Player.FieldNotes.Add(EffectNote(g.Player, plant));
                 g.Log(Loc.T("Flora.Tasted", Loc.Label(plant.Name), Flora.Amount(plant.Effect, plant.Power)));
             }
         }

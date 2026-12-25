@@ -15,14 +15,15 @@ internal static class TradeRules
             (Polity == null || Polity == SocietyExtensions.Polity(g, town));
     }
 
-    internal static int Caravans, Purchases, PerShop, Sales, DiscoveryBonus;
+    internal static int MinCaravans, Caravans, Purchases, PerShop, Sales, DiscoveryBonus;
     internal static readonly List<Rule> Rules = [];
 
     internal static void Load()
     {
         var root = XmlData.Root("Trade.xml", "Trade");
-        root.Only("caravans", "purchases", "perShop", "sales", "discoveryBonus");
+        root.Only("minCaravans", "caravans", "purchases", "perShop", "sales", "discoveryBonus");
         Caravans = root.Number("caravans", 0, 100);
+        MinCaravans = root.IntOr("minCaravans", Caravans, 0, Caravans);
         Purchases = root.Number("purchases", 0, 100);
         PerShop = root.Number("perShop", 0, 100);
         Sales = root.Number("sales", 0, 100);

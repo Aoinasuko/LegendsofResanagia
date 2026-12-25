@@ -1,0 +1,29 @@
+<Language>
+  <Text key="Creature.Inspect">{0}&#10;Knowledge  {1}&#10;</Text>
+  <Text key="Creature.BossName">[Boss] {0}</Text>
+  <Text key="Creature.BossRecord">[Boss] {0}   First recorded in {1}</Text>
+  <Text key="UI.Travel.InspectText.18">{0}  {1}&#10;Knowledge  {2}&#10;</Text>
+  <Text key="Text.CreatureLore.Label.01">Certain</Text>
+  <Text key="Text.CreatureLore.Label.02">Detailed</Text>
+  <Text key="Text.CreatureLore.Label.03">Vague</Text>
+  <Text key="Log.CreatureLore.Engage.01">[Creature lore] {0}   {1}   [J] Creatures</Text>
+  <Text key="Log.CreatureLore.BuyCreatureLore.04">[Creature lore] {0}   Certain   −{1} G   [J] Creatures</Text>
+  <Text key="UI.Informants.SightingName.01">No. {0}  {1}</Text>
+  <Text key="UI.Informants.SightingName.02"> (dead)</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.01">Something&#10;You cannot identify the invisible creature.</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.02">Dead</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.03">Companion</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.04">Hostile</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.05">   Age {0}</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.06">&#10;Knowledge    {0}&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.07">Affinity {0}   {1}</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.08">   Unconscious</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.09">   Asleep</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.10">Fight this creature to learn its strengths.&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.11">Fight again to learn its resistances and skills.&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.12">Fight again to see its remaining HP and attributes.&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.13">Tavern informants can investigate this creature.&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.14">Innate traits    {0}&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.15">&#10;Skill levels&#10;</Text>
+  <Text key="UI.CreatureProfiles.CreatureProfile.16">&#10;[Fleeing] Heading to {0}.</Text>
+</Language>

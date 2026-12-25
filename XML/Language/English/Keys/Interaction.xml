@@ -1,0 +1,25 @@
+<Language>
+  <Text key="Interaction.Action">Interact</Text>
+  <Text key="Interaction.Help">Choose a direction to talk, trade, attack, tame an animal or name a pet.</Text>
+  <Text key="Interaction.Direction">Interact  [Arrows / numpad] Direction   [5 / .] Here   [Esc] Cancel</Text>
+  <Text key="Interaction.Empty">You see nobody there.</Text>
+  <Text key="Interaction.NamePet">Name your pet</Text>
+  <Text key="Interaction.PetHint">Up to 16 characters. You can change the name later.</Text>
+  <Text key="Interaction.PetPrompt">Name for {0} (up to 16 characters)</Text>
+  <Text key="Interaction.Named">You now call {0} “{1}”.</Text>
+  <Text key="UI.Commands.Interact.01">Choose someone nearby</Text>
+  <Text key="UI.Commands.Meet.01">Unconscious</Text>
+  <Text key="UI.Commands.Meet.02">Tame   1 food</Text>
+  <Text key="UI.Commands.Meet.03">Taming Lv {0}   Chance {1}%&#10;&#10;</Text>
+  <Text key="UI.Commands.Meet.09">Ask for rumors</Text>
+  <Text key="UI.Commands.Meet.13">Offer food</Text>
+  <Text key="UI.Commands.Meet.14">Chance to hit {0}%</Text>
+  <Text key="UI.Commands.Meet.15">Chance to hit unknown</Text>
+  <Text key="UI.Commands.Meet.16">Attack</Text>
+  <Text key="Log.SimEnvironment.Move.02">{0} is in the way.</Text>
+  <Text key="UI.Captives.CaptureOptions.01">Restrain and escort</Text>
+  <Text key="UI.Captives.CaptureOptions.02">Use [P] to manage prisoners.</Text>
+  <Text key="UI.Progression.TalentRow.13">[Shift+I] Restrain an unconscious or paralyzed target.</Text>
+  <Text key="UI.Progression.TalentRow.14">Initial unrest {0}&#10;Subdual and strength reduce it.</Text>
+  <Text key="UI.Records.Help.68">[Shift+I] Choose a direction, then Attack. Losing all vitality causes unconsciousness. Fatal injuries can kill.&#10;[P] Restrain an adjacent unconscious or paralyzed adult, then escort them to a cell or cage.</Text>
+</Language>

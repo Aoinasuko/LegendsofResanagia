@@ -24,27 +24,6 @@ internal static class Detention
     static bool Fail(Game g, string reason) { g.Log(reason); return false; }
     static bool Near(Game g, Actor a) => a.Alive && a.Distance(g.Player) <= 1 && g.Actors.Contains(a);
 
-    public static int SubdueChance(Game g, Actor a) => Math.Clamp(55 + g.Player.Attack * 2 - a.Defense * 4 +
-        (a.MaxHp[1] - a.Hp[1]) - Sim.Evasion(a) + Talents.Subdue(g.Player), 10, 95);
-
-    public static bool Subdue(Game g, Actor a)
-    {
-        if (!Near(g, a) || !Eligible(a) || a.Detained || a.Companion || !a.HasVitality || a.Unconscious) return false;
-        int chance = SubdueChance(g, a);
-        Sim.Provoke(g, a);
-        Talents.Train(g, g.Player, Talent.制圧);
-        Stats.Gain(g, g.Player, Stat.筋力, 4);
-        if (g.Roll(100) < chance)
-        {
-            Sim.KnockOut(a);
-            if (Sim.OrganDeath(g, a, g.Player)) return true;
-            if (a.Role == Role.Guard) Justice.ResolveRaids(g);
-            g.Log(a.DisplayName(g) + Loc.T("Log.Detention.Subdue.01"));
-        }
-        else g.Log(a.DisplayName(g) + Loc.T("Log.Detention.Subdue.02"));
-        return true;
-    }
-
     public static bool Vulnerable(Actor a) => a.Unconscious || a.NervePoison > 0 || a.Paralysis > 0;
     public static bool Capture(Game g, Actor a)
     {
@@ -57,8 +36,11 @@ internal static class Detention
         a.Hostile = a.Rebel = false;
         a.Pursuit = null;
         a.Will = Math.Clamp(45 + a.Attack * 3, 50, 100);
-        a.Unrest = 10;
-        a.BandId = a.CaravanId = 0;
+        a.Unrest = Talents.InitialUnrest(g.Player);
+        Talents.Train(g, g.Player, Talent.制圧);
+        Stats.Gain(g, g.Player, Stat.筋力, 4);
+        if (a.CaravanId != 0) Roads.LeaveCaravan(g, a);
+        a.BandId = 0;
         a.Affinity = -100;
         a.Role = Role.Resident;
         a.Facility = Facility.None;

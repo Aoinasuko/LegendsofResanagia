@@ -74,7 +74,7 @@ internal sealed partial class Adventure
         if (key is >= Keys.A and <= Keys.Z &&
             page is Page.Title or Page.Create or Page.Pause or Page.Options or Page.List or Page.Actions
                 or Page.Floors or Page.Dead or Page.End or Page.Museum or Page.Mods) return true;
-        if (page == Page.RunDirection || key is Keys.Escape or Keys.Enter or Keys.F1) return true;
+        if (page is Page.RunDirection or Page.InteractDirection || key is Keys.Escape or Keys.Enter or Keys.F1) return true;
         if (page == Page.Play)
             return shift || (Direction(KeypadKey(key)) == (0, 0) && key is not (Keys.Space or Keys.OemPeriod or Keys.Decimal or Keys.NumPad5));
         return page == Page.Options && captureKey || key is Keys.Space or Keys.R or Keys.F or Keys.Tab ||

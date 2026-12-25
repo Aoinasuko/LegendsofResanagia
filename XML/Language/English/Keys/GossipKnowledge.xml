@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Gossip.Knowledge.Recognize">You learn to recognize {0}.</Text>
+  <Text key="Gossip.Knowledge.Reference">You learn more about the properties of {0}.</Text>
+  <Text key="Gossip.Knowledge.Reveal">Unknown spell #{0} turns out to be {1}.</Text>
+  <Text key="Gossip.Knowledge.Spell">You learn the theory of {0}. Read a spellbook to gain casts.</Text>
+  <Text key="Gossip.Knowledge.Note">Plant properties    {0}</Text>
+  <Text key="Gossip.Knowledge.Effect">They say {0} has this effect — {1}.</Text>
+  <Text key="Gossip.Knowledge.Ecology">You learn how {0} spreads.</Text>
+  <Text key="Gossip.Knowledge.Creature">You hear about {1} (entry #{0}). Your knowledge is now {2}.</Text>
+</Language>

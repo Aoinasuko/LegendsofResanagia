@@ -20,6 +20,7 @@ public partial class Game
     public List<TradeWay> Ways = [];
     public List<BandCamp> Camps = [];
     public List<Caravan> Caravans = [];
+    public int CaravanTarget = -1;
     public List<Remains> Corpses = [];
 }
 
@@ -163,7 +164,7 @@ internal static partial class Roads
     {
         OpenLinks(g);
         FoundBands(g);
-        Dispatch(g);
+        Dispatch(g, initial: true);
         g.History = g.History.OrderBy(e => e.Year).ToList();
     }
 
@@ -184,17 +185,16 @@ internal static partial class Roads
         }
         OpenLinks(g);
         FoundBands(g);
-        Dispatch(g);
+        // A succession advances whole years without running the midnight ticks.
+        if (!g.Player.Alive) Dispatch(g);
     }
+
+    internal static void Day(Game g) => Dispatch(g);
 
     public static void Tick(Game g)
     {
         if (g.Corpses.Count != 0)
             g.Corpses.RemoveAll(body => g.Turn - body.Turn > Game.TurnsPerDay * 30 || body.Items.Count == 0);
-        if (g.Turn % Game.TurnsPerDay == 0)
-        {
-            Reinforce(g);
-            Dispatch(g);
-        }
+        if (g.Turn % Game.TurnsPerDay == 0) Reinforce(g);
     }
 }

@@ -10,7 +10,10 @@
   <Text key="UI.Shortcuts.Actions.03">Pick up / open / gather</Text>
   <Text key="UI.Shortcuts.Actions.04">Inspect</Text>
   <Text key="UI.Shortcuts.Actions.05">Talk</Text>
-  <Text key="UI.Shortcuts.Actions.06">Forage</Text>
+  <Text key="UI.Shortcuts.Actions.06">Eat</Text>
+  <Text key="UI.Eat.Title">Eat    /    Fullness {0}/100</Text>
+  <Text key="UI.Eat.Empty">No food to eat in your pack</Text>
+  <Text key="UI.Eat.Hint">[g] Pick up, gather or forage    [T] Pay for goods</Text>
   <Text key="UI.Shortcuts.Actions.07">Rest</Text>
   <Text key="UI.Shortcuts.Actions.08">Wait</Text>
   <Text key="UI.Shortcuts.Actions.09">Magic</Text>
@@ -41,7 +44,7 @@
   <Text key="UI.Shortcuts.Actions.34">History</Text>
   <Text key="UI.Shortcuts.Actions.35">Log</Text>
   <Text key="UI.Shortcuts.Actions.36">Save</Text>
-  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 3–9, or Shift + letter (except B C E F G H J O Q S T Z)</Text>
+  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 3–9, or Shift + letter (except B C F G H I J O Q S T Z)</Text>
   <Text key="UI.Shortcuts.Label.01">Unbound</Text>
   <Text key="UI.Shortcuts.Assign.01">This action does not support shortcuts.</Text>
   <Text key="UI.Shortcuts.Assign.02">Already assigned to {0}.</Text>
@@ -123,7 +126,7 @@
   <Text key="UI.Actions.AllChoices.14">Equip weapons, armor, accessories or pet gear. Check proficiency and resistances.</Text>
   <Text key="UI.Actions.AllChoices.15">Check your HP, body parts, wounds, lost limbs, resistances and mutations.</Text>
   <Text key="UI.Actions.AllChoices.16">Review attributes, skills, spell mastery and racial aptitudes.</Text>
-  <Text key="UI.Actions.AllChoices.17">Eat grass or berries where you stand. Beware of poison.</Text>
+  <Text key="UI.Actions.AllChoices.17">Choose one serving of food from your pack to eat.</Text>
   <Text key="UI.Actions.AllChoices.18">Rest or sleep. Choose somewhere safe.</Text>
   <Text key="UI.Actions.AllChoices.19">Cast a known spell, including identification, healing or recharge.</Text>
   <Text key="UI.Actions.AllChoices.20">Ready your arrows and choose a target for your bow.</Text>
@@ -271,7 +274,6 @@
   <Text key="UI.Atlas.DrawAtlas.33">[Enter] Mark  [Del] Clear  [U] Walk up to 400 tiles  [G] Passage (6 MP, mapped or guided only)</Text>
   <Text key="UI.Atlas.DrawAtlas.34">[Enter] Surface mark  [Del] Clear  [U] Return</Text>
   <Text key="UI.Captives.PrisonMenu.07">Captives</Text>
-  <Text key="UI.Captives.CaptureOptions.03">Unknown</Text>
   <Text key="UI.Captives.CaptiveMenu.06">Unconscious</Text>
   <Text key="UI.Commands.ItemText.01">
 
@@ -575,7 +577,7 @@ Magic resistance also applies to spells.</Text>
   <Text key="UI.Progression.AptitudeRow.04">Action</Text>
   <Text key="UI.Records.Journal.03">Unknown</Text>
   <Text key="UI.Records.Journal.07">Something</Text>
-  <Text key="UI.Records.ControlGuide.01">Arrows or numpad to move or attack. Numpad 3 goes southeast.</Text>
+  <Text key="UI.Records.ControlGuide.01">Arrows / numpad move, attack foes or swap with friends.</Text>
   <Text key="UI.Records.ControlGuide.02">Letters select rows. Tab opens actions. / searches.</Text>
   <Text key="UI.Records.ControlGuide.03">Esc  Pause → Options → Key bindings</Text>
   <Text key="UI.Records.ControlGuide.04">Extra shortcuts are shown first. Defaults stay active.</Text>
@@ -627,16 +629,17 @@ Read the book of identification in [I]. Consider buying a book of fire arrows fr
 
 Choose a confirmed clue in [J] to see its location on the map.</Text>
   <Text key="UI.Records.Help.16">03   Moving and inspecting</Text>
-  <Text key="UI.Records.Help.17">Move with the arrows or numpad. Use 7, 9, 1 and 3 for diagonals. Q, E and Z also move northwest, northeast and southwest. Walk into an enemy to attack.
+  <Text key="UI.Records.Help.17">Move with the arrows or numpad. Use 7, 9, 1 and 3 for diagonals. Q and Z also move northwest and southwest. Walk into an enemy to attack or a friendly creature to swap places.
 
 [.] Wait one turn. [Space] Wait one action.
 [;] or [X] Inspect. Move the cursor, press Enter to select and [;] to leave.
 [g] Pick up, open, gather or forage.
 Eating plants reveals their effects. Appraisal also reveals how they spread.
-[f] Fire your bow.
+[e] Eat food from your pack.   [f] Fire your bow.
 [/] or [L] Toggle the log. Up and Down scroll.</Text>
   <Text key="UI.Records.Help.18">04   Towns and companions</Text>
   <Text key="UI.Records.Help.19">[T] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
+[Shift+I] Choose a direction to interact with a neighbor, name a pet or attack.
 [V] Check a town's facilities. Every layout is different.
 [Shift+B] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
 [Shift+B] In the wild, settle your companions and found a village.

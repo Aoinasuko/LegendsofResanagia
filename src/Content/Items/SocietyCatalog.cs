@@ -277,7 +277,9 @@ public static partial class Society
         }
     }
 
-    public static void Generate(Game g)
+    public static void Generate(Game g) => Generate(g, postRequests: true);
+
+    internal static void Generate(Game g, bool postRequests)
     {
         Workshops(g);
         Technology.Generate(g);
@@ -304,7 +306,7 @@ public static partial class Society
         Roads.Generate(g);
         Guilds.Generate(g);
         foreach (var town in g.Sites.Where(s => s.IsTown)) SeatInformant(g, town);
-        Errands.Refresh(g);
+        if (postRequests) Errands.Refresh(g);
         g.History = g.History.OrderBy(e => e.Year).ToList();
     }
 

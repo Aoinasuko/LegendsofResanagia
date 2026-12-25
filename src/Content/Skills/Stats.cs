@@ -17,6 +17,17 @@ internal static class Stats
     public static readonly Stat[] All = Enum.GetValues<Stat>();
     public const int Threshold = 100;
 
+    internal static string Label(Stat stat) => stat switch
+    {
+        Stat.筋力 => Loc.T("UI.Stat.Strength"),
+        Stat.耐久 => Loc.T("UI.Stat.Endurance"),
+        Stat.器用 => Loc.T("UI.Stat.Dexterity"),
+        Stat.知力 => Loc.T("UI.Stat.Intellect"),
+        Stat.魔力 => Loc.T("UI.Stat.Magic"),
+        Stat.魅力 => Loc.T("UI.Stat.Charisma"),
+        _ => stat.ToString()
+    };
+
     public static int Base(Actor a, Stat stat) => a.Attributes[(int)stat];
     public static int Xp(Actor a, Stat stat) => a.AttributeXp[(int)stat];
     public static int Mutation(Actor a, Stat stat) => a.MutationBonus?[(int)stat] ?? 0;

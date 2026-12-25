@@ -49,14 +49,23 @@ internal static partial class Cooking
 
     public static Item? Corpse(Game g, Actor victim)
     {
-        if (victim.Erased || victim.UnderKnife || !HasFlesh(victim)) return null;
-        var serving = Carcass(g, victim);
-        string name = (victim.Name == "" ? serving.Source : victim.DisplayName(g)) + "の死体";
+        if (victim.Erased || victim.UnderKnife) return null;
+        bool flesh = HasFlesh(victim);
+        if (!flesh && !victim.IsBoss) return null;
+        var serving = flesh ? Carcass(g, victim) : null;
+        string source = serving?.Source ?? victim.Species;
+        string species = victim.Species.Length == 0 ? source : victim.SpeciesLabel;
+        string title = victim.Name.Length == 0 ? species : victim.DisplayName(g);
+        if (victim.IsBoss && title != species && !Perception.Hidden(g, victim))
+            title = Loc.T("Corpse.Named", species, title);
+        string name = Loc.T(flesh ? "Corpse.Body" : "Corpse.Remains", title);
         return new()
         {
             Id = g.Id(),
-            BaseId = Prefix + "corpse-" + serving.Source,
+            BaseId = victim.IsBoss ? Prefix + "boss-corpse-" + victim.Id : Prefix + "corpse-" + source,
             Kind = Kind.Corpse,
+            Level = victim.IsBoss ? victim.Level : 1,
+            Price = victim.IsBoss ? corpsePrice * bossCorpseMultiplier + victim.Level * bossCorpsePerLevel : corpsePrice,
             Identified = true,
             Name = name,
             Appearance = name,

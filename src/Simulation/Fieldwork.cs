@@ -52,7 +52,7 @@ internal static class Fieldwork
         {
             Sim.Tick(g);
             if (!p.Alive) return false;
-            if (Sim.Immobilized(p) || p.Sleep > 0 || p.Hp.Sum() < health || start != (p.X, p.Y, p.Z))
+            if (Sim.Immobilized(p) || Sim.Controlled(p) || p.Sleep > 0 || p.Hp.Sum() < health || start != (p.X, p.Y, p.Z))
             {
                 g.Log(Loc.T("Log.Fieldwork.Complete.01", task, turn * Game.MinutesPerTurn));
                 return false;

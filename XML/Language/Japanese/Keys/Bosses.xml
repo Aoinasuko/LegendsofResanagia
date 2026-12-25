@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Boss.Birth.1">{2}に{0}『{1}』が現れた。生き延びた斥候がその名を伝えた。</Text>
+  <Text key="Boss.Birth.2">{0}『{1}』が{2}に棲みつき、奥へ続く道を塞いだ。</Text>
+  <Text key="Boss.Birth.3">{2}から逃げ帰った冒険者が、新たな主の名を記した。{0}『{1}』。</Text>
+  <Text key="Boss.Rumor">{0}年に現れた{1}の主。並の{2}よりも頑丈で力が強い。</Text>
+  <Text key="Boss.Slain">{0}が{1}を討った。</Text>
+  <Text key="Boss.Fallen">{0}の主、{1}が死んだ。</Text>
+  <Text key="Boss.Hunt">討伐戦</Text>
+  <Text key="Boss.Named">{0}の{1}</Text>
+</Language>

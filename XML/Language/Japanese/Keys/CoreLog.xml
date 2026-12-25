@@ -276,8 +276,6 @@
   <Text key="Log.CreatureLore.BuyCreatureLore.02">知識はすでに確信的だ。</Text>
   <Text key="Log.CreatureLore.BuyCreatureLore.03">この情報屋の手に余る。</Text>
   <Text key="Log.CreatureLore.BuyCreatureLore.04">【生物の知識】{0}  確信的  −{1} G  [J] 生物</Text>
-  <Text key="Log.Detention.Subdue.01">は気絶した。隣で [P → 捕虜と待遇] から拘束。</Text>
-  <Text key="Log.Detention.Subdue.02">に抵抗された。</Text>
   <Text key="Log.Detention.Capture.01">拘束できるのは隣の麻痺・気絶者だけだ。</Text>
   <Text key="Log.Detention.Capture.02">連行は一人ずつだ。</Text>
   <Text key="Log.Detention.Capture.03">{0}を連行中。檻か独房で [P → 捕虜と待遇] から収容。</Text>

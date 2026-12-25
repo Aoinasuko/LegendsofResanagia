@@ -48,7 +48,7 @@
   <Def id="ヤマネ" name="Dormouse" />
   <Def id="ハイランドポニー" name="Highland Pony" />
   <Def id="ピューマ" name="Puma" />
-  <Def id="ダイアウルフ" name="Dire Wolf" />
+  <Def id="ダイアウルフ" name="Dire Wolf" bossName="Moon Eater" />
   <Def id="ハゲワシ" name="Vulture" />
   <Def id="バイパー" name="Viper" />
   <Def id="ロックスコーピオン" name="Rock Scorpion" />
@@ -176,7 +176,7 @@
   <Def id="ゴブリンの罠師" name="Goblin Trapper" />
   <Def id="ゴブリンの衛兵" name="Goblin Guard" />
   <Def id="ゴブリンの錬金術師" name="Goblin Alchemist" />
-  <Def id="ゴブリンの王" name="Goblin King" />
+  <Def id="ゴブリンの王" name="Goblin King" bossName="Gald" />
   <Def id="コボルト" name="Kobold" />
   <Def id="コボルトの戦士" name="Kobold Warrior" />
   <Def id="リザードマン" name="Lizardfolk" />

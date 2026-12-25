@@ -61,4 +61,6 @@
   <Def id="Deflection" itemName="Substitution" />
   <Def id="Regrow" itemName="Regrowth" />
   <Def id="Enhance" itemName="Enhancement" />
+  <Def id="Charm" name="Charm" itemName="Charm" description="Control the target or tame a beast or monster. On yourself, occasionally prevents movement." />
+  <Def id="Hallucination" name="Hallucination" itemName="Hallucination" description="Creatures and items appear in different guises." />
 </Language>

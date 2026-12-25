@@ -99,6 +99,7 @@ internal sealed partial class Adventure
     {
         if (P.Z != walkZ) return Loc.T("UI.Walking.WalkInterruption.01");
         if (P.Confusion > 0) return Loc.T("UI.Walking.WalkInterruption.02");
+        if (P.CharmTurns > 0) return Loc.T("Charm.Stop");
         if (g.PlayerHits != walkHits) return Loc.T("UI.Walking.WalkInterruption.03");
         if (Sim.Immobilized(P) || P.Sleep > 0) return Loc.T("UI.Walking.WalkInterruption.04");
         if (P.Hunger <= 15) return Loc.T("UI.Walking.WalkInterruption.05");
@@ -115,8 +116,10 @@ internal sealed partial class Adventure
         if (!g.Inside(x, y, P.Z)) return Loc.T("UI.Walking.BlockedStep.02");
         string ahead = Bearing(x, y);
         if (unknown == (x, y)) return Loc.T("UI.Walking.BlockedStep.03", ahead);
-        if (g.Occupant(x, y, P.Z) != null) return Loc.T("UI.Walking.BlockedStep.04", ahead);
         var to = g.At(x, y, P.Z);
+        if (g.Occupant(x, y, P.Z) is { } actor &&
+            (!Sim.CanTradePlaces(g, actor, to, Here) || WalkHazard(P.X, P.Y) != null))
+            return Loc.T("UI.Walking.BlockedStep.04", ahead);
         if (to.Open) return Loc.T("UI.Walking.BlockedStep.05", ahead);
         if (!to.Walkable) return Loc.T("UI.Walking.BlockedStep.06", ahead);
         if (to.Terrain == Terrain.Lava) return Loc.T("UI.Walking.BlockedStep.07", ahead);

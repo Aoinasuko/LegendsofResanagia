@@ -127,6 +127,25 @@ internal sealed partial class Adventure
     }
     int detailOffset, detailPage;
     const int DetailWidth = 59, DetailHeight = 26;
+    static bool IsGearHeading(string line) =>
+        line.StartsWith('＝') && line.EndsWith('＝') || line.StartsWith("= ") && line.EndsWith(" =");
+
+    static IEnumerable<string[]> WrapDetails(string text)
+    {
+        var lines = Grid.Lines(text.TrimEnd(), DetailWidth).ToArray();
+        int start = 0;
+        while (lines.Length - start > DetailHeight)
+        {
+            // Keep a resistance list with its scope when a long item spills over.
+            int end = start + DetailHeight;
+            int heading = Array.FindLastIndex(lines, end, DetailHeight, IsGearHeading);
+            if (heading > start) end = heading;
+            yield return lines[start..end];
+            start = end;
+        }
+        if (start < lines.Length) yield return start == 0 ? lines : lines[start..];
+    }
+
     Row? preparedRow;
     string[][] detailPages = [];
     string[][] DetailPages(Row row)
@@ -136,7 +155,7 @@ internal sealed partial class Adventure
         // A translated paragraph, a MOD or a shop's extra notes can take more
         // space than the original page. Wrap by display cells before paging.
         detailPages = row.ItemOnly || row.Text.Contains('\f')
-            ? row.Text.Split('\f').SelectMany(p => Grid.Lines(p.TrimEnd(), DetailWidth).Chunk(DetailHeight)).ToArray()
+            ? row.Text.Split('\f').SelectMany(WrapDetails).ToArray()
             : [];
         return detailPages;
     }
@@ -226,6 +245,7 @@ internal sealed partial class Adventure
             {
                 string line = lines[j];
                 int color = confirming ? Sun : line.StartsWith('【') || line.StartsWith('[') ? Gold :
+                    IsGearHeading(line) ? Aqua :
                     j == 0 && detailPage == 0 ? (current.Color == Paper ? Aqua : current.Color) : Paper;
                 c.Print(70, 7 + j, line, color);
             }

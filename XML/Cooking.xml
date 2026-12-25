@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Cooking>
+<Cooking corpsePrice="2" bossCorpseMultiplier="3" bossCorpsePerLevel="10">
+  <!-- ボスの死体・遺骸の基本価格は、通常の死体価格 × 倍率 ＋ 討伐時のレベル × 加算額。 -->
   <!-- Items.xml のうち、そのまま料理にも使えるもの。他の調理済み食品は再加工しない。 -->
   <Food base="bread" type="パン" />
   <Food base="meat" type="肉" raw="true" />

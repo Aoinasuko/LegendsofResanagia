@@ -305,6 +305,7 @@ public static partial class WorldGen
         var relics = new Society.AncientRelics(g);
         // Leave the first six guardian caves and the ordinary public works budget intact.
         var occupiedCaves = Strongholds.Caves(g);
+        var bosses = BossBirth.Schedule(g);
         int nextCave = 0;
         for (g.Year = 1; g.Year <= 500; g.Year++)
         {
@@ -335,6 +336,7 @@ public static partial class WorldGen
                     if (candidate.x > 0) Settle(g, candidate.x, candidate.y, SiteKind.Village, null);
                 }
             }
+            BossBirth.Yearly(g, bosses);
             SocialHistory.Year(g, true);
             if (ModHooks.Active) ModHooks.Year(g, true, false);
         }

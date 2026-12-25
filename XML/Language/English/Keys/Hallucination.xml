@@ -1,0 +1,7 @@
+<Language>
+  <Text key="Hallucination.Begin">Everything around you shifts and changes!</Text>
+  <Text key="Hallucination.End">Your vision clears.</Text>
+  <Text key="Hallucination.Status">Hallucinating {0}</Text>
+  <Text key="Hallucination.Inspect">{0}  It looks like {1}.&#10;You cannot trust your eyes.</Text>
+  <Text key="Hallucination.Unknown">Illusion</Text>
+</Language>

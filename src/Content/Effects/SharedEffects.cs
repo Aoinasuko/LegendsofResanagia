@@ -61,6 +61,8 @@ internal static class SharedEffects
                 }
                 if (id == Essence.Regrow) handler ??= new Effect_Regrow { Id = key };
                 if (id == Essence.Enhance) handler ??= new Effect_Enhance { Id = key };
+                if (id == Essence.Charm) handler ??= new Effect_Charm { Id = key };
+                if (id == Essence.Hallucination) handler ??= new Effect_Hallucination { Id = key };
                 if (handler != null && !behaviors.TryAdd(id, handler)) throw e.Error($"重複した効能 {key}");
                 var element = e.Required("element");
                 int pool = e.Number("pool", 30, 100);

@@ -58,7 +58,7 @@
 | [ToolOrigins.xml](../XML/ToolOrigins.xml) | 100 話 | どの道具にも使える来歴と抽選率 |
 | [AncientWonders.xml](../XML/AncientWonders.xml) | 4 系列 × 25 話 | 霊薬・巻物・鞄・手帳の来歴と道具の抽選率 |
 | [Wonders.xml](../XML/Wonders.xml) | 霊薬 99、巻物 204、鞄 88、手帳 1、計 392 通り | [頁の尽きない手帳](Journals.md)、祝福、攻撃属性、発動条件、生成物、軽くする荷物の種類。[装備以外の唯一品](Inventory.md) |
-| [Trade.xml](../XML/Trade.xml) | 店・行商（6隊） | [入荷条件、行商の仕入れ優先度、納入先、取引の通知](ModSociety.md) |
+| [Trade.xml](../XML/Trade.xml) | 店・行商（20～30 組） | [行商人の組数、入荷条件、仕入れ優先度、納入先、取引の通知](ModSociety.md) |
 | [Loot.xml](../XML/Loot.xml) | 通常の戦利品（5分類） | [床・箱・敵別の抽選、空振り、階層・危険度・種族、生成後の処理](ModJourney.md) |
 | [StartingKits.xml](../XML/StartingKits.xml) | 旅人の支度（1組） | [物語・経歴・種族に応じた所持品、技能、装備と出発地](ModJourney.md) |
 | [Traps.xml](../XML/Traps.xml) | 罠・隠し扉（8種） | [設置場所、重み、発見・解除難度、作動時の効果、隠し扉](ModCombat.md) |

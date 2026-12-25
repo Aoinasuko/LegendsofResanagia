@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Talk.Stage.1">Vague</Text>
+  <Text key="Talk.Stage.2">Clear</Text>
+  <Text key="Talk.Stage.3">Certain</Text>
+  <Text key="Talk.New">Ask for news. Each speaker has fresh gossip every two days.</Text>
+  <Text key="Talk.Dragon">Ask about the dragon.</Text>
+  <Text key="Talk.Thanks">“You've done a lot for us here in {0}. Let me tell you where the dragon lives.”</Text>
+  <Text key="Talk.Repeat">Same story. Fresh gossip in {0}h {1}m.</Text>
+  <Text key="Talk.Journal.1">Ask again after a few days on the road.</Text>
+  <Text key="Talk.Journal.2">Earn the trust of one community by completing requests there.</Text>
+  <Text key="Log.SocietyRumors.Talk.04">{0} [{1}] {2}</Text>
+</Language>

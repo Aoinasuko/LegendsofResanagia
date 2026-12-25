@@ -138,7 +138,12 @@ internal sealed partial class Adventure
                     double shadow = Construction.Lit(g, x, y, P.Z) ? .06 : Math.Pow(d / (double)radius, 2) * .54 + (radius < 20 ? .19 : 0);
                     fg = Mix(fg, Ink.Void, shadow); bg = Mix(bg, Ink.Void, shadow);
                     if (Sim.CloudAt(g, x, y, P.Z) != null && !t.Up && !t.Down) { glyph = '※'; fg = Lilac; bg = 0x372043; }
-                    if (t.ShelfId == 0 && t.BandId == 0 && loot[(x, y)].FirstOrDefault() is { } i && !t.Up && !t.Down) { glyph = Symbol(i); fg = Hue(i); }
+                    if (t.ShelfId == 0 && t.BandId == 0 && loot[(x, y)].FirstOrDefault() is { } i && !t.Up && !t.Down)
+                    {
+                        var image = Illusion(i);
+                        glyph = image?.Glyph ?? Symbol(i);
+                        fg = image?.Color ?? Hue(i);
+                    }
                     if (g.Fields.Count > 0 && !t.Up && !t.Down && Discipline.At(g, x, y, P.Z) is { } area)
                     {
                         glyph = area.Symbol; fg = area.Formula.Spell ? Lilac : Aqua; bg = area.Armed ? 0x552033 : 0x143849;
@@ -150,7 +155,9 @@ internal sealed partial class Adventure
                     else if (loot[(x, y)].Any(i => i.Trap is { Found: true })) { glyph = '='; fg = Coral; bg = 0x512327; }
                     if (actors[(x, y)].FirstOrDefault() is { } a)
                     {
-                        glyph = a.Glyph; fg = a.Color;
+                        var image = Illusion(a);
+                        glyph = image?.Glyph ?? a.Glyph;
+                        fg = image?.Color ?? a.Color;
                         if (d > 0)
                         {
                             CreatureLore.Observe(g, a);
@@ -198,7 +205,7 @@ internal sealed partial class Adventure
             c.Print(SidebarX, 20, Loc.T("UI.Field.Field.01") + Bearing(lookX, lookY), Aqua);
             c.Paragraph(SidebarX, 21, SidebarWidth, InspectText(), Paper, 13);
         }
-        int logLines = page is Page.DigDirection or Page.BuildDirection ? 6 : inspect || Walking || page == Page.RunDirection ? 8 : 9;
+        int logLines = page is Page.DigDirection or Page.BuildDirection ? 6 : inspect || Walking || page is Page.RunDirection or Page.InteractDirection ? 8 : 9;
         var lines = LogLines(g.Messages.TakeLast(logLines)).TakeLast(logLines).ToArray();
         for (int i = 0; i < lines.Length; i++)
             c.Print(3, MapHeight + 1 + i, lines[i].Text, lines[i].Color);
@@ -210,6 +217,8 @@ internal sealed partial class Adventure
             c.Print(3, 43, page == Page.DigDirection ? Loc.T("UI.Field.Field.05") :
                 Loc.T("UI.Field.Field.06"), Dim);
         }
+        else if (page == Page.InteractDirection)
+            c.Print(3, 43, Loc.T("Interaction.Direction"), Aqua);
         else if (inspect || Walking || page == Page.RunDirection)
         {
             c.Print(3, 43, page == Page.RunDirection ? Loc.T("UI.Field.Field.07") : inspect ? Loc.T("UI.Field.Field.08") : WalkingHint, Aqua);

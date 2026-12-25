@@ -1,0 +1,7 @@
+<Language>
+  <Text key="Hallucination.Begin">目の前のものが次々と姿を変える！</Text>
+  <Text key="Hallucination.End">幻覚が消えた。</Text>
+  <Text key="Hallucination.Status">幻覚 {0}</Text>
+  <Text key="Hallucination.Inspect">{0}  {1}に見える。&#10;幻覚で正体がつかめない。</Text>
+  <Text key="Hallucination.Unknown">幻覚</Text>
+</Language>

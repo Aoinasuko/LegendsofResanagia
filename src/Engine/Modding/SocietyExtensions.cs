@@ -43,6 +43,7 @@ internal static class SocietyExtensions
     {
         TradeRules.Load();
         SocialServices.Load();
+        WorldSecrets.Load();
         RequestRules.Load();
         SocialHistory.Load();
         JusticeRules.Load();

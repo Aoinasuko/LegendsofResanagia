@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Requests.Record.Total">この集落で達成 {0}件</Text>
+  <Text key="Requests.Record.More">竜の手がかりまであと{0}件</Text>
+  <Text key="Requests.Record.Ready">住民に竜の話を聞こう</Text>
+  <Text key="Requests.Record.Reached">{0}の信頼を得た。住民に竜の話を聞こう。</Text>
+</Language>

@@ -44,6 +44,8 @@ internal static partial class ModHooks
         Register(typeof(Item_Expedition));
         Register(typeof(Effect_Regrow));
         Register(typeof(Effect_Enhance));
+        Register(typeof(Effect_Charm));
+        Register(typeof(Effect_Hallucination));
         Register(typeof(Passive_Regenerate));
         Register(typeof(Passive_FastMind));
         foreach (var pack in ContentPacks.Ordered)

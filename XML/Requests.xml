@@ -1,6 +1,7 @@
 <Requests period="15" slots="5">
   <Type id="Herb" minGold="16" maxGold="25" goodwill="8" bonusOneIn="1"/>
   <Type id="Bounty" minGold="55" maxGold="85" goodwill="18" bonusOneIn="1"/>
+  <Type id="BossHunt" minGold="180" maxGold="300" goodwill="25" bonusOneIn="1"/>
   <Type id="Meat" minGold="26" maxGold="40" goodwill="12" bonusOneIn="3"/>
   <Type id="Supply" minGold="9" maxGold="15" goodwill="8" bonusOneIn="3"/>
   <!-- 鮮魚の発生率・報酬は Fishing.xml の Delivery で変更する。 -->

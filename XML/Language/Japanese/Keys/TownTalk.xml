@@ -1,0 +1,11 @@
+<Language>
+  <Text key="Talk.Stage.1">曖昧</Text>
+  <Text key="Talk.Stage.2">明確</Text>
+  <Text key="Talk.Stage.3">確実</Text>
+  <Text key="Talk.New">近ごろの噂を聞く。話題は人ごとに2日で変わる。</Text>
+  <Text key="Talk.Dragon">竜について聞きたいことがある。</Text>
+  <Text key="Talk.Thanks">「{0}のみんなが世話になったね。お礼に竜の棲みかを教えよう」</Text>
+  <Text key="Talk.Repeat">前と同じ話。新しい噂まであと{0}時間{1}分。</Text>
+  <Text key="Talk.Journal.1">しばらく旅をして、また人に聞いてみよう。</Text>
+  <Text key="Talk.Journal.2">一つの集落で依頼をこなし、住民の信頼を得よう。</Text>
+</Language>

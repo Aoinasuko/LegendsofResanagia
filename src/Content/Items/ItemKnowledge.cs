@@ -71,6 +71,19 @@ internal static class SpellKnowledge
     public static string Label(Actor actor, string name) =>
         actor.UntriedSpells.TryGetValue(name, out int number) ? $"不明な魔法 #{number}" : name;
 
+    // A description in a journal or a conversation conveys the spell's
+    // identity and school. It never supplies charges or changes its power.
+    internal static bool LearnTheory(Game g, string name)
+    {
+        var p = g.Player;
+        if (p.Skills.Contains(name)) return p.UntriedSpells.Remove(name);
+        if (Discipline.Spell(g, name) is { } formula) Arcana.Study(p, formula);
+        p.Skills.Add(name);
+        p.SpellRanks.TryAdd(name, 1);
+        p.SpellStocks[name] = 0;
+        return true;
+    }
+
     public static void Reveal(Game g, string name)
     {
         if (g.Player.UntriedSpells.Remove(name, out int number))

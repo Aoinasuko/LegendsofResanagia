@@ -37,12 +37,17 @@ internal static partial class Cooking
     static readonly Dictionary<string, string[]> wild = [];
     internal static bool IsFish(string name) => wild["魚"].Contains(name);
     static readonly HashSet<string> inedible = [];
+    static int corpsePrice, bossCorpseMultiplier, bossCorpsePerLevel;
     static readonly Dictionary<string, Dish> dishes = [];
 
     public const string Prefix = "kitchen-";
     public static void Load()
     {
         XElement root = XmlData.Root("Cooking.xml", "Cooking");
+        root.Only("corpsePrice", "bossCorpseMultiplier", "bossCorpsePerLevel");
+        corpsePrice = root.IntOr("corpsePrice", 2, 2, 999);
+        bossCorpseMultiplier = root.IntOr("bossCorpseMultiplier", 3, 1, 100);
+        bossCorpsePerLevel = root.IntOr("bossCorpsePerLevel", 10, 1, 999);
         supplies.Clear(); foods.Clear(); wild.Clear(); inedible.Clear(); dishes.Clear();
         string[] types = ["肉", "魚", "パン", "野菜", "木の実"];
         string[] Words(XElement e, string key) => e.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries);

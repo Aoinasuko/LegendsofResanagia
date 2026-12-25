@@ -56,6 +56,7 @@ public partial class Actor
     public int Mp = 20, MaxMp = 20, Hunger = 100, Attack = 7, Defense = 2, MinTemp = -5, MaxTemp = 36;
     public int Affinity, Sleep, Torch, Knowledge;
     public bool Hostile, Companion, NightShift, Dead;
+    internal bool CanBePet => Role is Role.Animal or Role.Monster or Role.Beast or Role.Demon or Role.Giant;
     public Item? Weapon, Armor;
     public List<Item> Bag = [];
     public bool Alive => !Dead && Hp[0] > 0 &&

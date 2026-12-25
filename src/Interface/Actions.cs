@@ -41,7 +41,7 @@ internal sealed partial class Adventure
         {
             bool pay = P.Bag.Any(i => i.ShopId == a.Id);
             string intent = pay ? Loc.T("UI.Actions.NearbyChoices.01") : a.Hostile ? Loc.T("UI.Actions.NearbyChoices.02") : Loc.T("UI.Actions.NearbyChoices.03");
-            Add(a.Name + intent, Keys.T, (pay ? Loc.T("UI.Actions.NearbyChoices.04") + Society.Total(g, a) + "\n" : "") + Profile(a),
+            Add(a.DisplayName(g) + intent, Keys.T, (pay ? Loc.T("UI.Actions.NearbyChoices.04") + Society.Total(g, a) + "\n" : "") + Profile(a),
                 () => Meet(a), a.X, a.Y);
         }
         if (Here.Up || Here.Aquatic && P.Z < 0)
@@ -91,6 +91,7 @@ internal sealed partial class Adventure
             HereAction(Loc.T("UI.Actions.NearbyChoices.27"), Keys.S, SearchHint);
         HereAction(Loc.T("UI.Actions.NearbyChoices.28"), Keys.X, Loc.T("UI.Actions.NearbyChoices.29"));
         if (HasUsableItem()) HereAction(Loc.T("UI.Actions.NearbyChoices.30"), Keys.A, Loc.T("UI.Actions.NearbyChoices.31"));
+        if (CarriedFood().Any()) HereAction(Loc.T("UI.Shortcuts.Actions.06"), Keys.E, Loc.T("UI.Actions.AllChoices.17"));
         AddActions(list, true);
         return list;
     }
@@ -121,11 +122,13 @@ internal sealed partial class Adventure
                 Keys.W => (2, Loc.T("UI.Actions.AllChoices.14")),
                 Keys.H => (2, Loc.T("UI.Actions.AllChoices.15")),
                 Keys.N => (2, Loc.T("UI.Actions.AllChoices.16")),
+                Keys.E => (2, Loc.T("UI.Actions.AllChoices.17")),
                 Keys.R => (2, Loc.T("UI.Actions.AllChoices.18")),
                 Keys.K => (2, Loc.T("UI.Actions.AllChoices.19")),
                 Keys.F => (2, Loc.T("UI.Actions.AllChoices.20")),
                 Keys.Shift | Keys.O => (2, Loc.T("UI.Actions.AllChoices.21")),
                 Keys.T => (3, Loc.T("UI.Actions.AllChoices.22")),
+                Keys.Shift | Keys.I => (3, Loc.T("Interaction.Help")),
                 Keys.P => (3, Loc.T("UI.Actions.AllChoices.23")),
                 Keys.Shift | Keys.B => (3, Loc.T("UI.Actions.AllChoices.24")),
                 Keys.Shift | Keys.J => (3, Loc.T("UI.Actions.AllChoices.25")),
@@ -146,6 +149,7 @@ internal sealed partial class Adventure
             {
                 Keys.C when !Traps.Nearby(g).Any() => Loc.T("UI.Actions.AllChoices.35"),
                 Keys.A when !HasUsableItem() => Loc.T("UI.Actions.AllChoices.36"),
+                Keys.E when !CarriedFood().Any() => Loc.T("UI.Eat.Empty"),
                 Keys.G when !g.Ground.Any(AtFeet) && !GatheringRows(CloseMenu).Any() => Loc.T("UI.Actions.AllChoices.37"),
                 Keys.U when g.MarkX < 0 && P.Z == 0 => Loc.T("UI.Actions.AllChoices.38"),
                 Keys.PageUp when !Here.Up && !(Here.Aquatic && P.Z < 0) => Loc.T("UI.Actions.AllChoices.39"),

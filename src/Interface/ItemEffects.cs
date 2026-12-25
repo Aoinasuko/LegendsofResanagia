@@ -32,16 +32,11 @@ internal sealed partial class Adventure
         {
             foreach (var affix in i.Affixes.Where(a => a.Kind is AffixKind.Slayer or AffixKind.Burst))
             {
-                string text = affix.Kind == AffixKind.Slayer
-                    ? Loc.T("ItemPage.Slayer", Loc.Label(affix.Target), affix.Value)
-                    : Loc.T("ItemPage.Burst", Potency(affix.Value,
-                        affix.Target == "火炎" ? Loc.T("ItemPage.Pillar") : SharedEffects.SkillName(affix.Target)), affix.Chance) +
-                      "\n" + OnStrike(affix.Target);
-                yield return ("Strike", (affix.Special ? "★ " : "") + text);
+                string text = Gear.StrikeText(affix);
+                if (affix.Kind == AffixKind.Burst) text += "\n" + OnStrike(affix.Target);
+                yield return ("Strike", text);
             }
-            var notes = Gear.Details(i, includeStrikes: false);
-            if (i.Kind == Kind.Armor) notes += "\n" + Loc.T("ItemPage.Warmth", i.Durability > 0 ? Society.Protection(i) : 0);
-            yield return ("Equipped", notes);
+            yield return ("Equipped", Gear.Details(i, includeStrikes: false));
             yield break;
         }
 

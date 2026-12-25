@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Requests.Record.Total">Requests completed here  {0}</Text>
+  <Text key="Requests.Record.More">Dragon clue in {0} more</Text>
+  <Text key="Requests.Record.Ready">Ask a local about the dragon</Text>
+  <Text key="Requests.Record.Reached">You have earned the trust of {0}. Ask a local about the dragon.</Text>
+</Language>

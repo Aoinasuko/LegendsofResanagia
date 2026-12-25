@@ -30,4 +30,5 @@ public enum Essence
     Unbind, Temper, Featherweight, BrittleWand, CollectTithe, DryRation,
     Germinate, Distill, TreasureTax, Kindling, Fumigate, Pollinate,
     Mildew, FallFruit, Prolong, Inversion, Discharge, Deflection, Regrow, Enhance,
+    Charm, Hallucination,
 }

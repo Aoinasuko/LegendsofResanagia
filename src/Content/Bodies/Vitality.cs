@@ -38,8 +38,8 @@ public static partial class Sim
         SyncVitality(a);
     }
 
-    // Nonlethal subdual damages only the shared pool. Magical stupor may
-    // push it below zero, but repeatedly applying it doesn't stack deficits.
+    // Magical stupor can push the shared pool below zero. Repeated effects
+    // do not stack the deficits.
     internal static void KnockOut(Actor a, int depth = 0)
     {
         if (!a.Alive || !a.HasVitality) return;

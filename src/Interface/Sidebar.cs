@@ -30,7 +30,7 @@ internal sealed partial class Adventure
         if (tile.Trap is { Found: true } floorTrap)
             c.Print(SidebarX, 4, Grid.Cut("^  " + floorTrap.Name, SidebarWidth), Coral);
         else if (g.Ground.FirstOrDefault(i => AtFeet(i) && i.Trap is { Found: true }) is { } chest)
-            c.Print(SidebarX, 4, Grid.Cut(Loc.T("UI.Sidebar.DrawSidebar.06") + chest.Label, SidebarWidth), Coral);
+            c.Print(SidebarX, 4, Grid.Cut(Loc.T("UI.Sidebar.DrawSidebar.06") + (Illusion(chest)?.Name ?? chest.Label), SidebarWidth), Coral);
         else if (Discipline.At(g, P.X, P.Y, P.Z) is { } field)
             SidebarPair(c, 4, field.Formula.Name, Lilac, Loc.T("UI.Sidebar.DrawSidebar.07", field.End - g.Turn), Dim);
         else if (g.MarkX >= 0 && P.Z == 0)
@@ -113,7 +113,7 @@ internal sealed partial class Adventure
     {
         var target = g.LockedTarget;
         c.Print(SidebarX, NearbyRow - 1, target == null ? Loc.T("UI.Sidebar.DrawNearbyHp.01") :
-            Grid.Cut(Loc.T("Target.Active", target.DisplayName(g)), SidebarWidth), target == null ? Gold : Aqua);
+            Grid.Cut(Loc.T("Target.Active", TargetName(target)), SidebarWidth), target == null ? Gold : Aqua);
         if (nearby.Count == 0)
         {
             c.Print(SidebarX + 2, NearbyRow, Loc.T("UI.Sidebar.DrawNearbyHp.02"), Dim);
@@ -124,17 +124,18 @@ internal sealed partial class Adventure
         {
             int x = SidebarX + 2;
             if (a == target) c.Put(SidebarX, row, '>', Aqua);
-            c.Put(x, row, a.Glyph, a.Color);
-            string info = CreatureLore.Label(g, a);
+            var image = Illusion(a);
+            c.Put(x, row, image?.Glyph ?? a.Glyph, image?.Color ?? a.Color);
+            string info = image == null ? CreatureLore.Label(g, a) : Loc.T("Hallucination.Unknown");
             int tint = Dim;
-            if (CreatureLore.Certain(g, a))
+            if (image == null && CreatureLore.Certain(g, a))
             {
                 var (value, max) = DisplayHp(a);
                 info = $"{value}/{max}";
                 tint = value * 10 <= max * 3 ? Coral : value * 10 <= max * 6 ? Gold : Moss;
             }
             int right = SidebarX + SidebarWidth - Grid.Width(info);
-            c.Print(x + 3, row, Grid.Cut(a.DisplayName(g), right - x - 4), a.Hostile ? Coral : a.Companion ? Aqua : Paper);
+            c.Print(x + 3, row, Grid.Cut(image?.Name ?? a.DisplayName(g), right - x - 4), a.Hostile ? Coral : a.Companion ? Aqua : Paper);
             c.Print(right, row++, info, tint);
         }
         return row;

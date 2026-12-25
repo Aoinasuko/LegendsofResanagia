@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Requests.Boss.Type">ボス討伐</Text>
+  <Text key="Requests.Boss.Brief">{1}に棲む{0}が一帯を脅かしている。</Text>
+  <Text key="Requests.Boss.Clue">棲みか  {0}  {1}&#10;受注後、自分か仲間が名指しのボスを倒す。死体は不要。</Text>
+  <Text key="Requests.Boss.Lair">棲みか</Text>
+</Language>

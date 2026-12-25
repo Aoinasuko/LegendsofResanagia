@@ -84,7 +84,7 @@ public static partial class Society
         else
         {
             bool cheap = offer == Intelligence.Hearsay;
-            var pool = g.Rumors.Where(r => !r.Obsolete && r.Level < (cheap ? 1 : 3)).ToArray();
+            var pool = g.Rumors.Where(r => !r.IsDragon && !r.Obsolete && r.Level < (cheap ? 1 : 3)).ToArray();
             if (pool.Length == 0) return Fail(g, Loc.T("Log.Informants.BuyInformation.03"));
             var rumor = g.Pick(pool);
             rumor.Level = cheap ? 1 : rumor.Level == 2 || g.Roll(100) >= 100 - SocialServices.Certainty ? 3 : 2;

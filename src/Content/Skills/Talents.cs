@@ -64,5 +64,6 @@ internal static class Talents
     public static int Coating(Actor a) => (Level(a, Talent.調合) - 1 + Stats.Delta(a, Stat.器用)) / 2;
     public static int Breath(Actor a) => Math.Max(5, Sim.MaxAir + (Level(a, Talent.水泳) - 1) / 2 + Stats.Delta(a, Stat.耐久) / 2);
     public static int Cushion(Actor a) => Math.Clamp((Level(a, Talent.受け身) - 1) * 3 + Stats.Delta(a, Stat.器用) * 2, 0, 70);
-    public static int Subdue(Actor a) => Level(a, Talent.制圧) - 1 + 2 * Stats.Delta(a, Stat.筋力);
+    public static int InitialUnrest(Actor a) =>
+        Math.Clamp(10 - (Level(a, Talent.制圧) - 1 + 2 * Stats.Delta(a, Stat.筋力)) / 9, 0, 10);
 }

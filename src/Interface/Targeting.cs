@@ -36,7 +36,7 @@ internal sealed partial class Adventure
             {
                 if (TargetAtCursor is not { } target) return;
                 g.LockedTarget = target;
-                g.Log(Loc.T("Target.Active", target.DisplayName(g)));
+                g.Log(Loc.T("Target.Active", TargetName(target)));
             }
             else if (k != Keys.Escape)
             {
@@ -71,8 +71,9 @@ internal sealed partial class Adventure
         c.Print(SidebarX, 20, Loc.T("Target.Title"), Gold);
         if (TargetAtCursor is { } enemy)
         {
-            c.Put(SidebarX, 21, enemy.Glyph, enemy.Color);
-            c.Print(SidebarX + 3, 21, Grid.Cut(enemy.DisplayName(g), SidebarWidth - 3), White);
+            var image = Illusion(enemy);
+            c.Put(SidebarX, 21, image?.Glyph ?? enemy.Glyph, image?.Color ?? enemy.Color);
+            c.Print(SidebarX + 3, 21, Grid.Cut(image?.Name ?? enemy.DisplayName(g), SidebarWidth - 3), White);
             c.Print(SidebarX, 22, Loc.T("Target.Distance", P.Distance(enemy)), Paper);
             if (Gear.Range(P.Weapon) > 1)
             {

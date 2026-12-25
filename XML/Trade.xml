@@ -1,4 +1,4 @@
-<Trade caravans="6" purchases="5" perShop="2" sales="6" discoveryBonus="1">
+<Trade minCaravans="20" caravans="30" purchases="5" perShop="2" sales="6" discoveryBonus="1">
   <!-- 優先順位に同じ値を足す場合は従来の抽選で決定する。 -->
   <Demand id="tomes" kind="Book" shop="Magic"/>
   <Demand id="scrolls" kind="Scroll" shop="Magic"/>

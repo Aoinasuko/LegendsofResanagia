@@ -86,6 +86,7 @@ internal static class ItemLevels
             Role.Merchant => floor + random.Next(5, 12),
             _ => floor + random.Next(1, 8)
         };
+        if (a.IsBoss) a.Level += 10;
         if (site is { IsTown: false } && a.Role != Role.Boss) a.Level = site.BoundLevel(a.Level);
         if (!armed || g.Catalog.Count == 0) return;
 

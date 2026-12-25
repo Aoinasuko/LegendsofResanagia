@@ -29,6 +29,8 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
     public Intellect Wits;
     public Diet Diet;
     public string Title = Name, Description = "", Skill = "", Resist = "";
+    public bool Boss, Named;
+    public string BossName = "";
     public Dictionary<string, int> Affinities = [];
 
     public void Apply(Actor a, int? vital = null)
@@ -162,10 +164,10 @@ internal static class CreatureDefinitions
             string[] extra = role switch
             {
                 Role.Player => ["diet", "weight", "goldBonus", "longEars", "gift"],
-                Role.Animal => ["diet", "territorial"],
-                Role.Monster => ["color", "skill", "resist", "tier", "lineage", "archer", "arrowAttack"],
+                Role.Animal => ["diet", "territorial", "title", "boss", "bossName"],
+                Role.Monster => ["color", "skill", "resist", "tier", "lineage", "archer", "arrowAttack", "title", "boss", "bossName"],
                 Role.Boss => ["color", "skill", "resist", "title", "description"],
-                _ => ["color", "role", "maxHp", "maxAttack"]
+                _ => ["color", "role", "maxHp", "maxAttack", "named", "title"]
             };
             e.Only(["name", "glyph", "body", "hp", "attack", "defense", "mp", "minTemp", "maxTemp", "flies", "affinity", "vitality", "wits", "sex", "cycle", "passives", "stats", "coldBlooded", .. extra]);
             string name = e.Required("name"), id = e.Required("body");
@@ -182,6 +184,8 @@ internal static class CreatureDefinitions
                 Flies = e.Flag("flies"),
                 ColdBlooded = e.Flag("coldBlooded"),
                 Archer = e.Flag("archer"),
+                Named = e.Flag("named"),
+                Boss = e.Flag("boss"),
                 Cycle = e.Attribute("cycle") != null ? e.Choice<ActivityCycle>("cycle") : role switch
                 {
                     Role.Beast or Role.Giant => null,
@@ -233,11 +237,17 @@ internal static class CreatureDefinitions
                         !type.Affinities.TryAdd(VerifyResist(e, fields[0]), rank))
                         throw e.Error($"耐性「{value}」は属性:段階（-20 ～ +20）で一度だけ指定してください。");
                 }
-            if (role == Role.Boss)
+            if (role == Role.Boss || e.Attribute("title") != null) type.Title = e.Required("title");
+            if (type.Named && e.Attribute("title") != null)
+                throw e.Error("固有名は title と named のどちらかで指定してください。");
+            if (e.Attribute("bossName") != null)
             {
-                type.Title = e.Required("title");
-                type.Description = e.Required("description");
+                if (!type.Boss) throw e.Error("bossName には boss=\"true\" が必要です。");
+                type.BossName = e.Required("bossName");
+                if (type.BossName == type.Title || type.BossName == name)
+                    throw e.Error("bossName は通常個体と異なる固有名にしてください。");
             }
+            if (role == Role.Boss) type.Description = e.Required("description");
             if (role is Role.Beast or Role.Demon or Role.Giant)
             {
                 type.MaxHp = e.Number("maxHp", type.Hp, 999);
@@ -306,6 +316,10 @@ internal static class CreatureDefinitions
         Jobs = jobs;
         Wildlife = wildlife;
         Monsters = monsters.ToArray();
+        var fixedNames = new HashSet<string> { special[Role.Boss].Title };
+        foreach (var def in monsters.Concat(wildlife.SelectMany(row => row)).Distinct())
+            if (def.BossName.Length > 0 && !fixedNames.Add(def.BossName))
+                throw root.Error($"ボスの固有名「{def.BossName}」が重複しています。");
         Enemies = [.. monsters, .. special.Values.Where(t => t.Role != Role.Boss)];
         // Every entry remains eligible in its own tier. Custom, smaller catalogs
         // borrow the closest non-empty tier for any gap.

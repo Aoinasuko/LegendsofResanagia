@@ -23,7 +23,8 @@ public static partial class Sim
 
     public static bool CanFly(Actor a) => (a.Flies || a.WingFlight) && AnatomyRules.Wings(a);
 
-    internal static Actor Create(Game g, CreatureDefinition s, int x, int y, int site = 0, int z = 0)
+    internal static Actor Create(Game g, CreatureDefinition s, int x, int y, int site = 0, int z = 0,
+        BossBirth? boss = null)
     {
         int vital = s.Hp == s.MaxHp ? s.Hp : g.Roll(s.Hp, s.MaxHp + 1);
         Actor a = new()
@@ -44,6 +45,9 @@ public static partial class Sim
             Hunger = g.Roll(64, 101)
         };
         s.Apply(a, vital);
+        if (s.Named && boss == null)
+            a.Name = UniqueName(ModApi.RandomFor(g, "Core.Named", a.Id, site),
+                g.Actors.Select(t => t.Name).Concat(g.BossBirths.Select(b => b.Name)).ToHashSet());
         Speeds.Assign(g, a);
         Family.Wild(g, a, s);
         if (s.Role == Role.Animal)
@@ -114,21 +118,22 @@ public static partial class Sim
                 Sim.Payload(g, trait, SharedEffects.Seed(g, skill, a.Id));
         if (s.InitialStats.Length == 0) Stats.Wild(a);
         Passives.Roll(g, a);
+        boss?.Apply(a);
         ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && s.Body.Armed, s);
         if (g.WildWorld) Tactics.Supply(g, a);
         g.Actors.Add(a);
         return a;
     }
 
-    static string UniqueName(Game g, HashSet<string> names)
+    internal static string UniqueName(Random rng, HashSet<string> names)
     {
         const string syllables = "アウエオカキクケコサシスセソタチツテトナニヌネノフミムメモヤユヨラリルレロワガギグゼゾダデドバビブ";
         string name;
         do
         {
-            int n = g.Roll(3, 6);
+            int n = rng.Next(3, 6);
             name = "";
-            for (int i = 0; i < n; i++) name += syllables[g.Roll(syllables.Length)];
+            for (int i = 0; i < n; i++) name += syllables[rng.Next(syllables.Length)];
         }
         while (!names.Add(name));
         return name;
@@ -139,17 +144,15 @@ public static partial class Sim
         (t.Biome == Biome.Ocean ? t.Terrain == Terrain.Sea && t.Aquatic :
             t.Terrain is not (Terrain.Road or Terrain.Bridge or Terrain.Water or Terrain.Lava or Terrain.Stairs));
 
-    static void WildCreature(Game g, HashSet<string> names, int x, int y, int i, int species)
+    static void WildCreature(Game g, int x, int y, int i, int species)
     {
         var a = Create(g, species < 0 ? CreatureDefinitions.Special[Role.Beast] : Wildlife[i][species], x, y);
-        a.Name = UniqueName(g, names);
         a.Marine = i == (int)Biome.Ocean;
     }
 
     public static void Spawn(Game g)
     {
         var used = g.Actors.Where(a => a.Alive && a.Z == 0).Select(a => (a.X, a.Y)).ToHashSet();
-        var names = g.Actors.Select(a => a.Name).ToHashSet();
         // One founder per species plus each biome's legendary beast. Seed
         // neighboring prey and predators together, without scanning the world.
         int[] count = new int[Wildlife.Length];
@@ -166,11 +169,12 @@ public static partial class Sim
                 if ((int)t.Biome != i || !Habitat(t)) continue;
                 used.Add((x, y));
                 int species = count[i]++;
-                WildCreature(g, names, x, y, i, species == Wildlife[i].Length ? -1 : species);
+                WildCreature(g, x, y, i, species == Wildlife[i].Length ? -1 : species);
                 if (count[i] > Wildlife[i].Length) { finished++; break; }
             }
         }
         Populate(g, g.Sites.Where(s => !s.IsTown));
+        BossBirth.PlaceAll(g);
         if (!g.WildWorld)
             foreach (var actor in g.Actors) Tactics.Supply(g, actor);
         g.WildWorld = true;
@@ -181,14 +185,12 @@ public static partial class Sim
         Actor p = g.Player;
         if (!g.WildWorld || p.Z != 0) return;
         const int size = 40;
-        HashSet<string>? names = null;
         uint original = g.State;
         for (int row = p.Y / size - 1; row <= p.Y / size + 1; row++)
             for (int col = p.X / size - 1; col <= p.X / size + 1; col++)
             {
                 int sx = col * size, sy = row * size;
                 if (!g.Inside(sx, sy) || !g.WildlifeRegions.Add(Game.Index(sx, sy, 0))) continue;
-                names ??= g.Actors.Select(a => a.Name).ToHashSet();
                 g.State = unchecked((uint)g.Seed ^ (uint)col * 73856093u ^ (uint)row * 19349663u) | 1u;
                 int remaining = g.Roll(3, 7);
                 for (int j = 0; j < 32 && remaining > 0; j++)
@@ -198,7 +200,7 @@ public static partial class Sim
                     var t = g.At(x, y);
                     if (!Habitat(t) || g.Occupant(x, y) != null) continue;
                     int i = (int)t.Biome;
-                    WildCreature(g, names, x, y, i, g.Roll(Wildlife[i].Length));
+                    WildCreature(g, x, y, i, g.Roll(Wildlife[i].Length));
                     remaining--;
                 }
             }
@@ -211,7 +213,6 @@ public static partial class Sim
     {
         var occupied = g.Actors.Where(a => a.Alive).Select(a => (a.X, a.Y, a.Z)).ToHashSet();
         occupied.Add((g.Player.X, g.Player.Y, g.Player.Z));
-        var names = g.Actors.Select(a => a.Name).ToHashSet();
         int cave = g.Actors.Count(a => a.Role is Role.Demon or Role.Giant);
         var random = new Random(unchecked(g.Seed * 17341 + g.Actors.Count));
         var decks = CreatureDefinitions.Tiers.Select(_ => new Queue<CreatureDefinition>()).ToArray();
@@ -250,8 +251,7 @@ public static partial class Sim
                         .ThenBy(c => Math.Max(Math.Abs(c.X - center.X), Math.Abs(c.Y - center.Y))))
                     {
                         if (!occupied.Add((cell.X, cell.Y, z))) continue;
-                        var member = Create(g, group[index++], cell.X, cell.Y, site.Id, z);
-                        member.Name = UniqueName(g, names);
+                        Create(g, group[index++], cell.X, cell.Y, site.Id, z);
                         if (index == group.Length) break;
                     }
                     continue;
@@ -262,8 +262,7 @@ public static partial class Sim
                 else if (unique && z == site.EndZ)
                 {
                     bool giant = cave++ % 2 == 1;
-                    var a = Create(g, CreatureDefinitions.Special[giant ? Role.Giant : Role.Demon], x, y, site.Id, z);
-                    a.Name = UniqueName(g, names);
+                    Create(g, CreatureDefinitions.Special[giant ? Role.Giant : Role.Demon], x, y, site.Id, z);
                 }
                 else
                 {
@@ -275,9 +274,7 @@ public static partial class Sim
                         var group = new List<Actor>();
                         void Add(int gx, int gy)
                         {
-                            var member = Create(g, rule.Type, gx, gy, site.Id, z);
-                            member.Name = UniqueName(g, names);
-                            group.Add(member);
+                            group.Add(Create(g, rule.Type, gx, gy, site.Id, z));
                         }
                         Add(x, y);
                         if (count > 1)
@@ -304,8 +301,7 @@ public static partial class Sim
                         foreach (var kind in kinds) if (!SpawnRules.Managed.Contains(kind)) deck.Enqueue(kind);
                         if (deck.Count == 0) continue;
                     }
-                    var a = Create(g, deck.Dequeue(), x, y, site.Id, z);
-                    a.Name = UniqueName(g, names);
+                    Create(g, deck.Dequeue(), x, y, site.Id, z);
                 }
             }
         }

@@ -24,10 +24,7 @@ public static partial class Sim
             if (a.CaravanId == 0 || a.Hostile) return false;
             if (g.Caravans.Find(c => c.Id == a.CaravanId) is not { } party || Member(party.MerchantId) is not { } leader)
             {
-                a.CaravanId = 0;
-                a.HomeX = a.X;
-                a.HomeY = a.Y;
-                if (a.Role == Role.Animal) a.Description = "隊商とはぐれた荷馬。";
+                Roads.LeaveCaravan(g, a);
                 return false;
             }
             if (a == leader) TravelRoad(a, party);
@@ -104,7 +101,7 @@ public static partial class Sim
             var horse = Member(party.HorseId);
             var guard = Member(party.GuardId);
             if (horse != null && a.Distance(horse) > 4 || guard != null && a.Distance(guard) > 4) return;
-            if (a.Distance(destination.X, destination.Y, 0) <= 5)
+            if (destination.IsTown && a.Distance(destination.X, destination.Y, 0) <= 5)
             {
                 if (horse != null && a.Distance(horse) > 2) return;
                 Roads.Exchange(g, party, a, horse, destination);
@@ -117,9 +114,7 @@ public static partial class Sim
             {
                 if (!g.Site(party.Direction > 0 ? way.A : way.B)!.IsTown)
                 {
-                    a.CaravanId = 0;
-                    a.HomeX = a.X;
-                    a.HomeY = a.Y;
+                    Roads.LeaveCaravan(g, a);
                     return;
                 }
                 party.Direction = -party.Direction;

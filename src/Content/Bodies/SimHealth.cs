@@ -234,7 +234,10 @@ public static partial class Sim
         RecoverConsciousness(g, a);
         if (a.Dizziness > 0) a.Dizziness--;
         if (a.Confusion > 0) a.Confusion--;
+        if (a.Hallucination > 0 && --a.Hallucination == 0 && a == g.Player)
+            g.Log(Loc.T("Hallucination.End"));
         if (a.Drowsy > 0) a.Drowsy--;
+        TickCharm(g, a);
         if (a.Paralysis > 0) a.Paralysis--;
         if (a.Stone > 0) a.Stone--;
         if (a.NervePoison > 0) a.NervePoison--;
@@ -269,6 +272,7 @@ public static partial class Sim
     public static string Statuses(Actor a, bool includeVitals = true)
     {
         List<string> text = [];
+        if (a.Hallucination > 0) text.Add(Loc.T("Hallucination.Status", a.Hallucination));
         if (includeVitals && AnatomyRules.Failing(a)) text.Add(Loc.T("Text.SimHealth.Statuses.01", AnatomyRules.LossPerTurn(a)));
         if (a.MindLimb > 0) text.Add(Loc.T("Text.SimHealth.Statuses.02", a.MindLimb));
         if (AnatomyRules.Sight(a) == 1) text.Add(Loc.T("Text.SimHealth.Statuses.03"));
@@ -282,6 +286,7 @@ public static partial class Sim
         if (a.Dizziness > 0) text.Add(Loc.T("Text.SimHealth.Statuses.08") + a.Dizziness);
         if (a.Confusion > 0) text.Add(Loc.T("Text.SimHealth.Statuses.09") + a.Confusion);
         if (a.Drowsy > 0) text.Add(Loc.T("Text.SimHealth.Statuses.10") + a.Drowsy);
+        if (a.CharmTurns > 0) text.Add(Loc.T("Charm.Status", a.CharmTurns));
         if (a.Paralysis > 0) text.Add(Loc.T("Text.SimHealth.Statuses.11") + a.Paralysis);
         if (a.NervePoison > 0) text.Add(Loc.T("Text.SimHealth.Statuses.12") + a.NervePoison);
         if (includeVitals && a.Unconscious) text.Insert(0, Loc.T("Text.SimHealth.Statuses.13"));

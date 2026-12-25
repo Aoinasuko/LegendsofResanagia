@@ -100,13 +100,28 @@ public static partial class Sim
 
     static void Relocate(Game g, Actor a, int x, int y)
     {
-        var tile = g.At(x, y, a.Z);
-        int fall = Drop(g.At(a.X, a.Y, a.Z), tile);
+        var from = g.At(a.X, a.Y, a.Z);
         a.X = x; a.Y = y;
+        ResolveStep(g, a, from, g.At(x, y, a.Z));
+    }
+
+    static void ResolveStep(Game g, Actor a, Tile from, Tile tile)
+    {
+        int fall = Drop(from, tile);
         if (tile.Aquatic || tile.Terrain is Terrain.Oasis or Terrain.Water or Terrain.Sea) Extinguish(g, a);
         FallDamage(g, a, fall);
         if (tile.Aquatic && a.Alive) EnterWater(g, a);
         Arrive(g, a);
+    }
+
+    internal static bool CanTradePlaces(Game g, Actor other, Tile from, Tile to)
+    {
+        if (other.Hostile || other.Sleep > 0 || Immobilized(other) || Perception.Hidden(g, other) ||
+            other.CustodyState is Custody.Cage or Custody.Cell or Custody.Escort) return false;
+        // A friendly step must not push a bystander into a fall or strand a swimmer.
+        if (!to.Walkable || to.Terrain == Terrain.Lava || other.Marine && !to.Aquatic) return false;
+        if (Drop(from, to) > 0 && !CanFly(other) && !other.Passives.Contains("Feather")) return false;
+        return !to.Aquatic || CanFloat(other) || other.Companion && g.Player.Boat && other.Z == 0;
     }
 
     // Resolve contact on arrival even if a fast actor can move again before
@@ -160,19 +175,24 @@ public static partial class Sim
         if (p.Z != 0 && !WaterPassage(g.At(p.X, p.Y, p.Z), tile)) return false;
         if (tile.Open) return Fall(g, x, y);
         if (!tile.Walkable) return false;
+        int oldX = p.X, oldY = p.Y, oldZ = p.Z;
         Actor? block = g.Occupant(x, y, p.Z);
+        if (block is not { Hostile: true } && CharmStalls(g, p)) return true;
         if (block != null)
         {
             if (block.Hostile) return Attack(g, block);
-            if (!block.Companion)
+            var previous = g.At(oldX, oldY, oldZ);
+            if (!CanTradePlaces(g, block, tile, previous))
             {
                 g.Log(Loc.T("Log.SimEnvironment.Move.02", block.DisplayName(g)));
                 return false;
             }
-            Relocate(g, block, p.X, p.Y);
+            // Publish both positions before either tile can trigger contact effects.
+            (p.X, p.Y, block.X, block.Y) = (x, y, oldX, oldY);
+            ResolveStep(g, block, tile, previous);
+            if (p.Alive && p.Distance(x, y, oldZ) == 0) ResolveStep(g, p, previous, tile);
         }
-        int oldX = p.X, oldY = p.Y, oldZ = p.Z;
-        Relocate(g, p, x, y);
+        else Relocate(g, p, x, y);
         if (p.Alive && p.Z == oldZ && !tile.Aquatic)
             g.Tracks.Add(new Passage(oldX, oldY, oldZ, new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn)));
         if (p.Alive) EnterTile(g);
@@ -328,6 +348,7 @@ public static partial class Sim
             Family.Day(g);
             Farming.SpreadDay(g);
             Markets.Day(g);
+            Roads.Day(g);
             Guilds.Advance(g);
             Errands.Refresh(g);
             if (ModHooks.Active) ModHooks.Day(g);

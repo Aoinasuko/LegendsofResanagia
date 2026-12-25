@@ -81,6 +81,22 @@ internal sealed partial class Adventure
     bool HasUsableItem() => P.Bag.Any(i => UsableItem(i, true)) ||
         g.Ground.Any(i => AtFeet(i) && UsableItem(i, false));
 
+    IEnumerable<Item> CarriedFood() => P.Bag.Where(item => item.Kind == Kind.Food && UsableItem(item, true));
+
+    void EatMenu()
+    {
+        var entries = new List<Row>();
+        foreach (var (item, count) in Inventory.Stacks(CarriedFood()))
+        {
+            string label = $"{Symbol(item)}  {item.Label}" + (count > 1 ? $"  ×{count}" : "");
+            entries.Add(new(label, ItemText(item, true), () => TryItem(item, () => Society.Use(g, item)),
+                Hue(item), ItemOnly: true));
+        }
+        if (entries.Count == 0)
+            entries.Add(new(Loc.T("UI.Eat.Empty"), Loc.T("UI.Eat.Hint"), null, Dim));
+        Open(Loc.T("UI.Eat.Title", P.Hunger), entries);
+    }
+
     // A negative index denotes the use list rather than a slot in the pack.
     // Existing wand, healing and targeting callbacks pass it back to ItemMenu.
     const int FromUseList = -1;

@@ -78,7 +78,7 @@ public static partial class Sim
             contest = new(CombatRules.Modify(g, strike, CombatStat.Aim, contest.Aim),
                 CombatRules.Modify(g, strike, CombatStat.Dodge, contest.Dodge));
         int power = weapon == null ? Society.SkillDamage(Talents.Level(attacker, Talent.格闘)) : Society.WeaponPower(attacker, weapon);
-        if (attacker == g.Player && !second) Provoke(g, defender);
+        if (attacker == g.Player && !second && !(Controlled(attacker) && defender.Companion)) Provoke(g, defender);
         else if (defender == g.Player) CreatureLore.Engage(g, attacker, defender);
         int die = g.Roll(1, 101);
         string result = "";

@@ -17,6 +17,26 @@
   <Text key="Text.Gear.Label.12">Pet</Text>
   <Text key="Text.Gear.SlotLabel.01">Two-handed</Text>
   <Text key="Text.Gear.Details.01">Two-handed</Text>
+  <Text key="Text.Gear.Details.02">One-handed</Text>
+  <Text key="Text.Gear.Details.03">  [f] Range {0}</Text>
+  <Text key="Text.Gear.Details.04">  Slashing</Text>
+  <Text key="Text.Gear.Details.05">  Blunt</Text>
+  <Text key="Text.Gear.Details.06">Either ring finger</Text>
+  <Text key="Text.Gear.Details.07">{0}    Regular {1}</Text>
+  <Text key="Text.Gear.Details.08">    Exclusive {0}</Text>
+  <Text key="Text.Gear.Details.09">Attack</Text>
+  <Text key="Text.Gear.Details.10">Defence</Text>
+  <Text key="Gear.Modifiers">= Stat modifiers =</Text>
+  <Text key="Gear.LocalResist">= Local resistances =</Text>
+  <Text key="Gear.WholeResist">= Whole-body resistances =</Text>
+  <Text key="Gear.LevelBonus">Level bonus  {0} {1:+0;-0;±0}  {2} {3:+0;-0;±0}</Text>
+  <Text key="Gear.Accuracy">Accuracy</Text>
+  <Text key="Gear.Evasion">Evasion</Text>
+  <Text key="Gear.Regen">Regeneration</Text>
+  <Text key="Gear.SpellPower">Spell power</Text>
+  <Text key="Gear.Detection">Detect invisible  {0} {1} steps</Text>
+  <Text key="Gear.Infrared">Infrared</Text>
+  <Text key="Gear.Telepathy">Telepathy</Text>
   <Text key="Text.Geography.BearingFrom.01">Here</Text>
   <Text key="Text.Geography.BearingFrom.02">S</Text>
   <Text key="Text.Geography.BearingFrom.03">N</Text>

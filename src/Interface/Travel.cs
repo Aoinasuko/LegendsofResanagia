@@ -64,6 +64,16 @@ internal sealed partial class Adventure
             (!includeOrigin || s.Origin.Length == 0 ? "" : Loc.T("UI.Travel.SiteInfo.03", s.Founded, s.Origin)) +
             (s.IsTown ? "\n" + Technology.Summary(g, s.Id, false) : "");
     }
+    string InspectCreature(Actor a)
+    {
+        if (Illusion(a) is { } image) return image.Hint + "\n";
+        string name = a.DisplayName(g), species = a.SpeciesLabel;
+        string label = a.IsBoss ? Loc.T("Creature.BossName", name) : name;
+        string knowledge = CreatureLore.Label(g, a);
+        return name == species
+            ? Loc.T("Creature.Inspect", label, knowledge)
+            : Loc.T("UI.Travel.InspectText.18", label, species, knowledge);
+    }
     string InspectText()
     {
         if (!Sim.CanSee(g, lookX, lookY)) return Loc.T("UI.Travel.InspectText.01");
@@ -92,8 +102,9 @@ internal sealed partial class Adventure
             Mining.Summary(g, lookX, lookY, P.Z) +
             PlantSummary(lookX, lookY) +
             (Sim.CloudAt(g, lookX, lookY, P.Z) is { } cloud ? cloud + "\n" : "") +
-            (a == null ? "" : Loc.T("UI.Travel.InspectText.18", a.DisplayName(g), Loc.Label(a.Species), CreatureLore.Label(g, a))) +
-            (t.ShelfId != 0 ? Loc.T("UI.Travel.InspectText.19") : i == null ? "" : i.Kind == Kind.Sign ? i.Inscription : Loc.T("UI.Travel.InspectText.20") + i.Label);
+            (a == null ? "" : InspectCreature(a)) +
+            (t.ShelfId != 0 ? Loc.T("UI.Travel.InspectText.19") : i == null ? "" :
+                Illusion(i)?.Hint ?? (i.Kind == Kind.Sign ? i.Inscription : Loc.T("UI.Travel.InspectText.20") + i.Label));
     }
     bool inspectingDetails;
     void StartInspect(int x, int y)
@@ -130,11 +141,11 @@ internal sealed partial class Adventure
             {
                 var gear = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z && corpse.Items.Contains(i.Id)).ToArray();
                 if (gear.Length > 0)
-                    detail.Add(new(corpse.Name + Loc.T("UI.Travel.LookKey.05"), Loc.T("UI.Travel.LookKey.06") + string.Join("\n", gear.Select(i => i.Label)) +
+                    detail.Add(new(corpse.Name + Loc.T("UI.Travel.LookKey.05"), Loc.T("UI.Travel.LookKey.06") + string.Join("\n", gear.Select(i => Illusion(i)?.Name ?? i.Label)) +
                         Loc.T("UI.Travel.LookKey.07"), null, Dim));
             }
             foreach (var a in g.Actors.Where(a => a.Alive && a.Distance(lookX, lookY, P.Z) == 0 && !Perception.Hidden(P, a)))
-                detail.Insert(0, new($"{a.Glyph}  {a.DisplayName(g)}", Profile(a), null, a.Color));
+                detail.Insert(0, Illusion(a)?.InspectRow() ?? new Row($"{a.Glyph}  {a.DisplayName(g)}", Profile(a), null, a.Color));
             foreach (var field in Discipline.Covering(g, lookX, lookY, P.Z))
             {
                 var f = field.Formula;
@@ -151,7 +162,7 @@ internal sealed partial class Adventure
             if (g.Site(g.At(lookX, lookY, P.Z).SiteId) is { } s) detail.Add(new(s.Name, SiteInfo(s)));
             if (P.X == lookX && P.Y == lookY) detail.Add(new("@  " + P.Name, Profile(P), null, Sun));
             var items = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z).ToList();
-            detail.InsertRange(0, items.Select(i => new Row($"{Symbol(i)}  {i.Label}",
+            detail.InsertRange(0, items.Select(i => Illusion(i)?.InspectRow() ?? new Row($"{Symbol(i)}  {i.Label}",
                 i.Kind == Kind.Sign ? (i.Inscription == "" ? Loc.T("UI.Travel.LookKey.16") : i.Inscription) : ItemText(i), null, Hue(i))));
             // A survey is read-only. Do not forward the original construction or harvesting callbacks.
             inspectingDetails = true;
@@ -285,7 +296,7 @@ internal sealed partial class Adventure
             {
                 int hp = P.Hp.Sum();
                 Sim.Tick(g);
-                if (!P.Alive || P.Sleep > 0 || Sim.Immobilized(P) || P.Hp.Sum() < hp || Visible(12).Any(a => a.Hostile))
+                if (!P.Alive || P.Sleep > 0 || Sim.Immobilized(P) || Sim.Controlled(P) || P.Hp.Sum() < hp || Visible(12).Any(a => a.Hostile))
                 { if (P.Alive) g.Log(Loc.T("Log.Travel.OfferPassage.06")); return Mana.Complete(g, loss); }
             }
             var party = g.Actors.Where(a => a.Alive && a.Companion && P.Distance(a) <= 5).Prepend(P).ToArray();

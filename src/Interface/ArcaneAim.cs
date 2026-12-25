@@ -100,7 +100,7 @@ internal sealed partial class Adventure
             int y = 28;
             foreach (var a in seen.Take(5))
             {
-                string who = a == P ? Loc.T("UI.ArcaneAim.DrawAim.15") : (a.Companion ? Loc.T("UI.ArcaneAim.DrawAim.16") : "") + a.Name;
+                string who = a == P ? Loc.T("UI.ArcaneAim.DrawAim.15") : (a.Companion ? Loc.T("UI.ArcaneAim.DrawAim.16") : "") + TargetName(a);
                 c.Print(103, y++, Grid.Cut(who, 30), a.Hostile ? Coral : Paper);
             }
         }

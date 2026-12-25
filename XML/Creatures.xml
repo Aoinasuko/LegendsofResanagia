@@ -15,6 +15,8 @@
   <Job role="Recruit" attack="8" maxAttack="8" defense="2" colors="B3E885" />
   <Job role="Captive" attack="4" maxAttack="7" defense="2" colors="FFADCE" />
 
+  <!-- Animal / Monster の name は種名、title は通常個体の固定名。boss="true" は歴史上の強敵を別に1体生む。 -->
+  <!-- bossName はその強敵だけの固有名。省略すると世界ごとに命名する。 -->
   <Wildlife biome="Grass" color="D2B582">
     <Animal wits="無し" name="ワイルドラビット" cycle="Diurnal" glyph="u" body="quadruped" hp="5" attack="3" defense="0" diet="Herbivore" affinity="精神:1" sex="ランダム" stats="6 9 11 3 3 8" passives="Sprint" />
     <Animal wits="無し" name="マスタング" cycle="Diurnal" glyph="q" body="quadruped" hp="9" attack="5" defense="1" diet="Herbivore" affinity="精神:1" sex="ランダム" stats="10 10 11 3 3 8" passives="Greaves" />
@@ -38,7 +40,7 @@
     <Animal wits="無し" name="キジ" cycle="Diurnal" glyph="c" body="winged" hp="5" attack="3" defense="0" diet="Herbivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="6 9 10 3 3 8" passives="SeedCarrier" flies="true" />
     <Animal wits="無し" name="スタッグビートル" cycle="Nocturnal" glyph="a" body="arthropod" hp="7" attack="4" defense="1" diet="Herbivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="8 10 7 3 3 8" passives="StoneSkin" coldBlooded="true" />
     <Animal wits="無し" name="モリフクロウ" cycle="Nocturnal" glyph="v" body="winged" hp="7" attack="4" defense="1" diet="Carnivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="8 10 11 3 3 8" passives="Skyhunter" flies="true" />
-    <Animal wits="無し" name="ティンバーウルフ" cycle="Nocturnal" glyph="d" body="quadruped" hp="9" attack="5" defense="1" diet="Carnivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="10 10 11 6 3 8" passives="BloodScent" />
+    <Animal wits="無し" name="ティンバーウルフ" boss="true" cycle="Nocturnal" glyph="d" body="quadruped" hp="9" attack="5" defense="1" diet="Carnivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="10 10 11 6 3 8" passives="BloodScent" />
     <Animal wits="無し" name="ワイルドキャット" cycle="Nocturnal" glyph="f" body="quadruped" hp="7" attack="4" defense="1" diet="Carnivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="8 10 12 6 3 8" passives="Hunter" />
     <Animal wits="無し" name="ヒグマ" cycle="Diurnal" glyph="Q" body="quadruped" hp="13" attack="7" defense="2" diet="Carnivore" territorial="true" affinity="毒:2 火炎:-1" sex="ランダム" stats="13 12 7 3 3 8" passives="Stamina" />
     <Animal wits="無し" name="バインスネーク" cycle="Nocturnal" glyph="S" body="serpent" hp="7" attack="4" defense="1" diet="Carnivore" affinity="毒:2 火炎:-1" sex="ランダム" stats="8 10 8 3 3 8" passives="Venom" coldBlooded="true" />
@@ -68,7 +70,7 @@
     <Animal wits="無し" name="ヤマネ" cycle="Nocturnal" glyph="r" body="quadruped" hp="5" attack="3" defense="0" diet="Herbivore" affinity="氷結:2" sex="ランダム" stats="6 9 11 3 3 8" passives="Sprint" />
     <Animal wits="無し" name="ハイランドポニー" cycle="Diurnal" glyph="q" body="quadruped" hp="9" attack="5" defense="1" diet="Herbivore" affinity="氷結:2" sex="ランダム" stats="10 10 11 3 3 8" passives="Greaves" />
     <Animal wits="無し" name="ピューマ" cycle="Nocturnal" glyph="f" body="quadruped" hp="11" attack="6" defense="2" diet="Carnivore" affinity="氷結:2" sex="ランダム" stats="11 12 12 6 3 8" passives="Hunter" />
-    <Animal wits="無し" name="ダイアウルフ" cycle="Nocturnal" glyph="d" body="quadruped" hp="9" attack="5" defense="1" diet="Carnivore" affinity="氷結:2" sex="ランダム" stats="10 10 10 6 3 8" passives="BloodScent" />
+    <Animal wits="無し" name="ダイアウルフ" boss="true" bossName="月喰らい" cycle="Nocturnal" glyph="d" body="quadruped" hp="9" attack="5" defense="1" diet="Carnivore" affinity="氷結:2" sex="ランダム" stats="10 10 10 6 3 8" passives="BloodScent" />
     <Animal wits="無し" name="ハゲワシ" cycle="Diurnal" glyph="v" body="winged" hp="9" attack="5" defense="1" diet="Carnivore" affinity="氷結:2" sex="ランダム" stats="10 10 12 3 3 8" passives="Skyhunter" flies="true" />
     <Animal wits="無し" name="バイパー" cycle="Nocturnal" glyph="S" body="serpent" hp="7" attack="4" defense="1" diet="Carnivore" affinity="氷結:2" sex="ランダム" stats="8 10 10 3 3 8" passives="Venom" coldBlooded="true" />
     <Animal wits="無し" name="ロックスコーピオン" cycle="Nocturnal" glyph="s" body="arthropod" hp="7" attack="4" defense="1" diet="Carnivore" affinity="氷結:2" sex="ランダム" stats="8 10 8 3 3 8" passives="VenomBlood" coldBlooded="true" />
@@ -172,7 +174,7 @@
   <Monster name="グリーンマンティス" cycle="Diurnal" glyph="a" body="arthropod" tier="3" sex="ランダム" wits="無し" hp="13" attack="6" defense="1" mp="22" stats="11 10 15 1 9 5" color="E3C077" passives="Cleave Hook" skill="効能・Lacerate" affinity="毒:5 火炎:-4" coldBlooded="true" />
   <Monster name="ファイアアント" cycle="Diurnal" glyph="a" body="arthropod" tier="2" sex="ランダム" wits="無し" hp="13" attack="4" defense="0" mp="19" stats="11 10 11 1 8 4" color="FF7856" passives="DrySkin Ember" skill="効能・Fire" affinity="毒:5 火炎:16 氷結:-10" coldBlooded="true" />
   <Monster name="ジャイアントビー" cycle="Diurnal" glyph="a" body="arthropod" tier="2" sex="ランダム" wits="無し" hp="10" attack="4" defense="0" mp="19" stats="10 9 16 2 9 5" color="FB976C" passives="Paralyze Feather" skill="効能・Poison" affinity="毒:5 火炎:-4" flies="true" coldBlooded="true" />
-  <Monster name="ハニークイーン" cycle="Diurnal" glyph="a" body="arthropod" tier="4" sex="女性" wits="無し" hp="19" attack="6" defense="1" mp="25" stats="13 11 12 1 11 4" color="D5A5EF" passives="Cocoon Distress" skill="神経毒の霧" affinity="毒:5 火炎:-4" flies="true" coldBlooded="true" />
+  <Monster name="ハニークイーン" boss="true" cycle="Diurnal" glyph="a" body="arthropod" tier="4" sex="女性" wits="無し" hp="19" attack="6" defense="1" mp="25" stats="13 11 12 1 11 4" color="D5A5EF" passives="Cocoon Distress" skill="神経毒の霧" affinity="毒:5 火炎:-4" flies="true" coldBlooded="true" />
   <Monster name="ヘラクレスビートル" cycle="Diurnal" glyph="a" body="arthropod" tier="4" sex="ランダム" wits="無し" hp="19" attack="7" defense="2" mp="25" stats="12 14 11 2 10 3" color="FFA16E" passives="CrownGuard Maul" skill="地響き" affinity="毒:5 火炎:-4" coldBlooded="true" />
   <Monster name="タイタンマンティス" cycle="Diurnal" glyph="a" body="arthropod" tier="5" sex="ランダム" wits="無し" hp="19" attack="9" defense="2" mp="28" stats="18 10 15 2 12 2" color="F77753" passives="ArmorPierce Bleed Finisher" skill="効能・Cut" affinity="毒:5 火炎:-4" coldBlooded="true" />
   <Monster name="ドラゴンフライ" cycle="Diurnal" glyph="a" body="arthropod" tier="3" sex="ランダム" wits="無し" hp="13" attack="6" defense="1" mp="22" stats="11 10 15 1 9 2" color="E3C077" passives="Spark ArrowGuard" skill="雷光" affinity="毒:5 火炎:-4" flies="true" coldBlooded="true" />
@@ -216,7 +218,7 @@
   <Monster name="野良猫" cycle="Nocturnal" glyph="f" body="quadruped" tier="1" sex="ランダム" wits="低い" hp="6" attack="3" defense="0" mp="16" stats="10 8 14 6 8 4" color="DFB492" passives="Feather Sprint" affinity="精神:3 火炎:-2" />
   <Monster name="ライオン" cycle="Nocturnal" glyph="f" body="quadruped" tier="3" sex="ランダム" wits="低い" hp="12" attack="5" defense="1" mp="22" stats="11 9 13 5 10 7" color="E3C077" passives="Hunter Stare" skill="効能・Thunder" affinity="精神:3 火炎:-2" />
   <Monster name="ジャガー" cycle="Nocturnal" glyph="f" body="quadruped" tier="3" sex="ランダム" wits="低い" hp="13" attack="6" defense="1" mp="22" stats="12 10 16 5 9 6" color="E3C077" passives="Ambusher Hook" skill="効能・Lacerate" affinity="精神:3 火炎:-2" />
-  <Monster name="サーベルタイガー" cycle="Nocturnal" glyph="f" body="quadruped" tier="4" sex="ランダム" wits="低い" hp="17" attack="6" defense="1" mp="25" stats="13 10 16 5 10 4" color="E681AB" passives="Bleed ArmorPierce" skill="効能・Cut" affinity="精神:3 火炎:-2" />
+  <Monster name="サーベルタイガー" boss="true" cycle="Nocturnal" glyph="f" body="quadruped" tier="4" sex="ランダム" wits="低い" hp="17" attack="6" defense="1" mp="25" stats="13 10 16 5 10 4" color="E681AB" passives="Bleed ArmorPierce" skill="効能・Cut" affinity="精神:3 火炎:-2" />
   <Monster name="ブラックパンサー" cycle="Nocturnal" glyph="f" body="quadruped" tier="3" sex="ランダム" wits="低い" hp="13" attack="5" defense="1" mp="22" stats="12 9 15 5 10 7" color="AC94CB" passives="NightFang Disguise" skill="効能・Veil" affinity="精神:3 火炎:-2" />
   <Monster name="スフィンクス" cycle="Diurnal" glyph="f" body="quadruped" tier="5" sex="ランダム" wits="高い" hp="19" attack="7" defense="2" mp="37" stats="10 11 13 16 18 11" color="FF8BE6" passives="Sage Suppress Steady" skill="石化の視線" affinity="精神:3 火炎:-2" />
   <Monster name="ウィンドリンクス" cycle="Nocturnal" glyph="f" body="quadruped" tier="2" sex="ランダム" wits="低い" hp="9" attack="4" defense="0" mp="19" stats="10 9 16 5 8 7" color="FB976C" passives="Feather FirstStrike" skill="風切りの息" affinity="精神:3 火炎:-2" />
@@ -230,7 +232,7 @@
   <Monster name="ゴブリンの罠師" cycle="Nocturnal" glyph="g" body="biped" tier="3" sex="ランダム" wits="低い" hp="14" attack="5" defense="1" mp="22" stats="12 9 13 6 9 4" color="A5C647" passives="FireTrap Watchdog" skill="効能・Mine" affinity="毒:3 精神:-3" />
   <Monster name="ゴブリンの衛兵" cycle="Diurnal" glyph="g" body="biped" tier="2" sex="ランダム" wits="低い" hp="10" attack="5" defense="0" mp="19" stats="11 10 11 5 8 6" color="95D67F" passives="ShellDefense Brace" skill="効能・Shove" affinity="毒:3 精神:-3" />
   <Monster name="ゴブリンの錬金術師" cycle="Diurnal" glyph="g" body="biped" tier="4" sex="ランダム" wits="高い" hp="14" attack="5" defense="1" mp="34" stats="9 10 13 15 16 8" color="ACD38E" passives="Rust Emergency" skill="革を蝕む霧" affinity="毒:3 精神:-3" />
-  <Monster name="ゴブリンの王" cycle="Diurnal" glyph="g" body="biped" tier="4" sex="男性" wits="低い" hp="16" attack="6" defense="1" mp="25" stats="13 10 13 5 11 5" color="EED55C" passives="Victory Ancestry Distress" skill="効能・Thunder" affinity="毒:3 精神:-3" />
+  <Monster name="ゴブリンの王" boss="true" bossName="ガルド" cycle="Diurnal" glyph="g" body="biped" tier="4" sex="男性" wits="低い" hp="16" attack="6" defense="1" mp="25" stats="13 10 13 5 11 5" color="EED55C" passives="Victory Ancestry Distress" skill="効能・Thunder" affinity="毒:3 精神:-3" />
 
   <!-- h  人型生物 -->
   <Monster name="コボルト" cycle="Nocturnal" glyph="h" body="biped" tier="1" sex="ランダム" wits="人間並み" hp="8" attack="3" defense="0" mp="16" stats="9 9 9 9 8 7" color="E6CD97" passives="Pack" affinity="物理:2 魔法:-3" />
@@ -239,7 +241,7 @@
   <Monster name="トロール" cycle="Nocturnal" glyph="h" body="biped" tier="4" sex="ランダム" wits="人間並み" hp="24" attack="9" defense="3" mp="25" stats="16 14 10 10 10 9" color="86A4FE" passives="Regenerate Unbound" skill="地響き" affinity="物理:2 魔法:-3" />
   <Monster name="獣人" cycle="Diurnal" glyph="h" body="biped" tier="2" sex="ランダム" wits="人間並み" hp="10" attack="7" defense="0" mp="19" stats="14 10 15 9 9 9" color="FB976C" passives="Brawler BloodScent Backlash" skill="効能・Lacerate" affinity="物理:2 魔法:-3" />
   <Monster name="ウェアウルフ" cycle="Nocturnal" glyph="h" body="biped" tier="4" sex="ランダム" wits="人間並み" hp="16" attack="6" defense="1" mp="25" stats="13 10 15 10 11 6" color="E681AB" passives="Regenerate NightFang BloodMeal" skill="吸血" affinity="物理:2 魔法:-3" />
-  <Monster name="ミノタウロス" cycle="Diurnal" glyph="h" body="biped" tier="4" sex="ランダム" wits="人間並み" hp="24" attack="8" defense="3" mp="25" stats="16 13 11 10 11 9" color="D5A5EF" passives="Maul Knockback" skill="効能・Shove" affinity="物理:2 魔法:-3" />
+  <Monster name="ミノタウロス" boss="true" cycle="Diurnal" glyph="h" body="biped" tier="4" sex="ランダム" wits="人間並み" hp="24" attack="8" defense="3" mp="25" stats="16 13 11 10 11 9" color="D5A5EF" passives="Maul Knockback" skill="効能・Shove" affinity="物理:2 魔法:-3" />
   <Monster name="ラミア" cycle="Nocturnal" glyph="h" body="biped" tier="4" sex="女性" wits="人間並み" hp="17" attack="6" defense="1" mp="25" stats="13 11 11 10 10 8" color="E681AB" passives="Beguile Gaze" skill="目眩の呪文" affinity="物理:2 魔法:-3" coldBlooded="true" />
   <Monster name="オーガ" cycle="Diurnal" glyph="h" body="biped" tier="3" sex="ランダム" wits="人間並み" hp="21" attack="8" defense="2" mp="22" stats="16 13 9 10 9 7" color="CA9FD8" passives="Muscle Bash" skill="地響き" affinity="物理:2 魔法:-3" />
   <Monster name="メデューサ" cycle="Diurnal" glyph="h" body="biped" tier="5" sex="女性" wits="人間並み" hp="21" attack="8" defense="2" mp="28" stats="14 12 11 9 11 7" color="C97CFF" passives="StoneWard Stare Gaze" skill="石化の視線" affinity="物理:2 魔法:-3" coldBlooded="true" />
@@ -297,7 +299,7 @@
   <Monster name="オークの呪術師" cycle="Nocturnal" glyph="o" body="biped" tier="3" sex="ランダム" wits="人間並み" hp="13" attack="5" defense="1" mp="31" stats="8 11 10 12 16 7" color="E59269" passives="Enfeeble Defile" skill="致死毒の呪い" affinity="物理:4 精神:-5" />
   <Monster name="オークの鼓手" cycle="Diurnal" glyph="o" body="biped" tier="3" sex="ランダム" wits="人間並み" hp="15" attack="5" defense="1" mp="22" stats="12 10 10 9 9 6" color="E59269" passives="Victory Distress" skill="効能・Thunder" affinity="物理:4 精神:-5" />
   <Monster name="オークの処刑人" cycle="Diurnal" glyph="o" body="biped" tier="4" sex="ランダム" wits="人間並み" hp="19" attack="7" defense="1" mp="25" stats="13 12 11 10 11 8" color="FFA16E" passives="Finisher Rupture" skill="効能・Lacerate" affinity="物理:4 精神:-5" />
-  <Monster name="オークの将軍" cycle="Diurnal" glyph="o" body="biped" tier="5" sex="ランダム" wits="人間並み" hp="22" attack="8" defense="2" mp="28" stats="14 12 12 10 12 7" color="C97CFF" passives="ShieldBreak SecondWind Victory" skill="地響き" affinity="物理:4 精神:-5" />
+  <Monster name="オークの将軍" boss="true" cycle="Diurnal" glyph="o" body="biped" tier="5" sex="ランダム" wits="人間並み" hp="22" attack="8" defense="2" mp="28" stats="14 12 12 10 12 7" color="C97CFF" passives="ShieldBreak SecondWind Victory" skill="地響き" affinity="物理:4 精神:-5" />
 
   <!-- r  ネズミ -->
   <Monster name="ハウスラット" cycle="Nocturnal" glyph="r" body="quadruped" tier="1" sex="ランダム" wits="無し" hp="8" attack="3" defense="0" mp="16" stats="10 8 14 2 8 3" color="E0D4BE" passives="Sprint" affinity="毒:8 火炎:-4" />
@@ -342,7 +344,7 @@
   <Monster name="ドラゴン" cycle="Diurnal" glyph="D" body="dragon" tier="4" sex="ランダム" wits="高い" hp="26" attack="9" defense="3" mp="25" stats="17 14 12 14 11 11" color="AF91EC" passives="StoneSkin Howl" skill="灼熱の息" affinity="物理:4 魔法:3" flies="true" />
   <Monster name="ベビードラゴン" cycle="Diurnal" glyph="D" body="dragon" tier="2" sex="ランダム" wits="高い" hp="19" attack="6" defense="1" mp="19" stats="14 12 11 13 8 8" color="FB976C" passives="Heatproof Cocoon" skill="効能・Fire" affinity="物理:4 魔法:3" lineage="ドラゴン" flies="true" />
   <Monster name="ワイバーン" cycle="Diurnal" glyph="D" body="dragon" tier="3" sex="ランダム" wits="高い" hp="19" attack="8" defense="2" mp="22" stats="15 13 14 13 10 10" color="E2A0B5" passives="Venom Hook" skill="効能・Poison" affinity="物理:4 魔法:3" lineage="ドラゴン" flies="true" />
-  <Monster name="レッドドラゴン" cycle="Diurnal" glyph="D" body="dragon" tier="5" sex="ランダム" wits="高い" hp="28" attack="10" defense="4" mp="28" stats="17 14 11 14 11 9" color="FF7856" passives="FireBorn Ashes TorchClaw" skill="灼熱の息" affinity="物理:4 魔法:3 火炎:16 氷結:-10" lineage="ドラゴン" flies="true" />
+  <Monster name="レッドドラゴン" boss="true" cycle="Diurnal" glyph="D" body="dragon" tier="5" sex="ランダム" wits="高い" hp="28" attack="10" defense="4" mp="28" stats="17 14 11 14 11 9" color="FF7856" passives="FireBorn Ashes TorchClaw" skill="灼熱の息" affinity="物理:4 魔法:3 火炎:16 氷結:-10" lineage="ドラゴン" flies="true" />
   <Monster name="ブルードラゴン" cycle="Diurnal" glyph="D" body="dragon" tier="5" sex="ランダム" wits="高い" hp="29" attack="9" defense="4" mp="28" stats="17 13 11 14 11 9" color="91BCFF" passives="LightningRod FlashTail Farewell" skill="雷光" affinity="物理:4 魔法:3 電撃:18" lineage="ドラゴン" flies="true" />
   <Monster name="ホワイトドラゴン" cycle="Diurnal" glyph="D" body="dragon" tier="5" sex="ランダム" wits="高い" hp="29" attack="10" defense="4" mp="28" stats="17 14 11 13 11 11" color="BCF1FF" passives="WinterBorn FrostWard IceClaw" skill="凍傷の息" affinity="物理:4 魔法:3 氷結:18 火炎:-10" lineage="ドラゴン" flies="true" />
   <Monster name="ブラックドラゴン" cycle="Nocturnal" glyph="D" body="dragon" tier="5" sex="ランダム" wits="高い" hp="27" attack="10" defense="4" mp="28" stats="18 14 11 14 12 10" color="AC94CB" passives="AcidBite Rust Corrosive" skill="革を蝕む霧" affinity="物理:4 魔法:3" lineage="ドラゴン" flies="true" />
@@ -420,7 +422,7 @@
   <Monster name="スケルトンの弓兵" archer="true" cycle="Tireless" glyph="Z" body="armedUndead" tier="2" sex="不明" wits="無し" hp="13" attack="5" defense="1" mp="19" stats="10 13 11 1 6 5" color="F2AD91" passives="Undead HeadOnly Sniper" arrowAttack="麻痺毒の矢" affinity="毒:20 神聖:-12" lineage="骸骨" coldBlooded="true" vitality="false" />
   <Monster name="スケルトンの騎士" cycle="Tireless" glyph="Z" body="armedUndead" tier="4" sex="不明" wits="無し" hp="26" attack="8" defense="3" mp="25" stats="17 13 11 1 8 5" color="FFA16E" passives="Undead HeadOnly Haunting LockedArm" skill="効能・Cut" affinity="毒:20 神聖:-12" lineage="骸骨" coldBlooded="true" vitality="false" />
   <Monster name="ミイラ" cycle="Tireless" glyph="Z" body="undead" tier="3" sex="不明" wits="無し" hp="18" attack="5" defense="2" mp="22" stats="11 12 9 2 7 3" color="E2A0B5" passives="Undead HeadOnly DeathCurse Enfeeble" skill="効能・Veil" affinity="毒:20 神聖:-12" coldBlooded="true" vitality="false" />
-  <Monster name="リッチ" cycle="Tireless" glyph="Z" body="undead" tier="5" sex="不明" wits="高い" hp="22" attack="6" defense="3" mp="37" stats="11 13 11 16 18 10" color="FFCC66" passives="Undead HeadOnly Deathless SilentCast Spiteful" skill="効能・DeathClock" affinity="毒:20 神聖:-12" coldBlooded="true" vitality="false" />
+  <Monster name="リッチ" boss="true" cycle="Tireless" glyph="Z" body="undead" tier="5" sex="不明" wits="高い" hp="22" attack="6" defense="3" mp="37" stats="11 13 11 16 18 10" color="FFCC66" passives="Undead HeadOnly Deathless SilentCast Spiteful" skill="効能・DeathClock" affinity="毒:20 神聖:-12" coldBlooded="true" vitality="false" />
 
   <!-- F  フェアリー -->
   <Monster name="妖精の戦士" cycle="Diurnal" glyph="F" body="fairyGuard" tier="2" sex="ランダム" wits="人間並み" hp="10" attack="4" defense="0" mp="19" stats="11 9 14 9 9 12" color="E4D587" passives="DuelGuard FirstStrike" skill="効能・Lacerate" affinity="火炎:3 混沌:2 物理:-3" lineage="フェアリー" flies="true" />
@@ -485,8 +487,8 @@
   <Monster name="トレント" cycle="Diurnal" glyph="Y" body="plant" tier="4" sex="不明" wits="無し" hp="19" attack="7" defense="2" mp="25" stats="13 14 9 2 7 4" color="86A4FE" passives="Photosynthesis Thorns Rooted" skill="効能・Reel" affinity="毒:10 火炎:-12" coldBlooded="true" vitality="false" />
 
   <!-- 悪魔は Tireless 固定。幻獣と巨人は cycle の省略で個体ごとに上記の3種類から等確率で選ぶ。 -->
-  <Unique sex="ランダム" role="Demon" name="悪魔" cycle="Tireless" glyph="&amp;" body="mutable" hp="23" maxHp="41" attack="6" maxAttack="11" defense="3" color="F5429C" />
-  <Unique sex="ランダム" role="Giant" name="巨人" glyph="H" body="mutable" hp="23" maxHp="41" attack="6" maxAttack="11" defense="3" color="F7AF75" />
+  <Unique named="true" sex="ランダム" role="Demon" name="悪魔" cycle="Tireless" glyph="&amp;" body="mutable" hp="23" maxHp="41" attack="6" maxAttack="11" defense="3" color="F5429C" />
+  <Unique named="true" sex="ランダム" role="Giant" name="巨人" glyph="H" body="mutable" hp="23" maxHp="41" attack="6" maxAttack="11" defense="3" color="F7AF75" />
   <Unique sex="ランダム" role="Beast" name="幻獣" glyph="X" body="mutable" hp="23" maxHp="41" attack="6" maxAttack="11" defense="3" color="F197FC" />
   <Mutation noVitalityFormChance="10" noVitalityChance="15" minPercent="75" maxPercent="164" minSkills="2" maxSkills="3"
             forms="岩に似た 粘液を滴らせる 無数の眼を持つ 角の生えた 二つの口を持つ 透き通る"

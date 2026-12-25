@@ -62,7 +62,7 @@ internal static class RequestRules
             }
             else throw e.Error("Type または Request を指定してください。");
         }
-        foreach (var k in new[] { ErrandKind.Herb, ErrandKind.Meat, ErrandKind.Bounty, ErrandKind.Supply })
+        foreach (var k in new[] { ErrandKind.Herb, ErrandKind.Meat, ErrandKind.Bounty, ErrandKind.BossHunt, ErrandKind.Supply })
             if (!BuiltIn.ContainsKey(k)) throw root.Error($"依頼種別 {k} が必要です。");
     }
 

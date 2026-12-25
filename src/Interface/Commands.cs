@@ -15,12 +15,11 @@ internal sealed partial class Adventure
         {
             if (shift) { StartRun(dx, dy); return; }
             var a = g.Occupant(P.X + dx, P.Y + dy, P.Z);
-            if (a is { Hostile: false, Companion: false } && !Perception.Hidden(g, a)) { Meet(a); return; }
             if (a is { Hostile: true } && !Perception.Hidden(g, a) && Gear.Range(P.Weapon) > 1 &&
                 g.At(a.X, a.Y, P.Z) is { Walkable: true, Open: false } destination &&
                 (P.Z == 0 || Sim.WaterPassage(Here, destination))) { Attack(a, false); return; }
             void Move() => Act(() => Sim.Move(g, dx, dy));
-            if (a == null && g.At(P.X + dx, P.Y + dy, P.Z).Trap is { Found: true } trap)
+            if (a is not { Hostile: true } && g.At(P.X + dx, P.Y + dy, P.Z).Trap is { Found: true } trap)
                 Confirm(Loc.T("UI.Commands.PlayKey.01"), TrapInfo(trap) + Loc.T("UI.Commands.PlayKey.02"), Move);
             else Move();
             return;
@@ -46,6 +45,7 @@ internal sealed partial class Adventure
             case Keys.NumPad5: case Keys.Space: Act(() => true); break;
             case Keys.I: Pack(); break;
             case Keys.A: UseItems(); break;
+            case Keys.E: EatMenu(); break;
             case Keys.Oemcomma: case Keys.G: GroundItems(); break;
             case Keys.Shift | Keys.J: ErrandMenu(); break;
             case Keys.D1: MiningMenu(); break;
@@ -66,6 +66,7 @@ internal sealed partial class Adventure
             case Keys.Enter: ActionMenu(false); break;
             case Keys.Tab: ActionMenu(true); break;
             case Keys.T: Interact(); break;
+            case Keys.Shift | Keys.I: page = Page.InteractDirection; break;
             case Keys.V: Guide(); break;
             case Keys.Shift | Keys.B: Civic(); break;
             case Keys.B: StartBuild(); break;
@@ -94,6 +95,7 @@ internal sealed partial class Adventure
             g.Log(P.Unconscious ? Sim.VitalStatus(P) + Loc.T("Log.Commands.Act.01") : Loc.T("Log.Commands.Act.02"));
             Sim.Tick(g);
         }
+        else if (Sim.Controlled(P)) route.Clear();
         else if (command())
         {
             BaseKnowledge.Observe(g);
@@ -103,9 +105,14 @@ internal sealed partial class Adventure
                 for (int i = 0; i < cost && P.Alive && g.Won == wasWon; i++)
                 {
                     Sim.SpendAction(g, speed);
-                    if (P.Sleep > 0 || Sim.Immobilized(P)) break;
+                    if (P.Sleep > 0 || Sim.Immobilized(P) || Sim.Controlled(P)) break;
                 }
             Scenarios.Evaluate(g);
+        }
+        if (Sim.Controlled(P) && g.Won == wasWon)
+        {
+            route.Clear();
+            Sim.ResolveCharm(g);
         }
         if (P.Sleep > 0 && P.Alive)
         {
@@ -228,7 +235,10 @@ internal sealed partial class Adventure
         else if (Cooking.Knife(i))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.10"), details, Cooking.ReadyKnife(i) ?
                 () => KnifeMenu(i, ResumeItemMenu()) : null, Cooking.ReadyKnife(i) ? Coral : Dim));
-        else if (i.Kind == Kind.Corpse) ButcherAction(i, actions);
+        else if (i.Kind == Kind.Corpse)
+        {
+            if (i.Serving != null) ButcherAction(i, actions);
+        }
         else if (i.Kind is Kind.Tool or Kind.Ingredient)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.11"), details, () => ItemSubmenu(CookingMenu), Gold));
         else if (i.Kind == Kind.Sign) SignActions(i, actions);
@@ -365,13 +375,13 @@ internal sealed partial class Adventure
             {
                 if (chosen.Distance(P) > range) { CloseMenu(); g.Log(Loc.T("Target.SpellRange", range)); }
                 else if (unknown && Mana.VitalCost(P, Talents.Cost(P, s)) == 0)
-                    Confirm(label + Loc.T("UI.Commands.ChooseSpell.09"), chosen.DisplayName(g) + "\n" +
+                    Confirm(label + Loc.T("UI.Commands.ChooseSpell.09"), TargetName(chosen) + "\n" +
                         Loc.T("UI.Commands.ChooseSpell.10", CastPrice(Talents.Cost(P, s))), () => CastAt(chosen), Back);
                 else CastAt(chosen);
                 return;
             }
             Open(label + (unknown ? Loc.T("UI.Commands.ChooseSpell.01") : Loc.T("UI.Commands.ChooseSpell.02")), Visible(range).Select(a =>
-                new Row(a.DisplayName(g), Loc.T("UI.Commands.ChooseSpell.03", range, CastPrice(Talents.Cost(P, s))) + Profile(a),
+                new Row(TargetName(a), Loc.T("UI.Commands.ChooseSpell.03", range, CastPrice(Talents.Cost(P, s))) + (Illusion(a)?.Hint ?? Profile(a)),
                     () => CastAt(a), a.Hostile ? Coral : Paper)), Back);
         }
         else if (unknown && s is ("鑑定" or Wands.ChargeSpell))
@@ -431,7 +441,7 @@ internal sealed partial class Adventure
         var nearby = Visible(1).ToList();
         if (nearby.Count == 0) { ActionMenu(false); return; }
         if (nearby.Count == 1) { Meet(nearby[0]); return; }
-        Open(Loc.T("UI.Commands.Interact.01"), nearby.Select(a => new Row(a.DisplayName(g) + "   " + JobName(a), Profile(a), () => Meet(a), a.Color)));
+        Open(Loc.T("UI.Commands.Interact.01"), nearby.Select(a => new Row(InteractionName(a, "   "), Profile(a), () => Meet(a), a.Color)));
     }
     void Meet(Actor a)
     {
@@ -445,6 +455,8 @@ internal sealed partial class Adventure
             RoadActions(a, menu);
             if (a.Role == Role.Animal && !a.Companion && a.CaravanId == 0)
                 menu.Add(new(Loc.T("UI.Commands.Meet.02"), Loc.T("UI.Commands.Meet.03", Talents.Level(P, Talent.調教), TameChance(a)) + data, () => Act(() => Society.Tame(g, a)), Moss));
+            if (a.Companion && !a.Hostile && a.CanBePet)
+                menu.Add(new(Loc.T("Interaction.NamePet"), Loc.T("Interaction.PetHint") + "\n\n" + data, () => NamePet(a), Aqua));
             if (!a.Hostile && Justice.Refuses(g, a))
                 menu.Add(new(a.Flight != null ? Loc.T("UI.Commands.Meet.04") : Loc.T("UI.Commands.Meet.05"),
                     (a.Flight != null ? Loc.T("UI.Commands.Meet.06") : Loc.T("UI.Commands.Meet.07")) +
@@ -453,7 +465,8 @@ internal sealed partial class Adventure
             {
                 if (a.Role == Role.Captive) menu.Add(new(Loc.T("UI.Commands.Meet.08"), data, () => Act(() => Society.Rescue(g, a)), Aqua));
                 else if (a.Role != Role.Animal)
-                    menu.Add(new(Loc.T("UI.Commands.Meet.09"), data, () => Act(() => Society.Talk(g, a)), Aqua));
+                    menu.Add(new(Loc.T("UI.Commands.Meet.09"), Society.ConversationHint(g, a) + "\n\n" + data,
+                        () => Act(() => Society.Talk(g, a)), Aqua));
                 InformantActions(a, menu);
                 menu.AddRange(ServiceRows(a, null));
                 if (a.Role == Role.Merchant)
@@ -481,7 +494,7 @@ internal sealed partial class Adventure
             Gear.At(P, WearSlot.OffHand) is { Durability: > 0 } left ? left : null;
         string aim = CreatureLore.Certain(g, a) ? Loc.T("UI.Commands.Meet.14", Sim.PhysicalContest(P, a, weapon).Chance) : Loc.T("UI.Commands.Meet.15");
         menu.Add(new(Loc.T("UI.Commands.Meet.16"), aim + "\n\n" + data, () => Attack(a, false), Coral));
-        Open($"{a.DisplayName(g)}   /   {JobName(a)}   {Facilities[(int)a.Facility]}", menu);
+        Open(InteractionName(a, "   /   ") + "   " + Facilities[(int)a.Facility], menu);
     }
     void Attack(Actor a, bool spell, Action? cancel = null)
     {

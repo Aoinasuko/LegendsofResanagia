@@ -103,7 +103,8 @@ internal static partial class Discipline
             if (Exposure.Apply(g, target, d, entering ? Encounter.Drift : Encounter.Stay,
                 field.Bonus, source, f.Spell))
             {
-                if (source == g.Player && target.Alive && target != source && Harmful(d.Effect) && !target.Hostile)
+                // The effect itself may just have recruited the target.
+                if (source == g.Player && target.Alive && target != source && Harmful(d.Effect) && !target.Hostile && !target.Companion)
                     Sim.Provoke(g, target);
                 if (target == g.Player) g.Log(Loc.T("Log.Residual.Visit.02", f.Name, d.When, Flora.Label(d.Effect)));
             }

@@ -13,7 +13,8 @@ internal sealed partial class Adventure
             var people = g.Actors.Where(a => r.Sources.Contains(a.Id)).Select(a => a.DisplayName(g));
             string degree = new[] { Loc.T("UI.Records.Journal.03"), Loc.T("UI.Records.Journal.04"), Loc.T("UI.Records.Journal.05"), Loc.T("UI.Records.Journal.06") }[r.Level];
             return new Row($"[{degree}]  {(r.Level > 0 ? r.DisplayName(g) : Perception.Hidden(g, r.ActorId) ? Loc.T("UI.Records.Journal.07") : r.Subject)}", Society.RumorText(g, r) +
-                Loc.T("UI.Records.Journal.08") + string.Join("\n", people) + (r.Level == 3 ? Loc.T("UI.Records.Journal.09") : Loc.T("UI.Records.Journal.10")),
+                Loc.T("UI.Records.Journal.08") + string.Join("\n", people) + (r.Level == 3 ? Loc.T("UI.Records.Journal.09") :
+                    r.IsDragon ? "\n\n" + Loc.T("Talk.Journal." + r.Level) : Loc.T("UI.Records.Journal.10")),
                 r.Level == 3 ? () => { if (r.Z != 0 && g.Site(r.SiteId) is { } home) Atlas(home.X, home.Y); else Atlas(r.X, r.Y); }
             : null, old ? Dim : r.Level == 3 ? Aqua : r.Level == 2 ? Gold : Paper);
         }).ToList();
@@ -216,8 +217,7 @@ internal sealed partial class Adventure
         var lines = new List<string>
         {
             Loc.T("UI.Records.ControlGuide.01"),
-            Loc.T("UI.Records.ControlGuide.02"),
-            ""
+            Loc.T("UI.Records.ControlGuide.02")
         };
         int half = (Shortcuts.Actions.Length + 1) / 2;
         for (int i = 0; i < half; i++)

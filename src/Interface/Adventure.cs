@@ -11,7 +11,7 @@ public partial class Game
 
 internal sealed partial class Adventure
 {
-    enum Page { Title, Create, Play, Pause, Options, RunDirection, DigDirection, BuildDirection, List, Atlas, Aim, Inspect, Actions, Log, Floors, Dead, End, Museum, Mods }
+    enum Page { Title, Create, Play, Pause, Options, RunDirection, DigDirection, BuildDirection, InteractDirection, List, Atlas, Aim, Inspect, Actions, Log, Floors, Dead, End, Museum, Mods }
     Page page;
     readonly Store store;
     Game g = null!;
@@ -49,7 +49,7 @@ internal sealed partial class Adventure
         Keys.Up or Keys.NumPad8 => (0, -1),
         Keys.Down or Keys.NumPad2 => (0, 1),
         Keys.NumPad7 or Keys.Q => (-1, -1),
-        Keys.NumPad9 or Keys.E => (1, -1),
+        Keys.NumPad9 => (1, -1),
         Keys.NumPad1 or Keys.Z => (-1, 1),
         Keys.NumPad3 => (1, 1),
         _ => (0, 0)
@@ -71,7 +71,7 @@ internal sealed partial class Adventure
             (page is Page.Title or Page.List or Page.Actions or Page.Pause or Page.Create or Page.Mods or Page.Museum
                 or Page.Dead or Page.End or Page.Floors || page == Page.Options && k != Keys.R ||
              page == Page.Atlas && MenuLetters.Index(k, AtlasSiteLimit, AtlasReserved) >= 0)) shift = false;
-        if (shift && page != Page.Play && k != Keys.Tab &&
+        if (shift && page is not (Page.Play or Page.InteractDirection) && k != Keys.Tab &&
             !(page == Page.Create && k == Keys.Enter) && !(page == Page.Options && k == Keys.R) &&
             !(page == Page.List && k is Keys.PageUp or Keys.PageDown) &&
             !(page is Page.Aim or Page.Inspect or Page.Atlas && Direction(k) != (0, 0))) return;
@@ -130,6 +130,7 @@ internal sealed partial class Adventure
                 break;
             case Page.DigDirection:
             case Page.BuildDirection: WorkDirection(k); break;
+            case Page.InteractDirection: InteractDirection(k); break;
             case Page.Floors: FloorKey(k, shift); break;
             case Page.List: MenuKey(k, shift); break;
             case Page.Atlas: AtlasKey(k, shift); break;
@@ -165,8 +166,9 @@ internal sealed partial class Adventure
     {
         var game = new Game { Seed = seed, ScenarioId = scenario ?? Scenarios.Default };
         WorldGen.Generate(game);
-        Society.Generate(game);
+        Society.Generate(game, postRequests: false);
         Sim.Spawn(game);
+        Errands.Refresh(game);
         Society.SeedRumors(game);
         game.History = game.History.OrderBy(e => e.Year).ToList();
         ModHooks.WorldCreated(game);

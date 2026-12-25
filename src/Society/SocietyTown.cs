@@ -159,7 +159,7 @@ public static partial class Society
         (!g.Player.Unconscious && npc.Alive && !npc.Hostile && !Justice.Refuses(g, npc) && npc.Sleep <= 0 && !npc.Unconscious && npc.Distance(g.Player) <= 1)
         || Fail(g, Loc.T("Log.SocietyTown.CanSpeak.01"));
 
-    static bool Join(Game g, Actor a)
+    internal static bool Join(Game g, Actor a)
     {
         a.Companion = true;
         a.Hostile = false;
@@ -195,7 +195,7 @@ public static partial class Society
         if (food == null) return Fail(g, Loc.T("Log.SocietyTown.Tame.01"));
         g.Player.Bag.Remove(food);
         Nutrition.Eat(g, a, food, fill: true, source: g.Player);
-        if (!a.Alive) return true;
+        if (!a.Alive || a.Companion) return true;
         a.Affinity += g.Roll(15, 31) + Talents.Taming(g.Player);
         Talents.Train(g, g.Player, Talent.調教);
         Stats.Gain(g, g.Player, Stat.魅力, 7);

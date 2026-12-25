@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Gossip.Knowledge.Recognize">{0}の見分け方を教わった。</Text>
+  <Text key="Gossip.Knowledge.Reference">{0}の特徴を詳しく聞いた。</Text>
+  <Text key="Gossip.Knowledge.Reveal">不明な魔法 #{0} は「{1}」だそうだ。</Text>
+  <Text key="Gossip.Knowledge.Spell">「{0}」の仕組みを教わった。魔法書を読めば使える。</Text>
+  <Text key="Gossip.Knowledge.Note">植物の効能    {0}</Text>
+  <Text key="Gossip.Knowledge.Effect">{0}には「{1}」の効能があるそうだ。</Text>
+  <Text key="Gossip.Knowledge.Ecology">{0}の繁殖方法を教わった。</Text>
+  <Text key="Gossip.Knowledge.Creature">第{0}号の{1}について聞いた。知識は「{2}」になった。</Text>
+</Language>

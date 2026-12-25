@@ -100,7 +100,10 @@ internal sealed partial class Adventure
             c.Print(60, 11, showOrigin ? Loc.T("UI.Museum.DrawMuseum.09") : Loc.T("UI.Museum.DrawMuseum.10"), Aqua);
             var lines = ExhibitLines();
             for (int i = 0; i < 21 && i + exhibitScroll < lines.Length; i++)
-                c.Print(60, 13 + i, lines[i + exhibitScroll], i == 0 && exhibitScroll == 0 ? Sun : Paper);
+            {
+                string line = lines[i + exhibitScroll];
+                c.Print(60, 13 + i, line, IsGearHeading(line) ? Aqua : i == 0 && exhibitScroll == 0 ? Sun : Paper);
+            }
             if (lines.Length > 21) c.Print(60, 35, Loc.T("UI.Museum.DrawMuseum.11", exhibitScroll + 1, Math.Min(exhibitScroll + 21, lines.Length), lines.Length), Dim);
         }
         if (!removing && exhibits.Count > ExhibitPage) c.Print(8, 38, Loc.T("UI.Museum.Pages"), Dim);

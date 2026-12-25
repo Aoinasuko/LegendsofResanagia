@@ -151,7 +151,7 @@ internal static class Gear
 
     internal static IEnumerable<string> Prefixes(Item item)
     {
-        // As in Details, local and whole-body ranks of the same resistance share one name.
+        // Keep one short name per resistance even though details show both scopes.
         var groups = item.Affixes.GroupBy(f => (f.Kind, f.Target))
             .Select(g => (Effects: g, Total: g.Sum(f => f.Value)))
             .Where(g => g.Total != 0)
@@ -283,53 +283,58 @@ internal static class Gear
             : Slot(item) == WearSlot.Ring ? Loc.T("Text.Gear.Details.06") : Label(Slot(item));
         int specials = item.Affixes.Count(f => f.Special);
         List<string> lines = [Loc.T("Text.Gear.Details.07", usage, item.Affixes.Length - specials) + (specials == 0 ? "" : Loc.T("Text.Gear.Details.08", specials))];
+        if (item.Kind == Kind.Armor)
+            lines.Add(Loc.T("ItemPage.Warmth", item.Durability > 0 ? Society.Protection(item) : 0));
         var (stat, amount) = ItemLevels.Attribute(item);
         if (amount > 0)
+            lines.Add(Loc.T("Gear.LevelBonus", BonusLabel(item.Kind == Kind.Weapon ? "攻撃" : "防御"),
+                ItemLevels.PowerBonus(item), Stats.Label(stat), amount));
+        foreach (var sense in item.Affixes.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target))
+            lines.Add(Loc.T("Gear.Detection", Loc.T(sense.Key == "赤外線" ? "Gear.Infrared" : "Gear.Telepathy"),
+                Math.Min(20, sense.Sum(f => f.Value))));
+
+        // The same target can mean spell power (Bonus) or the magic attribute (Stat).
+        // Likewise, show only the local contribution here, not local + whole body.
+        var modifiers = item.Affixes.Where(f => f.Kind is AffixKind.Bonus or AffixKind.Stat)
+            .GroupBy(f => (f.Kind, f.Target))
+            .OrderBy(g => g.Key.Kind == AffixKind.Bonus ? Array.IndexOf(bonuses, g.Key.Target) : bonuses.Length)
+            .ToArray();
+        if (modifiers.Length > 0) lines.Add(Loc.T("Gear.Modifiers"));
+        foreach (var group in modifiers)
         {
-            string attribute = item.Kind == Kind.Weapon ? Loc.T("Text.Gear.Details.09") : Loc.T("Text.Gear.Details.10");
-            lines.Add($"Lv補正  {attribute}+{ItemLevels.PowerBonus(item)}  {stat}+{amount}");
+            var (kind, target) = group.Key;
+            string name = kind == AffixKind.Stat && Enum.TryParse<Stat>(target, out var attribute)
+                ? Stats.Label(attribute) : BonusLabel(target);
+            lines.Add($"{name} {group.Sum(f => f.Value):+0;-0;±0}");
         }
-        // Keep a resistance, its scope and both values on the same line in the detail pane.
-        void AddGroups(string prefix, IEnumerable<string> groups)
+        foreach (var scope in item.Affixes.Where(f => f.Kind == AffixKind.Resist).GroupBy(f => f.Whole).OrderBy(g => g.Key))
         {
-            string line = prefix;
-            foreach (string group in groups)
-            {
-                if (Grid.Width(line) + 2 + Grid.Width(group) > 54)
-                {
-                    lines.Add(line);
-                    line = "";
-                }
-                line += (line.Length == 0 ? "" : "  ") + group;
-            }
-            if (line.Length > 0) lines.Add(line);
+            lines.Add(Loc.T(scope.Key ? "Gear.WholeResist" : "Gear.LocalResist"));
+            foreach (var group in scope.GroupBy(f => f.Target))
+                lines.Add($"{Loc.Xml("Elements", group.Key, "name", group.Key)} {group.Sum(f => f.Value):+0;-0;±0}");
         }
-        static string Signed(int value) => value.ToString("+0;-0;±0");
-        foreach (var kind in item.Affixes.Where(f => f.Kind is AffixKind.Bonus or AffixKind.Stat).GroupBy(f => f.Kind))
-        {
-            var values = kind.GroupBy(f => f.Target).Select(group =>
-            {
-                string label = kind.Key == AffixKind.Bonus && group.Key == "魔力" ? "術威力" : group.Key;
-                return (group.Any(e => e.Special) ? "★" : "") + label + Signed(group.Sum(f => f.Value));
-            });
-            AddGroups(kind.Key == AffixKind.Stat ? "能力" : "", values);
-        }
-        var senses = item.Affixes.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target)
-            .Select(group => $"{(group.Any(f => f.Special) ? "★" : "")}{group.Key} {Math.Min(20, group.Sum(f => f.Value))}歩").ToArray();
-        if (senses.Length > 0) AddGroups("透明看破", senses);
-        List<string> resists = [];
-        foreach (var group in item.Affixes.Where(f => f.Kind == AffixKind.Resist).GroupBy(f => f.Target))
-        {
-            int whole = group.Where(f => f.Whole).Sum(f => f.Value), total = group.Sum(f => f.Value);
-            string scope = whole == 0 ? Loc.T("Text.Gear.Details.11") : total == whole ? Loc.T("Text.Gear.Details.12") : Loc.T("Text.Gear.Details.13");
-            string other = whole != 0 && total != whole ? Loc.T("Text.Gear.Details.14", Signed(whole)) : "";
-            resists.Add($"{(group.Any(e => e.Special) ? "★" : "")}{group.Key} {scope}{Signed(total)}{other}");
-        }
-        if (resists.Count > 0) AddGroups("耐性", resists);
-        if (!includeStrikes) return string.Join("\n", lines);
-        foreach (var f in item.Affixes.Where(f => f.Kind is AffixKind.Slayer or AffixKind.Burst))
-            lines.Add((f.Special ? "★" : "") + (f.Kind == AffixKind.Slayer ? $"{f.Target}特効  攻撃+{f.Value}" :
-                $"{(f.Target == "火炎" ? "火柱" : SharedEffects.SkillName(f.Target))}  命中時 {f.Chance}%  威力 {f.Value}"));
+        if (includeStrikes)
+            lines.AddRange(item.Affixes.Where(f => f.Kind is AffixKind.Slayer or AffixKind.Burst).Select(StrikeText));
         return string.Join("\n", lines);
     }
+
+    internal static string StrikeText(GearEffect effect)
+    {
+        if (effect.Kind == AffixKind.Slayer)
+            return Loc.T("ItemPage.Slayer", Loc.Label(effect.Target), effect.Value);
+        string name = effect.Target == "火炎" ? Loc.T("ItemPage.Pillar") : SharedEffects.SkillName(effect.Target);
+        return Loc.T("ItemPage.Burst", Loc.T("ItemPage.Power", effect.Value, Loc.Label(name)), effect.Chance);
+    }
+
+    static string BonusLabel(string target) => target switch
+    {
+        "攻撃" => Loc.T("Text.Gear.Details.09"),
+        "防御" => Loc.T("Text.Gear.Details.10"),
+        "命中" => Loc.T("Gear.Accuracy"),
+        "回避" => Loc.T("Gear.Evasion"),
+        "速度" => Loc.T("UI.Sidebar.Speed"),
+        "再生" => Loc.T("Gear.Regen"),
+        "魔力" => Loc.T("Gear.SpellPower"),
+        _ => Loc.Label(target)
+    };
 }

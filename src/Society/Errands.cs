@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment }
+public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment, BossHunt }
 public enum ErrandState { Posted, Accepted, Completed, Withdrawn, Expired }
 
 public sealed class Errand
@@ -12,12 +12,15 @@ public sealed class Errand
     public ErrandKind Kind;
     public ErrandState State;
     public bool Slain;
-    public string GoalText(Game g) => Kind == ErrandKind.Bounty && Perception.Hidden(g, TargetId) ? Loc.T("Text.Errands.GoalText.01") : Goal;
+    internal bool IsHunt => Kind is ErrandKind.Bounty or ErrandKind.BossHunt;
+    public string GoalText(Game g) => IsHunt ? g.Actors.Find(a => a.Id == TargetId)?.DisplayName(g) ?? Goal : Goal;
 }
 
 public partial class Game
 {
     public List<Errand> Errands = [];
+    // Settlements remember the family's work after the notices expire.
+    public Dictionary<int, int> CompletedErrands = [];
 }
 
 public partial class Site
@@ -33,6 +36,8 @@ public partial class Tile
 
 internal static class Errands
 {
+    public const int DragonClueThreshold = 3;
+    public static int CompletedIn(Game g, int townId) => g.CompletedErrands.GetValueOrDefault(townId);
     public static int Period => RequestRules.Period;
     public static Site? Board(Game g, Tile tile) =>
         tile.BoardId != 0 && tile.SiteId == tile.BoardId && g.Site(tile.BoardId) is { IsTown: true } town ? town : null;
@@ -51,14 +56,17 @@ internal static class Errands
             g.Errands.Remove(q);
             if (q.State is ErrandState.Posted or ErrandState.Accepted) RequestRules.Changed(g, q, ErrandState.Expired);
         }
-        foreach (var town in g.Sites.Where(s => s.IsTown && s.BoardUntil <= today))
+        var boards = g.Sites.Where(s => s.IsTown && s.BoardUntil <= today).ToArray();
+        if (boards.Length == 0) return;
+        var targets = BossTargets(g);
+        foreach (var town in boards)
         {
             town.BoardX = town.X + 1;
             town.BoardY = town.Y - 1;
             // The town builder reserves the central 5 × 5 plaza for public use.
             g.Pin(town.BoardX, town.BoardY).BoardId = town.Id;
             town.BoardUntil = today + Period - today % Period;
-            Post(g, town);
+            Post(g, town, targets.GetValueOrDefault(town.Id));
         }
     }
 
@@ -66,7 +74,30 @@ internal static class Errands
         a.Alive && !a.Companion && !a.Detained && !a.Informant && a.CaravanId == 0 &&
         a.BandId == 0 && !a.Hostile && !Family.Child(a);
 
-    static void Post(Game g, Site town)
+    static bool Huntable(Actor a) => a.Alive && a.Hostile && !a.Detained && !a.Companion;
+
+    // Each lair reports to one inhabited settlement, preferring the same island.
+    // Rotate the local targets at each posting so a distant boss also gets a turn.
+    static Dictionary<int, List<Actor>> BossTargets(Game g)
+    {
+        Dictionary<int, List<Actor>> result = [];
+        var clients = g.Actors.Where(Resident).Select(a => a.SiteId).ToHashSet();
+        var towns = g.Sites.Where(t => t.IsTown && clients.Contains(t.Id))
+            .Select(t => (Town: t, Island: WorldGen.Landmass(g, t.X, t.Y))).ToArray();
+        if (towns.Length == 0) return result;
+        foreach (var boss in g.Actors.Where(a => a.IsBoss && Huntable(a)).OrderBy(a => a.Id))
+        {
+            if (g.Site(boss.SiteId) is not { } lair || g.Errands.Any(q => q.TargetId == boss.Id)) continue;
+            int island = WorldGen.Landmass(g, lair.X, lair.Y);
+            var town = towns.MinBy(t => (t.Island != island,
+                Math.Max(Math.Abs(t.Town.X - lair.X), Math.Abs(t.Town.Y - lair.Y)), t.Town.Id)).Town;
+            if (!result.TryGetValue(town.Id, out var targets)) result[town.Id] = targets = [];
+            targets.Add(boss);
+        }
+        return result;
+    }
+
+    static void Post(Game g, Site town, List<Actor>? bosses)
     {
         var rng = new Random(unchecked(g.Seed ^ (town.Id * 92173) ^ (town.BoardUntil * 7919)));
         var people = g.Actors.Where(a => a.SiteId == town.Id && Resident(a))
@@ -112,6 +143,23 @@ internal static class Errands
             people.RemoveAt(capacity);
         }
 
+        if (capacity > 0 && bosses is { Count: > 0 })
+        {
+            var boss = bosses[town.BoardUntil / Period % bosses.Count];
+            var lair = g.Site(boss.SiteId)!;
+            Add(new()
+            {
+                Kind = ErrandKind.BossHunt,
+                TargetId = boss.Id,
+                Goal = boss.Name,
+                Key = lair.Name,
+                X = lair.X,
+                Y = lair.Y,
+                Gold = RequestRules.BuiltIn[ErrandKind.BossHunt].Gold(rng),
+                Brief = Loc.T("Requests.Boss.Brief", boss.SpeciesLabel, Game.LevelName(boss.HomeZ))
+            });
+        }
+
         var local = FindHerb(g, town, rng);
         if ((local?.Species ?? g.Plants.Find(p => p.Id == "healleaf")) is { } plant)
             Add(new()
@@ -126,7 +174,7 @@ internal static class Errands
                     "薬草の標本帳に挟む葉が足りません。自分で育てたものも歓迎です。"
             });
 
-        var bandit = g.Actors.Where(a => a.BandId != 0 && a.Alive && a.Hostile && !a.Detained &&
+        var bandit = g.Actors.Where(a => a.BandId != 0 && !a.IsBoss && Huntable(a) &&
             a.Distance(town.X, town.Y, 0) <= 400 &&
             g.Camps.Any(c => !c.Destroyed && c.Id == a.BandId) &&
             !g.Errands.Any(q => q.TargetId == a.Id)).OrderBy(_ => rng.Next()).FirstOrDefault();
@@ -215,7 +263,7 @@ internal static class Errands
     public static bool Valid(Game g, Errand q) =>
         q.Until > Markets.Date(g) && g.Errands.Contains(q) && g.Site(q.TownId)?.IsTown == true &&
         Client(g, q) is { } a && a.SiteId == q.TownId && Resident(a) &&
-        (q.Kind != ErrandKind.Bounty || q.Slain || g.Actors.Exists(b => b.Id == q.TargetId && b.Alive && b.Hostile && !b.Detained));
+        (!q.IsHunt || q.Slain || g.Actors.Exists(b => b.Id == q.TargetId && Huntable(b)));
 
     public static IEnumerable<Item> Goods(Actor player, Errand q) => player.Bag.Where(item => Matches(q, item));
 
@@ -233,7 +281,7 @@ internal static class Errands
             };
 
     public static bool Ready(Game g, Errand q) =>
-        q.Kind == ErrandKind.Bounty ? q.Slain :
+        q.IsHunt ? q.Slain :
             (q.Kind == ErrandKind.Assignment || Goods(g.Player, q).Count() >= q.Count) && RequestRules.Complete(g, q);
 
     public static bool CanSpeak(Game g, Actor client) => client.Distance(g.Player) <= 1 && !Perception.Hidden(g.Player, client) &&
@@ -256,8 +304,8 @@ internal static class Errands
 
     public static void OnDeath(Game g, Actor victim, Actor? attacker)
     {
-        if (victim.BandId == 0) return;
-        foreach (var q in g.Errands.Where(q => q.TargetId == victim.Id && q.Kind == ErrandKind.Bounty &&
+        if (victim.BandId == 0 && !victim.IsBoss) return;
+        foreach (var q in g.Errands.Where(q => q.TargetId == victim.Id && q.IsHunt &&
             q.State == ErrandState.Accepted && !q.Slain && q.Until > Markets.Date(g)))
         {
             if (attacker == g.Player || attacker?.Companion == true)
@@ -295,9 +343,13 @@ internal static class Errands
         int prior = client.Affinity;
         client.Affinity = Math.Min(100, prior + q.Goodwill);
         g.Player.ReceiveGold(g, q.Gold);
+        int completed = CompletedIn(g, q.TownId) + 1;
+        g.CompletedErrands[q.TownId] = completed;
         RequestRules.Changed(g, q, ErrandState.Completed);
         g.Log(Loc.T("Log.Errands.Deliver.03", q.GoalText(g), q.Gold) + (prize != null ? Loc.T("Log.Errands.Deliver.04", prize.Name) : "") +
             Loc.T("Log.Errands.Deliver.05", client.DisplayName(g), client.Affinity - prior));
+        if (completed == DragonClueThreshold && Society.DragonStage(g) == 2 && g.Site(q.TownId) is { } town)
+            g.Log(Loc.T("Requests.Record.Reached", town.Name));
         return true;
     }
 }
@@ -329,7 +381,7 @@ public static partial class Sim
                     int species = Array.FindIndex(Wildlife[(int)spot.Biome], s => s.Name == q.Key);
                     if (species < 0) continue;
                     (q.X, q.Y) = (x, y);
-                    WildCreature(g, g.Actors.Select(a => a.Name).ToHashSet(), x, y, (int)spot.Biome, species);
+                    WildCreature(g, x, y, (int)spot.Biome, species);
                     return;
                 }
     }

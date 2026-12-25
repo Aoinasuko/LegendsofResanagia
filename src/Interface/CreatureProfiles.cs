@@ -71,13 +71,26 @@ internal sealed partial class Adventure
         return text;
     }
 
+    string InteractionName(Actor a, string separator)
+    {
+        string name = a.DisplayName(g), role = JobName(a);
+        return name == role || a.Role == Role.Beast && a.Name == a.Species ? name : name + separator + role;
+    }
+
     string CreatureProfile(Actor a)
     {
         if (Perception.Hidden(g, a)) return Loc.T("UI.CreatureProfiles.CreatureProfile.01");
         int stage = CreatureLore.Stage(g, a);
-        string faction = !a.Alive ? Loc.T("UI.CreatureProfiles.CreatureProfile.02") : a.Companion ? Loc.T("UI.CreatureProfiles.CreatureProfile.03") : a.Hostile ? Loc.T("UI.CreatureProfiles.CreatureProfile.04") : JobName(a);
-        string text = $"{a.Glyph}   {Loc.Label(a.Species)}   {faction}" + (a.Age == "" ? "" : Loc.T("UI.CreatureProfiles.CreatureProfile.05", a.Age)) +
-            Loc.T("UI.CreatureProfiles.CreatureProfile.06", CreatureLore.Label(g, a));
+        string species = a.SpeciesLabel;
+        string faction = !a.Alive ? Loc.T("UI.CreatureProfiles.CreatureProfile.02") :
+            a.Companion ? Loc.T("UI.CreatureProfiles.CreatureProfile.03") :
+            a.Hostile ? Loc.T("UI.CreatureProfiles.CreatureProfile.04") :
+            a.Role == Role.Beast ? "" : JobName(a);
+        string text = $"{a.Glyph}   {species}";
+        if (faction != "" && faction != species) text += "   " + faction;
+        if (a.Age != "") text += Loc.T("UI.CreatureProfiles.CreatureProfile.05", a.Age);
+        if (a.IsBoss) text += "\n" + Loc.T("Creature.BossRecord", a.DisplayName(g), Society.HistoryDate(a.BossYear));
+        text += Loc.T("UI.CreatureProfiles.CreatureProfile.06", CreatureLore.Label(g, a));
         if (!g.AwaitingHeir && a.Alive && (a.Companion || Sim.CanSee(g, a)))
         {
             text += Loc.T("UI.CreatureProfiles.CreatureProfile.07", a.Affinity, (P.Z == a.Z ? Bearing(a.X, a.Y) : Game.LevelName(a.Z)));

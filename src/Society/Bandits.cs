@@ -186,6 +186,7 @@ internal static partial class Roads
 
     public static void OnDeath(Game g, Actor victim)
     {
+        if (victim.CaravanId != 0) LeaveCaravan(g, victim);
         var items = Society.Equipped(victim).Concat(victim.Bag).Where(i =>
             i.Kind is Kind.Weapon or Kind.Armor && i.ShopId == 0).Select(i => i.Id).ToList();
         if (items.Count > 0)

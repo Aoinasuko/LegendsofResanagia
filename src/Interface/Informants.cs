@@ -9,6 +9,7 @@ internal sealed partial class Adventure
     void Notes()
     {
         var notes = P.FieldNotes.AsEnumerable().Reverse().Select(n => new Row(n.Title, n.Text, null, Moss)).ToList();
+        notes.AddRange(WorldSecrets.Heard(g).Select(s => new Row(Loc.T("WorldSecrets.Entry", s.Title), s.Text, null, Gold)));
         if (notes.Count == 0) notes.Add(new(Loc.T("UI.Informants.Notes.01"), Loc.T("UI.Informants.Notes.02")));
         Open(Loc.T("UI.Informants.Notes.03"), notes, null, 0, JournalTabs, () =>
         {
@@ -80,6 +81,11 @@ internal sealed partial class Adventure
         Offer(Intelligence.Hearsay, Loc.T("UI.Informants.InformantActions.02"), Loc.T("UI.Informants.InformantActions.03"), Gold);
         Offer(Intelligence.Investigation, Loc.T("UI.Informants.InformantActions.04"), Loc.T("UI.Informants.InformantActions.05"), Aqua);
         Offer(Intelligence.Lesson, Loc.T("UI.Informants.InformantActions.06"), Loc.T("UI.Informants.InformantActions.07"), Moss);
+        int remaining = WorldSecrets.Unheard(g).Count();
+        bool canBuy = remaining > 0 && P.Gold >= WorldSecrets.Fee;
+        string details = remaining == 0 ? Loc.T("WorldSecrets.Complete") : Loc.T("WorldSecrets.Info", remaining, P.Gold);
+        menu.Add(new(Loc.T("WorldSecrets.Offer", WorldSecrets.Fee), details + Loc.T("WorldSecrets.Review"),
+            canBuy ? () => Act(() => Society.BuyWorldSecret(g, a)) : null, canBuy ? Gold : Dim));
         menu.Add(new(Loc.T("UI.Informants.InformantActions.08"), Loc.T("UI.Informants.InformantActions.09") +
             Loc.T("Services.Lore", CreatureLore.Limit(a), SocialServices.PerLevel, SocialServices.ExtraLevels) +
             balance, () => CreatureOffers(a), Aqua));

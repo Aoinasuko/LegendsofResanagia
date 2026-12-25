@@ -30,7 +30,8 @@ public static partial class Society
             return Discipline.Describe(medicine, Discipline.Bonus(item)) +
                 (Effect_Enhance.Targeted(medicine) ? "\n" + Arcana.AimHint(medicine) : Loc.T("Text.SocietyEquipment.Describe.04"));
         if (item.Kind == Kind.Corpse)
-            return Cooking.Warning(item.Serving) + Loc.T("Text.SocietyEquipment.Describe.05");
+            return item.Serving == null ? Loc.T("Corpse.NoMeat") :
+                Cooking.Warning(item.Serving) + Loc.T("Text.SocietyEquipment.Describe.05");
         if (item.BaseId.StartsWith(Cooking.Prefix, StringComparison.Ordinal) && item.Kind is Kind.Tool or Kind.Ingredient)
             return item.Kind == Kind.Tool ? Loc.T("Text.SocietyEquipment.Describe.06") :
                 Loc.T("Text.SocietyEquipment.Describe.07");

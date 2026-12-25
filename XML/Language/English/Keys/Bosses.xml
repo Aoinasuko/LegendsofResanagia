@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Boss.Birth.1">A {0} named {1} appeared at {2}. A surviving scout brought word of its name.</Text>
+  <Text key="Boss.Birth.2">{1}, a {0}, made its lair at {2} and blocked the passage beyond.</Text>
+  <Text key="Boss.Birth.3">An adventurer who fled {2} recorded the name of its new master, {1} the {0}.</Text>
+  <Text key="Boss.Rumor">Ruler of {1} since year {0}. Stronger and tougher than an ordinary {2}.</Text>
+  <Text key="Boss.Slain">{0} slew {1}.</Text>
+  <Text key="Boss.Fallen">{1}, ruler of {0}, has died.</Text>
+  <Text key="Boss.Hunt">Hunt</Text>
+  <Text key="Boss.Named">{1} the {0}</Text>
+</Language>

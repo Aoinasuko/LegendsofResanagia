@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Charm.Control">Charm takes control of {0}.</Text>
+  <Text key="Charm.Daze">A spell of fascination falls over {0}.</Text>
+  <Text key="Charm.Status">Charmed {0}</Text>
+  <Text key="Charm.Stall">You pause, captivated.</Text>
+  <Text key="Charm.Stop">You are charmed.</Text>
+  <Text key="Charm.End">You come to your senses.</Text>
+</Language>

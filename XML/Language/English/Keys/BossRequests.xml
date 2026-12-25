@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Requests.Boss.Type">Boss</Text>
+  <Text key="Requests.Boss.Brief">A {0} threatens the area. Its den is on {1}.</Text>
+  <Text key="Requests.Boss.Clue">Lair  {0}  {1}&#10;Accept first. You or a companion must kill the named boss. No corpse required.</Text>
+  <Text key="Requests.Boss.Lair">Lair</Text>
+</Language>

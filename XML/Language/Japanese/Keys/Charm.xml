@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Charm.Control">{0}は心を操られた。</Text>
+  <Text key="Charm.Daze">{0}はうっとりした。</Text>
+  <Text key="Charm.Status">魅了{0}</Text>
+  <Text key="Charm.Stall">うっとりして足が止まった。</Text>
+  <Text key="Charm.Stop">魅了されている。</Text>
+  <Text key="Charm.End">我に返った。</Text>
+</Language>

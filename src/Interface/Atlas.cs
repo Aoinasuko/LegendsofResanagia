@@ -5,7 +5,7 @@ internal sealed partial class Adventure
 {
     const int AtlasScale = Game.ChartScale, AtlasCols = 48, AtlasRows = 30, OverviewCols = 60;
     const int AtlasSiteLimit = 6;
-    const string AtlasReserved = "EGMQUZ"; // E/Q/Z move diagonally, G/U travel, M closes the map.
+    const string AtlasReserved = "GMQUZ"; // Q/Z move diagonally, G/U travel, M closes the map.
     static readonly char[] MapGlyphs = BiomeData.All.Select(b => b.Glyph).ToArray();
     (int X, int Y)?[]? overviewSamples;
 

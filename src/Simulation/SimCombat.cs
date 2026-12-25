@@ -179,8 +179,15 @@ public static partial class Sim
             Passives.Trigger(g, target, PassiveKind.Death, attacker);
         }
         Scenarios.Evaluate(g, target, attacker);
-        if (target.Role is Role.Demon or Role.Giant or Role.Beast && attacker != null)
-            WorldGen.Record(g, "討伐戦", $"{attacker.DisplayName(g)}が" + (Perception.Hidden(g, target) ? "何か" : $"{target.Species}の{target.Name}") + "を討った。");
+        if (target.IsBoss || target.Role is Role.Demon or Role.Giant or Role.Beast && attacker != null)
+        {
+            string name = target.DisplayName(g);
+            if (target.Name != target.Species && !Perception.Hidden(g, target))
+                name = Loc.T("Boss.Named", target.SpeciesLabel, name);
+            string text = attacker != null ? Loc.T("Boss.Slain", attacker.DisplayName(g), name) :
+                Loc.T("Boss.Fallen", g.Site(target.SiteId)?.Name, name);
+            WorldGen.Record(g, Loc.T("Boss.Hunt"), text, target.IsBoss ? target.SiteId : 0);
+        }
     }
 
     internal static void Provoke(Game g, Actor target)

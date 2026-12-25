@@ -58,7 +58,7 @@ internal static class Journals
 
     // Plant knowledge is copied as a species entry (Field), never as an
     // uninformative "unknown" item report or a second note for every dish.
-    static bool Reportable(Item item) => item.Identified && !IsPage(item) &&
+    internal static bool Reportable(Item item) => item.Identified && !IsPage(item) &&
         item.PlantId.Length == 0 && item.PlantIngredients == null &&
         item.Kind is Kind.Potion or Kind.Book or Kind.Scroll or Kind.Wand or Kind.Food or Kind.Weapon or Kind.Armor or Kind.Arrow;
 
@@ -183,13 +183,7 @@ internal static class Journals
                 return true;
             case JournalTopic.Craft: return p.Blueprints.Add(id);
             case JournalTopic.Cooking: return p.KnownRecipes.Add(id);
-            case JournalTopic.Spell:
-                if (p.Skills.Contains(id)) return p.UntriedSpells.Remove(id);
-                if (Discipline.Spell(g, id) is { } formula) Arcana.Study(p, formula);
-                p.Skills.Add(id);
-                p.SpellRanks.TryAdd(id, 1);
-                p.SpellStocks[id] = 0;
-                return true;
+            case JournalTopic.Spell: return SpellKnowledge.LearnTheory(g, id);
             case JournalTopic.Field:
                 return PlantKnowledge.Record(p, new(id, entry.Title, entry.Text));
             default: return false;

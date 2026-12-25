@@ -24,18 +24,9 @@ internal sealed partial class Adventure
 
     void CaptureOptions(Actor a, List<Row> menu)
     {
-        if (!Detention.Eligible(a) || a.Companion) return;
-        if (Detention.Vulnerable(a))
-            menu.Add(new(Loc.T("UI.Captives.CaptureOptions.01"), Loc.T("UI.Captives.CaptureOptions.02"), () =>
-                Act(() => Detention.Capture(g, a)), Gold));
-        else if (a.HasVitality)
-        {
-            bool known = CreatureLore.Certain(g, a);
-            string chance = known ? $"{Detention.SubdueChance(g, a)}%" : Loc.T("UI.Captives.CaptureOptions.03");
-            string wake = known ? Loc.T("UI.Captives.CaptureOptions.04", a.WakeHp) : Loc.T("UI.Captives.CaptureOptions.05");
-            menu.Add(new(Loc.T("UI.Captives.CaptureOptions.06"), Loc.T("UI.Captives.CaptureOptions.07", Talents.Level(P, Talent.制圧), chance, wake), () =>
-                Confirm(Loc.T("UI.Captives.CaptureOptions.06"), Loc.T("UI.Captives.CaptureOptions.08"), () => Act(() => Detention.Subdue(g, a))), Coral));
-        }
+        if (!Detention.Eligible(a) || a.Companion || !Detention.Vulnerable(a)) return;
+        menu.Add(new(Loc.T("UI.Captives.CaptureOptions.01"), Loc.T("UI.Captives.CaptureOptions.02"), () =>
+            Act(() => Detention.Capture(g, a)), Gold));
     }
 
     void CaptiveMenu(Actor a)

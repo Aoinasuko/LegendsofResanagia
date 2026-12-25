@@ -166,6 +166,8 @@ internal sealed partial class Adventure
         }
         Open(Loc.T("UI.Equipment.ShootBow.01", range, arrow.Label), targets.Select(target =>
         {
+            if (Illusion(target) is { } image)
+                return new Row(Loc.T("UI.Equipment.ShootBow.02", image.Name, target.Distance(P)), image.Hint, () => Select(target), image.Color);
             if (!CreatureLore.Certain(g, target))
                 return new Row(Loc.T("UI.Equipment.ShootBow.02", target.DisplayName(g), target.Distance(P)), Profile(target), () => Select(target), target.Hostile ? Coral : Paper);
             var contest = Sim.PhysicalContest(P, target, P.Weapon);

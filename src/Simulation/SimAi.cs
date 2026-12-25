@@ -132,6 +132,7 @@ public static partial class Sim
 
         void Step(Actor a, int x, int y, int z, bool passage = false)
         {
+            if (!passage && CharmStalls(g, a)) return;
             if (a.Confusion > 0 && !passage && a.Z == z && a.Distance(x, y) == 1 && g.Roll(3) == 0)
             {
                 var delta = g.Pick(Steps);
@@ -325,19 +326,9 @@ public static partial class Sim
                     other.Role is Role.Monster or Role.Beast or Role.Animal or Role.Giant or Role.Demon);
                 if (foe != null) { Fight(a, foe); return; }
                 if (VisitStorage(a)) return;
-                if ((g.Turn + a.Id) % 2 == 0 && towns.TryGetValue(a.SiteId, out var s))
-                {
-                    int phase = (int)((g.Turn / 18 + a.Id) % 4);
-                    int x = s.X + (phase == 0 ? 7 : phase == 2 ? -7 : 0);
-                    int y = s.Y + (phase == 1 ? 5 : phase == 3 ? -5 : 0);
-                    Approach(a, x, y);
-                }
+                if ((g.Turn + a.Id) % 2 == 0 && towns.TryGetValue(a.SiteId, out var s)) Patrol(a, s);
             }
-            else if (VisitStorage(a)) return;
-            else if (a.Facility != Facility.Home && a.Distance(a.HomeX, a.HomeY, a.HomeZ) > 0)
-                Approach(a, a.HomeX, a.HomeY, a.HomeZ);
-            else if (a.Facility == Facility.Home && g.Roll(5) == 0)
-                Wander(a, Math.Clamp(3 + Personality.Change(a, TraitEffect.Wander), 1, 6));
+            else WorkNearHome(a);
         }
 
         bool Hunt(Actor a)
@@ -484,7 +475,9 @@ public static partial class Sim
                 for (int action = 0; action < actions && a.Alive && p.Alive && !Immobilized(a); action++)
                 {
                     if (RestAction(a)) continue;
-                    if (a.Detained && !a.Companion || JusticeAction(a)) continue;
+                    if (a.Detained && !a.Companion) continue;
+                    if (Controlled(a) && CharmedAction(a)) continue;
+                    if (JusticeAction(a)) continue;
                     if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
                     if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
                     if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;

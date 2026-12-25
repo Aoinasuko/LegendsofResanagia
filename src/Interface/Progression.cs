@@ -5,26 +5,16 @@ namespace Resanagia;
 internal sealed partial class Adventure
 {
     static string Signed(int value) => value.ToString("+0;-0;±0");
-    static string StatLabel(Stat stat) => stat switch
-    {
-        Stat.筋力 => Loc.T("UI.Stat.Strength"),
-        Stat.耐久 => Loc.T("UI.Stat.Endurance"),
-        Stat.器用 => Loc.T("UI.Stat.Dexterity"),
-        Stat.知力 => Loc.T("UI.Stat.Intellect"),
-        Stat.魔力 => Loc.T("UI.Stat.Magic"),
-        Stat.魅力 => Loc.T("UI.Stat.Charisma"),
-        _ => stat.ToString()
-    };
     static string AttributesOf(Func<Stat, int> value) =>
         string.Join("\n", Stats.All.Chunk(3).Select(group =>
-            string.Join("   ", group.Select(stat => $"{StatLabel(stat)} {value(stat),2}"))));
+            string.Join("   ", group.Select(stat => $"{Stats.Label(stat)} {value(stat),2}"))));
 
     Row AttributeRow(Stat stat)
     {
         int natural = Stats.Base(P, stat), xp = Stats.Xp(P, stat);
         int gear = Stats.Equipment(P, stat), mutation = Stats.Mutation(P, stat);
         int actual = Stats.Value(P, stat);
-        string label = Loc.T("UI.Progression.AttributeRow.01", StatLabel(stat), actual, Signed(actual - natural), xp, Stats.Threshold);
+        string label = Loc.T("UI.Progression.AttributeRow.01", Stats.Label(stat), actual, Signed(actual - natural), xp, Stats.Threshold);
         var (effect, practice) = stat switch
         {
             Stat.筋力 => (Loc.T("UI.Progression.AttributeRow.02", Signed(Stats.Attack(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.03")),
@@ -56,7 +46,7 @@ internal sealed partial class Adventure
             Talent.調教 => (Loc.T("UI.Progression.TalentRow.07"), Loc.T("UI.Progression.TalentRow.08", Signed(Talents.Taming(P)), 15 + Talents.Taming(P), 30 + Talents.Taming(P))),
             Talent.採食 => (Loc.T("UI.Progression.TalentRow.09"), Loc.T("UI.Progression.TalentRow.10", Signed(Talents.Harvest(P)))),
             Talent.調合 => (Loc.T("UI.Progression.TalentRow.11"), Loc.T("UI.Progression.TalentRow.12", Signed(Talents.Coating(P)))),
-            Talent.制圧 => (Loc.T("UI.Progression.TalentRow.13"), Loc.T("UI.Progression.TalentRow.14", Signed(Talents.Subdue(P)))),
+            Talent.制圧 => (Loc.T("UI.Progression.TalentRow.13"), Loc.T("UI.Progression.TalentRow.14", Talents.InitialUnrest(P))),
             Talent.水泳 => (Loc.T("UI.Progression.TalentRow.15"), Loc.T("UI.Progression.TalentRow.16", Talents.Breath(P))),
             Talent.受け身 => (Loc.T("UI.Progression.TalentRow.17"), Loc.T("UI.Progression.TalentRow.18", Talents.Cushion(P))),
             Talent.農業 => (Loc.T("UI.Progression.TalentRow.19"), Loc.T("UI.Progression.TalentRow.20", (level - 1) / 2, (level - 1) / 25)),

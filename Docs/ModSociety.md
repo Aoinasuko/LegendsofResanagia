@@ -18,7 +18,9 @@ DLL の `class` には以下の `Resanagia` 名前空間の公開クラスを継
 
 [ShopStocks.xml](../XML/ShopStocks.xml) の `Stock` は従来の `shops`、`item`、`material`、`count`、`chance` に加えて、`town`、`polity`、`minYear`、`minLevel`（店主）を指定できる。`tech="Potion"`（薬）か `tech="Armor"`（防具）と `stage="2"` を併記すると、その街で第 2 段階以上の製法が普及した場合に限り入荷する。設定した条件すべてを満たした店が対象になる。独自の技術条件は `Stock_Behavior.Quantity` で店主の所属先を参照し、条件外なら 0 を返す。
 
-[Trade.xml](../XML/Trade.xml) では隊数上限 `caravans`、一度の訪問での仕入れ候補数 `purchases`、一店舗あたりの候補数 `perShop`、売り込み点数 `sales`、発明品の加点 `discoveryBonus` を調整する。
+[Trade.xml](../XML/Trade.xml) では隊数下限 `minCaravans`、隊数上限 `caravans`、一度の訪問での仕入れ候補数 `purchases`、一店舗あたりの候補数 `perShop`、売り込み点数 `sales`、発明品の加点 `discoveryBonus` を調整する。
+
+隊数の指定範囲は `0 ≤ minCaravans ≤ caravans ≤ 100`。標準は 20～30 組で、新しい世界ごとに目標数を抽選する。固定数にしたい場合は両方に同じ値を指定する。`minCaravans` を省略した場合は `caravans` と同じ値になる。減少した隊商は[日付変更時に補充](Roads.md)される。
 
 ```xml
 <Trade>

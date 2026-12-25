@@ -5,11 +5,14 @@ namespace Resanagia;
 // produce the same type of fortress, but leave different relics behind.
 public enum Project { None, Refuge, Prospect, Tower, Labyrinth, Observatory, Frontier, Memorial, Charter }
 
+public sealed record PatrolPoint(int X, int Y);
+
 public partial class Site
 {
     public bool Compact;
     public int RadiusX = 6, RadiusY = 5;
     public Project Project;
+    public PatrolPoint[] Patrol = [];
 }
 
 public static partial class WorldGen
@@ -116,6 +119,13 @@ public static partial class WorldGen
             rx - Math.Abs(x) + ry - Math.Abs(y) >= cut[(x > 0 ? 1 : 0) + (y > 0 ? 2 : 0)];
         Tile Cell(int x, int y) => g.At(sx + x, sy + y);
         int west = home ? 10 : CrossX(), east = CrossX(), north = CrossY(), south = CrossY();
+        // Follow this settlement's streets, including both the outer blocks and plaza.
+        site.Patrol = [
+            new(sx, sy), new(sx, sy - north), new(sx + east, sy - north),
+            new(sx + east, sy), new(sx + east, sy + south), new(sx, sy + south),
+            new(sx - west, sy + south), new(sx - west, sy), new(sx - west, sy - north),
+            new(sx, sy - north)
+        ];
         int CrossX() => site.Compact ? plan.Next(8, rx - 6) : plan.Next(9, rx - 7);
         int CrossY() => site.Compact ? plan.Next(6, ry - 5) : plan.Next(7, ry - 6);
         for (int y = -ry; y <= ry; y++)

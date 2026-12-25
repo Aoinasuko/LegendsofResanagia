@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Corpse.Named">{0}『{1}』</Text>
+  <Text key="Corpse.Body">{0}の死体</Text>
+  <Text key="Corpse.Remains">{0}の遺骸</Text>
+  <Text key="Corpse.NoMeat">肉は取れない。商人に売却できる。</Text>
+</Language>
