@@ -12,7 +12,7 @@ internal static partial class Fishing
     {
         Item? Pick(HashSet<string> ids) => selected != null && ids.Contains(selected.BaseId)
             ? p.Bag.Contains(selected) && Usable(selected) ? selected : null
-            : p.Bag.Where(i => ids.Contains(i.BaseId) && Usable(i)).MaxBy(i => i.Power);
+            : p.Bag.Where(i => ids.Contains(i.BaseId) && Usable(i)).MaxBy(i => i.EffectivePower);
         var bait = Pick(baits);
         return new(Pick(rods), bait, bait == null ? 0 : p.Bag.Count(i => i.BaseId == bait.BaseId && Usable(i)));
     }
@@ -65,7 +65,7 @@ internal static partial class Fishing
 
     internal static int Chance(Actor p, FishingWater water, Tackle gear) =>
         Math.Clamp(waters[water].Chance + (Skill.Level(p) - 1) * perLevel +
-            Stats.Delta(p, Stat.器用) * perDexterity + gear.Rod!.Power + gear.Bait!.Power, minChance, maxChance);
+            Stats.Delta(p, Stat.器用) * perDexterity + gear.Rod!.EffectivePower + gear.Bait!.EffectivePower, minChance, maxChance);
 
     static List<(WildFood Fish, int Weight)> Candidates(Game g, Pool pool, FishingContext context)
     {

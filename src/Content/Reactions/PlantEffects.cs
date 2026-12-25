@@ -14,6 +14,7 @@ internal static partial class Flora
         Essence.Ignite => Loc.T("Text.PlantEffects.Amount.06", power),
         Essence.Blast => Loc.T("Text.PlantEffects.Amount.07", power),
         Essence.Mutation => Label(effect),
+        Essence.Enhance => Loc.T("Infusion.Effect", Enhancement.Max),
         Essence.Antidote => Loc.T("Text.PlantEffects.Amount.08", power),
         Essence.Pain => Loc.T("Text.PlantEffects.Amount.09", power),
         Essence.Fire or Essence.Frost or Essence.Shock => $"{Label(effect)} {power}",
@@ -24,6 +25,7 @@ internal static partial class Flora
     public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0)
     {
         if (!a.Alive || power <= 0 || g.ReactionDepth >= 6) return;
+        using var impact = new ItemGuard.Impact(g);
         // A movement can cross a puddle, and a shock can create another
         // discharge. Bound these secondary effects without losing the source.
         g.ReactionDepth++;

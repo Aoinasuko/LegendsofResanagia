@@ -23,6 +23,14 @@ public sealed class Item_Expedition : Item_Usable
     }
 
     internal bool IsRope => use == Action.Rope;
+    internal int Strength(Item item) => use switch
+    {
+        Action.Spyglass => Math.Min(10, item.EffectivePower),
+        Action.Bedroll => Math.Min(24, item.EffectivePower),
+        Action.BaitNet => Math.Min(20, item.EffectivePower),
+        _ => item.EffectivePower
+    };
+
     internal int Wear => use switch
     {
         Action.Lantern => 25,
@@ -44,7 +52,7 @@ public sealed class Item_Expedition : Item_Usable
     {
         if (user != game.Player || item.Rarity == Rarity.Unique || Sim.Immobilized(user)) return UseResult.Cancel;
         var tile = game.At(user.X, user.Y, user.Z);
-        int power = item.Power;
+        int power = Strength(item);
 
         UseResult Cannot(string key = "Daily.Unneeded")
         {
@@ -86,7 +94,7 @@ public sealed class Item_Expedition : Item_Usable
                 if (game.Minute is < 360 or >= 1080 || user.Z < 0 || user.Z == 0 && tile.Height < 6 ||
                     AnatomyRules.Sight(user) <= 1 || !Dry(tile)) return Cannot("Daily.NoView");
                 int before = game.ChartedCount;
-                game.ChartSurroundings(Math.Min(10, power));
+                game.ChartSurroundings(power);
                 game.Log(Loc.T("Daily.Chart", game.ChartedCount - before));
                 break;
             case Action.TrailChalk:
@@ -140,7 +148,7 @@ public sealed class Item_Expedition : Item_Usable
                 return Used();
             case Action.Bedroll:
                 if (!Dry(tile)) return Cannot("Daily.Wet");
-                Sim.Sleep(game, Math.Min(24, power));
+                Sim.Sleep(game, power);
                 break;
             case Action.Handbell:
                 foreach (var a in game.Actors)
@@ -152,14 +160,14 @@ public sealed class Item_Expedition : Item_Usable
                     return Cannot("Daily.NoFish");
                 var bait = ItemDefinitions.All["fishingBait"];
                 if (!Society.CanCarry(user, [bait.Create(0, bait.Materials.Single())],
-                    item.Durability <= Wear ? [item] : null)) return Cannot("Daily.Full");
-                int caught = Math.Min(20, power);
+                    item.Enhancement == 0 && item.Durability <= Wear ? [item] : null)) return Cannot("Daily.Full");
+                int caught = power;
                 for (int i = 0; i < caught; i++) user.Bag.Add(ItemDefinitions.Supply(game, bait.Id));
                 game.Log(Loc.T("Daily.Bait", caught));
                 break;
             default: return UseResult.Cancel;
         }
-        item.Durability = Math.Max(0, item.Durability - Wear);
+        ItemGuard.Damage(game, user, item, Wear);
         // An empty lantern is a refillable vessel, not a discarded tool.
         return item.Durability == 0 && use != Action.Lantern ? UseResult.Consume : UseResult.Keep;
     }

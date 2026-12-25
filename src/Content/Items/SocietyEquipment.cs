@@ -6,7 +6,7 @@ public static partial class Society
     {
         var material = MaterialDefinitions.Of(item);
         string protection = item.Kind == Kind.Armor ? Loc.T("Text.SocietyEquipment.DescribeGear.01", Protection(item)) : "";
-        int power = item.Kind == Kind.Armor ? Guard(item) : item.Power;
+        int power = EquipmentPower(item);
         string stats = item.Durability > 0 ? $"{item.Effect}+{power}{protection}" : Loc.T("Text.SocietyEquipment.DescribeGear.02");
         return Loc.T("Text.SocietyEquipment.DescribeGear.03", Loc.Label(item.Material), stats, item.Durability, material?.Properties);
     }
@@ -25,7 +25,8 @@ public static partial class Society
             Loc.T("Text.SocietyEquipment.Describe.03", SocialServices.Appraisal) + Journals.Reference(item);
         if (item.Kind == Kind.Arrow) return Arrows.Describe(item);
         if (item.Kind == Kind.Potion && item.Formula is { Spell: false } medicine)
-            return Discipline.Describe(medicine, Discipline.Bonus(item)) + Loc.T("Text.SocietyEquipment.Describe.04");
+            return Discipline.Describe(medicine, Discipline.Bonus(item)) +
+                (Effect_Enhance.Targeted(medicine) ? "\n" + Arcana.AimHint(medicine) : Loc.T("Text.SocietyEquipment.Describe.04"));
         if (item.Kind == Kind.Corpse)
             return Cooking.Warning(item.Serving) + Loc.T("Text.SocietyEquipment.Describe.05");
         if (item.BaseId.StartsWith(Cooking.Prefix, StringComparison.Ordinal) && item.Kind is Kind.Tool or Kind.Ingredient)
@@ -45,28 +46,29 @@ public static partial class Society
         {
             Kind.Armor or Kind.Weapon => DescribeGear(item),
             Kind.Food => Nutrition.Describe(item),
-            Kind.Torch => Loc.T("Text.SocietyEquipment.Describe.12", item.Power),
-            Kind.Potion when effect == "魔力" => Loc.T("Text.SocietyEquipment.Describe.13", item.Power),
-            Kind.Potion when effect == "解毒" => Loc.T("Text.SocietyEquipment.Describe.14", item.Power, item.Power / 2),
+            Kind.Torch => Loc.T("Text.SocietyEquipment.Describe.12", item.EffectivePower),
+            Kind.Potion when effect == "魔力" => Loc.T("Text.SocietyEquipment.Describe.13", item.EffectivePower),
+            Kind.Potion when effect == "解毒" => Loc.T("Text.SocietyEquipment.Describe.14", item.EffectivePower, item.EffectivePower / 2),
             Kind.Potion when effect == "変異" => Loc.T("Text.SocietyEquipment.Describe.15"),
             Kind.Potion when effect == "水" => Loc.T("Text.SocietyEquipment.Describe.16"),
             Kind.Potion when effect == "毒液" => Loc.T("Text.SocietyEquipment.Describe.17"),
-            Kind.Potion => Loc.T("Text.SocietyEquipment.Describe.18", item.Power),
-            Kind.Scroll when Spellcraft.Attack(effect) => Spellcraft.Details(effect) + Loc.T("Text.SocietyEquipment.Describe.19", item.Power),
+            Kind.Potion => Loc.T("Text.SocietyEquipment.Describe.18", item.EffectivePower),
+            Kind.Scroll when Spellcraft.Attack(effect) => Spellcraft.Details(effect) + Loc.T("Text.SocietyEquipment.Describe.19", item.EffectivePower),
             Kind.Scroll => effect switch
             {
                 "火矢" => Loc.T("Text.SocietyEquipment.Describe.20"),
-                "治癒" => Loc.T("Text.SocietyEquipment.Describe.21", 8 + item.Power * 2),
-                "守護" => Loc.T("Text.SocietyEquipment.Describe.22", 30 + item.Power * 5),
-                "灯明" => Loc.T("Text.SocietyEquipment.Describe.23", 120 + 15 * item.Power),
-                Wands.ChargeSpell => Loc.T("Text.SocietyEquipment.Describe.24", 1 + item.Power),
+                "治癒" => Loc.T("Text.SocietyEquipment.Describe.21", 8 + item.EffectivePower * 2),
+                "守護" => Loc.T("Text.SocietyEquipment.Describe.22", 30 + item.EffectivePower * 5),
+                "灯明" => Loc.T("Text.SocietyEquipment.Describe.23", 120 + 15 * item.EffectivePower),
+                Wands.ChargeSpell => Loc.T("Text.SocietyEquipment.Describe.24", 1 + item.EffectivePower),
                 _ => Loc.T("Text.SocietyEquipment.Describe.25")
             },
-            Kind.Book => Loc.T("Text.SocietyEquipment.Describe.26", Loc.Label(item.Effect), item.Power) +
+            Kind.Book => Loc.T("Text.SocietyEquipment.Describe.26", Loc.Label(item.Effect), item.EffectivePower) +
                 (effect == Wands.ChargeSpell ? Loc.T("Text.SocietyEquipment.Describe.27") : Spellcraft.Details(effect)),
             Kind.Material => Loc.T("Text.SocietyEquipment.Describe.28"),
             Kind.Blood => Loc.T("Text.SocietyEquipment.Describe.29"),
-            Kind.Tool => Loc.Xml("Items", item.BaseId, "effect", effect),
+            Kind.Tool => Loc.Xml("Items", item.BaseId, "effect", effect).Replace("{power}",
+                (ItemDefinitions.Behavior(item) is Item_Expedition tool ? tool.Strength(item) : item.EffectivePower).ToString()),
             _ => effect
         };
     }
@@ -249,16 +251,18 @@ public static partial class Society
                 Nutrition.Eat(g, p, item, source: p);
                 break;
             case Kind.Potion when item.Formula is { Spell: false } dose:
+                bool coating = Effect_Enhance.Targeted(dose);
+                if (coating && Effect_Enhance.Resolve(p, item) == null) return Fail(g, Loc.T("Infusion.Empty"));
                 p.Bag.Remove(item);
-                g.Log(Loc.T("Log.SocietyEquipment.TryUse.04", item.Label));
+                g.Log(Loc.T(coating ? "Infusion.Coated" : "Log.SocietyEquipment.TryUse.04", item.Label));
                 Discipline.Apply(g, p, dose, Discipline.Bonus(item));
                 return true;
             case Kind.Potion:
                 if (Arrows.Oil(item.Effect)) return Fail(g, Loc.T("Log.SocietyEquipment.TryUse.05"));
                 if (item.Effect is "水" or "毒液" or "変異") Sim.Drink(g, item);
-                else if (item.Effect == "魔力") p.Mp = Math.Min(p.MaxMp, p.Mp + item.Power);
-                else if (item.Effect == "解毒") { Sim.Detox(p, item.Power); Sim.Heal(g, p, item.Power / 2); }
-                else Sim.Heal(g, p, item.Power);
+                else if (item.Effect == "魔力") p.Mp = Math.Min(p.MaxMp, p.Mp + item.EffectivePower);
+                else if (item.Effect == "解毒") { Sim.Detox(p, item.EffectivePower); Sim.Heal(g, p, item.EffectivePower / 2); }
+                else Sim.Heal(g, p, item.EffectivePower);
                 g.Log(Loc.T("Log.SocietyEquipment.TryUse.04", item.Label));
                 break;
             case Kind.Book:
@@ -273,7 +277,7 @@ public static partial class Society
                     var target = g.PreferredEnemy(8);
                     if (!Spellcraft.Cast(g, target, item.Effect, item)) return false;
                 }
-                else if (!Invoke(g, item.Effect, item.Power, item)) return false;
+                else if (!Invoke(g, item.Effect, item.EffectivePower, item)) return false;
                 else if (item.Effect != "火矢") Talents.TrainSpell(g, p, item.Effect);
                 break;
             default: return Fail(g, Describe(item));

@@ -79,6 +79,7 @@ internal static partial class Discipline
             return;
         }
         var f = field.Formula;
+        using var impact = new ItemGuard.Impact(g);
         bool entering = field.Entered.TryAdd(target.Id, g.Turn);
         if (entering && field.Corrosion > 0) Sim.Corrode(g, target, field.Corrosion);
         if (field.Repeating)

@@ -39,6 +39,8 @@ internal sealed partial class Adventure
                         ItemText(i), () => Act(() => Society.Sell(g, a, i)), Hue(i)));
                 Open(Loc.T("UI.Markets.MarketActions.14", a.Name, P.Gold), choices, () => Meet(a));
             }, Gold));
+        if (SmithRepair.Available(g, a))
+            menu.Add(new(Loc.T("Repair.Action"), Loc.T("Repair.Description"), () => RepairMenu(a), Gold));
     }
 
     void ReturnMerchandise(Item item, int index)

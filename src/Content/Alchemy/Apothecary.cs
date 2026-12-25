@@ -59,7 +59,7 @@ internal static partial class Discipline
         return i;
     }
 
-    public static int Bonus(Item i) => i.Power - i.Formula!.Effects[0].Power;
+    public static int Bonus(Item i) => i.EffectivePower - i.Formula!.Effects[0].Power;
 
     // Keep one traditional sample of each base design for basic services.
     // All subsequent magical workshop products come from prior local research.
@@ -103,8 +103,10 @@ internal static partial class Discipline
         var drugs = Potions(g).ToArray();
         if (drugs.Length == 0) return;
         // An easy-to-grow first recipe, a local discovery and travelling stock.
+        var travelling = drugs.OrderByDescending(f => merchant.Facility == Facility.Magic && Effect_Enhance.Targeted(f))
+            .ThenBy(_ => rng.Next()).Take(3);
         var featured = drugs.Where(f => f.SiteId == merchant.SiteId).TakeLast(2)
-            .Concat(drugs.OrderBy(_ => rng.Next()).Take(3)).Prepend(drugs[0]).DistinctBy(f => f.Id);
+            .Concat(travelling).Prepend(drugs[0]).DistinctBy(f => f.Id);
         foreach (var f in featured)
         {
             var vial = Potion(f, g.Year, 0);

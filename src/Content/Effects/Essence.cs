@@ -29,5 +29,5 @@ public enum Essence
     NullStrike, PackStrike, WallPin, FrostShock, Rescribe, SpellTrade,
     Unbind, Temper, Featherweight, BrittleWand, CollectTithe, DryRation,
     Germinate, Distill, TreasureTax, Kindling, Fumigate, Pollinate,
-    Mildew, FallFruit, Prolong, Inversion, Discharge, Deflection, Regrow,
+    Mildew, FallFruit, Prolong, Inversion, Discharge, Deflection, Regrow, Enhance,
 }

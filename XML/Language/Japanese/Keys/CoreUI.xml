@@ -2142,7 +2142,7 @@ v 生育中  V 収穫期
   <Text key="UI.Records.Lineage.01">{0,4}年   {1}</Text>
   <Text key="UI.Records.Lineage.02">製法の系譜    /    {0}</Text>
   <Text key="UI.Records.Service.01">食事・傭兵（35 G）。入口で [T] → 情報屋。鑑定・噂・生活の知恵。</Text>
-  <Text key="UI.Records.Service.02">武具・素材の販売、鍛冶の伝授、作業台の貸出。</Text>
+  <Text key="UI.Records.Service.02">武具・素材の販売、装備の修理、鍛冶の伝授、作業台の貸出。</Text>
   <Text key="UI.Records.Service.03">魔法書・巻物・魔力薬・紙・インク。製薬・製本を習える。</Text>
   <Text key="UI.Records.Service.04">松明・食料・薬・交換品。まれに義手・義足。製薬や道具作りを習える。</Text>
   <Text key="UI.Records.Service.05">食事付きの宿泊（5 G）。</Text>

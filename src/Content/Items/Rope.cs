@@ -28,7 +28,7 @@ public static partial class Sim
         var edges = RopeEdges(g).Where(e => rope.RopeAim == null || rope.RopeAim == (e.X, e.Y)).Take(2).ToArray();
         if (edges.Length != 1) return Fail(edges.Length == 0 ? "Daily.NoHole" : "Daily.ChooseHole");
         var (x, y, depth) = edges[0];
-        if (depth < 1 || depth > rope.Power) return Fail("Daily.TooDeep");
+        if (depth < 1 || depth > rope.EffectivePower) return Fail("Daily.TooDeep");
         int z = p.Z - depth;
         if (!g.Inside(x, y, z) || !Item_Expedition.Dry(g.At(x, y, z)) || g.Occupant(x, y, z) != null)
             return Fail("Daily.NoLanding");

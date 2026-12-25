@@ -2,9 +2,16 @@ namespace Resanagia;
 
 internal static partial class Wonders
 {
+    static ToolType EnhancedTool(Item item, ToolType tool) => item.Enhancement == 0 ? tool : tool with
+    {
+        Power = tool.Power + item.Enhancement,
+        Interval = tool.Interval == 0 ? 0 : Math.Max(1, tool.Interval - item.Enhancement)
+    };
+
     static string DescribeArtifact(Item item, ToolType tool)
     {
         if (EternalLamp(item) || InfiniteWand(item)) return DescribeEternal(item);
+        tool = EnhancedTool(item, tool);
         string text = tool.Source switch
         {
             "Transmute" => Loc.T("Artifact.Urn", tool.Power),
@@ -18,6 +25,7 @@ internal static partial class Wonders
     static bool UseArtifact(Game g, Item item, ToolType tool)
     {
         if (EternalLamp(item) || InfiniteWand(item)) return UseEternal(g, item);
+        tool = EnhancedTool(item, tool);
         if (IsUrn(item)) return Society.Fail(g, Loc.T("Artifact.Choose"));
         if (item.WonderCharge > 0) return Society.Fail(g, Loc.T("Artifact.Wait", item.WonderCharge));
         var p = g.Player;
@@ -67,7 +75,7 @@ internal static partial class Wonders
             target.Stolen || target.Rarity == Rarity.Unique || target.Kind is Kind.Blood or Kind.Gold or Kind.Cage ||
             target.Contents.Count != 0 || target.Trap != null || target.Entries is { Count: > 0 } ||
             !string.IsNullOrEmpty(target.Inscription) || target.Price <= 0) return 0;
-        return (int)Math.Max(1, (long)target.Price * power.Power / 100);
+        return (int)Math.Max(1, (long)target.Price * EnhancedTool(urn, power).Power / 100);
     }
 
     internal static bool Transmute(Game g, Item urn, Item target)

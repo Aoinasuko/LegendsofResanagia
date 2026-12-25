@@ -93,10 +93,10 @@ internal static class Arrows
         Loc.T("Text.Arrows.Describe.05");
 
     public static bool CanCoat(Item vial) => vial.Kind == Kind.Potion && vial.Rarity != Rarity.Unique &&
-        !Markets.Unpaid(vial) && (vial.Formula is { Spell: false } || recipes.ContainsKey(vial.Effect));
+        !Markets.Unpaid(vial) && (vial.Formula is { Spell: false } f ? !Effect_Enhance.Targeted(f) : recipes.ContainsKey(vial.Effect));
 
     static int Potency(Item vial, Actor? user) =>
-        Math.Max(1, vial.Power * recipes[vial.Effect].Percent / 100 + (user == null ? 0 : Talents.Coating(user)));
+        Math.Max(1, vial.EffectivePower * recipes[vial.Effect].Percent / 100 + (user == null ? 0 : Talents.Coating(user)));
 
     public static string Preview(Item vial, Actor? user = null)
     {
@@ -115,7 +115,7 @@ internal static class Arrows
         if (!CanCoat(vial)) { g.Log(Loc.T("Log.Arrows.Coat.01")); return false; }
         var coated = arrow.MakeCopy(arrow.Id, true);
         coated.Coating = vial.Formula?.Name ?? recipes[vial.Effect].Effect;
-        coated.CoatPower = vial.Formula == null ? Potency(vial, p) : Math.Max(1, vial.Power + Talents.Coating(p));
+        coated.CoatPower = vial.Formula == null ? Potency(vial, p) : Math.Max(1, vial.EffectivePower + Talents.Coating(p));
         if (!Society.CanCarry(p, [coated], [vial, arrow])) { g.Log(Inventory.Full); return false; }
         arrow.Coating = coated.Coating;
         arrow.Formula = vial.Formula;

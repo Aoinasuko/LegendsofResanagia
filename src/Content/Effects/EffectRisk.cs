@@ -16,7 +16,7 @@ internal class EffectRisk(Game world)
     internal static int Bonus(Actor caster, Formula formula, Item? source)
     {
         if (!formula.Spell) return source == null ? 0 : Discipline.Bonus(source);
-        int rank = source?.Power ?? caster.SpellRanks.GetValueOrDefault(formula.Name, 1);
+        int rank = source?.EffectivePower ?? caster.SpellRanks.GetValueOrDefault(formula.Name, 1);
         return Math.Max(1, rank + Talents.SpellBonus(caster, Arcana.Skill(formula)));
     }
 

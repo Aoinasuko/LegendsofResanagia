@@ -11,7 +11,9 @@ internal sealed partial class Adventure
         bool ready = infinite || wand.Charges > 0;
         string action = infinite ? Loc.T("Eternal.Wand") : Loc.T("UI.Wands.WandActions.01", wand.Charges, wand.MaxCharges);
         string hint = infinite ? "Eternal.Aim" : ready ? "UI.Wands.WandActions.02" : "UI.Wands.WandActions.03";
-        actions.Add(new(action, Loc.T(hint) + "\n\n" + details,
+        string notes = ready && wand.Formula is { } spell && Effect_Enhance.Targeted(spell)
+            ? details : Loc.T(hint) + "\n\n" + details;
+        actions.Add(new(action, notes,
             ready ? () => AimSpell(wand.Formula!, wand, Back) : null, ready ? Aqua : Dim));
         if (Wands.NeedsCharge(wand) && KnowsSpell(Wands.ChargeSpell))
         {

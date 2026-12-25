@@ -156,7 +156,7 @@ public static partial class Sim
             case "変異": Mutate(g, p); break;
             case "水": Extinguish(g, p); break;
             case "毒液":
-                if (Applies(g, 100, Resistance(p, 1, "毒"))) AddPoison(p, Math.Max(3, item.Power));
+                if (Applies(g, 100, Resistance(p, 1, "毒"))) AddPoison(p, Math.Max(3, item.EffectivePower));
                 break;
         }
     }

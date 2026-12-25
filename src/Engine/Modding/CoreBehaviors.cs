@@ -21,7 +21,7 @@ public sealed class Item_Torch : Item_Usable
 {
     public override UseResult OnUse(Game game, Actor user, Item item)
     {
-        user.Torch += item.Power;
+        user.Torch += item.EffectivePower;
         game.Log(Loc.T("Core.Torch.Lit", user.Torch));
         return UseResult.Consume;
     }

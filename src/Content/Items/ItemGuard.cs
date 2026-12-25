@@ -1,0 +1,48 @@
+namespace Resanagia;
+
+public partial class Game
+{
+    // A single blow may also apply a coating, a spell and several elemental rules.
+    // These fields belong to the current call stack only, never to a save.
+    internal int ItemImpactDepth;
+    internal HashSet<Item>? ProtectedInImpact;
+}
+
+internal static class ItemGuard
+{
+    // One point per affected item per impact, including the last point at +1.
+    // Separate attacks on the same turn must each be able to cause damage.
+    internal readonly struct Impact : IDisposable
+    {
+        readonly Game game;
+        public Impact(Game g)
+        {
+            game = g;
+            game.ItemImpactDepth++;
+        }
+
+        public void Dispose()
+        {
+            if (--game.ItemImpactDepth == 0) game.ProtectedInImpact?.Clear();
+        }
+    }
+
+    internal static bool Blocks(Game? g, Actor owner, Item item)
+    {
+        if (item.Rarity == Rarity.Unique || g?.ProtectedInImpact?.Contains(item) == true) return true;
+        if (item.Enhancement <= 0) return false;
+        if (g is { ItemImpactDepth: > 0 }) (g.ProtectedInImpact ??= []).Add(item);
+        if (g != null && (owner == g.Player || owner.Companion))
+            g.Log(Loc.T("ItemGuard.Absorb", item.Label, item.Enhancement - 1));
+        item.Enhancement--;
+        return true;
+    }
+
+    internal static bool Damage(Game g, Actor owner, Item item, int amount)
+    {
+        if (amount <= 0 || item.Durability <= 0 || Blocks(g, owner, item)) return false;
+        item.Durability = Math.Max(0, item.Durability - amount);
+        if (item.Durability == 0 && item.Kind is Kind.Weapon or Kind.Armor) Stats.Refresh(owner);
+        return true;
+    }
+}

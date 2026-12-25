@@ -136,8 +136,9 @@ internal sealed partial class Adventure
         }
         else if (i.Material.Length > 0) text += Loc.T("UI.Commands.ItemText.06", Loc.Label(i.Material));
         text += "    " + mass + "\n\n" + Society.Describe(i);
+        if (Enhancement.Details(i) is { Length: > 0 } protection) text += "\n" + protection;
         if (i.Rarity != Rarity.Unique && ItemDefinitions.Behavior(i) is Item_Expedition { Wear: > 0 } tool)
-            text += "\n" + Loc.T("Daily.Uses", (i.Durability + tool.Wear - 1) / tool.Wear);
+            text += "\n" + Loc.T("Daily.Uses", (i.Durability + tool.Wear - 1) / tool.Wear + (i.Durability > 0 ? i.Enhancement : 0));
         if (i.Kind is Kind.Weapon or Kind.Armor) text += "\n" + Gear.Details(i);
         if (i.Recipe.Length > 0 && i.Effect is not ("水" or "毒液" or "白紙"))
         {
@@ -221,6 +222,8 @@ internal sealed partial class Adventure
                 actions.Add(new(verb, details, () => TryItem(i, () => Society.Use(g, i))));
         }
         else if (i.Kind == Kind.Wand) WandActions(i, index, details, actions);
+        else if (i.Kind == Kind.Potion && i.Formula is { Spell: false } coating && Effect_Enhance.Targeted(coating))
+            actions.Add(new(Loc.T("Infusion.Coat"), details, () => Infuse(coating, i, () => ItemMenu(i, index)), Aqua));
         else if (i.Kind == Kind.Scroll && i.Effect == Wands.ChargeSpell && i.WonderId.Length == 0)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.03"), UseNotes(i) + details, () => ChargeMenu(() => ItemMenu(i, index), scroll: i), Aqua));
         else if (i.Kind == Kind.Seed)
@@ -249,7 +252,7 @@ internal sealed partial class Adventure
         else if (i.Kind == Kind.Cage) actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), Loc.T("UI.Commands.ItemMenu.12"), () => Act(() => Society.Drop(g, i)), Gold));
         else if (i.Kind is not (Kind.Blood or Kind.Material or Kind.Gold) && !Arrows.Oil(i.Effect) && i.Effect != "白紙")
             actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), UseNotes(i) + details, Use, Hue(i)));
-        if (i.Identified && i.Kind == Kind.Potion && i.Formula is { Spell: false })
+        if (i.Identified && i.Kind == Kind.Potion && i.Formula is { Spell: false } fluid && !Effect_Enhance.Targeted(fluid))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.13"), Loc.T("UI.Commands.ItemMenu.14") + details, () => AimPotion(i, index), Aqua));
         if (CanApplyToArrow(i)) actions.Add(new(Loc.T("UI.Commands.ItemMenu.15"), CoatingNotes(i) + Loc.T("UI.Commands.ItemMenu.16"), () => PickShaft(i), Gold));
         else if (i.Identified && Arrows.Oil(i.Effect))

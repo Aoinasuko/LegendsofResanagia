@@ -72,6 +72,8 @@ internal static partial class Wonders
         _ => throw new InvalidOperationException()
     };
 
+    static Boon Flask(Item item, Boon boon) => boon with { Power = boon.Power + item.Enhancement };
+
     public static string Describe(Item item)
     {
         var rule = Of(item);
@@ -81,7 +83,7 @@ internal static partial class Wonders
         return item.Kind switch
         {
             Kind.Journal => Journals.Count(item),
-            Kind.Potion => Loc.T("Text.Wonders.Describe.06", rule.Boon!.Text, range, rule.Element, flaskDamage),
+            Kind.Potion => Loc.T("Text.Wonders.Describe.06", Flask(item, rule.Boon!).Text, range, rule.Element, flaskDamage + item.Enhancement),
             Kind.Container => Loc.T("Text.Wonders.Describe.07", capacity, normal, CargoName(rule.Favored!.Value), favored) +
                 Loc.T("Text.Wonders.Describe.08", blessingInterval, rule.Boon!.Text),
             _ => Loc.T("Text.Wonders.Describe.09", ConditionName(rule.When), productionInterval, rule.Product!.Name) +
@@ -206,12 +208,12 @@ internal static partial class Wonders
             return true;
         }
         if (item.Kind != Kind.Potion) return false;
-        Apply(g, rule.Boon!);
+        Apply(g, Flask(item, rule.Boon!));
         g.Log(Loc.T("Log.Wonders.Use.03", item.Label));
         var target = g.Actors.Where(a => a.Alive && a.Hostile && !a.Companion &&
             a.Distance(p) <= range && Sim.CanSee(g, a)).MinBy(a => a.Distance(p));
         if (target != null)
-            Sim.ElementHit(g, p, target, 1, flaskDamage, rule.Element, item.Label, true);
+            Sim.ElementHit(g, p, target, 1, flaskDamage + item.Enhancement, rule.Element, item.Label, true);
         SocialHistory.Bless(g, item, SocialHistory.Trigger.Drink);
         return true;
     }

@@ -26,8 +26,15 @@ internal static partial class Wonders
     {
         if (InfiniteWand(item) && item.Formula is { } spell) return Wands.Describe(item, spell);
         return Loc.T(item.WonderPaused ? "Eternal.Unlit" : "Eternal.Lit") +
-            Loc.T(Of(item)?.Tool?.Source == "EternalTorch" ? "Eternal.Sun" : "Eternal.Moon");
+            Loc.T(Of(item)?.Tool?.Source == "EternalTorch" ? "Eternal.Sun" : "Eternal.Moon", LightRadius(item));
     }
+
+    static int LightRadius(Item item) => Of(item)?.Tool?.Source switch
+    {
+        "EternalLantern" => Math.Min(20, 16 + item.Enhancement),
+        "EternalTorch" => Math.Min(20, 12 + item.Enhancement),
+        _ => 0
+    };
 
     // A flame belongs to the artifact, not to the character. Stowing or
     // dropping it immediately removes its light without touching torch fuel.
@@ -37,11 +44,7 @@ internal static partial class Wonders
         foreach (var item in actor.Bag)
         {
             if (item.WonderPaused || item.WonderId.Length == 0 || Markets.Unpaid(item)) continue;
-            switch (Of(item)?.Tool?.Source)
-            {
-                case "EternalLantern": return 16;
-                case "EternalTorch": radius = 12; break;
-            }
+            radius = Math.Max(radius, LightRadius(item));
         }
         return radius;
     }

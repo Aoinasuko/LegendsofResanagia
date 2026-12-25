@@ -49,6 +49,7 @@ public static partial class Sim
         string source, bool magic = false)
     {
         if (!target.Alive) return;
+        using var impact = new ItemGuard.Impact(g);
         slot = AnatomyRules.Surface(target, slot);
         var attack = ElementData.Attacks[element];
         CreatureLore.Engage(g, attacker, target);
@@ -190,6 +191,7 @@ public static partial class Sim
         string label = item.Label;
         if (water)
         {
+            if (ItemGuard.Blocks(g, target, item)) return;
             if (item.Kind == Kind.Potion)
             {
                 item.Effect = rule.Op == EffectOp.Taint ? "毒液" : "水";
@@ -202,7 +204,7 @@ public static partial class Sim
             else Journals.Blank(item);
             if (Ally(target)) g.Log(Loc.T("Log.SimElements.AffectItems.01", label, item.Label));
         }
-        else if (Inventory.Destroy(target, item) && Ally(target))
+        else if (Inventory.Destroy(target, item, g) && Ally(target))
             g.Log(Loc.T("Log.SimElements.AffectItems.02", label) + (rule.Op == EffectOp.Shatter ? Loc.T("Log.SimElements.AffectItems.03") : Loc.T("Log.SimElements.AffectItems.04")));
     }
 
@@ -279,6 +281,7 @@ public static partial class Sim
             if (c.Frozen || g.Turn < c.Start) continue;
             var effect = ElementData.Attacks[c.Effect];
             if (!InCloud(g, c, effect, a.X, a.Y, a.Z)) continue;
+            using var impact = new ItemGuard.Impact(g);
             int ward = Resistance(a, 0, effect.Element);
             int spell = c.Magic && effect.Element != "魔法" ? Resistance(a, 0, "魔法") : 0;
             foreach (var rule in effect.Inhale)

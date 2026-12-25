@@ -284,7 +284,7 @@ internal static class ExtraEffects
             case Essence.MirrorStrike:
                 if (Gear.At(a, WearSlot.Shield) is { Durability: > 0 } shield)
                 {
-                    if (Ordinary(shield)) { shield.Durability = Math.Max(0, shield.Durability - n * 3); Stats.Refresh(a); }
+                    if (Ordinary(shield)) ItemGuard.Damage(g, a, shield, n * 3);
                 }
                 else Hit(3, n);
                 break;
@@ -371,6 +371,7 @@ internal static class ExtraEffects
                 break;
             case Essence.BrittleWand:
                 if (goods.FirstOrDefault(i => i.Kind == Kind.Wand && i.MaxCharges > 1) is not { } wand) return false;
+                if (ItemGuard.Blocks(g, a, wand)) break;
                 wand.MaxCharges--;
                 wand.Charges = Math.Min(wand.MaxCharges, wand.Charges);
                 break;

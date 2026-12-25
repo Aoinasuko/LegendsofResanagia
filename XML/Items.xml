@@ -5,64 +5,64 @@
   <Scroll id="blankScroll" name="白紙の巻物" effect="白紙" power="1" price="5" material="paper" weight="80" />
   <Tool id="fishingRod" name="釣り竿" appearance="細長い竿" power="3" price="12" material="oak" weight="650" effect="海・川・池の岸で釣り餌を付けて魚を釣る。" />
   <Tool id="fishingBait" name="釣り餌" appearance="餌の小包" power="1" price="1" material="raw" weight="10" effect="釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。" />
-  <Tool id="lantern" name="ランタン" appearance="銅の灯具" power="180" price="24" material="copper" weight="650" effect="銅のランタンを灯す。耐久25で180ターン。灯油瓶で補充。" class="Resanagia.Item_Expedition">
+  <Tool id="lantern" name="ランタン" appearance="銅の灯具" power="180" price="24" material="copper" weight="650" effect="銅のランタンを灯す。耐久25で{power}ターン。灯油瓶で補充。" class="Resanagia.Item_Expedition">
     <ModSettings use="Lantern"/>
   </Tool>
-  <Tool id="rope" name="麻ロープ" appearance="太い縄" power="6" price="9" material="hemp" weight="1700" effect="隣の穴や崖を6階下まで安全に降りる。使い切り。帰りの階段は残らない。" class="Resanagia.Item_Expedition">
+  <Tool id="rope" name="麻ロープ" appearance="太い縄" power="6" price="9" material="hemp" weight="1700" effect="隣の穴や崖を{power}階下まで安全に降りる。使い切り。帰りの階段は残らない。" class="Resanagia.Item_Expedition">
     <ModSettings use="Rope"/>
   </Tool>
-  <Tool id="tinderbox" name="火口箱" appearance="焦げた小箱" power="36" price="16" material="flint" weight="180" effect="松明を使わず、足元に36ターン燃える焚火を起こす。5回分。" class="Resanagia.Item_Expedition">
+  <Tool id="tinderbox" name="火口箱" appearance="焦げた小箱" power="36" price="16" material="flint" weight="180" effect="松明を使わず、足元に{power}ターン燃える焚火を起こす。" class="Resanagia.Item_Expedition">
     <ModSettings use="Tinderbox"/>
   </Tool>
   <Tool id="compass" name="方位磁針" appearance="針の付いた円盤" power="1" price="20" material="iron" weight="75" effect="地上で、他の訪問済み集落のうち最も近い場所の方角と距離を読む。" class="Resanagia.Item_Expedition">
     <ModSettings use="Compass"/>
   </Tool>
-  <Tool id="spyglass" name="遠眼鏡" appearance="折り畳みの筒" power="3" price="42" material="quartz" weight="370" effect="昼に見晴らしのよい高所から遠くを見渡す。周囲3区画まで世界地図に写す。" class="Resanagia.Item_Expedition">
+  <Tool id="spyglass" name="遠眼鏡" appearance="折り畳みの筒" power="3" price="42" material="quartz" weight="370" effect="昼に見晴らしのよい高所から遠くを見渡す。周囲{power}区画まで世界地図に写す。" class="Resanagia.Item_Expedition">
     <ModSettings use="Spyglass"/>
   </Tool>
-  <Tool id="bandage" name="包帯" appearance="白い布巻き" power="12" price="4" material="cotton" weight="180" effect="最も深い切り傷を12点手当てする。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="bandage" name="包帯" appearance="白い布巻き" power="12" price="4" material="cotton" weight="180" effect="最も深い切り傷を{power}点手当てする。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="Bandage"/>
   </Tool>
-  <Tool id="splint" name="添え木" appearance="布を巻いた板" power="10" price="5" material="ash" weight="240" effect="腕か脚の傷を1か所、10点まで手当てする。凍傷と欠損には無効。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="splint" name="添え木" appearance="布を巻いた板" power="10" price="5" material="ash" weight="240" effect="腕か脚の傷を1か所、{power}点まで手当てする。凍傷と欠損には無効。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="Splint"/>
   </Tool>
-  <Tool id="whetstone" name="砥石" appearance="平たい石" power="20" price="15" material="sandstone" weight="250" effect="最も傷んだ装備中の武器の耐久を20戻す。5回分。" class="Resanagia.Item_Expedition">
+  <Tool id="whetstone" name="砥石" appearance="平たい石" power="20" price="15" material="sandstone" weight="250" effect="最も傷んだ装備中の武器の耐久を{power}戻す。" class="Resanagia.Item_Expedition">
     <ModSettings use="Whetstone"/>
   </Tool>
-  <Tool id="sewingKit" name="裁縫道具" appearance="針と糸の包み" power="25" price="14" material="cotton" weight="190" effect="最も傷んだ装備中の布・革製防具の耐久を25戻す。5回分。" class="Resanagia.Item_Expedition">
+  <Tool id="sewingKit" name="裁縫道具" appearance="針と糸の包み" power="25" price="14" material="cotton" weight="190" effect="最も傷んだ装備中の布・革製防具の耐久を{power}戻す。" class="Resanagia.Item_Expedition">
     <ModSettings use="SewingKit"/>
   </Tool>
-  <Tool id="waterskin" name="水袋" appearance="栓のある革袋" power="10" price="5" material="leather" weight="970" effect="水を浴びて体の火を消し、暑さの蓄積を10減らす。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="waterskin" name="水袋" appearance="栓のある革袋" power="10" price="5" material="leather" weight="970" effect="水を浴びて体の火を消し、暑さの蓄積を{power}減らす。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="Waterskin"/>
   </Tool>
-  <Tool id="bedroll" name="寝袋" appearance="厚い毛皮巻き" power="1" price="28" material="bearPelt" weight="1650" effect="直に携帯すると地面での睡眠もベッドと同じ回復力になる。使用すると1時間眠る。" class="Resanagia.Item_Expedition">
+  <Tool id="bedroll" name="寝袋" appearance="厚い毛皮巻き" power="1" price="28" material="bearPelt" weight="1650" effect="直に携帯すると地面での睡眠もベッドと同じ回復力になる。使用すると{power}時間眠る。" class="Resanagia.Item_Expedition">
     <ModSettings use="Bedroll"/>
   </Tool>
-  <Tool id="handbell" name="呼び鈴" appearance="小さな鈴" power="6" price="10" material="bronze" weight="150" effect="周囲6マスの眠っている生物を敵も味方も起こす。" class="Resanagia.Item_Expedition">
+  <Tool id="handbell" name="呼び鈴" appearance="小さな鈴" power="6" price="10" material="bronze" weight="150" effect="周囲{power}マスの眠っている生物を敵も味方も起こす。" class="Resanagia.Item_Expedition">
     <ModSettings use="Handbell"/>
   </Tool>
-  <Tool id="airBladder" name="空気袋" appearance="膨らんだ皮袋" power="8" price="9" material="sharkSkin" weight="460" effect="水中で息を8点回復する。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="airBladder" name="空気袋" appearance="膨らんだ皮袋" power="8" price="9" material="sharkSkin" weight="460" effect="水中で息を{power}点回復する。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="AirBladder"/>
   </Tool>
-  <Tool id="smellingSalts" name="気付け塩" appearance="刺激臭の小瓶" power="12" price="7" material="salt" weight="60" effect="眠気とめまいを12ずつ和らげる。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="smellingSalts" name="気付け塩" appearance="刺激臭の小瓶" power="12" price="7" material="salt" weight="60" effect="眠気とめまいを{power}ずつ和らげる。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="SmellingSalts"/>
   </Tool>
   <Tool id="lampOil" name="灯油瓶" appearance="油の小瓶" power="100" price="8" material="wax" weight="220" effect="手持ちで最も燃料の少ない通常のランタンに給油する。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="LampOil"/>
   </Tool>
-  <Tool id="charcoalTablets" name="薬用炭" appearance="黒い粒の包み" power="5" price="4" material="pine" weight="95" effect="飲み込んだ毒を5点軽減する。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="charcoalTablets" name="薬用炭" appearance="黒い粒の包み" power="5" price="4" material="pine" weight="95" effect="飲み込んだ毒を{power}点軽減する。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="CharcoalTablets"/>
   </Tool>
-  <Tool id="handLens" name="虫眼鏡" appearance="柄付きの水晶" power="15" price="18" material="quartz" weight="160" effect="罠と隠し扉の探知判定に15を加えて1回調べる。" class="Resanagia.Item_Expedition">
+  <Tool id="handLens" name="虫眼鏡" appearance="柄付きの水晶" power="15" price="18" material="quartz" weight="160" effect="罠と隠し扉の探知判定に{power}を加えて1回調べる。" class="Resanagia.Item_Expedition">
     <ModSettings use="HandLens"/>
   </Tool>
-  <Tool id="trailChalk" name="道しるべの白墨" appearance="白い棒" power="1" price="5" material="limestone" weight="90" effect="地上の現在地を旅の目的地として記録する。既存の目的地を上書きする。10回分。" class="Resanagia.Item_Expedition">
+  <Tool id="trailChalk" name="道しるべの白墨" appearance="白い棒" power="1" price="5" material="limestone" weight="90" effect="地上の現在地を旅の目的地として記録する。既存の目的地を上書きする。" class="Resanagia.Item_Expedition">
     <ModSettings use="TrailChalk"/>
   </Tool>
-  <Tool id="handWarmer" name="懐炉" appearance="熱を帯びた包み" power="12" price="5" material="iron" weight="125" effect="寒さの蓄積を12減らす。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="handWarmer" name="懐炉" appearance="熱を帯びた包み" power="12" price="5" material="iron" weight="125" effect="寒さの蓄積を{power}減らす。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="HandWarmer"/>
   </Tool>
-  <Tool id="baitNet" name="餌取り網" appearance="小さな網" power="2" price="12" material="hemp" weight="340" effect="釣りができる水辺で釣り餌を2つすくう。5回分。" class="Resanagia.Item_Expedition">
+  <Tool id="baitNet" name="餌取り網" appearance="小さな網" power="2" price="12" material="hemp" weight="340" effect="釣りができる水辺で釣り餌を{power}つすくう。" class="Resanagia.Item_Expedition">
     <ModSettings use="BaitNet"/>
   </Tool>
   <!-- 薬と魔法は工房で世界ごとの製法に発展する。effect は実際の行動に対応する。 -->

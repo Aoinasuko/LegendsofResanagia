@@ -4,26 +4,26 @@
   <Def id="blankScroll" name="Blank scroll" />
   <Def id="fishingRod" name="Fishing Rod" appearance="Slender rod" effect="Use with bait from the shore of a sea, river or pond." />
   <Def id="fishingBait" name="Fishing Bait" appearance="Packet of bait" effect="Use with a fishing rod. Each cast consumes one bait, even on a miss." />
-  <Def id="lantern" name="Lantern" appearance="Copper lamp" effect="Burns for 180 turns per 25 durability. Refill with lamp oil." />
-  <Def id="rope" name="Hemp rope" appearance="Coiled rope" effect="Descend a nearby shaft or cliff up to six floors without falling. Single use. Leaves no stairs." />
-  <Def id="tinderbox" name="Tinderbox" appearance="Scorched box" effect="Light a cooking fire for 36 turns without a torch. Five uses." />
+  <Def id="lantern" name="Lantern" appearance="Copper lamp" effect="Burns for {power} turns per 25 durability. Refill with lamp oil." />
+  <Def id="rope" name="Hemp rope" appearance="Coiled rope" effect="Descend a nearby shaft or cliff up to {power} floors without falling. Single use. Leaves no stairs." />
+  <Def id="tinderbox" name="Tinderbox" appearance="Scorched box" effect="Light a cooking fire for {power} turns without a torch." />
   <Def id="compass" name="Compass" appearance="Dial with a needle" effect="On the surface, find the bearing and distance to the nearest other known settlement." />
-  <Def id="spyglass" name="Spyglass" appearance="Collapsible tube" effect="Survey up to three map cells away from high ground by daylight." />
-  <Def id="bandage" name="Bandage" appearance="Roll of white cloth" effect="Treat up to 12 points of the deepest cut. Single use." />
-  <Def id="splint" name="Splint" appearance="Cloth-bound board" effect="Treat one arm or leg wound for up to 10 points. Cannot treat frostbite or missing limbs. Single use." />
-  <Def id="whetstone" name="Whetstone" appearance="Flat stone" effect="Restore 20 durability to the most worn equipped weapon. Five uses." />
-  <Def id="sewingKit" name="Sewing kit" appearance="Needle and thread" effect="Restore 25 durability to the most worn equipped cloth or hide armor. Five uses." />
-  <Def id="waterskin" name="Waterskin" appearance="Stoppered skin" effect="Douse yourself to put out flames and reduce heat stress by 10. Single use." />
-  <Def id="bedroll" name="Bedroll" appearance="Thick roll of fur" effect="When carried directly, sleep as well as in a bed. Use to sleep for one hour." />
-  <Def id="handbell" name="Handbell" appearance="Small bell" effect="Wake all sleeping creatures within six steps, friend or foe." />
-  <Def id="airBladder" name="Air bladder" appearance="Inflated skin" effect="Recover up to 8 breath underwater. Single use." />
-  <Def id="smellingSalts" name="Smelling salts" appearance="Pungent vial" effect="Reduce drowsiness and dizziness by 12 each. Single use." />
+  <Def id="spyglass" name="Spyglass" appearance="Collapsible tube" effect="Survey up to {power} map cells away from high ground by daylight." />
+  <Def id="bandage" name="Bandage" appearance="Roll of white cloth" effect="Treat up to {power} points of the deepest cut. Single use." />
+  <Def id="splint" name="Splint" appearance="Cloth-bound board" effect="Treat one arm or leg wound for up to {power} points. Cannot treat frostbite or missing limbs. Single use." />
+  <Def id="whetstone" name="Whetstone" appearance="Flat stone" effect="Restore {power} durability to the most worn equipped weapon." />
+  <Def id="sewingKit" name="Sewing kit" appearance="Needle and thread" effect="Restore {power} durability to the most worn equipped cloth or hide armor." />
+  <Def id="waterskin" name="Waterskin" appearance="Stoppered skin" effect="Douse yourself to put out flames and reduce heat stress by {power}. Single use." />
+  <Def id="bedroll" name="Bedroll" appearance="Thick roll of fur" effect="When carried directly, sleep as well as in a bed. Sleep duration: {power} h." />
+  <Def id="handbell" name="Handbell" appearance="Small bell" effect="Wake all sleeping creatures within {power} steps, friend or foe." />
+  <Def id="airBladder" name="Air bladder" appearance="Inflated skin" effect="Recover up to {power} breath underwater. Single use." />
+  <Def id="smellingSalts" name="Smelling salts" appearance="Pungent vial" effect="Reduce drowsiness and dizziness by {power} each. Single use." />
   <Def id="lampOil" name="Lamp oil" appearance="Vial of oil" effect="Fully refill the emptiest ordinary lantern in your pack. Single use." />
-  <Def id="charcoalTablets" name="Medicinal charcoal" appearance="Black pellets" effect="Reduce poisoning by 5 points. Single use." />
-  <Def id="handLens" name="Hand lens" appearance="Quartz with a handle" effect="Search for traps and hidden doors once with a bonus of 15." />
-  <Def id="trailChalk" name="Trail chalk" appearance="White stick" effect="Set your current surface location as a travel destination, replacing any previous marker. Ten uses." />
-  <Def id="handWarmer" name="Hand warmer" appearance="Warm pouch" effect="Reduce cold stress by 12. Single use." />
-  <Def id="baitNet" name="Bait net" appearance="Small net" effect="Collect two pieces of bait at a fishing spot. Five uses." />
+  <Def id="charcoalTablets" name="Medicinal charcoal" appearance="Black pellets" effect="Reduce poisoning by {power} points. Single use." />
+  <Def id="handLens" name="Hand lens" appearance="Quartz with a handle" effect="Search for traps and hidden doors once with a bonus of {power}." />
+  <Def id="trailChalk" name="Trail chalk" appearance="White stick" effect="Set your current surface location as a travel destination, replacing any previous marker." />
+  <Def id="handWarmer" name="Hand warmer" appearance="Warm pouch" effect="Reduce cold stress by {power}. Single use." />
+  <Def id="baitNet" name="Bait net" appearance="Small net" effect="Collect {power} pieces of bait at a fishing spot." />
   <Def id="healing" name="Healing Potion" />
   <Def id="mana" name="Mana Potion" />
   <Def id="antidote" name="Antidote" />

@@ -9,7 +9,7 @@ internal static class SharedEffects
 {
     static readonly Essence[] core = Enum.GetValues<Essence>();
     public static Essence[] Pool { get; private set; } = core;
-    // Regrowth requires refinement. A raw sprout or spore never regrows a limb.
+    // Regrowth and enhancement require refinement, not a raw sprout or spore.
     public static Essence[] RawPlants { get; private set; } = [];
     static readonly Dictionary<Essence, EffectDefinition> definitions = [];
     static readonly Dictionary<string, Essence> names = new(StringComparer.Ordinal);
@@ -60,6 +60,7 @@ internal static class SharedEffects
                     names.Add(key, id);
                 }
                 if (id == Essence.Regrow) handler ??= new Effect_Regrow { Id = key };
+                if (id == Essence.Enhance) handler ??= new Effect_Enhance { Id = key };
                 if (handler != null && !behaviors.TryAdd(id, handler)) throw e.Error($"重複した効能 {key}");
                 var element = e.Required("element");
                 int pool = e.Number("pool", 30, 100);
@@ -77,7 +78,7 @@ internal static class SharedEffects
         }
         foreach (var id in core) if (!definitions.ContainsKey(id)) throw new InvalidDataException($"効能 {id} がありません。");
         Pool = names.Values.ToArray();
-        RawPlants = Pool.Where(id => id != Essence.Regrow).ToArray();
+        RawPlants = Pool.Where(id => id is not (Essence.Regrow or Essence.Enhance)).ToArray();
     }
 
     // One independent admission roll per candidate. Selection is uniform over

@@ -62,4 +62,5 @@
   <Effect id="Discharge" name="先触れ" itemName="早発" element="電撃" harmful="true" risk="3" pool="60" description="発生待ちの余震や反響を一斉に発動直前へ進める" />
   <Effect id="Deflection" name="罠のすり替え" itemName="すり替え" element="混沌" harmful="false" risk="1" pool="100" description="発見した床の攻撃罠一つを威力1の小石の罠に変える" />
   <Effect id="Regrow" class="Resanagia.Effect_Regrow" name="欠損再生" itemName="再生" element="神聖" harmful="false" risk="1" pool="30" description="失った部位を一つ再生する。生命維持に必要な臓器を優先し、欠損がなければ義肢を生身に戻す" />
+  <Effect id="Enhance" class="Resanagia.Effect_Enhance" name="強化" itemName="強化" element="魔法" harmful="false" risk="1" pool="30" description="装備・ポーション・魔法杖・道具のどれか一つを+1する（最大+10）" />
 </Effects>

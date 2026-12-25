@@ -123,7 +123,7 @@ internal static partial class Discipline
         {
             var prior = g.Formulas.Where(x => x.Spell && x.Year < y && x.SiteId == site.Id).ToArray();
             var parent = prior.Length > 0 && rng.Next(4) == 0 ? Pick(rng, prior) : baseDrug;
-            if (baseDrug.Effects.Any(d => d.Effect == Essence.Regrow) && !baseDrug.Offensive) parent = baseDrug;
+            if (!baseDrug.Offensive && baseDrug.Effects.Any(d => d.Effect is Essence.Regrow or Essence.Enhance)) parent = baseDrug;
             bool offensive = Harmful(parent.Effects[0].Effect);
             var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive).Select(d => d.Effect).ToList();
             var pool = SharedEffects.Pool.Where(e => Harmful(e) == offensive && !related.Contains(e));
@@ -131,7 +131,8 @@ internal static partial class Discipline
             var doses = related.Take(3).Select((op, index) => new Dose(op,
                 Math.Clamp((parent.Effects.FirstOrDefault(d => d.Effect == op)?.Power ?? rng.Next(3, 8)) + rng.Next(-1, 4), 2, 18),
                 index == 0 ? 100 : rng.Next(3, 10) * 10)).ToArray();
-            string title = Title(g, Pick(rng, Omens) + "・" + Flora.Label(doses[0].Effect) +
+            var signature = doses.Any(d => d.Effect == Essence.Enhance) ? Essence.Enhance : doses[0].Effect;
+            string title = Title(g, Pick(rng, Omens) + "・" + Flora.Label(signature) +
                 Pick(rng, offensive ? Curses : Blessings));
             f = new($"spell-{y}", title, y, site.Id, parent.PlantId, parent.LiquidId, doses, parent.Id,
                 true, offensive, 0, 0, 0);
@@ -148,6 +149,16 @@ internal static partial class Discipline
             var liquids = g.Liquids.Where(l => !older.Any(p => p.PlantId == herb.Id && p.LiquidId == l.Id)).ToArray();
             var liquid = y == 1 ? g.Liquids.Single(l => l.Id == "water") :
                 Pick(rng, liquids.Length > 0 ? liquids : g.Liquids.ToArray());
+            // The first generation of alchemists discovers a coating. Its
+            // spell inherits the actual two ingredients in the next cycle.
+            bool coating = y >= 10 && y < 50 && !older.Any(Effect_Enhance.Targeted) &&
+                (y + interval >= 50 || SharedEffects.Admitted(Essence.Enhance, (int)(WorldGen.Sample(g.Seed, y, 6182) % 100)));
+            if (coating)
+            {
+                liquid = g.Liquids.First(l => !Harmful(l.Effect));
+                var safe = g.Plants.Where(p => p.Effect == liquid.Effect).ToArray();
+                herb = safe.Length > 0 ? Pick(rng, safe) : g.Plants.First(p => !Harmful(p.Effect));
+            }
             // Reserve the last research cycle of the founding history for a
             // remedy if no laboratory has discovered one by then.
             bool needsRemedy = y >= 50 && y <= 498 && !older.Any(o => !o.Offensive && o.Effects.Any(d => d.Effect == Essence.Regrow));
@@ -159,12 +170,16 @@ internal static partial class Discipline
             }
             var prior = older.LastOrDefault(p => p.PlantId == herb.Id || p.LiquidId == liquid.Id && p.SiteId == site.Id);
             var doses = Extract(rng, herb, liquid, prior);
+            if (coating)
+                doses = doses.Where(d => d.Effect == herb.Effect || d.Effect == liquid.Effect)
+                    .Append(new Dose(Essence.Enhance, 1, 100)).ToArray();
             // A discovery from refining two safe ingredients, then inherited
             // by the following spell. Preserve both actual source effects.
             if (needsRemedy && !Harmful(herb.Effect) && !Harmful(liquid.Effect) &&
                 (finalCycle || SharedEffects.Admitted(Essence.Regrow, (int)(WorldGen.Sample(g.Seed, y, 6181) % 100))))
                 doses = doses.Take(2).Where(d => !Harmful(d.Effect)).Append(new Dose(Essence.Regrow, 1, 100)).DistinctBy(d => d.Effect).ToArray();
-            string title = Title(g, Pick(rng, Colours) + "・" + herb.Name + "の" + Pick(rng, Forms));
+            string title = Title(g, Pick(rng, Colours) + "・" + herb.Name + "の" +
+                (coating ? Flora.Label(Essence.Enhance) : "") + Pick(rng, Forms));
             f = new($"potion-{y}", title, y, site.Id, herb.Id, liquid.Id, doses, prior?.Id ?? "",
                 false, Harmful(doses[0].Effect), 0, 0, 0);
             text = $"{herb.Name}と{liquid.Name}の{Pick(rng, Methods)}で「{title}」を発見した";
@@ -180,12 +195,20 @@ internal static partial class Discipline
     static Formula ShapeFormula(Random rng, Formula f)
     {
         var profiles = f.Spell ? spellForms : potionForms;
+        bool targeted = !f.Offensive && f.Effects.Any(d => d.Effect == Essence.Enhance);
+        if (targeted)
+        {
+            var preferred = profiles.Where(p => p.Form == (f.Spell ? Shape.接触 : Shape.塗布) && p.Chance(f) > 0).ToArray();
+            if (preferred.Length > 0) profiles = preferred;
+        }
         int roll = rng.Next(profiles.Sum(p => p.Chance(f)));
         var profile = profiles.First(p => (roll -= p.Chance(f)) < 0);
         var form = profile.Form;
         int radius = profile.Radius(rng);
         int range = profile.Range(rng, f.Spell);
         var doses = Exposure.Compose(rng, f.Effects, form);
+        if (targeted)
+            doses = doses.Select(d => d.Effect == Essence.Enhance ? d with { When = Trigger.接触, Power = 1, Chance = 100 } : d).ToArray();
         bool field = form is Shape.霧 or Shape.罠 or Shape.液溜まり || doses.Any(d => d.When == Trigger.滞在);
         return f with
         {

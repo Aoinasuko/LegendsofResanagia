@@ -113,7 +113,7 @@ public static partial class Society
     }
 
     internal static int WeaponPower(Actor a, Item? weapon) => weapon is { Durability: > 0 }
-        ? weapon.Power + SkillDamage(WeaponLevel(a, weapon.BaseId)) : 0;
+        ? weapon.EffectivePower + SkillDamage(WeaponLevel(a, weapon.BaseId)) : 0;
 
     public static int Attack(Actor a) => Stats.Attack(a) + Bonus(a, "攻撃") +
         (a.Weapon is not { Durability: > 0 } && Gear.At(a, WearSlot.OffHand) is not { Durability: > 0 }
@@ -122,12 +122,15 @@ public static partial class Society
 
     // Ordinary armor absorbs blows as a set. Rings and neckwear contribute their
     // magical properties but don't behave like a second suit of plate.
-    static int Guard(Item item) => Gear.Slot(item) switch
+    // Apply the flat enhancement after slot scaling, so even a +1 ring grants one point.
+    static int Guard(Item item) => item.Enhancement + (Gear.Slot(item) switch
     {
         WearSlot.Pet or WearSlot.Body => item.Power,
         WearSlot.Ring or WearSlot.Neck => item.Power / 4,
         _ => (item.Power + 1) / 2
-    };
+    });
+    internal static int EquipmentPower(Item item) => item.Kind == Kind.Armor ? Guard(item) : item.EffectivePower;
+
     public static int Defense(Actor a) => Stats.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
         Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
 

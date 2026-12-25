@@ -73,7 +73,7 @@ public partial class Item
     public Kind Kind;
     public Rarity Rarity;
     public bool Identified;
-    public string Label => ItemPrefixes.Label(this);
+    public string Label => Enhancement == 0 ? ItemPrefixes.Label(this) : $"{ItemPrefixes.Label(this)} +{Enhancement}";
 }
 public partial class Rumor
 {

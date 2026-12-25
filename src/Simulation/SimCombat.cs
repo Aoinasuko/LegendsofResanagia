@@ -234,9 +234,7 @@ public static partial class Sim
             item.Affixes.Where(f => f.Kind == AffixKind.Resist && f.Target == name && !f.Whole).Sum(f => f.Value);
         amount = Scale(amount, ItemWard(element));
         if (magic) amount = Scale(amount, ItemWard("魔法"));
-        if (amount == 0) return;
-        item.Durability = Math.Max(0, item.Durability - amount);
-        if (item.Durability == 0) Stats.Refresh(owner);
+        if (!ItemGuard.Damage(g, owner, item, amount)) return;
         if (Ally(owner)) g.Log(Loc.T("Log.SimCombat.Wear.01", Who(g, owner), item.Label, damage) +
             (item.Durability == 0 ? Loc.T("Log.SimCombat.Wear.02") : Loc.T("Log.SimCombat.Wear.03", item.Durability)));
     }

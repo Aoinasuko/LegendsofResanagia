@@ -5,8 +5,8 @@
   <Text key="Eternal.On">You light {0}.</Text>
   <Text key="Eternal.Lit">Lit. Use to extinguish. Only shines when carried directly. </Text>
   <Text key="Eternal.Unlit">Unlit. Use to light. Carry directly in your pack. </Text>
-  <Text key="Eternal.Sun">Never burns out. Light radius 12. Warmth +5.</Text>
-  <Text key="Eternal.Moon">Needs no fuel. Light radius 16.</Text>
+  <Text key="Eternal.Sun">Never burns out. Light radius {0}. Warmth +5.</Text>
+  <Text key="Eternal.Moon">Needs no fuel. Light radius {0}.</Text>
   <Text key="Eternal.Glow">Everlight</Text>
   <Text key="Eternal.Ray">Ancient {0} Ray</Text>
   <Text key="Eternal.Bolt">Ancient {0} Bolt</Text>

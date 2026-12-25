@@ -27,7 +27,7 @@ internal static class ToolUses
 
     public static void Used(Game g, Item tool, string task, int x, int y, int z)
     {
-        tool.Durability = Math.Max(0, tool.Durability - tools[tool.BaseId].Wear);
+        ItemGuard.Damage(g, g.Player, tool, tools[tool.BaseId].Wear);
         if (tools[tool.BaseId].Handler is { } b && ModHooks.Enabled(b))
             try { b.OnUsed(g, tool, task, x, y, z); }
             catch (Exception ex) { ModHooks.Failed(g, b, ex); }

@@ -66,6 +66,7 @@ public static partial class Sim
 
     static void Blow(Game g, Actor attacker, Actor defender, Item? weapon, bool second, Item? arrow = null)
     {
+        using var impact = new ItemGuard.Impact(g);
         g.MarkCombat(attacker, defender);
         if (arrow != null) CombatVisuals.Spell(g, attacker, defender, "arrow");
         // Snapshot the matchup before the opening attack wakes the target or awards experience.

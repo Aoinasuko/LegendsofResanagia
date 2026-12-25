@@ -246,13 +246,13 @@ internal static class Tactics
         else if (item.Kind == Kind.Potion)
         {
             if (item.Effect is "水" or "毒液" or "変異") Sim.Drink(g, item, a);
-            else if (item.Effect == "魔力") a.Mp = Math.Min(a.MaxMp, a.Mp + item.Power);
-            else if (item.Effect == "解毒") { Sim.Detox(a, item.Power); Sim.Heal(g, a, item.Power / 2); }
-            else Sim.Heal(g, a, item.Power);
+            else if (item.Effect == "魔力") a.Mp = Math.Min(a.MaxMp, a.Mp + item.EffectivePower);
+            else if (item.Effect == "解毒") { Sim.Detox(a, item.EffectivePower); Sim.Heal(g, a, item.EffectivePower / 2); }
+            else Sim.Heal(g, a, item.EffectivePower);
         }
         else
         {
-            int power = Talents.Power(a, item.Effect, item.Power);
+            int power = Talents.Power(a, item.Effect, item.EffectivePower);
             switch (item.Effect)
             {
                 case "治癒": Sim.Heal(g, a, 8 + power * 2); break;

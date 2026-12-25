@@ -78,7 +78,7 @@ internal static class Spellcraft
         // Keep the merchant's established school and the former editions.
         // At each delivery the merchant also studies new local inventions.
         var school = new Random(unchecked(g.Seed + 7103 * mage.Id));
-        var local = Discipline.Spells(g).OrderByDescending(f => f.SiteId == mage.SiteId)
+        var local = Discipline.Spells(g).OrderByDescending(Effect_Enhance.Targeted).ThenByDescending(f => f.SiteId == mage.SiteId)
             .ThenBy(f => f.SiteId == mage.SiteId ? -f.Year : school.Next()).Take(8).ToList();
         foreach (var f in local)
         {

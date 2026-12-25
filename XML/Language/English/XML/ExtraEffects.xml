@@ -60,4 +60,5 @@
   <Def id="Discharge" itemName="Early Release" />
   <Def id="Deflection" itemName="Substitution" />
   <Def id="Regrow" itemName="Regrowth" />
+  <Def id="Enhance" itemName="Enhancement" />
 </Language>

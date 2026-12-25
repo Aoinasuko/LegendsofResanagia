@@ -12,6 +12,11 @@ internal sealed partial class Adventure
 
     void AimSpell(Formula f, Item? item, Action cancel)
     {
+        if (f.Spell && Effect_Enhance.Targeted(f))
+        {
+            Infuse(f, item, cancel);
+            return;
+        }
         targetChoices = null;
         aiming = new(f, item, cancel);
         page = Page.Aim;
@@ -108,7 +113,7 @@ internal sealed partial class Adventure
             return;
         }
         int line = 35;
-        int rank = item?.Power ?? P.SpellRanks.GetValueOrDefault(f.Name, 1);
+        int rank = item?.EffectivePower ?? P.SpellRanks.GetValueOrDefault(f.Name, 1);
         int power = f.Spell ? Math.Max(1, rank + Talents.SpellBonus(P, Arcana.Skill(f))) : Discipline.Bonus(item!);
         foreach (var dose in f.Effects.Take(5))
             c.Print(3, line++, Grid.Cut(Exposure.Description(dose, power), 128), Discipline.Harmful(dose.Effect) ? Coral : Moss);

@@ -45,6 +45,7 @@ internal static partial class Discipline
 
     public static void Apply(Game g, Actor target, Formula f, int bonus, Actor? source = null)
     {
+        using var impact = new ItemGuard.Impact(g);
         foreach (var d in f.Effects)
         {
             if (!target.Alive) break;

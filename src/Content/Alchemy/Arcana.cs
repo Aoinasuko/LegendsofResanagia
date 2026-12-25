@@ -39,7 +39,8 @@ internal static class Arcana
     public static bool Ground(Formula f) => !f.Spell || f.Form is Shape.罠 or Shape.霧;
     public static bool Centered(Formula f) => f.Form == Shape.自己中心 || f.Form == Shape.通常 && !f.Offensive;
     public static bool Aimed(Formula f) => f.Offensive && !Ground(f) && !Centered(f);
-    public static string AimHint(Formula f) => !f.Spell ? Loc.T("Text.Arcana.AimHint.01") : f.Form switch
+    public static string AimHint(Formula f) => Effect_Enhance.Targeted(f) ? Loc.T("Infusion.Hint", Enhancement.Max) :
+        !f.Spell ? Loc.T("Text.Arcana.AimHint.01") : f.Form switch
     {
         Shape.罠 => Loc.T("Text.Arcana.AimHint.02"),
         Shape.霧 => Loc.T("Text.Arcana.AimHint.03"),
@@ -181,11 +182,17 @@ internal static class Arcana
         var aim = Trace(g, caster, f, x, y);
         if (aim.Error != "") return Fail(aim.Error);
         if (!player && f.Offensive && aim.Targets.Any(a => !Matches(g, caster, a, f))) return false;
+        Item? chosen = null;
+        if (Effect_Enhance.Targeted(f) && aim.Targets.Contains(caster))
+        {
+            chosen = Effect_Enhance.Resolve(caster, source);
+            if (chosen == null) return Fail(Loc.T("Infusion.Empty"));
+        }
 
         CombatVisuals.Cast(g, caster, f, aim);
         if (player && source != null) ItemKnowledge.Learn(g, source);
         Study(caster, f);
-        int power = Talents.Power(caster, f.Name, source?.Power ?? caster.SpellRanks.GetValueOrDefault(f.Name, 1));
+        int power = Talents.Power(caster, f.Name, source?.EffectivePower ?? caster.SpellRanks.GetValueOrDefault(f.Name, 1));
         bool witnessed = Sim.Witnessed(g, caster, aim.Targets.FirstOrDefault() ?? caster);
         // A blast can kill the user and scatter the items. Charge the source
         // after validation, before rolling accuracy or applying any effect.
@@ -218,7 +225,9 @@ internal static class Arcana
                 if (!body.Alive) continue;
                 if (player && f.Offensive && (!Aimed(f) || body != aim.Targets[0])) Sim.Provoke(g, body);
                 if (!player && f.Offensive) CreatureLore.Engage(g, caster, body);
-                Discipline.Apply(g, body, f, power, caster);
+                if (body == caster && chosen != null)
+                    Effect_Enhance.Use(caster, chosen, () => { Discipline.Apply(g, body, f, power, caster); return true; });
+                else Discipline.Apply(g, body, f, power, caster);
             }
         if (f.Duration > 0)
         {

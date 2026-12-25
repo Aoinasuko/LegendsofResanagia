@@ -12,7 +12,7 @@ internal static class Fieldwork
     static int Duration(Actor p, int work, int rate) =>
         Math.Max(1, (int)Math.Ceiling(work * 100.0 / (Math.Max(50, rate) * Sim.Speed(p))));
 
-    public static int ToolRating(Item tool) => (tool.Power * 30 + tool.Level + (int)tool.Rarity * 10) * ToolUses.Rate(tool) / 100;
+    public static int ToolRating(Item tool) => (tool.EffectivePower * 30 + tool.Level + (int)tool.Rarity * 10) * ToolUses.Rate(tool) / 100;
 
     public static int DigTime(Actor p, Mining.Work job, Item tool)
     {

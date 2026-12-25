@@ -65,7 +65,7 @@ internal static class Sharing
         if (i.Durability <= 0 || (slot == WearSlot.Pet) != (a.Role == Role.Animal) ||
             Hands.Conflict(a, slot, i) != null) return false;
         var current = Gear.At(a, slot);
-        return current == null || current.Durability <= 0 || current.Power < i.Power;
+        return current == null || current.Durability <= 0 || Society.EquipmentPower(current) < Society.EquipmentPower(i);
     }
 
     static bool Wants(Game g, Actor a, Item i)
@@ -127,7 +127,7 @@ internal static class Sharing
                 ModHooks.Equipment(g, a, i, slot, true);
                 break;
             case Kind.Food: Nutrition.Eat(g, a, i, source: g.Player); break;
-            case Kind.Torch: a.Torch += i.Power; break;
+            case Kind.Torch: a.Torch += i.EffectivePower; break;
             default: a.Bag.Add(i); break;
         }
         return true;

@@ -377,6 +377,7 @@ internal static class BodyEffects
             // Catalog templates and their copies can share an array.
             var list = gear.Affixes.ToList();
             int at = list.FindIndex(match);
+            if (effect == Essence.StripRune && ItemGuard.Blocks(g, a, gear)) return true;
             if (replace(list[at]) is { } rune) list[at] = rune;
             else list.RemoveAt(at);
             gear.Affixes = list.ToArray();
@@ -387,8 +388,7 @@ internal static class BodyEffects
         {
             case Essence.ShatterGear:
                 if (Pick(worn.Where(i => i.Durability > 0)) is not { } broken) return false;
-                broken.Durability = 0;
-                Stats.Refresh(a);
+                if (!ItemGuard.Damage(g, a, broken, broken.Durability)) break;
                 if (a == g.Player || a.Companion) g.Log(Loc.T("Log.BodyEffects.InventoryEffect.01", broken.Label));
                 break;
             case Essence.Disarm:
@@ -405,7 +405,7 @@ internal static class BodyEffects
                 if (best == null || worst == null) return false;
                 int transfer = Math.Min(n * 2, (best.Durability - worst.Durability) / 2);
                 if (transfer <= 0) return false;
-                best.Durability -= transfer;
+                ItemGuard.Damage(g, a, best, transfer);
                 worst.Durability += transfer;
                 Stats.Refresh(a);
                 break;
@@ -428,8 +428,8 @@ internal static class BodyEffects
                 bool diluted = false;
                 foreach (var vial in Inventory.Exposed(a, true).Where(i => Ordinary(i) && i.Kind == Kind.Potion && i.Power > 1))
                 {
-                    vial.Power /= 2;
                     diluted = true;
+                    if (!ItemGuard.Blocks(g, a, vial)) vial.Power /= 2;
                 }
                 return diluted;
             case Essence.SealBag:
@@ -480,7 +480,7 @@ internal static class BodyEffects
             case Essence.HoneBlade:
                 if (Pick(worn.Where(i => i.Kind == Kind.Weapon && Gear.Cuts(i) && !Gear.Bow(i) &&
                     i.Durability > 5 && i.Level < ItemLevels.MaxLevel)) is not { } blade) return false;
-                blade.Durability -= 5;
+                ItemGuard.Damage(g, a, blade, 5);
                 ItemLevels.Apply(blade, blade.Level + n);
                 Stats.Refresh(a);
                 break;
@@ -489,12 +489,14 @@ internal static class BodyEffects
                     e => e with { Whole = true }, armor: true);
             case Essence.Salvage:
                 if (Pick(bag.Where(i => i.Durability == 0 && Smithing.Salvageable(i))) is not { } scrap) return false;
+                if (ItemGuard.Blocks(g, a, scrap)) break;
                 var part = Workshop.Parts[scrap.MaterialId].Create(g);
                 part.Stolen = scrap.Stolen;
                 a.Bag[a.Bag.IndexOf(scrap)] = part;
                 break;
             case Essence.Reforge:
                 if (Pick(worn) is not { } relic) return false;
+                if (ItemGuard.Blocks(g, a, relic)) break;
                 var copy = relic.MakeCopy(g, relic.Identified);
                 Gear.Enchant(g, copy);
                 relic.Affixes = copy.Affixes;

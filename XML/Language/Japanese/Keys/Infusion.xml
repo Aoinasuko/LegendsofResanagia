@@ -1,0 +1,11 @@
+<Language>
+  <Text key="Infusion.Coat">品物に塗る</Text>
+  <Text key="Infusion.Surface">どの品に塗る？</Text>
+  <Text key="Infusion.Choose">どの品を強化する？</Text>
+  <Text key="Infusion.Coated">{0}を塗った。</Text>
+  <Text key="Infusion.Empty">対象にできる品がない。</Text>
+  <Text key="Infusion.Effect">強化 +1（最大+{0}）</Text>
+  <Text key="Infusion.Hint">装備・ポーション・魔法杖・道具を一つ選んで強化する。上限は+{0}。</Text>
+  <Text key="Infusion.Preview">強化値　+{0} → +{1}（最大+{2}）
+同じ品が複数あっても、強化するのは一つ。</Text>
+</Language>

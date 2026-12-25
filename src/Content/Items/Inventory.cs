@@ -67,10 +67,11 @@ internal static class Inventory
         }
     }
 
-    public static bool Destroy(Actor actor, Item item)
+    public static bool Destroy(Actor actor, Item item, Game? g = null)
     {
-        if (item.Rarity == Rarity.Unique || item.Kind == Kind.Container || Markets.Unpaid(item)) return false;
-        return actor.Bag.Remove(item) || actor.Bag.Any(box => box.Contents.Remove(item));
+        if (item.Kind == Kind.Container || Markets.Unpaid(item)) return false;
+        var bag = actor.Bag.Contains(item) ? actor.Bag : actor.Bag.Find(box => box.Contents.Contains(item))?.Contents;
+        return bag != null && !ItemGuard.Blocks(g, actor, item) && bag.Remove(item);
     }
 
     public static bool Accessible(Game g, Item box) =>

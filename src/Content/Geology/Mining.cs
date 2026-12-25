@@ -172,7 +172,7 @@ internal static partial class Mining
         var face = down && g.At(x, y, z).Walkable ? null : tool == Axe ? Wood(g, x, y) : Stone(g, x, y, z);
         var item = BestTool(g, tool, face?.Part.Id, out int rating);
         int skill = Talents.Level(p, tool == Axe ? Talent.伐採 : Talent.採掘);
-        int count = face == null ? 0 : (item?.Power ?? ItemDefinitions.All[tool].Power) +
+        int count = face == null ? 0 : (item?.EffectivePower ?? ItemDefinitions.All[tool].Power) +
             (skill - 1) / (tool == Axe ? 15 : 20);
         if (face != null) count = Math.Clamp(count * face.Yield / 100, 1, 999);
         var retreat = down ? Retreat(g) : null;

@@ -165,6 +165,7 @@ internal static class Exposure
 
     static void PlantEvent(Game g, Actor a, Plant plant, bool air, Actor? source)
     {
+        using var impact = new ItemGuard.Impact(g);
         foreach (var d in plant.Reactions)
         {
             if (!a.Alive) break;

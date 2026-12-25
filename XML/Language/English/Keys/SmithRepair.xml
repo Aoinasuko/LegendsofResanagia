@@ -1,0 +1,19 @@
+<Language>
+  <Text key="UI.Records.Service.02">Buy gear and materials, repair equipment, learn smithing, or use a workbench.</Text>
+  <Text key="Repair.Action">Repair equipment</Text>
+  <Text key="Repair.Description">Restore one worn or carried piece of gear to 100 durability, even if broken. Pay for shop goods first.
+
+The fee rises with rarity, item level and damage. Lost enhancement points stay lost.</Text>
+  <Text key="Repair.Title">{0}  /  Repair equipment    On hand  {1} G</Text>
+  <Text key="Repair.Carried">Bag</Text>
+  <Text key="Repair.Empty">No equipment to repair.</Text>
+  <Text key="Repair.Quote">Durability  {0} → 100
+Fee  {1} G
+On hand  {2} G
+</Text>
+  <Text key="Repair.Short">You need {0} G more.</Text>
+  <Text key="Repair.Balance">After payment  {0} G</Text>
+  <Text key="Repair.Confirm">Pay for the repair?</Text>
+  <Text key="Repair.Unavailable">You cannot request this repair now.</Text>
+  <Text key="Repair.Done">Repaired {0} to 100 durability for {1} G.</Text>
+</Language>
