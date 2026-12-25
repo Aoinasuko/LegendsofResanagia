@@ -14,13 +14,14 @@
   <meta property="og:image" content="https://aoinasuko.github.io/LegendsofResanagia/screens/tavern.png?v=0.03">
   <meta property="og:url" content="https://aoinasuko.github.io/LegendsofResanagia/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=0.03.1">
   <script src="page.js" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3 0-6-1-10 2Zm0 0v14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></symbol>
     <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
@@ -37,6 +38,7 @@
     <nav aria-label="ページ内メニュー">
       <a href="#about" aria-current="location"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>ゲームの説明</a>
       <a href="#download"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
+      <a href="#updates"><svg aria-hidden="true" class="icon"><use href="#history"/></svg>アップデート履歴</a>
       <a href="#gallery"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</a>
     </nav>
     <div class="aside-end">
@@ -110,29 +112,58 @@
           </figure>
         </div>
         <p class="credit">ChatGPTを用いて制作した、色付きの文字で遊ぶターン制ローグライクです。</p>
-      </div>
-    </section>
-    <section class="wrap" id="download" aria-labelledby="download-title">
-      <h2 id="download-title"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</h2>
-      <p class="guide">v0.03 では、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/Strongholds.md">群れが棲みついた洞窟と廃墟</a>が各5種類登場します。1種類につき洞窟は3～5か所、廃墟は0～2か所。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/Rest.md">疲れゲージ</a>が0%になるとその場で眠り込みます。探索前に <kbd>R</kbd> でひと休みしましょう。</p>
-      <div class="install">
-        <div>
-          <h3>Windows 64ビット版</h3>
-          <p>v0.03　/　ZIP 48.6 MiB　/　.NET 同梱</p>
-          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.03/LegendsOfResanagia-v0.03-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
-          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.03">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
-          <p>v0.03 は新しい世界から始まります。<br>前の冒険は v0.02 で続けられます。</p>
-        </div>
-        <div class="steps">
-          <h3>最初の旅に出るには</h3>
+        <details class="steps">
+          <summary>最初の旅に出るには</summary>
           <ol>
             <li>ZIPをすべて展開し、<code>LegendsOfResanagia.exe</code> を起動します。<code>CoreData</code> と <code>Mods</code> は実行ファイルと同じ場所に置いてください。</li>
             <li><kbd>B</kbd> で新しい世界を選び、名前や種族を決めて <kbd>Shift</kbd> + <kbd>Enter</kbd> で出発します。</li>
             <li>矢印キーかテンキーで移動します。<kbd>Enter</kbd> で行動一覧、<kbd>F1</kbd> で手引きを開けます。</li>
           </ol>
           <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/README.md">旅の手引きを読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
-        </div>
+        </details>
       </div>
+    </section>
+    <section class="wrap" id="download" aria-labelledby="download-title">
+      <h2 id="download-title"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</h2>
+      <div class="install">
+        <div>
+          <h3>Windows 64ビット版</h3>
+          <p>v0.03　/　ZIP 48.6 MiB　/　.NET 同梱</p>
+          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.03">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.03/LegendsOfResanagia-v0.03-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
+      </div>
+    </section>
+    <section class="wrap" id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title"><svg aria-hidden="true" class="icon"><use href="#history"/></svg>アップデート履歴</h2>
+      <details open>
+        <summary><span>v0.03</span>疲れと睡眠、群れの棲みか</summary>
+        <ul>
+          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/Rest.md">疲れゲージ</a>を追加しました。16時間起きているとその場で眠り込みます。<kbd>R</kbd> で休息を取りましょう。ベッドや寝袋、宿屋なら早く回復します。</li>
+          <li>住民は空き寝台を探し、野生の生物は巣へ戻ります。生物ごとに「昼行性」「夜行性」「疲れない」を設定できます。悪魔やアンデッドは疲れません。</li>
+          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/Strongholds.md">群れが棲む洞窟と廃墟</a>を各5種類追加しました。1種類につき洞窟は3～5か所、廃墟は0～2か所。オーク <code>o</code>、ゴブリン <code>g</code>、犬 <code>d</code> など17系統のうち、どの群れが棲みついたかが年代記に残ります。</li>
+        </ul>
+        <p>v0.03 は新しい世界から始まります。以前のセーブは残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.02">v0.02</a> で冒険を続けられます。</p>
+      </details>
+      <details>
+        <summary><span>v0.02</span>装備の修理とアイテムの強化</summary>
+        <ul>
+          <li>鍛冶屋で武具や装飾品を修理できます。料金はレアリティ、アイテムレベル、損耗に応じて変わります。</li>
+          <li>強化薬や強化魔法で装備、ポーション、魔法杖、道具を最大 +10 まで強化できます。武器は攻撃力、防具は防御力、薬と杖は効能が強くなります。</li>
+          <li>損傷や破壊を受けると強化値を1消費して防ぎます。ユニーク装備は強化値を消費せずに守られます。</li>
+        </ul>
+        <p>v0.02 は新しい世界から始まります。前の冒険は <a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.01">v0.01</a> で続けられます。</p>
+      </details>
+      <details>
+        <summary><span>v0.01</span>初回配布版</summary>
+        <ul>
+          <li>約500年の歴史を経た世界を旅し、竜リザナギアに挑めます。旅人の死から2年後に、次の世代の冒険が始まります。</li>
+          <li>歴史の始まりには古代のユニーク品が50～70点、街や村が計50～70か所あり、戦争や技術の発展で数が変わります。滅んだ集落では当時の品を拾えます。</li>
+          <li>金貨を宝箱に預けたり、覚えた家具の作り方や料理の製法を旅の手帳に書いて次の旅人に残したりできます。</li>
+          <li>ユニーク道具100種類と冒険用の日用品20種類を収録。時間帯や戦闘に合わせて37曲のBGMが切り替わります。</li>
+        </ul>
+      </details>
+      <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/update.md">更新履歴の全文を読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
     </section>
     <section class="wrap" id="gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</h2>
