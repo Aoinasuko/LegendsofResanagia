@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Gear.Resistance">{0} Resistance</Text>
+  <Text key="Gear.Weakness">{0} Vulnerability</Text>
+  <Text key="Gear.Slayer">{0} Slaying</Text>
+  <Text key="Gear.Decrease">Reduced {0}</Text>
+</Language>

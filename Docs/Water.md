@@ -33,4 +33,4 @@
 
 水面は Z = 0。川は最大五層、海は最大百層の水深を持つ。地表タイルの `Depth` が水深で、同じ X・Y の Z = −Depth までが水中になる。水深とその地点にいる生物の Z を区別し、水面の敵と潜っている旅人は別の層として扱う。
 
-[SimWater.cs](../Simulation/SimWater.cs) で入水、潜水、呼吸、筏を扱う。上下移動は [SimVertical.cs](../Simulation/SimVertical.cs) の `Climb` から呼び出し、呼吸はターン処理で更新する。海に棲む生き物は溺れない。[WaterChecks.cs](../Checks/WaterChecks.cs) は川底、潜水中の保存と再開、上陸、再出航、溺死後の遺品を検証する。
+[SimWater.cs](../src/Simulation/SimWater.cs) で入水、潜水、呼吸、筏を扱う。上下移動は [SimVertical.cs](../src/Simulation/SimVertical.cs) の `Climb` から呼び出し、呼吸はターン処理で更新する。海に棲む生き物は溺れない。[WaterChecks.cs](../Test/WaterChecks.cs) は川底、潜水中の保存と再開、上陸、再出航、溺死後の遺品を検証する。

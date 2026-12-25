@@ -31,11 +31,11 @@
 
 | ファイル | 設定 |
 | --- | --- |
-| [Items.xml](../Core/XML/Items.xml) | `fishingRod` と `fishingBait` を `Tool` として定義。追加道具も `Tool` を使う |
-| [ShopStocks.xml](../Core/XML/ShopStocks.xml) | 販売する店、入荷数と確率 |
-| [Skills.xml](../Core/XML/Skills.xml) | `<Action id="fishing" name="釣り" points="4" />` と種族ごとの `Action:fishing` 適性 |
-| [Cooking.xml](../Core/XML/Cooking.xml) | `Wild type="魚"` が世界生成時の品種候補、`Supply id="fish"` が基本の食材 |
-| [Fishing.xml](../Core/XML/Fishing.xml) | 技能 ID、必要面積、成功率と上限・下限、竿・餌の ID、池の生成、水域ごとの抽選、鮮魚の依頼 |
+| [Items.xml](../XML/Items.xml) | `fishingRod` と `fishingBait` を `Tool` として定義。追加道具も `Tool` を使う |
+| [ShopStocks.xml](../XML/ShopStocks.xml) | 販売する店、入荷数と確率 |
+| [Skills.xml](../XML/Skills.xml) | `<Action id="fishing" name="釣り" points="4" />` と種族ごとの `Action:fishing` 適性 |
+| [Cooking.xml](../XML/Cooking.xml) | `Wild type="魚"` が世界生成時の品種候補、`Supply id="fish"` が基本の食材 |
+| [Fishing.xml](../XML/Fishing.xml) | 技能 ID、必要面積、成功率と上限・下限、竿・餌の ID、池の生成、水域ごとの抽選、鮮魚の依頼 |
 
 `Delivery` の `chance` は集落ごとの発注確率、`minCount` と `maxCount` は尾数の範囲、`goldPerFish` は 1 尾の基本報酬、`goodwill` は好感度の増加量。`chance="0"` で新規の注文を停止できる。依頼作成時には投げ先や餌が決まっていないため、下記の DLL による一投ごとの補正は候補選定に含めない。
 
@@ -43,7 +43,7 @@
 
 追加の独立した `Action` は英字で始まる ID と `name` が必要。ID に使える文字は半角英数字と `.`、`-`、`_`。DLL からは `ModApi.ActionSkills` で ID を列挙し、`ModApi.ActionSkillLevel(actor, id)` と `ModApi.PracticeAction(game, actor, id)` で参照・練習できる。ID に `Action:` は付けない。
 
-水域固有の処理を追加する場合は `Water` の `class` に [Fishing_Behavior](../Content/Fishing/FishingData.cs) の派生クラスを完全修飾名で指定する。次の例は夜に特定の魚を釣りやすくする。
+水域固有の処理を追加する場合は `Water` の `class` に [Fishing_Behavior](../src/Content/Fishing/FishingData.cs) の派生クラスを完全修飾名で指定する。次の例は夜に特定の魚を釣りやすくする。
 
 ```xml
 <Fishing>

@@ -38,9 +38,9 @@
 
 ## 定義を変更する
 
-- [Items.xml](../Core/XML/Items.xml) の `Arrow` が 1 本の原型。初期威力 2 に [材質](Materials.md) の攻撃補正を加え、最低 1 とする。1 本の重さは 40 g に材質の重量倍率を掛けた値。
-- [Arrows.xml](../Core/XML/Arrows.xml) の `size` で 1 束の本数を 1 ～ 99 本に変更できる。`Shaft` の `material` には原型が許可した材質の ID を指定する。初期設定は 7 種類。
-- `Coat` の `effect` は薬の効能、`attack` は [Elements.xml](../Core/XML/Elements.xml) にある攻撃名か「効能・ID」。`powerPercent` は 1 ～ 200。薬の効能ごとに一つずつ設定する。
+- [Items.xml](../XML/Items.xml) の `Arrow` が 1 本の原型。初期威力 2 に [材質](Materials.md) の攻撃補正を加え、最低 1 とする。1 本の重さは 40 g に材質の重量倍率を掛けた値。
+- [Arrows.xml](../XML/Arrows.xml) の `size` で 1 束の本数を 1 ～ 99 本に変更できる。`Shaft` の `material` には原型が許可した材質の ID を指定する。初期設定は 7 種類。
+- `Coat` の `effect` は薬の効能、`attack` は [Elements.xml](../XML/Elements.xml) にある攻撃名か「効能・ID」。`powerPercent` は 1 ～ 200。薬の効能ごとに一つずつ設定する。
 
 ```xml
 <Shaft material="dragonScale" />
@@ -53,4 +53,4 @@
 <Coat effect="火油" attack="効能・Silence" powerPercent="100" />
 ```
 
-[生成と加工](../Content/Arrows/Arrows.cs) ／ [射撃](../Content/Weapons/Weapons.cs) ／ [操作](../Interface/FieldTools.cs) ／ [検証](../Checks/FieldChecks.cs) ／ [共通効能の検証](../Checks/WeaponEffectChecks.cs)
+[生成と加工](../src/Content/Arrows/Arrows.cs) ／ [射撃](../src/Content/Weapons/Weapons.cs) ／ [操作](../src/Interface/FieldTools.cs) ／ [検証](../Test/FieldChecks.cs) ／ [共通効能の検証](../Test/WeaponEffectChecks.cs)

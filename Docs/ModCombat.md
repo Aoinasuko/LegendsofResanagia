@@ -1,6 +1,6 @@
 # 戦闘・出現・魔法を変更する MOD
 
-[拡張候補の調査](ModExpansionAudit.md) の 05・06・11〜16 を扱う。各例は `Mods/<MOD 名>/XML/` に置く。ファイル名はルート要素名に `.xml` を付ける。標準定義は [Core/XML](../Core/XML) にある。既存行の一部変更には `op="merge"`、同じファイルへの新規行の追加には重複しない ID を使う。XML だけの例に DLL は要らない。
+[拡張候補の調査](ModExpansionAudit.md) の 05・06・11〜16 を扱う。各例は `Mods/<MOD 名>/XML/` に置く。ファイル名はルート要素名に `.xml` を付ける。標準定義は [XML](../XML) にある。既存行の一部変更には `op="merge"`、同じファイルへの新規行の追加には重複しない ID を使う。XML だけの例に DLL は要らない。
 
 ## 05　箱の罠と隠し扉
 
@@ -17,7 +17,7 @@
 
 `placement` は `Floor` / `Box` / `Both`。深さと設置場所で絞ってから `weight` で選ぶ。標準 8 種を除外するときは重みを 0 にする。`search` と `disarm` はそれぞれ発見率・解除率から引く値、`bonus` は威力加算。`kind`（`Cut` / `Impact` / `Acid`）、`attack`（属性攻撃名）、`effect`（共通効能 ID）から一つを指定する。`magic="true"` で魔法扱い。`message` は対象名を `{0}` に取れる翻訳キー。追加した `name`・`info` は `Language/English/XML/Traps.xml` でも指定できる。
 
-[Trap_Behavior](../Content/Traps/TrapDefinitions.cs) を `class` に指定すると `Trigger`、`Disarmed` を受け取れる。DLL 独自の作動だけなら上記の効果指定は省略できる。追加罠の参照には `Trap.Id` を使う。
+[Trap_Behavior](../src/Content/Traps/TrapDefinitions.cs) を `class` に指定すると `Trigger`、`Disarmed` を受け取れる。DLL 独自の作動だけなら上記の効果指定は省略できる。追加罠の参照には `Trap.Id` を使う。
 
 ## 06　通常敵の群れ
 
@@ -33,7 +33,7 @@
 
 指定した種は標準抽選から外れ、該当する `Spawn` のみから出現する。各行の重みと標準抽選の `defaultWeight` が競合する。候補に当たらない場合は残った標準種を使う。`pack` は 1〜12 体。安全に置ける周囲の空きマスと同種の生存個体数の上限 `limit` を優先する。同じ種の複数の行には同じ上限を指定する。`caveGuardians` は巨人・悪魔の洞窟枠で、リザナギアの専用枠は独立する。
 
-[Spawn_Behavior](../Content/Spawns/SpawnRules.cs) の `Weight` に `SpawnContext` が渡る。0 を返すと候補から外れる。`Placed` では配置後の集団を受け取れる。
+[Spawn_Behavior](../src/Content/Spawns/SpawnRules.cs) の `Weight` に `SpawnContext` が渡る。0 を返すと候補から外れる。`Placed` では配置後の集団を受け取れる。
 
 ## 11・12・16　音波属性と、準備してから放つ技
 
@@ -72,9 +72,9 @@
 - `Choice` は個別の行動機会に評価する。`combat="true"` は交戦相手が決まった時、既定値の `false` は通常行動の前。`mind` は最低の賢さ。`trait="order" traitMin="40"`、`hurt="true"`、`maxHunger="35"` などで絞る。正の最高点の行を採用し、実行できなければ通常判断へ戻る。同点では先の行が優先される。
 - `Use` は道具や習得した術の判断、`Wait` は待機、`Custom` は DLL の独自行動。`Melee`・`Shoot`・`Skill` は交戦時専用。`Skill` の場合は使用できる技の中から選ぶ。
 
-[Element_Behavior](../Content/Elements/ElementData.cs) の `OnImpact` は軽減後の威力が正で対象が生き残った時に呼ばれる。属性に `class` を付ける際は `id` と `name` の両方を同じ値にする。既存属性を変更する場合は `match="name=火炎"` などで指定する。素材との反応は標準の `Touch` 命令や DLL で組む。
+[Element_Behavior](../src/Content/Elements/ElementData.cs) の `OnImpact` は軽減後の威力が正で対象が生き残った時に呼ばれる。属性に `class` を付ける際は `id` と `name` の両方を同じ値にする。既存属性を変更する場合は `match="name=火炎"` などで指定する。素材との反応は標準の `Touch` 命令や DLL で組む。
 
-[EnemySkill_Behavior](../Content/EnemySkills/EnemySkills.cs) は `CanCast`・`Score`・`Cast`・`Interrupted` に対応する。`class` 指定時は独自技になる。`attack` または `effect` も指定するとその効果の後に `Cast` を呼ぶ。[NpcAction_Behavior](../Content/NpcActions/NpcActions.cs) の `Target` で交戦相手を変更できる。本体は生存・視線・距離・所属を確認する。`Custom` は味方も指定可能。`Score` で候補を評価し、`Custom` の `Act` は行動を消費したら `true` を返す。
+[EnemySkill_Behavior](../src/Content/EnemySkills/EnemySkills.cs) は `CanCast`・`Score`・`Cast`・`Interrupted` に対応する。`class` 指定時は独自技になる。`attack` または `effect` も指定するとその効果の後に `Cast` を呼ぶ。[NpcAction_Behavior](../src/Content/NpcActions/NpcActions.cs) の `Target` で交戦相手を変更できる。本体は生存・視線・距離・所属を確認する。`Custom` は味方も指定可能。`Score` で候補を評価し、`Custom` の `Act` は行動を消費したら `true` を返す。
 
 ## 13　命中判定と耐性の補正
 
@@ -87,7 +87,7 @@
 
 `Aim`・`Attack` は攻撃側、`Dodge`・`Armor`・`Resistance` は防御側を `species`・`passive`・`item` で絞れる。`item` は耐久の残る装備のベース ID。武器の命中判定前に `Aim` と `Dodge`、部位決定後に `Attack` と `Armor`、物理・属性の軽減前に `Resistance` を適用する。条件一致した行を記載順に加算、百分率乗算、DLL 補正、上下限処理の順で重ねる。耐性の最終値は −20〜20。
 
-[Combat_Behavior](../Content/CombatRules/CombatExtensions.cs) の `Modify` と `GameMod.OnStrikeResolved` は `StrikeContext` から武器・矢・部位・属性などを参照できる。部位決定前の `Part` は −1。解決通知には成否と命中部位の減少 HP が渡る。反撃による戦闘通知の再帰は抑止される。
+[Combat_Behavior](../src/Content/CombatRules/CombatExtensions.cs) の `Modify` と `GameMod.OnStrikeResolved` は `StrikeContext` から武器・矢・部位・属性などを参照できる。部位決定前の `Part` は −1。解決通知には成否と命中部位の減少 HP が渡る。反撃による戦闘通知の再帰は抑止される。
 
 ## 14・15　単一効能の薬と複合処方の魔法書
 
@@ -125,9 +125,9 @@
 - 形態は標準の `form` を土台に定義する。半径は両端を含む一様分布。`radiusOdds="3"` なら 1/3 で最大値、残りで最小値になる。`area` は `Square`、`Cross`、`Diamond`、`Circle`。歴史で生まれる術の候補にも含める場合は `Alchemy.xml` の `spells` または `potions` に ID を加える。既存候補も含めたリストで上書きする。
 - `Shape` の `school` に既存呪文名を指定すると、その術の技能成長を参照する。歴史生成では `liquid="water"` で触媒を絞り、`offensive="true"` で攻撃用に限定し、`weight="3"` で抽選の重みを変えられる。すべての液体で支援と攻撃の両方に使える候補を残す。
 
-[Formula_Behavior](../Content/FixedFormulas/FixedFormulas.cs) の `Applied` は直接の適用後に呼ばれる。残留領域で起こる効能は共通の `OnEffect` で扱う。`GameMod.OnArrowCoated` と `OnArrowHit` で塗布後・命中時を扱える。
+[Formula_Behavior](../src/Content/FixedFormulas/FixedFormulas.cs) の `Applied` は直接の適用後に呼ばれる。残留領域で起こる効能は共通の `OnEffect` で扱う。`GameMod.OnArrowCoated` と `OnArrowHit` で塗布後・命中時を扱える。
 
-[Shape_Behavior](../Content/SpellShapes/SpellShapes.cs) は着弾点からの相対座標を受け取る。中心を必ず含め、壁・半径・見通しを本体側で検査する。照準計算・実際の範囲・AI 評価で繰り返し呼ぶため、乱数や状態変更を避ける。次の DLL クラスを `Shape` の `class="Moon.Cross"` に指定すると十字になる。
+[Shape_Behavior](../src/Content/SpellShapes/SpellShapes.cs) は着弾点からの相対座標を受け取る。中心を必ず含め、壁・半径・見通しを本体側で検査する。照準計算・実際の範囲・AI 評価で繰り返し呼ぶため、乱数や状態変更を避ける。次の DLL クラスを `Shape` の `class="Moon.Cross"` に指定すると十字になる。
 
 ```csharp
 using Resanagia;
@@ -141,4 +141,4 @@ public sealed class Cross : Shape_Behavior
 
 ## 検証
 
-`dotnet run -c Release -- --check-mods` で MOD の統合、参照先、DLL の型、定義の読み込みを確認できる。標準の `--check` では [CombatExtensionChecks](../Checks/CombatExtensionChecks.cs) が一時的な定義を使い、追加属性の攻防、技の準備、箱罠、群れの制限、薬、矢、魔法書の範囲を検証する。
+`dotnet run --project src -c Release -- --check-mods` で MOD の統合、参照先、DLL の型、定義の読み込みを確認できる。標準の `--check` では [CombatExtensionChecks](../Test/CombatExtensionChecks.cs) が一時的な定義を使い、追加属性の攻防、技の準備、箱罠、群れの制限、薬、矢、魔法書の範囲を検証する。

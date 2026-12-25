@@ -35,6 +35,6 @@
 
 ## データと検証
 
-[工法の XML](../Core/XML/Furniture.xml) で `Floor` と `Stairs` の材質と必要数を定義する。[Storeys.cs](../Content/Furniture/Storeys.cs) では床の下の地形と、階段の上下それぞれの材質を保存する。階段の両端は同じ平面座標の隣接する階にあり、生成された階段と同じ移動処理を使う。未生成の上空は施工時に必要な座標だけを追加する。
+[工法の XML](../XML/Furniture.xml) で `Floor` と `Stairs` の材質と必要数を定義する。[Storeys.cs](../src/Content/Furniture/Storeys.cs) では床の下の地形と、階段の上下それぞれの材質を保存する。階段の両端は同じ平面座標の隣接する階にあり、生成された階段と同じ移動処理を使う。未生成の上空は施工時に必要な座標だけを追加する。
 
-[StoreyChecks.cs](../Checks/StoreyChecks.cs) で、掘削後の穴、床の施工と再開口、上下からの階段建築、上階の増築、3 階での保存と帰還、橋や階段の破壊による崩落を検証する。
+[StoreyChecks.cs](../Test/StoreyChecks.cs) で、掘削後の穴、床の施工と再開口、上下からの階段建築、上階の増築、3 階での保存と帰還、橋や階段の破壊による崩落を検証する。

@@ -1,10 +1,10 @@
 # バイオームと構造物の XML
 
-世界を作るときに [Biomes.xml](../Core/XML/Biomes.xml) の地形候補を使い、500 年の歴史を進めながら [Structures.xml](../Core/XML/Structures.xml) の設計に従って建造物や遺跡を配置する。設計の変更は新しい世界で確かめる。バイオームや設計の番号は定義の順序で変わるため、開発中のデータ変更後に以前のセーブを読み直す運用は想定しない。
+世界を作るときに [Biomes.xml](../XML/Biomes.xml) の地形候補を使い、500 年の歴史を進めながら [Structures.xml](../XML/Structures.xml) の設計に従って建造物や遺跡を配置する。設計の変更は新しい世界で確かめる。バイオームや設計の番号は定義の順序で変わるため、開発中のデータ変更後に以前のセーブを読み直す運用は想定しない。
 
 ## 湿地を追加する
 
-[Biomes.xml](../Core/XML/Biomes.xml) の `<Biomes>` 内に次の定義を追加する。`Marsh` は新しい ID。C# の列挙型への追記は不要。
+[Biomes.xml](../XML/Biomes.xml) の `<Biomes>` 内に次の定義を追加する。`Marsh` は新しい ID。C# の列挙型への追記は不要。
 
 ```xml
 <Biome id="Marsh" name="湿地" zone="4" weight="30" glyph="%" color="71C398"
@@ -30,12 +30,12 @@
 
 ### 動植物と資源
 
-- `wildlife="Forest"` は森林と同じ動物を出す指定。独自に用意するときは [Creatures.xml](../Core/XML/Creatures.xml) に `<Wildlife biome="Marsh" color="71C398">` を追加し、ほかの地域と同じ形式で `Animal` を 10 ～ 15 種書く。独自の `Wildlife` があればそちらを使う。
-- 生成される植物には追加した地域も選ばれる。固定の植物を育てたい場合は [Plants.xml](../Core/XML/Plants.xml) の `biomes` に `Marsh` を加える。鉱石や樹種の産地は [Geology.xml](../Core/XML/Geology.xml) の `biomes` で指定できる。
+- `wildlife="Forest"` は森林と同じ動物を出す指定。独自に用意するときは [Creatures.xml](../XML/Creatures.xml) に `<Wildlife biome="Marsh" color="71C398">` を追加し、ほかの地域と同じ形式で `Animal` を 10 ～ 15 種書く。独自の `Wildlife` があればそちらを使う。
+- 生成される植物には追加した地域も選ばれる。固定の植物を育てたい場合は [Plants.xml](../XML/Plants.xml) の `biomes` に `Marsh` を加える。鉱石や樹種の産地は [Geology.xml](../XML/Geology.xml) の `biomes` で指定できる。
 
 ## 湿地に生まれる迷宮を追加する
 
-上の湿地を追加した後、[Structures.xml](../Core/XML/Structures.xml) の `<Structures>` 内に次を追加する。`Generator` は各階の作り方、`Depth` は階数の抽選、`Family` は設計の共通条件、`Form` は個別の基礎形を表す。
+上の湿地を追加した後、[Structures.xml](../XML/Structures.xml) の `<Structures>` 内に次を追加する。`Generator` は各階の作り方、`Depth` は階数の抽選、`Family` は設計の共通条件、`Form` は個別の基礎形を表す。
 
 ```xml
 <Generator id="reedGallery">
@@ -85,8 +85,8 @@
           generator="gallery" minLevel="60" maxLevel="65" biomes="Marsh" />
 ```
 
-滅亡した街の廃墟は `Ruin` でレベル範囲、危険度 `difficulty`、壁の残り方 `wallSurvival` を決める。壁一枚ごとに指定値の逆数の確率で残り、標準の 3 なら約 3 分の 1。扉は取り除かれる。
+滅亡した街の廃墟は `Ruin` でレベル範囲、危険度 `difficulty`、壁の残り方 `wallSurvival` を決める。壁一枚ごとに指定値の逆数の確率で残り、標準の 3 なら約 3 分の 1。扉は取り除かれる。`minRemnants` と `maxRemnants` で[遺留品](Markets.md)の点数を指定できる。範囲は 0～32、標準は 1～3。両方を 0 にすると通常商品は残らない。
 
 ## 確認方法
 
-リポジトリ直下で `dotnet run -c Release -- --validate-data` を実行すると XML の参照と命令を検査できる。標準設定の一括検証は `dotnet run -c Release -- --check --preview`。[DefinitionChecks.cs](../Checks/DefinitionChecks.cs) はメモリ上で湿地と専用の塔を追加し、自然地形、気温、動植物、階段、魔術師、宝物の生成と不正な命令の拒否を確認する。
+リポジトリ直下で `dotnet run --project src -c Release -- --validate-data` を実行すると XML の参照と命令を検査できる。標準設定の一括検証は `dotnet run --project src -c Release -- --check --preview`。[DefinitionChecks.cs](../Test/DefinitionChecks.cs) はメモリ上で湿地と専用の塔を追加し、自然地形、気温、動植物、階段、魔術師、宝物の生成と不正な命令の拒否を確認する。

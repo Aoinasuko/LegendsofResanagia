@@ -1,0 +1,15 @@
+<Language>
+  <Text key="Artifact.Urn">鑑定済みの品を1点、価格の{0}%の金貨に変える。貴重品、盗品、記録や中身のある品は不可。</Text>
+  <Text key="Artifact.Prospect">同じ階の{0}マス以内で採掘できる最寄りの鉱石や宝石を探す。</Text>
+  <Text key="Artifact.Storm">視界内の4マス以内の敵すべてに電撃 {0}。</Text>
+  <Text key="Artifact.Interval">再使用間隔 {0}ターン　残り {1}</Text>
+  <Text key="Artifact.Choose">金貨に変える品を選ぶ</Text>
+  <Text key="Artifact.Wait">あと{0}ターンで使える。</Text>
+  <Text key="Artifact.NoVein">近くに鉱脈がない。</Text>
+  <Text key="Artifact.NoFoe">近くに敵がいない。</Text>
+  <Text key="Artifact.Vein">{0}を感知した。{1}に{2}マス。</Text>
+  <Text key="Artifact.Activated">{0}の力を解き放った。</Text>
+  <Text key="Artifact.Gold">{0}が{1} Gに変わった。</Text>
+  <Text key="Artifact.Confirm">{0}を1点失い、{1} Gを得る。元に戻せない。実行する？</Text>
+  <Text key="Artifact.NoItem">変換できる品がない。</Text>
+</Language>

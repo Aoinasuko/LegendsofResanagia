@@ -33,4 +33,4 @@
 
 本に記録するのは読んだ回数で、術のストックは旅人ごとに保存する。0 回も記録しておくため、保存して再開しても使い切った術の回数は戻らない。NPC は術のストックを消費しない。
 
-読書時の加算は [Reading.cs](../Content/Alchemy/Reading.cs)、詠唱条件と消費は [Mana.cs](../Content/Alchemy/Mana.cs)、画面の操作と保存の検証は [SpellStockChecks.cs](../Checks/SpellStockChecks.cs) を参照。
+読書時の加算は [Reading.cs](../src/Content/Alchemy/Reading.cs)、詠唱条件と消費は [Mana.cs](../src/Content/Alchemy/Mana.cs)、画面の操作と保存の検証は [SpellStockChecks.cs](../Test/SpellStockChecks.cs) を参照。

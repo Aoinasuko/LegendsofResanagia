@@ -21,11 +21,11 @@
 
 | 入口 | 現行の対応 | 制約 |
 |---|---|---|
-| [本体の 31 種類の XML](../Core/XML) | 要素の追加・変更・置換・削除。新しい武器、通常敵、バイオーム、既存の命令を組み合わせたダンジョンなど | ファイル名、属性、参照先は本体の検査を受ける。要素が読めても、ゲーム内の入手・利用経路が全て自動で増えるわけではない |
-| [定義に紐付くクラス](../Engine/Modding/ModApi.cs#L24) | 品物・武器・防具に `Item_Behavior`、指定品種に `Item_Usable`、先天能力の Special に `Passive_Behavior`、共通効能に `Effect_Behavior` | `class` を登録できるのは対応する読込処理がある定義だけ。`Configure` へ渡す前にも XML の検査がある |
-| [GameMod の 12 通知](../Engine/Modding/ModApi.cs#L7) | 定義読込、世界生成、主人公決定、保存・再開、ターン開始・終了、日付変更、被害、死亡、品物使用、共通効能 | 生成中の各年、個々の生物の行動選択、売買や依頼の成立など、専用の通知がない場面もある |
-| [公開 API と保存領域](../Engine/Modding/ModApi.cs#L58) | 品物生成、効能適用、ダメージ、先天能力の着脱。世界・生物・品物の `ModData` に文字列を保存できる | 公開された本体クラスの操作も可能。多くの定義表、画面、選択処理は内部実装で、直接状態を書き換えると本体の検査や通知を通らない |
-| [翻訳・生成文](../Core/Language) | 日本語キー、別言語の XML ラベル、銘、語彙、年代記の構文と情景 | 文面の追加と、シミュレーションで新しい事件を発生させることは別の処理 |
+| [本体の 31 種類の XML](../XML) | 要素の追加・変更・置換・削除。新しい武器、通常敵、バイオーム、既存の命令を組み合わせたダンジョンなど | ファイル名、属性、参照先は本体の検査を受ける。要素が読めても、ゲーム内の入手・利用経路が全て自動で増えるわけではない |
+| [定義に紐付くクラス](../src/Engine/Modding/ModApi.cs#L24) | 品物・武器・防具に `Item_Behavior`、指定品種に `Item_Usable`、先天能力の Special に `Passive_Behavior`、共通効能に `Effect_Behavior` | `class` を登録できるのは対応する読込処理がある定義だけ。`Configure` へ渡す前にも XML の検査がある |
+| [GameMod の 12 通知](../src/Engine/Modding/ModApi.cs#L7) | 定義読込、世界生成、主人公決定、保存・再開、ターン開始・終了、日付変更、被害、死亡、品物使用、共通効能 | 生成中の各年、個々の生物の行動選択、売買や依頼の成立など、専用の通知がない場面もある |
+| [公開 API と保存領域](../src/Engine/Modding/ModApi.cs#L58) | 品物生成、効能適用、ダメージ、先天能力の着脱。世界・生物・品物の `ModData` に文字列を保存できる | 公開された本体クラスの操作も可能。多くの定義表、画面、選択処理は内部実装で、直接状態を書き換えると本体の検査や通知を通らない |
+| [翻訳・生成文](../XML/Language) | 日本語キー、別言語の XML ラベル、銘、語彙、年代記の構文と情景 | 文面の追加と、シミュレーションで新しい事件を発生させることは別の処理 |
 
 ### 最小 MOD を使った確認
 
@@ -46,23 +46,23 @@
 
 ### A　エラーの発生元と競合を追えるようにする
 
-上の「釣り」のエラーには `Core/XML/Skills.xml` の 1 行目、松明の `fuel` には `Core/XML/Items.xml` の 54 行目が表示された。変更を書いたのは MOD 側。現状は[要素の移動と属性の上書き](../Engine/Modding/XmlDefinitions.cs#L42)を行った後、[統合された要素の場所](../Engine/XmlData.cs#L64)を使ってエラーを表示する。
+上の「釣り」のエラーには `XML/Skills.xml` の 1 行目、松明の `fuel` には `XML/Items.xml` の 54 行目が表示された。変更を書いたのは MOD 側。現状は[要素の移動と属性の上書き](../src/Engine/Modding/XmlDefinitions.cs#L42)を行った後、[統合された要素の場所](../src/Engine/XmlData.cs#L64)を使ってエラーを表示する。
 
 - 要素と変更属性ごとに MOD ID、元のファイル・行、対象 ID を記録する。検査時は変更側を先に、元定義を補足で表示する。
 - 同じ属性を複数の MOD が変更した場合は、適用順と最終値を検査レポートに出す。意図した上書きもあるため、競合だけを理由に起動を止めない。
-- [依存先の確認](../Engine/Modding/ContentPacks.cs#L84)に必要な API 版と依存 MOD の対応版を加える。DLL の実行許可は引き続き利用者側で管理する。
+- [依存先の確認](../src/Engine/Modding/ContentPacks.cs#L84)に必要な API 版と依存 MOD の対応版を加える。DLL の実行許可は引き続き利用者側で管理する。
 
 ### B　表示名・定義 ID・セーブ内の番号を分ける
 
-[追加バイオーム](../Content/Biomes/BiomeData.cs#L29)は読み込んだ順に番号が付き、[構造物](../Content/Structures/StructureCatalog.cs#L36)は基本形の件数と添字で設計を復元する。[現在の構成照合](../Engine/Modding/ContentPacks.cs#L18)は MOD ID・申告版・順序・コード許可に基づくため、同じ版で定義を並べ替えると、保存した番号の解釈が変わり得る。
+[追加バイオーム](../src/Content/Biomes/BiomeData.cs#L29)は読み込んだ順に番号が付き、[構造物](../src/Content/Structures/StructureCatalog.cs#L36)は基本形の件数と添字で設計を復元する。[現在の構成照合](../src/Engine/Modding/ContentPacks.cs#L18)は MOD ID・申告版・順序・コード許可に基づくため、同じ版で定義を並べ替えると、保存した番号の解釈が変わり得る。
 
 - 新しい定義には `ModId.localId` のような固定 ID を使う。数値を保存する表は ID 対応表を照合し、食い違う場合は該当する定義を示す。翻訳だけの変更で再開を妨げない。
-- [王国名の末尾で王号と唯一品の候補を決める箇所](../Content/Relics/SocietyRelics.cs#L61)は政体 ID、[ログの色](../Interface/Log.cs#L33)はメッセージ種別、[侵食の色](../Interface/Farming.cs#L130)は出来事の種別に移す。訳文や MOD の命名が判定を変えないようにする。
+- [王国名の末尾で王号と唯一品の候補を決める箇所](../src/Content/Relics/SocietyRelics.cs#L61)は政体 ID、[ログの色](../src/Interface/Log.cs#L33)はメッセージ種別、[侵食の色](../src/Interface/Farming.cs#L130)は出来事の種別に移す。訳文や MOD の命名が判定を変えないようにする。
 - 実装で保存形式が変わる段階で `Store.Version` を更新する。開発中の旧版変換は対象外。今回の調査では保存形式を変えていない。
 
 ### C　新しい XML 表と DLL 専用設定を登録できるようにする
 
-[現在の読込順](../Engine/XmlData.cs#L11)では XML の一覧を作成してから DLL を読む。存在しない表は[一覧作成時](../Engine/Modding/XmlDefinitions.cs#L11)に拒否される。DLL が独自ファイルを自分で読むことはできるが、本体の差分適用、翻訳、エラー表示を共用できない。
+[現在の読込順](../src/Engine/XmlData.cs#L11)では XML の一覧を作成してから DLL を読む。存在しない表は[一覧作成時](../src/Engine/Modding/XmlDefinitions.cs#L11)に拒否される。DLL が独自ファイルを自分で読むことはできるが、本体の差分適用、翻訳、エラー表示を共用できない。
 
 1. パック順とコード許可を確認した後、許可済み DLL が表名、定義型、検証関数を登録する段階を設ける。
 2. 登録した表と本体の表に差分を適用し、ID を先に収集する。参照先を解決してから既存の `OnDefinitionsLoaded` を呼ぶ。
@@ -72,16 +72,16 @@
 
 | 操作 | 現状で注意する経路 | 提案 |
 |---|---|---|
-| 生成 | [定義から作る処理](../Content/Items/ItemDefinitions.cs#L59)は `OnCreated` を呼ぶ。[工房の原型から作る複製](../Content/Items/SocietyCatalog.cs#L134)は `ModData` をコピーする | 原型と実物を区別する。実物の確定時に入手元を渡し、個体ごとの刻印や初期回数を一度だけ決める |
-| 着脱 | [通常の着脱](../Content/Armor/GearLoadout.cs#L83)で通知。[欠損落下](../Content/Armor/Hands.cs#L46)、[防具立て](../Content/Furniture/Construction.cs#L367)、[共有品の着用](../Content/Items/Sharing.cs#L123)は `Gear.Set` を直接呼ぶ | 変更前後の差分を理由付きで通知。一式交換は全枠が確定してから外した品、着けた品の順に各 1 回。失敗・表示用コピー・セーブ再開では発火させない |
-| 使用 | [主人公の通常使用](../Content/Items/SocietyEquipment.cs#L194)と [NPC の消費処理](../Simulation/Tactics.cs#L213)が別経路 | NPC の候補評価と対象選択を分離し、実行時は共通の使用判定と消費処理を通す。成功時だけ使用者と対象を通知する |
+| 生成 | [定義から作る処理](../src/Content/Items/ItemDefinitions.cs#L59)は `OnCreated` を呼ぶ。[工房の原型から作る複製](../src/Content/Items/SocietyCatalog.cs#L134)は `ModData` をコピーする | 原型と実物を区別する。実物の確定時に入手元を渡し、個体ごとの刻印や初期回数を一度だけ決める |
+| 着脱 | [通常の着脱](../src/Content/Armor/GearLoadout.cs#L83)で通知。[欠損落下](../src/Content/Armor/Hands.cs#L46)、[防具立て](../src/Content/Furniture/Construction.cs#L367)、[共有品の着用](../src/Content/Items/Sharing.cs#L123)は `Gear.Set` を直接呼ぶ | 変更前後の差分を理由付きで通知。一式交換は全枠が確定してから外した品、着けた品の順に各 1 回。失敗・表示用コピー・セーブ再開では発火させない |
+| 使用 | [主人公の通常使用](../src/Content/Items/SocietyEquipment.cs#L194)と [NPC の消費処理](../src/Simulation/Tactics.cs#L213)が別経路 | NPC の候補評価と対象選択を分離し、実行時は共通の使用判定と消費処理を通す。成功時だけ使用者と対象を通知する |
 
 特に、装備中だけ先天能力を付与する MOD では、外れたことを受け取れないと補正が残り得る。武器の落下と一式交換を最初の回帰テストにする。
 
 ### E　MOD 向けの参照・抽選・実行を分ける
 
-- [ModApi](../Engine/Modding/ModApi.cs#L58) の品目・能力・効能に加えて、生物、施設、技能、材料、製法も ID で検索できる読み取り用の情報を公開する。対象の有無や使用不能の理由も返す。
-- [世界の乱数](../Engine/Model.cs#L102)は共有されている。追加抽選には世界の種、MOD ID、イベント ID、対象 ID、年や通算ターンから再現できる乱数を渡す。画面のプレビューや NPC の候補評価で世界の乱数を進めない。
+- [ModApi](../src/Engine/Modding/ModApi.cs#L58) の品目・能力・効能に加えて、生物、施設、技能、材料、製法も ID で検索できる読み取り用の情報を公開する。対象の有無や使用不能の理由も返す。
+- [世界の乱数](../src/Engine/Model.cs#L102)は共有されている。追加抽選には世界の種、MOD ID、イベント ID、対象 ID、年や通算ターンから再現できる乱数を渡す。画面のプレビューや NPC の候補評価で世界の乱数を進めない。
 - 候補提示・可否判定、実行、確定通知を分ける。表示や検索で持ち物を消費しない。実行直前に本体が対象・所有権・費用を再確認する。複数 MOD が同じ候補を変更するときの順序も定める。
 
 ## ゲーム側の拡張候補 32 件
@@ -92,53 +92,53 @@
 
 | # | 対象・順 | 現在の制約と根拠 | XML で追加するもの | DLL で追加する処理 |
 |---|---|---|---|---|
-| 01 | 店・行商　優先 | [店の補充](../Society/Markets.cs#L91)は施設別。5～7 日間隔、対象品の未鑑定率 30%。[行商の仕入れ](../Society/Caravans.cs#L90)にも件数制限 | 店別の商品 ID・タグ、地域、技術、補充数・周期、未鑑定率、行商の需要 | 入荷候補の追加・重み変更、支払い成立後の通知 |
-| 02 | 戦利品　優先 | [通常の宝物](../Content/Items/SocietyCatalog.cs#L147)は武器・防具・薬・魔法書・巻物の 5 分類。鞄や[魔法杖](../Content/Wands/Wands.cs#L87)には別の処理がある | 出現元、階層、難度、敵種、数量、希少度、重み、抽選なしの確率 | 敵や発見者の状態に応じた候補補正、生成確定後の通知。唯一品の重複防止は本体 |
-| 03 | 旅立ち　優先 | [初期装備](../Content/Items/SocietyCatalog.cs#L286)は 80 G、武具、松明 2、薬、魔法書、糧食 6 が基本。[子への継承](../Interface/Family.cs#L140)は既存の本人を引き継ぐ | 経歴、種族条件、所持金、装備、初期技能、開始地の候補 | 開始地を評価し、新規冒険者と継承者を区別して通知。従来の `OnHeroStarted` は両方で発火 |
-| 04 | 伐採・採掘　優先 | [道具判定・仕入れ](../Content/Geology/Mining.cs#L19)が `loggingAxe`、`shovel`、`pickaxe` の 3 ID に依存 | 伐採、穴掘り、採鉱の用途、対象材質、速度、耐久消費 | [D の自動選択](../Simulation/Fieldwork.cs#L15)に適性を返す。複合道具の作業後効果も扱う |
-| 05 | 罠・隠し扉　優先 | [配置](../Content/Structures/Mechanisms.cs#L5)は 8 種から選択し、対象の宝箱は 55% の確率。[発動](../Content/Structures/Traps.cs#L158)も種類別 | 床・箱の別、深度、重み、探知・解除難度、効果 ID、発動文 | 引き寄せ、転送などの特殊な作動。検索と解除は既存の s・C を共用 |
-| 06 | 敵の出現　優先 | 種の追加は可能。[通常敵の段階・固有種の枠](../Content/Creatures/CreatureDefinitions.cs#L263)と[階層別の配置](../Content/Creatures/SimBestiary.cs#L206)は固定 | 生息地、時間帯、階、危険度、出現重み、群れ、世界ごとの上限 | 出現可否の判定と配置後の群れ編成。リザナギアの一体保証を保つ |
-| 07 | 住民の依頼　優先 | [薬草・物資・肉・討伐](../Society/Errands.cs#L3)の 4 種、15 日周期、掲示枠は最大 5。報酬と好感度も個別処理 | 発注条件、目標、更新周期、期限、報酬表、友好度、文章キー | 護衛、配達、調査等の達成判定。受注・失効・報告の通知と報酬の二重受取防止 |
-| 08 | 施設・ギルド　次 | [施設の種類と配置](../Content/Structures/WorldStructures.cs#L86)は本体管理。支部は追加可能だが[サービスは訓練・魔法・盗品の 3 系統](../Content/Guilds/Guilds.cs#L3) | 施設 ID、用途、規模、配置率、職業、営業時間、料金、記号・色 | 新サービスの選択肢と実行。例として漁師組合の釣り場案内、修理工房 |
+| 01 | 店・行商　優先 | [店の補充](../src/Society/Markets.cs#L91)は施設別。5～7 日間隔、対象品の未鑑定率 30%。[行商の仕入れ](../src/Society/Caravans.cs#L90)にも件数制限 | 店別の商品 ID・タグ、地域、技術、補充数・周期、未鑑定率、行商の需要 | 入荷候補の追加・重み変更、支払い成立後の通知 |
+| 02 | 戦利品　優先 | [通常の宝物](../src/Content/Items/SocietyCatalog.cs#L147)は武器・防具・薬・魔法書・巻物の 5 分類。鞄や[魔法杖](../src/Content/Wands/Wands.cs#L87)には別の処理がある | 出現元、階層、難度、敵種、数量、希少度、重み、抽選なしの確率 | 敵や発見者の状態に応じた候補補正、生成確定後の通知。唯一品の重複防止は本体 |
+| 03 | 旅立ち　優先 | [初期装備](../src/Content/Items/SocietyCatalog.cs#L286)は 80 G、武具、松明 2、薬、魔法書、糧食 6 が基本。[子への継承](../src/Interface/Family.cs#L140)は既存の本人を引き継ぐ | 経歴、種族条件、所持金、装備、初期技能、開始地の候補 | 開始地を評価し、新規冒険者と継承者を区別して通知。従来の `OnHeroStarted` は両方で発火 |
+| 04 | 伐採・採掘　優先 | [道具判定・仕入れ](../src/Content/Geology/Mining.cs#L19)が `loggingAxe`、`shovel`、`pickaxe` の 3 ID に依存 | 伐採、穴掘り、採鉱の用途、対象材質、速度、耐久消費 | [D の自動選択](../src/Simulation/Fieldwork.cs#L15)に適性を返す。複合道具の作業後効果も扱う |
+| 05 | 罠・隠し扉　優先 | [配置](../src/Content/Structures/Mechanisms.cs#L5)は 8 種から選択し、対象の宝箱は 55% の確率。[発動](../src/Content/Structures/Traps.cs#L158)も種類別 | 床・箱の別、深度、重み、探知・解除難度、効果 ID、発動文 | 引き寄せ、転送などの特殊な作動。検索と解除は既存の s・C を共用 |
+| 06 | 敵の出現　優先 | 種の追加は可能。[通常敵の段階・固有種の枠](../src/Content/Creatures/CreatureDefinitions.cs#L263)と[階層別の配置](../src/Content/Creatures/SimBestiary.cs#L206)は固定 | 生息地、時間帯、階、危険度、出現重み、群れ、世界ごとの上限 | 出現可否の判定と配置後の群れ編成。リザナギアの一体保証を保つ |
+| 07 | 住民の依頼　優先 | [薬草・物資・肉・討伐](../src/Society/Errands.cs#L3)の 4 種、15 日周期、掲示枠は最大 5。報酬と好感度も個別処理 | 発注条件、目標、更新周期、期限、報酬表、友好度、文章キー | 護衛、配達、調査等の達成判定。受注・失効・報告の通知と報酬の二重受取防止 |
+| 08 | 施設・ギルド　次 | [施設の種類と配置](../src/Content/Structures/WorldStructures.cs#L86)は本体管理。支部は追加可能だが[サービスは訓練・魔法・盗品の 3 系統](../src/Content/Guilds/Guilds.cs#L3) | 施設 ID、用途、規模、配置率、職業、営業時間、料金、記号・色 | 新サービスの選択肢と実行。例として漁師組合の釣り場案内、修理工房 |
 
 ### 行動・戦闘・魔法
 
 | # | 対象・順 | 現在の制約と根拠 | XML で追加するもの | DLL で追加する処理 |
 |---|---|---|---|---|
-| 09 | 行動検索・キー　優先 | [キー表](../Engine/Shortcuts.cs#L5)、[周辺と全行動](../Interface/Actions.cs#L29)、[実行](../Interface/Commands.cs#L32)が別々。お気に入りは行動 ID を保存 | 固定の行動 ID、説明、分類、既定キー、省略可能な対象指定、危険確認 | 可否・理由、対象候補、実行結果と消費時間。キー未設定でも検索とお気に入りから実行可能にする |
-| 10 | 独立した技能　優先 | [武器・術の自動登録と派生技能](../Content/Skills/SkillDefinitions.cs#L138)は既存。独立行動は [Talent の 20 種](../Content/Skills/Talents.cs#L5) | 任意の技能 ID、関係能力、種族適性、経験曲線、対象行動 | 独自の判定式と習得条件。09 と連動して釣り・演奏・調査を追加 |
-| 11 | NPC の判断　次 | [行動順](../Simulation/SimAi.cs#L282)と[薬・巻物等の評価](../Simulation/Tactics.cs#L155)は固定。世界の 1 ターンと各生物の行動回数は異なる | 行動候補、重み、賢さ、性格、危険度、空腹や負傷の条件 | 個別の行動機会に評価点と対象を返す。移動可能性、視界、消費時間、失敗時の代替行動は本体 |
-| 12 | 敵の技　次 | [敵の技指定](../Content/Creatures/CreatureDefinitions.cs#L94)に既存の属性攻撃や共通効能を使えるが、[射程、MP、再使用時間](../Simulation/SimCombat.cs#L305)は共通処理に固定 | 技 ID、消費、射程、予備動作、再使用時間、発動条件 | 特殊な詠唱・中断・対象選択。例として味方を守る結界を優先する魔術師 |
-| 13 | 命中・装備・先天能力　次 | [OnDamage](../Simulation/SimCombat.cs#L65) は命中後。命中・攻防には[個別の能力 ID 判定](../Content/Passives/PassiveActions.cs#L78)が残る。[付与](../Content/Enchantments/Gear.cs#L5)は 6 分類 | 発動時点、条件、補正値、確率、上限、重複方法 | 命中前、耐性計算前、解決後に武器・矢・部位・属性・結果を渡す。反撃の再帰を制御 |
-| 14 | 固定薬・書物・矢　優先 | [固定品の効能名と各 40 品の上限](../Content/Items/ItemDefinitions.cs#L126)がある。[矢に使う油](../Content/Arrows/Arrows.cs#L20)も 3 種。歴史生成の処方とは別経路 | 固定処方 ID、参照する共通効能、飲む・読む・塗る等の用途、工房での流通条件 | 対象選択、塗布後や命中時の処理。既存の共通効能だけで作れる薬は XML で完結 |
-| 15 | 呪文の形と発動条件　次 | [呪文 6 形態・薬 4 形態](../Content/Alchemy/Alchemy.cs#L20)からの選択と[経路・トリガー](../Content/Reactions/Exposure.cs#L3)の組合せは可能 | 形態 ID、射程・半径の分布、流派、対象条件、滞在間隔、触媒ごとの傾向 | 扇形・連鎖型などの範囲計算。[照準の予告](../Content/Alchemy/Arcana.cs#L39)、実際の発動、AI の巻き込み評価に同じ計算を使う |
-| 16 | 新しい属性　後 | [9 属性](../Content/Elements/ElementData.cs#L17)の派生攻撃は追加可能。[共通効能の検査](../Content/Effects/SharedEffects.cs#L47)もこの表に依存 | 属性 ID、表示、耐性、種族差、素材との反応、傷名。例として音波 | 特殊な伝播。属性 ID の登録を効能・先天能力より先に行い、効果参照は後から解決する |
+| 09 | 行動検索・キー　優先 | [キー表](../src/Engine/Shortcuts.cs#L5)、[周辺と全行動](../src/Interface/Actions.cs#L29)、[実行](../src/Interface/Commands.cs#L32)が別々。お気に入りは行動 ID を保存 | 固定の行動 ID、説明、分類、既定キー、省略可能な対象指定、危険確認 | 可否・理由、対象候補、実行結果と消費時間。キー未設定でも検索とお気に入りから実行可能にする |
+| 10 | 独立した技能　優先 | [武器・術の自動登録と派生技能](../src/Content/Skills/SkillDefinitions.cs#L138)は既存。独立行動は [Talent の 20 種](../src/Content/Skills/Talents.cs#L5) | 任意の技能 ID、関係能力、種族適性、経験曲線、対象行動 | 独自の判定式と習得条件。09 と連動して釣り・演奏・調査を追加 |
+| 11 | NPC の判断　次 | [行動順](../src/Simulation/SimAi.cs#L282)と[薬・巻物等の評価](../src/Simulation/Tactics.cs#L155)は固定。世界の 1 ターンと各生物の行動回数は異なる | 行動候補、重み、賢さ、性格、危険度、空腹や負傷の条件 | 個別の行動機会に評価点と対象を返す。移動可能性、視界、消費時間、失敗時の代替行動は本体 |
+| 12 | 敵の技　次 | [敵の技指定](../src/Content/Creatures/CreatureDefinitions.cs#L94)に既存の属性攻撃や共通効能を使えるが、[射程、MP、再使用時間](../src/Simulation/SimCombat.cs#L305)は共通処理に固定 | 技 ID、消費、射程、予備動作、再使用時間、発動条件 | 特殊な詠唱・中断・対象選択。例として味方を守る結界を優先する魔術師 |
+| 13 | 命中・装備・先天能力　次 | [OnDamage](../src/Simulation/SimCombat.cs#L65) は命中後。命中・攻防には[個別の能力 ID 判定](../src/Content/Passives/PassiveActions.cs#L78)が残る。[付与](../src/Content/Enchantments/Gear.cs#L5)は 6 分類 | 発動時点、条件、補正値、確率、上限、重複方法 | 命中前、耐性計算前、解決後に武器・矢・部位・属性・結果を渡す。反撃の再帰を制御 |
+| 14 | 固定薬・書物・矢　優先 | [固定品の効能名と各 40 品の上限](../src/Content/Items/ItemDefinitions.cs#L126)がある。[矢に使う油](../src/Content/Arrows/Arrows.cs#L20)も 3 種。歴史生成の処方とは別経路 | 固定処方 ID、参照する共通効能、飲む・読む・塗る等の用途、工房での流通条件 | 対象選択、塗布後や命中時の処理。既存の共通効能だけで作れる薬は XML で完結 |
+| 15 | 呪文の形と発動条件　次 | [呪文 6 形態・薬 4 形態](../src/Content/Alchemy/Alchemy.cs#L20)からの選択と[経路・トリガー](../src/Content/Reactions/Exposure.cs#L3)の組合せは可能 | 形態 ID、射程・半径の分布、流派、対象条件、滞在間隔、触媒ごとの傾向 | 扇形・連鎖型などの範囲計算。[照準の予告](../src/Content/Alchemy/Arcana.cs#L39)、実際の発動、AI の巻き込み評価に同じ計算を使う |
+| 16 | 新しい属性　後 | [9 属性](../src/Content/Elements/ElementData.cs#L17)の派生攻撃は追加可能。[共通効能の検査](../src/Content/Effects/SharedEffects.cs#L47)もこの表に依存 | 属性 ID、表示、耐性、種族差、素材との反応、傷名。例として音波 | 特殊な伝播。属性 ID の登録を効能・先天能力より先に行い、効果参照は後から解決する |
 
 ### 製作・生態・身体・地形
 
 | # | 対象・順 | 現在の制約と根拠 | XML で追加するもの | DLL で追加する処理 |
 |---|---|---|---|---|
-| 17 | 材質・採取資源　次 | [材質の 7 系統と性質](../Content/Materials/MaterialDefinitions.cs#L3)、[鉱床の種類と工房素材の対応](../Content/Geology/Geology.cs#L66)は固定 | 材質タグ、採取物、代替素材、加工適性、燃焼や腐食後の変化 | 触媒で性質が変わる合金、採取時に周囲へ胞子を放つ鉱石など。唯一品の保護を共用 |
-| 18 | 製作・調理　優先 | [工房の製法](../Content/Workshop/Workshop.cs#L140)は製品 ID をキーにし品種制限もある。[料理](../Content/Cooking/CookingData.cs#L82)は食材 2 点と調味料 | 製法独自の ID、同一製品の別製法、代替材料、必要数、複数の成果物、必要技能 | 品質や副産物の計算。[材料検査](../Content/Workshop/Smithing.cs#L89)の後に確定し、プレビューで生成しない |
-| 19 | 植物の生態　次 | [植物の設定](../Content/Plants/Flora.cs#L5)は増やせるが、繁殖様式と[拡散先選択](../Content/Plants/PlantSpread.cs#L105)は固定 | 季節、宿主、土壌、競争、種子の寿命、拡散パターン | 候補地の適性評価。寄生・共生・火災後の発芽など。区画ごとの上限と経過日数の反映は本体 |
-| 20 | 身体・装備枠　後 | [体型](../Content/Bodies/BodyDefinition.cs#L21)は先頭 6 領域と重複しない部位枠を前提にする。[装備の防護範囲](../Content/Armor/GearLoadout.cs#L19)も位置に依存 | まず既存部位の命中重み、機能、致命性、収穫品。その後、四腕や複数心臓に必要な部位 ID と装備枠の対応 | 欠損・機能停止・再生の効果。生死判定、内層への伝播、義肢と装備落下を一緒に検証 |
-| 21 | 家具・建築　次 | [家具の種類と使用効果](../Content/Furniture/Construction.cs#L6)が固定。[崩落](../Content/Furniture/Stability.cs#L15)にも支えの半径や材質別ダメージがある | 設置面、支え、照明、所有者、利用条件、再使用時間、共通効能 ID | 使用・入室・撤去・破壊時の処理。例として浄化祭壇、品物を保管する冷蔵庫。崩落の連鎖判定は本体 |
-| 22 | 島・川・バイオーム　次 | [新バイオームの追加](../Content/Biomes/BiomeData.cs#L24)は可能。地表の種類と[離島・河川の生成](../Content/Biomes/WorldTerrain.cs#L60)は制約あり | 島数や半径、河川数、幅、深さ、地表候補 | 高さ・湿度などを座標から求める関数。縮図と実地を共通化し、探索順・再開による地形差を防ぐ |
-| 23 | ダンジョンの生成命令　次 | [構造物の命令](../Content/Structures/StructureCatalog.cs#L49)は Tower、Maze、DenseMaze、Cavern で開始し、Join、Room を追加できる | 部屋の部品、階層テーマ、必須の出口、配置制約、命令の引数 | 新命令の検証と[生成処理](../Content/Structures/Levels.cs#L47)。編集範囲を当該階に限定し、階段の接続・支柱・到達可能性を本体で検査 |
-| 24 | 流体　後 | [地形としての液体](../Simulation/Flow.cs#L31)は流下時に水または溶岩として扱う。薬液や残留効果とは別系統 | 流速、浮力、温度、接触効能、混合結果 | 合流時の反応、凝固、蒸気。流下・押し流し・更新対象の管理は本体に集約する |
+| 17 | 材質・採取資源　次 | [材質の 7 系統と性質](../src/Content/Materials/MaterialDefinitions.cs#L3)、[鉱床の種類と工房素材の対応](../src/Content/Geology/Geology.cs#L66)は固定 | 材質タグ、採取物、代替素材、加工適性、燃焼や腐食後の変化 | 触媒で性質が変わる合金、採取時に周囲へ胞子を放つ鉱石など。唯一品の保護を共用 |
+| 18 | 製作・調理　優先 | [工房の製法](../src/Content/Workshop/Workshop.cs#L140)は製品 ID をキーにし品種制限もある。[料理](../src/Content/Cooking/CookingData.cs#L82)は食材 2 点と調味料 | 製法独自の ID、同一製品の別製法、代替材料、必要数、複数の成果物、必要技能 | 品質や副産物の計算。[材料検査](../src/Content/Workshop/Smithing.cs#L89)の後に確定し、プレビューで生成しない |
+| 19 | 植物の生態　次 | [植物の設定](../src/Content/Plants/Flora.cs#L5)は増やせるが、繁殖様式と[拡散先選択](../src/Content/Plants/PlantSpread.cs#L105)は固定 | 季節、宿主、土壌、競争、種子の寿命、拡散パターン | 候補地の適性評価。寄生・共生・火災後の発芽など。区画ごとの上限と経過日数の反映は本体 |
+| 20 | 身体・装備枠　後 | [体型](../src/Content/Bodies/BodyDefinition.cs#L21)は先頭 6 領域と重複しない部位枠を前提にする。[装備の防護範囲](../src/Content/Armor/GearLoadout.cs#L19)も位置に依存 | まず既存部位の命中重み、機能、致命性、収穫品。その後、四腕や複数心臓に必要な部位 ID と装備枠の対応 | 欠損・機能停止・再生の効果。生死判定、内層への伝播、義肢と装備落下を一緒に検証 |
+| 21 | 家具・建築　次 | [家具の種類と使用効果](../src/Content/Furniture/Construction.cs#L6)が固定。[崩落](../src/Content/Furniture/Stability.cs#L15)にも支えの半径や材質別ダメージがある | 設置面、支え、照明、所有者、利用条件、再使用時間、共通効能 ID | 使用・入室・撤去・破壊時の処理。例として浄化祭壇、品物を保管する冷蔵庫。崩落の連鎖判定は本体 |
+| 22 | 島・川・バイオーム　次 | [新バイオームの追加](../src/Content/Biomes/BiomeData.cs#L24)は可能。地表の種類と[離島・河川の生成](../src/Content/Biomes/WorldTerrain.cs#L60)は制約あり | 島数や半径、河川数、幅、深さ、地表候補 | 高さ・湿度などを座標から求める関数。縮図と実地を共通化し、探索順・再開による地形差を防ぐ |
+| 23 | ダンジョンの生成命令　次 | [構造物の命令](../src/Content/Structures/StructureCatalog.cs#L49)は Tower、Maze、DenseMaze、Cavern で開始し、Join、Room を追加できる | 部屋の部品、階層テーマ、必須の出口、配置制約、命令の引数 | 新命令の検証と[生成処理](../src/Content/Structures/Levels.cs#L47)。編集範囲を当該階に限定し、階段の接続・支柱・到達可能性を本体で検査 |
+| 24 | 流体　後 | [地形としての液体](../src/Simulation/Flow.cs#L31)は流下時に水または溶岩として扱う。薬液や残留効果とは別系統 | 流速、浮力、温度、接触効能、混合結果 | 合流時の反応、凝固、蒸気。流下・押し流し・更新対象の管理は本体に集約する |
 
 ### 歴史・社会・画面
 
 | # | 対象・順 | 現在の制約と根拠 | XML で追加するもの | DLL で追加する処理 |
 |---|---|---|---|---|
-| 25 | 新しい歴史事件　優先 | [史実の種類と引数は 27 種](../Content/History/HistoryStories.cs#L11)。`WorldGen.Record` で記録は可能だが、[OnWorldCreated](../Interface/Adventure.cs#L141) は生成後 | 事件 ID、対象、発生条件、頻度、再発制限、結果、文章に渡す項目 | [初期生成の各年](../Content/History/WorldHistory.cs#L278)・[通常の年越し](../Content/History/WorldHistory.cs#L299)・[死後の 2 年](../Interface/Adventure.cs#L272)に共通の年次処理。時期を明示し、実際の結果から一度だけ記録を作る |
-| 26 | 唯一品の誕生・恩恵　次 | [事業と生成先](../Content/Relics/SocietyRelics.cs#L83)や[恩恵 11 種と条件 12 種](../Content/Wonders/WonderDefinitions.cs#L9)が固定 | 由来となる事件 ID、作り手、基礎品、出現上限、収納・使用・時間経過時の条件と効能 | 25 の事件に応じた生成と独自の発動条件。来歴、情報一覧、博物館、世界内一意性を維持する |
-| 27 | 司法・国ごとの反応　次 | [証言、売買拒否、追跡、討伐隊](../Society/Justice.cs#L140)の条件と規模が本体依存 | 国・集落ごとの禁制品、犯罪区分、処罰、証言の伝播、派遣条件 | 目撃・証言到着・指名手配・赦免の通知。発覚前や世代交代後の誤認をテストする |
-| 28 | 性格・家族・王位　次 | [性格の軸](../Content/Personality/Personality.cs#L11)は追加可能でも用途が固定。[妊娠期間](../Content/Races/Family.cs#L33)や[継承規則](../Content/Races/Lineage.cs#L34)にも定数が残る | 種族別の成長段階、関係値に対する補正、相続順位、住民の職業 | 友好度変化、婚姻・出生、君主交代の通知、継承候補の評価 |
-| 29 | 会話・噂・情報屋　優先 | [会話メニュー](../Interface/Commands.cs)と[情報の種類](../Society/Informants.cs#L11)が固定。[生物情報](../Content/Creatures/CreatureLore.cs#L82)は価格がレベル×5、上限は情報屋のレベル＋10 | 話題 ID、選択肢、好感度、知識段階、代金、手がかり、翻訳キー | 話題の可否、選択後の処理。依頼や新施設も同じ入口を利用。未発見の対象や未鑑定の性能を漏らさない |
-| 30 | 冒険の目標・結末　次 | [ボスの死亡](../Simulation/SimCombat.cs#L170)で勝利と血の入手が結びつき、[行動後の画面](../Interface/Commands.cs#L80)が勝利状態を確認する | 選択式シナリオ、開始条件、達成目標、報酬、結末の文章 | 討伐以外の目標判定と達成通知。標準シナリオではリザナギアと不老不死の血を維持する |
-| 31 | 記号・配色・画面　次 | [施設・品種・希少度の記号と色](../Interface/Field.cs#L14)、[右欄](../Interface/Sidebar.cs)、[設定タブ](../Interface/Pause.cs#L75)が本体依存 | 記号、配色、表示順、ヘルプ、MOD ごとの設定項目。記号は `XmlData.Glyph` の 1 文字検査を共用 | 一覧行・調査欄・状態表示を返す。キー入力、領域の切り詰め、不可視情報の扱いは本体に残す |
-| 32 | 難易度と時間　次 | [所持 27 種](../Content/Items/Inventory.cs#L16)、[重量基準](../Content/Speeds/Speed.cs#L55)、[レベル補正](../Content/Items/ItemLevels.cs#L15)、[1 ターン 5 分・年 120 日](../Simulation/SimEnvironment.cs#L299)が複数箇所にある | まず積載量、負荷曲線、獲得経験、難易度別の数値。暦は日付計算を共通化してから扱う | 条件付きの補正だけ。時間進行・日付の繰り上げ・行動コストの確定は本体で一度だけ処理する |
+| 25 | 新しい歴史事件　優先 | [史実の種類と引数は 27 種](../src/Content/History/HistoryStories.cs#L11)。`WorldGen.Record` で記録は可能だが、[OnWorldCreated](../src/Interface/Adventure.cs#L141) は生成後 | 事件 ID、対象、発生条件、頻度、再発制限、結果、文章に渡す項目 | [初期生成の各年](../src/Content/History/WorldHistory.cs#L278)・[通常の年越し](../src/Content/History/WorldHistory.cs#L299)・[死後の 2 年](../src/Interface/Adventure.cs#L272)に共通の年次処理。時期を明示し、実際の結果から一度だけ記録を作る |
+| 26 | 唯一品の誕生・恩恵　次 | [事業と生成先](../src/Content/Relics/SocietyRelics.cs#L83)や[恩恵 11 種と条件 12 種](../src/Content/Wonders/WonderDefinitions.cs#L9)が固定 | 由来となる事件 ID、作り手、基礎品、出現上限、収納・使用・時間経過時の条件と効能 | 25 の事件に応じた生成と独自の発動条件。来歴、情報一覧、博物館、世界内一意性を維持する |
+| 27 | 司法・国ごとの反応　次 | [証言、売買拒否、追跡、討伐隊](../src/Society/Justice.cs#L140)の条件と規模が本体依存 | 国・集落ごとの禁制品、犯罪区分、処罰、証言の伝播、派遣条件 | 目撃・証言到着・指名手配・赦免の通知。発覚前や世代交代後の誤認をテストする |
+| 28 | 性格・家族・王位　次 | [性格の軸](../src/Content/Personality/Personality.cs#L11)は追加可能でも用途が固定。[妊娠期間](../src/Content/Races/Family.cs#L33)や[継承規則](../src/Content/Races/Lineage.cs#L34)にも定数が残る | 種族別の成長段階、関係値に対する補正、相続順位、住民の職業 | 友好度変化、婚姻・出生、君主交代の通知、継承候補の評価 |
+| 29 | 会話・噂・情報屋　優先 | [会話メニュー](../src/Interface/Commands.cs)と[情報の種類](../src/Society/Informants.cs#L11)が固定。[生物情報](../src/Content/Creatures/CreatureLore.cs#L82)は価格がレベル×5、上限は情報屋のレベル＋10 | 話題 ID、選択肢、好感度、知識段階、代金、手がかり、翻訳キー | 話題の可否、選択後の処理。依頼や新施設も同じ入口を利用。未発見の対象や未鑑定の性能を漏らさない |
+| 30 | 冒険の目標・結末　次 | [ボスの死亡](../src/Simulation/SimCombat.cs#L170)で勝利と血の入手が結びつき、[行動後の画面](../src/Interface/Commands.cs#L80)が勝利状態を確認する | 選択式シナリオ、開始条件、達成目標、報酬、結末の文章 | 討伐以外の目標判定と達成通知。標準シナリオではリザナギアと不老不死の血を維持する |
+| 31 | 記号・配色・画面　次 | [施設・品種・希少度の記号と色](../src/Interface/Field.cs#L14)、[右欄](../src/Interface/Sidebar.cs)、[設定タブ](../src/Interface/Pause.cs#L75)が本体依存 | 記号、配色、表示順、ヘルプ、MOD ごとの設定項目。記号は `XmlData.Glyph` の 1 文字検査を共用 | 一覧行・調査欄・状態表示を返す。キー入力、領域の切り詰め、不可視情報の扱いは本体に残す |
+| 32 | 難易度と時間　次 | [所持 27 種](../src/Content/Items/Inventory.cs#L16)、[重量基準](../src/Content/Speeds/Speed.cs#L55)、[レベル補正](../src/Content/Items/ItemLevels.cs#L15)、[1 ターン 5 分・年 120 日](../src/Simulation/SimEnvironment.cs#L299)が複数箇所にある | まず積載量、負荷曲線、獲得経験、難易度別の数値。暦は日付計算を共通化してから扱う | 条件付きの補正だけ。時間進行・日付の繰り上げ・行動コストの確定は本体で一度だけ処理する |
 
 ## 実装順と合格条件の提案
 
@@ -151,10 +151,10 @@
 | 3　新しい遊びを一つ通す | 漁師組合、釣りの独立技能、魚の納品依頼を 07～10・29 で連携 | 検索、お気に入り、キー再設定、対象選択、技能成長、期限切れ、報告、報酬まで通す。途中で保存・再開しても二重受領しない |
 | 4　歴史から世界を変える | 港の豊漁が交易と記念品を生む事件を 25・26 で実装 | 初期 500 年、通常プレイ、死後の 2 年で年ごとに判定。実際に存在する港と商品だけを記録。言語や年表の開閉で発生結果が変わらない |
 
-横断テストでは、同じ種・同じ MOD 構成での再現性、2 本の MOD の競合、参照先の欠落、無効な DLL 設定、セーブの構成違いも確認する。現在の [SunCharm](../Examples/SunCharm) と [既存フックの検査](../Checks/ModHookChecks.cs) は維持し、各実証には小さな専用 MOD を付ける。
+横断テストでは、同じ種・同じ MOD 構成での再現性、2 本の MOD の競合、参照先の欠落、無効な DLL 設定、セーブの構成違いも確認する。現在の [SunCharm](../SampleMods/SunCharm) と [既存フックの検査](../Test/ModHookChecks.cs) は維持し、各実証には小さな専用 MOD を付ける。
 
 ### 調査時の検証範囲
 
-- 現行版の `dotnet run -c Release -- --check --preview` は 93 項目に合格。100 世界の生成、保存・再開、死亡から 2 年後の継承を含む。
+- 現行版の `dotnet run --project src -c Release -- --check --preview` は 93 項目に合格。100 世界の生成、保存・再開、死亡から 2 年後の継承を含む。
 - 上記の最小 MOD 8 件は読込テスト。期待どおり受理されたものが 3 件、現在の制限により拒否されたものが 5 件。
 - 表の提案と実証例は今後の実装対象。今回の変更は設計資料とその案内に限る。

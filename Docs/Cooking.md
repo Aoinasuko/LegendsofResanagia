@@ -8,7 +8,7 @@
 2. 乾いた足場で「焚火をおこす」を選ぶ。松明を 1 本使い、足元の **火** が 72 ターン燃える。同じ階の周囲 1 マスでも調理できる。雑貨屋や酒場の「火皿付きの旅鍋」を持っていれば焚火を省略できる。
 3. 「食材を焼く」で野かぶを選ぶ。できあがった「野かぶの直火焼き」は **I** の持ち物から食べる。満腹度の空きが小さいと、栄養から得られる経験値も減る。
 
-品物は商品棚で **G** で拾い、**T** で店主に支払う。容器に入れた材料や旅鍋は取り出して使う。未払い品、未鑑定品、ユニーク品は調理の材料にできない。未鑑定の食料をそのまま食べると[名前が分かる](ItemKnowledge.md)。調理済みの料理を焼き直して栄養を増やすこともできない。
+品物は商品棚で **G** で拾い、**T** で店主に支払う。容器に入れた材料や旅鍋は取り出して使う。未払い品、未鑑定品、ユニーク品は調理の材料にできない。未鑑定の食料をそのまま食べると[同じ品を見分けられる](ItemKnowledge.md)。調理済みの料理を焼き直して栄養を増やすこともできない。
 
 ## 食材を集める
 
@@ -61,16 +61,16 @@
 
 ## データ定義
 
-[Cooking.xml](../Core/XML/Cooking.xml) で次の項目を定義する。
+[Cooking.xml](../XML/Cooking.xml) で次の項目を定義する。
 
 | 要素 | 用途 |
 | --- | --- |
-| Food | [Items.xml](../Core/XML/Items.xml) の既存食品を料理用に分類。base で原型を指定し、raw で生食の危険を指定する |
-| Supply | 料理用の食材、調味料、調理器具。material は [Materials.xml](../Core/XML/Materials.xml) の ID。weight は材質の倍率を適用する前のグラム数。食材の nutrition には能力名と経験値の組を指定する |
+| Food | [Items.xml](../XML/Items.xml) の既存食品を料理用に分類。base で原型を指定し、raw で生食の危険を指定する |
+| Supply | 料理用の食材、調味料、調理器具。material は [Materials.xml](../XML/Materials.xml) の ID。weight は材質の倍率を適用する前のグラム数。食材の nutrition には能力名と経験値の組を指定する |
 | Wild | 魚と木の実の候補名。各 6 種類以上を空白で区切る。魚の候補に野生生物と同名のものがあれば、解体できる魚として優先して残す |
 | Inedible | 肉がなく死体を落とさない種族の名前 |
 | Recipe | 製法の ID、名前、2 種類の食材区分、調味料 ID、栄養補正値。食材の順序を入れ替えただけの重複は認めない |
 
 生成時には存続する街や村の成立年を参照して、各製法の発祥地と発祥年を選ぶ。初期の栄養補正は XML の bonus に世界ごとの 0 ～ 5 ポイントを加えた値。最初の 500 年間は 25 年ごと、その後は 5 年ごとに、既存の製法があれば一つを改良する。改良は 1 回 5 ポイント、製法の補正は最大 +100％。習得済みの料理には最新の改良が反映される。
 
-定義の読み込みと歴史は [CookingData.cs](../Content/Cooking/CookingData.cs)、調理と採集は [Cooking.cs](../Content/Cooking/Cooking.cs)、食事は [Nutrition.cs](../Content/Cooking/Nutrition.cs)、操作は [Interface/Cooking.cs](../Interface/Cooking.cs) に実装している。回帰テストは [CookingChecks.cs](../Checks/CookingChecks.cs)。
+定義の読み込みと歴史は [CookingData.cs](../src/Content/Cooking/CookingData.cs)、調理と採集は [Cooking.cs](../src/Content/Cooking/Cooking.cs)、食事は [Nutrition.cs](../src/Content/Cooking/Nutrition.cs)、操作は [src/Interface/Cooking.cs](../src/Interface/Cooking.cs) に実装している。回帰テストは [CookingChecks.cs](../Test/CookingChecks.cs)。

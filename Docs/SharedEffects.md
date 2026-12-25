@@ -1,6 +1,6 @@
 # 共通の効能と抽選率
 
-**即死を引きにくくするには、[BodyEffects.xml](../Core/XML/BodyEffects.xml) の `InstantDeath` に `pool="30"` を指定する。** 初期設定では、即死・死の宣告・種族消滅・装備破壊はいずれもこの段階にある。通常の治癒は 100、即時全快は 30。編集する際は同じ行のほかの属性を残す。
+**即死を引きにくくするには、[BodyEffects.xml](../XML/BodyEffects.xml) の `InstantDeath` に `pool="30"` を指定する。** 初期設定では、即死・死の宣告・種族消滅・装備破壊はいずれもこの段階にある。通常の治癒は 100、即時全快は 30。編集する際は同じ行のほかの属性を残す。
 
 ## 候補に入る確率
 
@@ -20,13 +20,13 @@
 
 ## 定義を変更する
 
-ソース版は [Core/XML](../Core/XML)、配布版は [Play/Core/XML](../Play/Core/XML) を編集して起動し直す。植物や歴史上の術の生成率を確認するには新しい世界を作る。既存の世界の歴史や処方は保持される。
+ソース版は [XML](../XML)、配布版は [Play/CoreData/XML](../Play/CoreData/XML) を編集して起動し直す。植物や歴史上の術の生成率を確認するには新しい世界を作る。既存の世界の歴史や処方は保持される。
 
-- [Effects.xml](../Core/XML/Effects.xml) に従来の 43 種と地形・周囲に関わる 50 種、[BodyEffects.xml](../Core/XML/BodyEffects.xml) に身体・持ち物に関わる 50 種、[ExtraEffects.xml](../Core/XML/ExtraEffects.xml) に感覚・時間・環境などの 60 種と欠損再生を収録。3 ファイルを一つの効能表として読み込む。
-- `id` は処理を識別する名前。表示には `name` と `description` を使う。`element` は属性、`harmful` は有害かどうか、`risk` は危険度 1～5。`pool` の指定は必須で、100・60・30 以外の値、未定義・重複・不足した ID は読み込み時に検出する。
-- [植物](Flora.md) は主成分と棘・分泌液・胞子などの成分を個別に決める。作物は滋養、薬草は回復系、キノコは毒を優先する場合がある。[Reactions.xml](../Core/XML/Reactions.xml) の `Fixed` で放出手段、条件、効能を固定できる。
+- [Effects.xml](../XML/Effects.xml) に従来の 43 種と地形・周囲に関わる 50 種、[BodyEffects.xml](../XML/BodyEffects.xml) に身体・持ち物に関わる 50 種、[ExtraEffects.xml](../XML/ExtraEffects.xml) に感覚・時間・環境などの 60 種と欠損再生を収録。3 ファイルを一つの効能表として読み込む。
+- `id` は処理を識別する名前。表示には `name` と `description` を使う。[品名](ItemNames.md)に添える短い語は `itemName` で決める。`element` は属性、`harmful` は有害かどうか、`risk` は危険度 1～5。`pool` の指定は必須で、100・60・30 以外の値、未定義・重複・不足した ID は読み込み時に検出する。
+- [植物](Flora.md) は主成分と棘・分泌液・胞子などの成分を個別に決める。作物は滋養、薬草は回復系、キノコは毒を優先する場合がある。[Reactions.xml](../XML/Reactions.xml) の `Fixed` で放出手段、条件、効能を固定できる。
 - [液体と調薬](Alchemy.md) では液体ごとの候補から成分を選び、植物や先行する処方から効能を受け継ぐ。発見された術は[魔法書](Reading.md)・巻物・[魔法杖](Wands.md)から同じ効能を使える。
-- [生物](../Core/XML/Creatures.xml) の `skill="効能・Pillar"` は火柱を使う固有技。ランダム生物では 55％ の確率で技を一つ共通表から選ぶ。技の総数は 2～3 個のまま。`Mutation` の `skills` に `効能・ID` を混ぜた場合も、習得済みの技を除いてから候補入りを判定する。
+- [生物](../XML/Creatures.xml) の `skill="効能・Pillar"` は火柱を使う固有技。ランダム生物では 55％ の確率で技を一つ共通表から選ぶ。技の総数は 2～3 個のまま。`Mutation` の `skills` に `効能・ID` を混ぜた場合も、習得済みの技を除いてから候補入りを判定する。
 - [属性](Elements.md)の接触・吸入では、たとえば `<Touch effect="Confuse" amount="3" chance="15" />` と書く。この 15％ は接触時の基礎発生率。従来の `op` と `effect` は一方だけを指定する。[装備の命中時効果](Equipment.md)や[矢の塗布](Arrows.md)にも `効能・ID` を指定できる。
 
 ## 誕生時に決まる内容
@@ -265,4 +265,4 @@
 | `Regrow` | [欠損再生](Anatomy.md) | 神聖 | 30％ | 失った部位を一つ再生する。生命維持に必要な臓器を優先し、欠損がなければ義肢を生身に戻す |
 | `Deflection` | 罠のすり替え | 混沌 | 100％ | 発見した床の攻撃罠一つを威力1の小石の罠に変える |
 
-[抽選の実装](../Content/Effects/SharedEffects.cs)　｜　[経路と発動条件](../Content/Reactions/Exposure.cs)　｜　[共通処理](../Content/Reactions/PlantEffects.cs)　｜　[抽選と発動経路の検査](../Checks/SharedEffectChecks.cs)
+[抽選の実装](../src/Content/Effects/SharedEffects.cs)　｜　[経路と発動条件](../src/Content/Reactions/Exposure.cs)　｜　[共通処理](../src/Content/Reactions/PlantEffects.cs)　｜　[抽選と発動経路の検査](../Test/SharedEffectChecks.cs)

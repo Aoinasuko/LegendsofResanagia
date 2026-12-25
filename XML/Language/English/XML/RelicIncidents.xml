@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="march" origin="As {nation} prepared to fight {enemy}, the scribe {name} of {town} wrote a scroll to supply the expedition." />
+  <Def id="siege" origin="On the day war broke out with {enemy}, {name}, quartermaster of {nation}, sealed a spell of provision on paper in a storehouse in {town}." />
+  <Def id="watch" origin="{name}, a battle mage of {nation}, entrusted this scroll to the defenders of {town} on the border with {enemy}." />
+  <Def id="library" origin="When {nation} lost its last holding, {town}, the librarian {name} sewed a bag that could forget the weight of books." />
+  <Def id="key" origin="After the fall of {nation}, the locksmith {name} left {town} with a bag made to lighten the keys to homes that would never open again." />
+  <Def id="ashes" origin="At the fall of {nation}, {name} wove this bag to ease the burdens of those fleeing {town}." />
+  <Def id="distill" origin="While testing stage {stage} of the refining process for {product} in {town}, {name}, an apothecary of {nation}, distilled a drop that never runs dry." />
+  <Def id="retort" origin="The morning {product} was improved in {town}, the alchemist {name} of {nation} drew out a bottle that refilled itself." />
+  <Def id="prototype" origin="Using the materials and weight-saving techniques behind {product} in {town}, {name} of {nation} made this single piece for the local ruler." />
+  <Def id="masterwork" origin="When {product} reached stage {stage} at the workshop of {town}, {name} of {nation} added protective runes without adding weight." />
+</Language>

@@ -1,0 +1,100 @@
+<Language>
+  <Def id="normalBonusAttack" itemName="Power" />
+  <Def id="normalBonusDefense" itemName="Defense" />
+  <Def id="normalBonusAccuracy" itemName="Accuracy" />
+  <Def id="normalBonusEvasion" itemName="Evasion" />
+  <Def id="normalBonusSpeed" itemName="Speed" />
+  <Def id="normalBonusRegeneration" itemName="Regeneration" />
+  <Def id="normalBonusSpellPower" itemName="Spell Power" />
+  <Def id="normalBonusAttackDown" itemName="Weak Blows" />
+  <Def id="normalBonusDefenseDown" itemName="Frailty" />
+  <Def id="normalBonusAccuracyDown" itemName="Inaccuracy" />
+  <Def id="normalBonusEvasionDown" itemName="Clumsiness" />
+  <Def id="normalBonusSpeedDown" itemName="Slowness" />
+  <Def id="normalBonusRegenerationDown" itemName="Decay" />
+  <Def id="normalBonusSpellPowerDown" itemName="Fading Magic" />
+  <Def id="normalStatStrength" itemName="Strength" />
+  <Def id="normalStatEndurance" itemName="Endurance" />
+  <Def id="normalStatDexterity" itemName="Dexterity" />
+  <Def id="normalStatIntellect" itemName="Intellect" />
+  <Def id="normalStatMagic" itemName="Magic" />
+  <Def id="normalStatCharm" itemName="Charm" />
+  <Def id="normalStatStrengthDown" itemName="Weakness" />
+  <Def id="normalStatEnduranceDown" itemName="Feebleness" />
+  <Def id="normalStatDexterityDown" itemName="Ineptitude" />
+  <Def id="normalStatIntellectDown" itemName="Folly" />
+  <Def id="normalStatMagicDown" itemName="Diminished Magic" />
+  <Def id="normalStatCharmDown" itemName="Aloofness" />
+  <Def id="normalResistFire" itemName="Fire Resistance" />
+  <Def id="normalResistFrost" itemName="Frost Resistance" />
+  <Def id="normalResistShock" itemName="Shock Resistance" />
+  <Def id="normalResistPoison" itemName="Poison Resistance" />
+  <Def id="normalResistMind" itemName="Mind Resistance" />
+  <Def id="normalResistHoly" itemName="Holy Resistance" />
+  <Def id="normalResistChaos" itemName="Chaos Resistance" />
+  <Def id="normalResistPhysical" itemName="Physical Resistance" />
+  <Def id="normalResistMagic" itemName="Magic Resistance" />
+  <Def id="normalResistFireDown" itemName="Fire Vulnerability" />
+  <Def id="normalResistFrostDown" itemName="Frost Vulnerability" />
+  <Def id="normalResistShockDown" itemName="Shock Vulnerability" />
+  <Def id="normalResistPoisonDown" itemName="Poison Vulnerability" />
+  <Def id="normalResistMindDown" itemName="Mind Vulnerability" />
+  <Def id="normalResistHolyDown" itemName="Holy Vulnerability" />
+  <Def id="normalResistChaosDown" itemName="Chaos Vulnerability" />
+  <Def id="normalResistFireWhole" itemName="Fire Resistance" />
+  <Def id="normalResistFrostWhole" itemName="Frost Resistance" />
+  <Def id="normalResistShockWhole" itemName="Shock Resistance" />
+  <Def id="normalResistPoisonWhole" itemName="Poison Resistance" />
+  <Def id="normalResistMindWhole" itemName="Mind Resistance" />
+  <Def id="normalResistHolyWhole" itemName="Holy Resistance" />
+  <Def id="normalResistChaosWhole" itemName="Chaos Resistance" />
+  <Def id="normalResistPhysicalWhole" itemName="Physical Resistance" />
+  <Def id="normalResistMagicWhole" itemName="Magic Resistance" />
+  <Def id="normalSenseInfrared" itemName="Infravision" />
+  <Def id="normalSenseTelepathy" itemName="Telepathy" />
+
+  <Def id="specialSlayerDragon" itemName="Dragon Slaying" />
+  <Def id="specialSlayerDemon" itemName="Demon Slaying" />
+  <Def id="specialSlayerGiant" itemName="Giant Slaying" />
+  <Def id="specialSlayerBeast" itemName="Beast Slaying" />
+  <Def id="specialSlayerSkeleton" itemName="Bone Crushing" />
+  <Def id="specialSlayerHuman" itemName="Human Slaying" />
+  <Def id="specialBurstFire" itemName="Pillars of Fire" />
+  <Def id="specialBurstFrost" itemName="Freezing" />
+  <Def id="specialBurstShock" itemName="Lightning" />
+  <Def id="specialBurstChaos" itemName="Chaos" />
+  <Def id="specialBonusAttack" itemName="Devastation" />
+  <Def id="specialBonusDefense" itemName="Fortification" />
+  <Def id="specialBonusAccuracy" itemName="Precision" />
+  <Def id="specialBonusEvasion" itemName="Elusion" />
+  <Def id="specialBonusSpeed" itemName="Swiftness" />
+  <Def id="specialBonusSpellPower" itemName="Sorcery" />
+  <Def id="specialBonusRegeneration" itemName="Renewal" />
+  <Def id="specialBonusAttackDown" itemName="Powerlessness" />
+  <Def id="specialBonusDefenseDown" itemName="Ruin" />
+  <Def id="specialBonusAccuracyDown" itemName="Blind Strikes" />
+  <Def id="specialBonusSpeedDown" itemName="Fetters" />
+  <Def id="specialBonusRegenerationDown" itemName="Withering" />
+  <Def id="specialStatStrength" itemName="Might" />
+  <Def id="specialStatEndurance" itemName="Fortitude" />
+  <Def id="specialStatDexterity" itemName="Mastery" />
+  <Def id="specialStatIntellect" itemName="Wisdom" />
+  <Def id="specialStatMagic" itemName="Arcane Might" />
+  <Def id="specialStatCharm" itemName="Seduction" />
+  <Def id="specialStatStrengthDown" itemName="Enfeeblement" />
+  <Def id="specialStatEnduranceDown" itemName="Exhaustion" />
+  <Def id="specialStatDexterityDown" itemName="Fumbling" />
+  <Def id="specialStatIntellectDown" itemName="Ignorance" />
+  <Def id="specialStatMagicDown" itemName="Magic Deficiency" />
+  <Def id="specialStatCharmDown" itemName="Repulsion" />
+  <Def id="specialResistFireWhole" itemName="Fire Resistance" />
+  <Def id="specialResistFrostWhole" itemName="Frost Resistance" />
+  <Def id="specialResistPoisonWhole" itemName="Poison Resistance" />
+  <Def id="specialResistMagicWhole" itemName="Magic Resistance" />
+  <Def id="specialResistPhysicalWhole" itemName="Physical Resistance" />
+  <Def id="specialResistChaosWholeDown" itemName="Chaos Vulnerability" />
+  <Def id="specialResistFireWholeDown" itemName="Fire Vulnerability" />
+  <Def id="specialResistFrostWholeDown" itemName="Frost Vulnerability" />
+  <Def id="specialSenseInfrared" itemName="Infravision" />
+  <Def id="specialSenseTelepathy" itemName="Telepathy" />
+</Language>

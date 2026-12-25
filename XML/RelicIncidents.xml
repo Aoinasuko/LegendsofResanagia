@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelicIncidents>
+  <!-- 実際の出来事ごとに抽選。研究では第2段階以降、1段階ごとに stageBonus ポイントを加算する。 -->
+  <Event id="War" chance="7">
+    <Origin id="march" origin="{nation}が{enemy}との戦に備え、{town}の書記{name}に遠征の糧を生む巻物を作らせた。" />
+    <Origin id="siege" origin="{enemy}との開戦の日、{nation}の兵站官{name}が{town}の蔵で物資を生む術を紙に封じた。" />
+    <Origin id="watch" origin="{nation}の従軍術師{name}は、{enemy}との国境に立つ{town}の守備隊にこの巻物を託した。" />
+  </Event>
+  <Event id="Fall" chance="40">
+    <Origin id="library" origin="{nation}が最後の領地{town}を失った夜、司書{name}は蔵書を運び出すため重さを忘れる鞄を縫った。" />
+    <Origin id="key" origin="{nation}が滅び、{town}を去る錠前師{name}は、二度と開かぬ家々の鍵を軽くする鞄を仕立てた。" />
+    <Origin id="ashes" origin="{nation}の滅亡に際し、職人{name}は{town}から逃れる人々のため、背負う荷を軽くする鞄を編んだ。" />
+  </Event>
+  <Event id="PotionResearch" chance="4" stageBonus="3">
+    <Origin id="distill" origin="{nation}の薬師{name}が{town}で「{product}」の第{stage}段階の精製法を試すうち、尽きぬ一滴を得た。" />
+    <Origin id="retort" origin="{town}で「{product}」の改良に成功した朝、{nation}の錬金術師{name}は空にしても満ちる薬瓶を取り出した。" />
+  </Event>
+  <Event id="ArmorResearch" chance="4" stageBonus="3">
+    <Origin id="prototype" origin="{nation}の工匠{name}は、{town}で開発した「{product}」と同じ素材と軽量化技術で、領主に一点物を献じた。" />
+    <Origin id="masterwork" origin="{town}の工房で「{product}」が第{stage}段階に達し、{nation}の職人{name}が軽さを保ったまま護りの紋を刻んだ。" />
+  </Event>
+</RelicIncidents>

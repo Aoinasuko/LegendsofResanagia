@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Creation.New">Design furniture</Text>
+  <Text key="Creation.Hint">Use one familiar item. Choose a shape and a name. Finish the piece to learn its design.</Text>
+  <Text key="Creation.Base">Choose a base item</Text>
+  <Text key="Creation.Unknown">No suitable items known</Text>
+  <Text key="Creation.Missing">Carry a known {0} in your pack. Unpaid, stolen or unique items and filled containers cannot be used.</Text>
+  <Text key="Creation.Shape">Choose a shape for the {0}</Text>
+  <Text key="Creation.Auto">{0} {1}</Text>
+  <Text key="Creation.Prompt">Name your furniture. Leave blank for “{0}”.</Text>
+  <Text key="Creation.Choose">Choose the item to consume</Text>
+  <Text key="Creation.Confirm">Make “{0}”?</Text>
+  <Text key="Creation.Consume">Uses one “{0}”. Dismantling will not return it. Takes {1} min.</Text>
+  <Text key="Creation.Arrow">Uses one arrow from “{0}”. Dismantling will not return it. Takes {1} min.</Text>
+  <Text key="Creation.Ornament">A floor decoration. You can walk over it.</Text>
+  <Text key="Creation.Description">Custom furniture   {0}   Requires {1} ×1
+{2}</Text>
+  <Text key="Creation.Task">Making “{0}”</Text>
+  <Text key="Creation.Learned">You learned how to make “{0}”.</Text>
+  <Text key="Creation.Repeat">Make another copy. Uses one item.</Text>
+</Language>

@@ -4,22 +4,22 @@
 
 ## 作例を試す
 
-[StoneGrove の XML](../Examples/StoneGrove/XML) と [DLL のコード](../Examples/StoneGrove/Grove.cs) には、下記 8 系統の実装がある。製薬で花を使えば森の秘薬の効力が増し、魔術店で習える樹霊の祭壇を使うと MP が回復する。離島は草地が多く、迷宮の一部には階ごとに左右が入れ替わる小部屋が付く。
+[StoneGrove の XML](../SampleMods/StoneGrove/XML) と [DLL のコード](../SampleMods/StoneGrove/Grove.cs) には、下記 8 系統の実装がある。製薬で花を使えば森の秘薬の効力が増し、魔術店で習える樹霊の祭壇を使うと MP が回復する。離島は草地が多く、迷宮の一部には階ごとに左右が入れ替わる小部屋が付く。
 
 リポジトリのルートで次を実行すると、ソース版の MOD フォルダへ組み立てられる。
 
 ```powershell
-dotnet build -c Release
-dotnet build Examples/StoneGrove -c Release -o Mods/StoneGrove
+dotnet build src -c Release
+dotnet build SampleMods/StoneGrove -c Release -o Mods/StoneGrove
 ```
 
-[MOD 一覧](Modding.md) から内容を確認して有効化し、DLL を許可して再起動する。ゲーム本体の DLL は MOD に同梱しない。`dotnet run -c Release -- --check-mods` は StoneGrove の有効時に外部 DLL の 8 系統を検証する。Core 単体の境界値や失敗時の挙動は [WorldExtensionChecks](../Checks/WorldExtensionChecks.cs) で検証する。
+[MOD 一覧](Modding.md) から内容を確認して有効化し、DLL を許可して再起動する。ゲーム本体の DLL は MOD に同梱しない。`dotnet run --project src -c Release -- --check-mods` は StoneGrove の有効時に外部 DLL の 8 系統を検証する。Core 単体の境界値や失敗時の挙動は [WorldExtensionChecks](../Test/WorldExtensionChecks.cs) で検証する。
 
 DLL のクラスは `Resanagia` の各基底クラスを継承し、公開された引数なしコンストラクターを持たせる。対象の行に `class="名前空間.クラス名"` と `id` を指定する。インスタンスは定義ごとに 1 つで、`Configure(XElement)` で `ModSettings` を読み取れる。実行中の例外は対象のハンドラーを停止する。外部コードによる世界の変更は自動で取り消せないため、条件判定や候補生成には副作用を持たせない。
 
 ## 17　材質と鉱床
 
-[Materials.xml](../Core/XML/Materials.xml) の `tags` は空白区切りで重複不可。`#ferrous` は本体の鉄と鋼に一致する。装備の材質候補、工房の材料、建築の材質系統に使える。`ModApi.MaterialIds` で材質を列挙し、`ModApi.MaterialMatches("iron", "#ferrous")` で ID・系統・タグとの一致を調べられる。材質の基本 7 系統は従来どおり。
+[Materials.xml](../XML/Materials.xml) の `tags` は空白区切りで重複不可。`#ferrous` は本体の鉄と鋼に一致する。装備の材質候補、工房の材料、建築の材質系統に使える。`ModApi.MaterialIds` で材質を列挙し、`ModApi.MaterialMatches("iron", "#ferrous")` で ID・系統・タグとの一致を調べられる。材質の基本 7 系統は従来どおり。
 
 ```xml
 <Materials>
@@ -27,7 +27,7 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 </Materials>
 ```
 
-[Geology.xml](../Core/XML/Geology.xml) の `Ore`、`Gem`、`Rock`、`Tree` では `yield` が道具と技能から求めた個数に掛ける百分率（1〜1000、標準 100）になる。端数切り捨て後は 1〜999 個。表示対象の鉱床には `glyph` も指定できる。
+[Geology.xml](../XML/Geology.xml) の `Ore`、`Gem`、`Rock`、`Tree` では `yield` が道具と技能から求めた個数に掛ける百分率（1〜1000、標準 100）になる。端数切り捨て後は 1〜999 個。表示対象の鉱床には `glyph` も指定できる。
 
 ```xml
 <Geology>
@@ -39,7 +39,7 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 18　工房と料理
 
-[Workshop.xml](../Core/XML/Workshop.xml) の `Recipe.id` は製法の識別子で、出力品の `item` と分離できる。省略時は品目 ID と同じ。既存製法の変更には例として `match="item=healing"` が使えるが、同じ品を作る別製法の追加後は一意な ID で指定する。
+[Workshop.xml](../XML/Workshop.xml) の `Recipe.id` は製法の識別子で、出力品の `item` と分離できる。省略時は品目 ID と同じ。既存製法の変更には例として `match="item=healing"` が使えるが、同じ品を作る別製法の追加後は一意な ID で指定する。
 
 ```xml
 <Workshop>
@@ -50,12 +50,12 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 - `flower|herb:2` は合計 2 個。各 1 個でもよい。`#ferrous:2` は該当材質の工房素材から選ぶ。同じ素材を複数の候補や必要枠に指定すると読込時にエラーになる。各枠には店で調達できる候補が必要。
 - `count` は工房 1〜50、料理 1〜10。`minLevel` は対応技能の必要 Lv 1〜99。両方とも標準値は 1。成功時に訓練は 1 回、成果物は個別 ID で生成する。工房は既存の薬・道具類が対象で、鍛造と製本には専用の経路がある。
-- [Cooking.xml](../Core/XML/Cooking.xml) の `Recipe` でも同じ属性を指定できる。例は `<Recipe op="merge" id="broth" count="2" minLevel="3"/>`。料理の組合せは食材 2 点と調味料 1 点。
+- [Cooking.xml](../XML/Cooking.xml) の `Recipe` でも同じ属性を指定できる。例は `<Recipe op="merge" id="broth" count="2" minLevel="3"/>`。料理の組合せは食材 2 点と調味料 1 点。
 - `Recipe_Behavior.OnProduced` は材料・所持枠の検査と交換を終えてから、実際に消費した材料と完成品をまとめて受け取る。プレビューや失敗時には呼ばれない。
 
 ## 19　植物の生育と定着
 
-[Plants.xml](../Core/XML/Plants.xml) の固定種に次の任意条件を指定する。
+[Plants.xml](../XML/Plants.xml) の固定種に次の任意条件を指定する。
 
 ```xml
 <Plants>
@@ -67,7 +67,7 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 20　部位と装備の防護範囲
 
-[Anatomy.xml](../Core/XML/Anatomy.xml) と [Bodies.xml](../Core/XML/Bodies.xml) を組み合わせる。命中部位の基本配分は `head`・`core` の百分率と残りの四肢。`additional` の確率で、健在な追加の外層部位から `weight`（0〜1000）に比例して抽選する。候補がない場合は基本配分を使う。内層への伝播は体型ごとの親部位と確率を使う。
+[Anatomy.xml](../XML/Anatomy.xml) と [Bodies.xml](../XML/Bodies.xml) を組み合わせる。命中部位の基本配分は `head`・`core` の百分率と残りの四肢。`additional` の確率で、健在な追加の外層部位から `weight`（0〜1000）に比例して抽選する。候補がない場合は基本配分を使う。内層への伝播は体型ごとの親部位と確率を使う。
 
 ```xml
 <Anatomy additional="30">
@@ -83,7 +83,7 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 21　建築と家具
 
-[Furniture.xml](../Core/XML/Furniture.xml) の `kind="Shrine"` では `effect` に登録済み共通効能、`power` に 1〜35、`interval` に再使用までのターン数 1〜34560 を指定する。工法を習い、建築メニューから作成できる。
+[Furniture.xml](../XML/Furniture.xml) の `kind="Shrine"` では `effect` に登録済み共通効能、`power` に 1〜35、`interval` に再使用までのターン数 1〜34560 を指定する。工法を習い、建築メニューから作成できる。
 
 ```xml
 <Furniture supportRadius="8">
@@ -99,7 +99,7 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 22　離島・河川・地表
 
-[WorldTerrain.xml](../Core/XML/WorldTerrain.xml) の `Land id="world"` を変更する。
+[WorldTerrain.xml](../XML/WorldTerrain.xml) の `Land id="world"` を変更する。
 
 ```xml
 <WorldTerrain>
@@ -115,12 +115,13 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 | centralWidth / outerWidth | 中央・左右の半幅 4〜30。蛇行に沿って変化する |
 | depth / fallPeriod | 最大深度 1〜25、急峻な地帯の滝の間隔 5〜5000 |
 | seaSlope | 沖で水深が 1 増すごとの距離 1〜100 |
+| minTowns / maxTowns | 元年に置く街・村の総数の下限と上限。8 ≦ minTowns ≦ maxTowns ≦ 120。標準は 50～70。開拓や滅亡で 501 年には変わる |
 
 `Terrain_Behavior.Sample` は座標・シード・バイオーム ID・島番号から標高 0〜100 と地表を返す。地表は Ground、Grass、Tree、Berry、Rock、Lava、Oasis。海岸・池・オアシス・河川・道路を本体が後から適用する。縮図・探索・再開で評価順が変わるため、同じ入力には常に同じ結果を返し、時刻や乱数の状態に依存させない。
 
 ## 23　ダンジョンの命令
 
-[Structures.xml](../Core/XML/Structures.xml) の `Command` は繰り返し使える部品。`code` には Join と Room だけを並べる。再帰参照はできない。各階は Tower、Maze、DenseMaze、Cavern のいずれかから開始し、展開後は 64 命令まで。
+[Structures.xml](../XML/Structures.xml) の `Command` は繰り返し使える部品。`code` には Join と Room だけを並べる。再帰参照はできない。各階は Tower、Maze、DenseMaze、Cavern のいずれかから開始し、展開後は 64 命令まで。
 
 ```xml
 <Structures>
@@ -136,7 +137,7 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 24　流体
 
-[Flow.xml](../Core/XML/Flow.xml) で地形の水系と溶岩を設定する。海・池・滝も Water に含む。薬液の残留時間・効能は別の仕組みを使う。
+[Flow.xml](../XML/Flow.xml) で地形の水系と溶岩を設定する。海・池・滝も Water に含む。薬液の残留時間・効能は別の仕組みを使う。
 
 ```xml
 <Flow>

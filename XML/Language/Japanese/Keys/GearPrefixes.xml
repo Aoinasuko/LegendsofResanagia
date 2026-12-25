@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Gear.Resistance">{0}耐性</Text>
+  <Text key="Gear.Weakness">弱点・{0}</Text>
+  <Text key="Gear.Slayer">{0}狩り</Text>
+  <Text key="Gear.Decrease">{0}低下</Text>
+</Language>

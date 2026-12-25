@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Journal.Count">Entries   {0} / {1}</Text>
+  <Text key="Journal.Unlimited">Unlimited</Text>
+  <Text key="Journal.Hint">Leave notes and lessons for future travellers.</Text>
+  <Text key="Journal.Reference">Previous sample of this item&#10;{0}</Text>
+  <Text key="Journal.Material">Recognize this item as a furniture material.</Text>
+  <Text key="Journal.Binding">Books and scrolls of {0}</Text>
+  <Text key="Journal.Smithing">Smithing pattern. Requires {0} units of material.</Text>
+  <Text key="Journal.NoStock">Learn the spell. Read a spellbook to gain uses.</Text>
+  <Text key="Journal.Written">Recorded {0}.</Text>
+  <Text key="Journal.MemoSaved">Saved a note.</Text>
+  <Text key="Journal.Deleted">Erased an entry.</Text>
+  <Text key="Journal.Read">Read. New lessons learned   {0}.</Text>
+  <Text key="Journal.MemoPrompt">Write a note (up to {0} characters)</Text>
+  <Text key="Journal.CopyHint">Select to record this lesson.</Text>
+  <Text key="Journal.Write">Record a lesson</Text>
+  <Text key="Journal.Known">Known lessons missing from these pages.</Text>
+  <Text key="Journal.Edit">Edit note</Text>
+  <Text key="Journal.Learn">Read and learn</Text>
+  <Text key="Journal.Delete">Erase entry</Text>
+  <Text key="Journal.Confirm">Erase this entry?</Text>
+  <Text key="Journal.BrowseHint">Read the text on the right. Select to learn, edit or erase.</Text>
+  <Text key="Journal.Full">Full. Erase an entry to make room.</Text>
+  <Text key="Journal.Browse">Browse entries</Text>
+  <Text key="Journal.Empty">No entries yet.</Text>
+  <Text key="Journal.LearnAll">Read and learn all</Text>
+  <Text key="Journal.LearnHint">Learn all recorded lessons. The pages can be read again.</Text>
+  <Text key="Journal.Memo">Write a note</Text>
+  <Text key="Journal.Topic.Memo">Note</Text>
+  <Text key="Journal.Topic.Design">Furniture designs</Text>
+  <Text key="Journal.Topic.Item">Item effects</Text>
+  <Text key="Journal.Topic.Base">Base items</Text>
+  <Text key="Journal.Topic.Craft">Crafting and building</Text>
+  <Text key="Journal.Topic.Cooking">Cooking</Text>
+  <Text key="Journal.Topic.Spell">Spells</Text>
+  <Text key="Journal.Topic.Field">Field notes</Text>
+</Language>

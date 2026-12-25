@@ -1,0 +1,857 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Language>
+  <Text key="UI.Adventure.DefaultName">Celia</Text>
+  <Text key="UI.Adventure.DefaultHeir">Noah</Text>
+  <Text key="UI.Plant.Herb">Herb</Text>
+  <Text key="UI.Plant.Mushroom">Mushroom</Text>
+  <Text key="UI.Errands.Hideout">Hideout</Text>
+  <Text key="UI.Shortcuts.Actions.01">Inventory</Text>
+  <Text key="UI.Shortcuts.Actions.02">Use item</Text>
+  <Text key="UI.Shortcuts.Actions.03">Pick up / open</Text>
+  <Text key="UI.Shortcuts.Actions.04">Inspect</Text>
+  <Text key="UI.Shortcuts.Actions.05">Talk</Text>
+  <Text key="UI.Shortcuts.Actions.06">Forage</Text>
+  <Text key="UI.Shortcuts.Actions.07">Rest</Text>
+  <Text key="UI.Shortcuts.Actions.08">Wait</Text>
+  <Text key="UI.Shortcuts.Actions.09">Magic</Text>
+  <Text key="UI.Shortcuts.Actions.10">Shoot</Text>
+  <Text key="UI.Shortcuts.Actions.11">Select arrows</Text>
+  <Text key="UI.Shortcuts.Actions.12">Health</Text>
+  <Text key="UI.Shortcuts.Actions.13">Search</Text>
+  <Text key="UI.Shortcuts.Actions.14">Disarm</Text>
+  <Text key="UI.Shortcuts.Actions.15">Equipment</Text>
+  <Text key="UI.Shortcuts.Actions.16">Abilities</Text>
+  <Text key="UI.Shortcuts.Actions.17">Party</Text>
+  <Text key="UI.Shortcuts.Actions.18">World map</Text>
+  <Text key="UI.Shortcuts.Actions.19">Travel / return</Text>
+  <Text key="UI.Shortcuts.Actions.20">Local map</Text>
+  <Text key="UI.Shortcuts.Actions.21">Raft</Text>
+  <Text key="UI.Shortcuts.Actions.22">Services / settle</Text>
+  <Text key="UI.Shortcuts.Actions.23">Requests</Text>
+  <Text key="UI.Shortcuts.Actions.24">Ascend / surface</Text>
+  <Text key="UI.Shortcuts.Actions.25">Descend / dive</Text>
+  <Text key="UI.Shortcuts.Actions.26">Nearby actions</Text>
+  <Text key="UI.Shortcuts.Actions.27">All actions</Text>
+  <Text key="UI.Shortcuts.Actions.28">Dig / chop</Text>
+  <Text key="UI.Shortcuts.Actions.29">Ore &amp; geology</Text>
+  <Text key="UI.Shortcuts.Actions.30">Build</Text>
+  <Text key="UI.Shortcuts.Actions.31">Furniture / plans</Text>
+  <Text key="UI.Shortcuts.Actions.32">Craft</Text>
+  <Text key="UI.Shortcuts.Actions.33">Journal</Text>
+  <Text key="UI.Shortcuts.Actions.34">History</Text>
+  <Text key="UI.Shortcuts.Actions.35">Log</Text>
+  <Text key="UI.Shortcuts.Actions.36">Save</Text>
+  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 3–9, or Shift + letter (except B C E F G H J O Q S T Z)</Text>
+  <Text key="UI.Shortcuts.Label.01">Unbound</Text>
+  <Text key="UI.Shortcuts.Assign.01">This action does not support shortcuts.</Text>
+  <Text key="UI.Shortcuts.Assign.02">Already assigned to {0}.</Text>
+  <Text key="UI.Shortcuts.Assign.03">This key is unavailable.</Text>
+  <Text key="UI.Shortcuts.Assign.04">{0} is assigned to {1}.</Text>
+  <Text key="UI.ActionMenu.DrawActions.01">All actions</Text>
+  <Text key="UI.ActionMenu.DrawActions.02">Nearby</Text>
+  <Text key="UI.ActionMenu.DrawActions.03">Search   </Text>
+  <Text key="UI.ActionMenu.DrawActions.04">{0,3} / {1}</Text>
+  <Text key="UI.ActionMenu.DrawActions.05">Here and nearby</Text>
+  <Text key="UI.ActionMenu.DrawActions.06">Action / target</Text>
+  <Text key="UI.ActionMenu.DrawActions.07">Field key</Text>
+  <Text key="UI.ActionMenu.DrawActions.08">Details</Text>
+  <Text key="UI.ActionMenu.DrawActions.09">No matching actions.</Text>
+  <Text key="UI.ActionMenu.DrawActions.10">Press [F] in All actions to save favorites.</Text>
+  <Text key="UI.ActionMenu.DrawActions.11">Try another category or change your search.</Text>
+  <Text key="UI.ActionMenu.DrawActions.12">* Favorite    [F] Remove</Text>
+  <Text key="UI.ActionMenu.DrawActions.13">[F] Add to favorites</Text>
+  <Text key="UI.ActionMenu.DrawActions.14">[Tab] Nearby   [←→] Group   [/] Search   [F] Favorite   [PgUp/Dn] Page</Text>
+  <Text key="UI.ActionMenu.DrawActions.15">[Tab] All actions   [/] Search</Text>
+  <Text key="UI.ActionMenu.DrawActions.16">[↑↓] Move   [Enter] Choose   [Esc] </Text>
+  <Text key="UI.ActionMenu.DrawActions.17">Close</Text>
+  <Text key="UI.ActionMenu.DrawActions.18">Clear search</Text>
+  <Text key="UI.ActionMenu.DrawActions.19">Search actions</Text>
+  <Text key="UI.ActionMenu.DrawActions.20">Search by action name or description. Try 'sign', 'write' or 'forge'.</Text>
+  <Text key="UI.ActionMenu.DrawActions.21">[Enter] Search    [Esc] Cancel</Text>
+  <Text key="UI.Actions.Groups.All">All</Text>
+  <Text key="UI.Actions.Groups.Explore">Exploration</Text>
+  <Text key="UI.Actions.Groups.Items">Gear &amp; combat</Text>
+  <Text key="UI.Actions.Groups.Society">People</Text>
+  <Text key="UI.Actions.Groups.Craft">Crafts</Text>
+  <Text key="UI.Actions.Groups.Records">Records</Text>
+  <Text key="UI.Actions.Groups.Favorites">Favorites</Text>
+  <Text key="UI.Actions.Add.01">Here</Text>
+  <Text key="UI.Actions.NearbyChoices.01"> — Pay</Text>
+  <Text key="UI.Actions.NearbyChoices.02"> — Interact</Text>
+  <Text key="UI.Actions.NearbyChoices.03"> — Talk</Text>
+  <Text key="UI.Actions.NearbyChoices.04">Due </Text>
+  <Text key="UI.Actions.NearbyChoices.05">Surface</Text>
+  <Text key="UI.Actions.NearbyChoices.06">Climb stairs</Text>
+  <Text key="UI.Actions.NearbyChoices.07">Move up one floor.</Text>
+  <Text key="UI.Actions.NearbyChoices.08">Dive</Text>
+  <Text key="UI.Actions.NearbyChoices.09">Descend stairs</Text>
+  <Text key="UI.Actions.NearbyChoices.10">Move down one floor.</Text>
+  <Text key="UI.Actions.NearbyChoices.11">Check the shelf</Text>
+  <Text key="UI.Actions.NearbyChoices.12">Pay the shopkeeper before leaving the shop with goods.</Text>
+  <Text key="UI.Actions.NearbyChoices.13">Goods</Text>
+  <Text key="UI.Actions.NearbyChoices.14">Read or write a sign</Text>
+  <Text key="UI.Actions.NearbyChoices.15">Open</Text>
+  <Text key="UI.Actions.NearbyChoices.16">Pick up</Text>
+  <Text key="UI.Actions.NearbyChoices.17">Request board</Text>
+  <Text key="UI.Actions.NearbyChoices.18">See requests from this settlement.</Text>
+  <Text key="UI.Actions.NearbyChoices.19"> banner</Text>
+  <Text key="UI.Actions.NearbyChoices.20"> services</Text>
+  <Text key="UI.Actions.NearbyChoices.21">Visit a guild branch or use the services here.</Text>
+  <Text key="UI.Actions.NearbyChoices.22">Read a sign</Text>
+  <Text key="UI.Actions.NearbyChoices.23">Eat grass or berries</Text>
+  <Text key="UI.Actions.NearbyChoices.24">Eat what is underfoot. Beware of poison.</Text>
+  <Text key="UI.Actions.NearbyChoices.25">Disarm</Text>
+  <Text key="UI.Actions.NearbyChoices.26">Choose a known trap. Failure sets it off.</Text>
+  <Text key="UI.Actions.NearbyChoices.27">Search for traps and doors</Text>
+  <Text key="UI.Actions.NearbyChoices.28">Inspect surroundings</Text>
+  <Text key="UI.Actions.NearbyChoices.29">Move with the arrow keys and select a target with Enter.</Text>
+  <Text key="UI.Actions.NearbyChoices.30">Use item</Text>
+  <Text key="UI.Actions.NearbyChoices.31">Choose an item from your pack or the ground.</Text>
+  <Text key="UI.Actions.AllChoices.01">Choose a nearby person, item or facility to interact with.</Text>
+  <Text key="UI.Actions.AllChoices.02">Move the cursor to inspect terrain, creatures, items, signs and directions. X also toggles inspection.</Text>
+  <Text key="UI.Actions.AllChoices.03">Find local services and stairways, or view the world map.</Text>
+  <Text key="UI.Actions.AllChoices.04">Mark a destination on the world map or travel there by magic.</Text>
+  <Text key="UI.Actions.AllChoices.05">Walk to your marker, seek stairs to the surface, or rise out of the water.</Text>
+  <Text key="UI.Actions.AllChoices.06">Board or leave your raft. Prepare it before entering water.</Text>
+  <Text key="UI.Actions.AllChoices.07">Go up stairs or surface. Shift+, also works.</Text>
+  <Text key="UI.Actions.AllChoices.08">Go down stairs or dive. Shift+. also works.</Text>
+  <Text key="UI.Actions.AllChoices.09">Wait one action. Numpad 5 also works. Use the period key to wait one turn regardless of speed.</Text>
+  <Text key="UI.Actions.AllChoices.10">Select a known trap on the floor or a container. Failure triggers the trap.</Text>
+  <Text key="UI.Actions.AllChoices.11">Use, identify, equip, store, share, drop or return an item, or keep a museum record.</Text>
+  <Text key="UI.Actions.AllChoices.12">Use tools. Write a sign, drink or throw potions, read scrolls and books, wave a wand or sow seeds.</Text>
+  <Text key="UI.Actions.AllChoices.13">Check items, shelves, chests, bags and signs. Comma also picks things up.</Text>
+  <Text key="UI.Actions.AllChoices.14">Equip weapons, armor, accessories or pet gear. Check proficiency and resistances.</Text>
+  <Text key="UI.Actions.AllChoices.15">Check your HP, body parts, wounds, lost limbs, resistances and mutations.</Text>
+  <Text key="UI.Actions.AllChoices.16">Review attributes, skills, spell mastery and racial aptitudes.</Text>
+  <Text key="UI.Actions.AllChoices.17">Eat grass or berries where you stand. Beware of poison.</Text>
+  <Text key="UI.Actions.AllChoices.18">Rest or sleep. Choose somewhere safe.</Text>
+  <Text key="UI.Actions.AllChoices.19">Cast a known spell, including identification, healing or recharge.</Text>
+  <Text key="UI.Actions.AllChoices.20">Ready your arrows and choose a target for your bow.</Text>
+  <Text key="UI.Actions.AllChoices.21">Select a bundle of arrows and apply a potion.</Text>
+  <Text key="UI.Actions.AllChoices.22">Talk, hear rumors, trade, pay, hire, rescue, attack, tame or marry.</Text>
+  <Text key="UI.Actions.AllChoices.23">Check your companions, family, marriage and captives.</Text>
+  <Text key="UI.Actions.AllChoices.24">Find inns, temples, church restoration, town halls and guilds. Settle a companion or destroy a bandit hideout.</Text>
+  <Text key="UI.Actions.AllChoices.25">See local jobs near a board or review accepted requests elsewhere.</Text>
+  <Text key="UI.Actions.AllChoices.26">Choose a direction to chop trees, dig, mine, remove pillars or break walls.</Text>
+  <Text key="UI.Actions.AllChoices.27">Choose plans and materials to build walls, floors, stairs, bridges, pillars and furniture.</Text>
+  <Text key="UI.Actions.AllChoices.28">Browse ores, gems and geology. Refine materials near an anvil.</Text>
+  <Text key="UI.Actions.AllChoices.29">Use, dismantle or share furniture. Change outfits at armor stands or browse plans.</Text>
+  <Text key="UI.Actions.AllChoices.30">Cook, farm, gather, forge, brew, craft tools or bind books.</Text>
+  <Text key="UI.Actions.AllChoices.31">See rumors, archived clues, practical knowledge and creature records.</Text>
+  <Text key="UI.Actions.AllChoices.32">Review chronicles, nations, lands, technology, research and furniture history.</Text>
+  <Text key="UI.Actions.AllChoices.33">Expand the journey log. L also opens and closes it.</Text>
+  <Text key="UI.Actions.AllChoices.34">Save your journey and continue playing.</Text>
+  <Text key="UI.Actions.AllChoices.35">No known trap nearby or on a carried container.</Text>
+  <Text key="UI.Actions.AllChoices.36">No usable items.</Text>
+  <Text key="UI.Actions.AllChoices.37">Nothing underfoot.</Text>
+  <Text key="UI.Actions.AllChoices.38">Set a map marker first.</Text>
+  <Text key="UI.Actions.AllChoices.39">Stand on stairs going up or use underwater.</Text>
+  <Text key="UI.Actions.AllChoices.40">Stand on stairs going down or beside deep water.</Text>
+  <Text key="UI.Actions.AllChoices.41">Equip a bow.</Text>
+  <Text key="UI.Actions.AllChoices.42">Ready arrows that have been paid for.</Text>
+  <Text key="UI.Actions.AllChoices.43">You are full.</Text>
+  <Text key="UI.Actions.AllChoices.44">Nothing edible grows here.</Text>
+  <Text key="UI.Actions.AllChoices.45">Wait one turn</Text>
+  <Text key="UI.Actions.AllChoices.46">Wait five minutes regardless of speed.</Text>
+  <Text key="UI.Actions.AllChoices.47">Run</Text>
+  <Text key="UI.Actions.AllChoices.48">Shift+dir</Text>
+  <Text key="UI.Actions.AllChoices.49">Choose a direction and travel up to 20 steps. Stops near enemies, forks and hazards.</Text>
+  <Text key="UI.Actions.AllChoices.50">Guilds</Text>
+  <Text key="UI.Actions.AllChoices.51">Train with fighters, order magic books or trade with thieves.</Text>
+  <Text key="UI.Actions.AllChoices.52">Use in a town or village with a branch.</Text>
+  <Text key="UI.Actions.AllChoices.53">You are wanted here.</Text>
+  <Text key="UI.Actions.AllChoices.54">There is no branch here.</Text>
+  <Text key="UI.Actions.AllChoices.55">Captives</Text>
+  <Text key="UI.Actions.AllChoices.56">Restrain, house, visit or release captives.</Text>
+  <Text key="UI.Actions.AllChoices.57">Cooking</Text>
+  <Text key="UI.Actions.AllChoices.58">Cook at a fire or use a travel pot. Gather food and butcher corpses.</Text>
+  <Text key="UI.Actions.AllChoices.59">Farming</Text>
+  <Text key="UI.Actions.AllChoices.60">Sow, water and harvest crops.</Text>
+  <Text key="UI.Actions.AllChoices.61">Collect liquids</Text>
+  <Text key="UI.Actions.AllChoices.62">Draw water or collect sap and dew.</Text>
+  <Text key="UI.Actions.AllChoices.63">Plant guide</Text>
+  <Text key="UI.Actions.AllChoices.64">Study crops, herbs and mushrooms.</Text>
+  <Text key="UI.Actions.AllChoices.65">Weaponsmithing</Text>
+  <Text key="UI.Actions.AllChoices.66">Forge a weapon using a known design.</Text>
+  <Text key="UI.Actions.AllChoices.67">Armorsmithing</Text>
+  <Text key="UI.Actions.AllChoices.68">Forge armor using a known design.</Text>
+  <Text key="UI.Actions.AllChoices.69">Brewing</Text>
+  <Text key="UI.Actions.AllChoices.70">Make potions from ingredients at a brewing table.</Text>
+  <Text key="UI.Actions.AllChoices.71">Toolmaking</Text>
+  <Text key="UI.Actions.AllChoices.72">Make bags, containers, torches, signs and cages.</Text>
+  <Text key="UI.Actions.AllChoices.73">Bind a spellbook</Text>
+  <Text key="UI.Actions.AllChoices.74">Make a book at a writing desk.</Text>
+  <Text key="UI.Actions.AllChoices.75">Bind a scroll</Text>
+  <Text key="UI.Actions.AllChoices.76">Make a scroll at a writing desk.</Text>
+  <Text key="UI.Actions.AllChoices.77">Dismantle gear</Text>
+  <Text key="UI.Actions.AllChoices.78">Recover materials from unequipped gear.</Text>
+  <Text key="UI.Actions.AllChoices.79">Find or place workbenches</Text>
+  <Text key="UI.Actions.AllChoices.80">Check facilities to rent and benches you carry.</Text>
+  <Text key="UI.Actions.AllChoices.81">Pause</Text>
+  <Text key="UI.Actions.AllChoices.82">Adjust sound, graphics and keys, or save and return to the title.</Text>
+  <Text key="UI.Actions.AllChoices.83">Help</Text>
+  <Text key="UI.Actions.AllChoices.84">Quick controls and travel guide.</Text>
+  <Text key="UI.Adventure.Key.01">Stopped by keypress.</Text>
+  <Text key="UI.Adventure.Key.02">No saved journey.</Text>
+  <Text key="UI.Adventure.Key.03">Load failed  </Text>
+  <Text key="UI.Adventure.SaveAtExit.01">Journey saved.</Text>
+  <Text key="UI.Adventure.SaveAtExit.02">Save failed  </Text>
+  <Text key="UI.Adventure.Fields.Name">Name</Text>
+  <Text key="UI.Adventure.Fields.Age">Age</Text>
+  <Text key="UI.Adventure.Fields.Race">Race</Text>
+  <Text key="UI.Adventure.Fields.Eyes">Eyes</Text>
+  <Text key="UI.Adventure.Fields.Skin">Skin</Text>
+  <Text key="UI.Adventure.Fields.Hair">Hair</Text>
+  <Text key="UI.Adventure.Fields.Features">Feature</Text>
+  <Text key="UI.Adventure.Fields.Background">Background</Text>
+  <Text key="UI.Adventure.Fields.Seed">World seed</Text>
+  <Text key="UI.Adventure.Fields.Sex">Sex</Text>
+  <Text key="UI.Adventure.options.01">Jade</Text>
+  <Text key="UI.Adventure.options.02">Amber</Text>
+  <Text key="UI.Adventure.options.03">Sky blue</Text>
+  <Text key="UI.Adventure.options.04">Brown</Text>
+  <Text key="UI.Adventure.options.05">Violet</Text>
+  <Text key="UI.Adventure.options.06">Ruby</Text>
+  <Text key="UI.Adventure.options.07">Tan</Text>
+  <Text key="UI.Adventure.options.08">Ivory</Text>
+  <Text key="UI.Adventure.options.09">Brown</Text>
+  <Text key="UI.Adventure.options.10">Copper</Text>
+  <Text key="UI.Adventure.options.11">Slate blue</Text>
+  <Text key="UI.Adventure.options.12">Pale pink</Text>
+  <Text key="UI.Adventure.options.13">Black</Text>
+  <Text key="UI.Adventure.options.14">Blond</Text>
+  <Text key="UI.Adventure.options.15">Silver</Text>
+  <Text key="UI.Adventure.options.16">Chestnut</Text>
+  <Text key="UI.Adventure.options.17">Indigo</Text>
+  <Text key="UI.Adventure.options.18">Red</Text>
+  <Text key="UI.Adventure.options.19">None</Text>
+  <Text key="UI.Adventure.options.20">Cheek scar</Text>
+  <Text key="UI.Adventure.options.21">Silver earring</Text>
+  <Text key="UI.Adventure.options.22">Freckles</Text>
+  <Text key="UI.Adventure.options.23">Eye patch</Text>
+  <Text key="UI.Adventure.options.24">Horns</Text>
+  <Text key="UI.Adventure.options.25">Long beard</Text>
+  <Text key="UI.Adventure.options.26">Star tattoo</Text>
+  <Text key="UI.Adventure.options.27">I seek the Blood of Immortality for my family, who lie ill at home.</Text>
+  <Text key="UI.Adventure.options.28">Female</Text>
+  <Text key="UI.Adventure.options.29">Male</Text>
+  <Text key="UI.Adventure.Value.01"> (fixed for race)</Text>
+  <Text key="UI.Adventure.CommitText.01">Enter some text.</Text>
+  <Text key="UI.Adventure.CommitText.02">Choose a whole number from 1 to 2147483647 for the world seed.</Text>
+  <Text key="UI.Adventure.CommitText.03">Enter your age in digits.</Text>
+  <Text key="UI.Adventure.Registration.01">I set out to carry on the legacy of {0}.</Text>
+  <Text key="UI.Adventure.CreateKey.01">Create a new world</Text>
+  <Text key="UI.Adventure.CreateKey.02">This will replace your current save with a new world.</Text>
+  <Text key="UI.Adventure.Appearance.01">{0} eyes, {1} skin, {2} hair. </Text>
+  <Text key="UI.ArcaneAim.DrawAim.15">You</Text>
+  <Text key="UI.Atlas.DrawAtlas.01">World map  </Text>
+  <Text key="UI.Atlas.DrawAtlas.02">World  100,000 x 100,000</Text>
+  <Text key="UI.Atlas.DrawAtlas.03">Region  1 tile = 100 x 100</Text>
+  <Text key="UI.Atlas.DrawAtlas.04">Seed {0}</Text>
+  <Text key="UI.Atlas.DrawAtlas.05">Mapped  {0:N0} cells</Text>
+  <Text key="UI.Atlas.DrawAtlas.14">Cursor</Text>
+  <Text key="UI.Atlas.DrawAtlas.15">Here</Text>
+  <Text key="UI.Atlas.DrawAtlas.16">From here  </Text>
+  <Text key="UI.Atlas.DrawAtlas.17">Unexplored</Text>
+  <Text key="UI.Atlas.DrawAtlas.18">Unexplored (guided)</Text>
+  <Text key="UI.Atlas.DrawAtlas.19">Explore to map the area.</Text>
+  <Text key="UI.Atlas.DrawAtlas.20">[G] Cross to this location.</Text>
+  <Text key="UI.Atlas.DrawAtlas.21">Depth {0}</Text>
+  <Text key="UI.Atlas.DrawAtlas.22">Height {0}</Text>
+  <Text key="UI.Atlas.DrawAtlas.23">Open sea</Text>
+  <Text key="UI.Atlas.DrawAtlas.24">Mainland</Text>
+  <Text key="UI.Atlas.DrawAtlas.25">Island</Text>
+  <Text key="UI.Atlas.DrawAtlas.26">[Y] Raft  [PgUp] Surface</Text>
+  <Text key="UI.Atlas.DrawAtlas.27">Suitable for a village</Text>
+  <Text key="UI.Atlas.DrawAtlas.28">Wilderness</Text>
+  <Text key="UI.Atlas.DrawAtlas.29">Nearby sites  (press a letter)</Text>
+  <Text key="UI.Atlas.DrawAtlas.30">At cursor</Text>
+  <Text key="UI.Atlas.DrawAtlas.31">@ You  + Cursor  * Mark  . Unknown  ? Guide  O Town  o Village  t Tribe  s Slum  x Ruins  &gt; Dungeon  ! Tower  F Fort  D Lair</Text>
+  <Text key="UI.Atlas.DrawAtlas.32">[Arrows] Move  [Shift+Arrows] 1 tile  [Tab] Sites  [Space] Zoom  [Home] Here  [End] Mark  [Esc] Back</Text>
+  <Text key="UI.Atlas.DrawAtlas.33">[Enter] Mark  [Del] Clear  [U] Walk up to 400 tiles  [G] Passage (6 MP, mapped or guided only)</Text>
+  <Text key="UI.Atlas.DrawAtlas.34">[Enter] Surface mark  [Del] Clear  [U] Return</Text>
+  <Text key="UI.Captives.PrisonMenu.07">Captives</Text>
+  <Text key="UI.Captives.CaptureOptions.03">Unknown</Text>
+  <Text key="UI.Captives.CaptiveMenu.06">Unconscious</Text>
+  <Text key="UI.Commands.ItemText.01">
+
+History    {0}
+{1}</Text>
+  <Text key="UI.Records.Journal.02">{0}   {1}
+
+[Enter] View origin</Text>
+  <Text key="UI.Records.History.10">{0,9}  {1}</Text>
+  <Text key="UI.Commands.ItemText.02">
+Readings    {0} / {1} left</Text>
+  <Text key="UI.Commands.ItemText.03">
+Appearance    </Text>
+  <Text key="UI.Commands.ItemText.04">{0}    Item Lv {1}</Text>
+  <Text key="UI.Commands.ItemText.05">    {0}
+Material bonus  {1}{2:+0;-0;±0}</Text>
+  <Text key="UI.Commands.ItemText.06">    Material  {0}</Text>
+  <Text key="UI.Commands.ItemText.07">Year {0}  </Text>
+  <Text key="UI.Commands.ItemText.08">
+
+{0}{1}
+Recipe  {2}</Text>
+  <Text key="UI.Commands.ItemMenu.01">Use</Text>
+  <Text key="UI.Commands.ItemMenu.02">Open</Text>
+  <Text key="UI.Commands.ItemMenu.03">Read</Text>
+  <Text key="UI.Commands.ItemMenu.04">Sow seeds</Text>
+  <Text key="UI.Commands.ItemMenu.05">Place here</Text>
+  <Text key="UI.Commands.ItemMenu.06">
+
+[Shift+F] Use a workbench on this tile or an adjacent one.</Text>
+  <Text key="UI.Commands.ItemMenu.07">Drink liquid</Text>
+  <Text key="UI.Commands.ItemMenu.08">Craft</Text>
+  <Text key="UI.Commands.ItemMenu.09">Dig / chop</Text>
+  <Text key="UI.Commands.ItemMenu.10">Butcher an unconscious target</Text>
+  <Text key="UI.Commands.ItemMenu.11">Food and cooking</Text>
+  <Text key="UI.Commands.ItemMenu.12">Use a placed cage from [P] Captives.</Text>
+  <Text key="UI.Commands.ItemMenu.13">Throw or pour</Text>
+  <Text key="UI.Commands.ItemMenu.14">Uses one potion. It can affect you and bystanders. Drinking does not trigger lingering effects.
+
+</Text>
+  <Text key="UI.Commands.ItemMenu.15">Coat arrows</Text>
+  <Text key="UI.Commands.ItemMenu.16">
+
+Use one potion to treat the selected bundle.</Text>
+  <Text key="UI.Commands.ItemMenu.17">Select an uncoated bundle of arrows.
+
+</Text>
+  <Text key="UI.Commands.ItemMenu.18">Identify by magic   {0}   {1}</Text>
+  <Text key="UI.Commands.ItemMenu.19">Ask a merchant to identify it   8 G</Text>
+  <Text key="UI.Commands.ItemMenu.20">Research history</Text>
+  <Text key="UI.Commands.ItemMenu.21">Add to museum</Text>
+  <Text key="UI.Commands.ItemMenu.22">Keep a record in the museum even across worlds. You keep the item.
+
+</Text>
+  <Text key="UI.Commands.ItemMenu.23">Drop</Text>
+  <Text key="UI.Commands.ItemMenu.24">Crafting history</Text>
+  <Text key="UI.Commands.Rest.02">Rest</Text>
+  <Text key="UI.Commands.Party.02">Something</Text>
+  <Text key="UI.Commands.Party.06">Captives</Text>
+  <Text key="UI.Construction.BridgeRow.11">You</Text>
+  <Text key="UI.Construction.FurnitureOptions.04">None</Text>
+  <Text key="UI.Containers.GroundItems.01">All</Text>
+  <Text key="UI.Containers.GroundActions.01">Open</Text>
+  <Text key="UI.Containers.GroundActions.02">Captives</Text>
+  <Text key="UI.Containers.GroundActions.03">Craft</Text>
+  <Text key="UI.Containers.GroundActions.05">Pick up</Text>
+  <Text key="UI.Containers.GroundActions.11">Unknown</Text>
+  <Text key="UI.Cooking.ButcherMenu.05">Butcher an unconscious target</Text>
+  <Text key="UI.Crafting.CraftMenu.11">Collect liquids</Text>
+  <Text key="UI.Crafting.CraftMenu.13">Plant guide</Text>
+  <Text key="UI.Crafting.CraftMenu.25">Dig / chop</Text>
+  <Text key="UI.Crafting.CraftMenu.31">Dismantle gear</Text>
+  <Text key="UI.Crafting.CraftMenu.33">Find or place workbenches</Text>
+  <Text key="UI.Crafting.Patterns.01">Weaponsmithing</Text>
+  <Text key="UI.Crafting.Patterns.02">Armorsmithing</Text>
+  <Text key="UI.Crafting.Plans.01">Toolmaking</Text>
+  <Text key="UI.Crafting.Plans.04">Brewing</Text>
+  <Text key="UI.CreatureProfiles.CreatureTraits.13">None</Text>
+  <Text key="UI.CreatureProfiles.Summary.01">None</Text>
+  <Text key="UI.CreatureProfiles.FullCreatureStats.01">None</Text>
+  <Text key="UI.Equipment.AddEquipActions.10">None</Text>
+  <Text key="UI.Equipment.SlotRow.09">Shoot</Text>
+  <Text key="UI.Errands.ErrandText.03">Unknown</Text>
+  <Text key="UI.Errands.ErrandText.05">Due in year {0}, {1} {2}</Text>
+  <Text key="UI.Family.Relative.01">Something</Text>
+  <Text key="UI.Family.Relations.07">Resident</Text>
+  <Text key="UI.Family.Inheritance.05">None</Text>
+  <Text key="UI.Family.SelectHeir.06">[Esc] Save and return to title</Text>
+  <Text key="UI.Farming.FarmDate.01">Ready to harvest</Text>
+  <Text key="UI.Farming.FarmDate.02">Y{0}  {1} {2}  {3:00}:{4:00}</Text>
+  <Text key="UI.Farming.Gardens.01">Ready to harvest</Text>
+  <Text key="UI.Field.TerrainNames.Ground">Ground</Text>
+  <Text key="UI.Field.TerrainNames.Grass">Grass</Text>
+  <Text key="UI.Field.TerrainNames.Tree">Tree</Text>
+  <Text key="UI.Field.TerrainNames.Berry">Berries</Text>
+  <Text key="UI.Field.TerrainNames.Rock">Rock</Text>
+  <Text key="UI.Field.TerrainNames.River">River</Text>
+  <Text key="UI.Field.TerrainNames.Falls">Waterfall</Text>
+  <Text key="UI.Field.TerrainNames.Oasis">Oasis</Text>
+  <Text key="UI.Field.TerrainNames.Lava">Lava</Text>
+  <Text key="UI.Field.TerrainNames.Road">Road</Text>
+  <Text key="UI.Field.TerrainNames.Wall">Wall</Text>
+  <Text key="UI.Field.TerrainNames.Floor">Floor</Text>
+  <Text key="UI.Field.TerrainNames.Door">Door</Text>
+  <Text key="UI.Field.TerrainNames.Bridge">Bridge</Text>
+  <Text key="UI.Field.TerrainNames.Stairs">Stairs</Text>
+  <Text key="UI.Field.TerrainNames.Chasm">Shaft</Text>
+  <Text key="UI.Field.TerrainNames.Cliff">Cliff</Text>
+  <Text key="UI.Field.TerrainNames.Sea">Sea</Text>
+  <Text key="UI.Field.Facilities.Outdoors">Outside</Text>
+  <Text key="UI.Field.Facilities.Home">Home</Text>
+  <Text key="UI.Field.Facilities.Tavern">Tavern</Text>
+  <Text key="UI.Field.Facilities.Smith">Smithy</Text>
+  <Text key="UI.Field.Facilities.Magic">Magic shop</Text>
+  <Text key="UI.Field.Facilities.Market">Market</Text>
+  <Text key="UI.Field.Facilities.Inn">Inn</Text>
+  <Text key="UI.Field.Facilities.Hall">Town hall</Text>
+  <Text key="UI.Field.Facilities.Barracks">Barracks</Text>
+  <Text key="UI.Field.Facilities.Temple">Temple</Text>
+  <Text key="UI.Field.Facilities.Church">Church</Text>
+  <Text key="UI.Field.Places.Town">Town</Text>
+  <Text key="UI.Field.Places.Village">Village</Text>
+  <Text key="UI.Field.Places.Slum">Slum</Text>
+  <Text key="UI.Field.Places.Tribe">Tribal village</Text>
+  <Text key="UI.Field.Places.Ruin">Ruins</Text>
+  <Text key="UI.Field.Places.Dungeon">Dungeon</Text>
+  <Text key="UI.Field.Places.Tower">Tower</Text>
+  <Text key="UI.Field.Places.Fort">Fort</Text>
+  <Text key="UI.Field.Places.Lair">Dragon's lair</Text>
+  <Text key="UI.Field.TileName.01">Steps</Text>
+  <Text key="UI.Field.Roles.Player">Traveler</Text>
+  <Text key="UI.Field.Roles.Resident">Resident</Text>
+  <Text key="UI.Field.Roles.Guard">Guard</Text>
+  <Text key="UI.Field.Roles.Merchant">Merchant</Text>
+  <Text key="UI.Field.Roles.Recruit">Mercenary</Text>
+  <Text key="UI.Field.Roles.Captive">Captive</Text>
+  <Text key="UI.Field.Roles.Animal">Wild animal</Text>
+  <Text key="UI.Field.Roles.Monster">Monster</Text>
+  <Text key="UI.Field.Roles.Beast">Mythic beast</Text>
+  <Text key="UI.Field.Roles.Demon">Demon</Text>
+  <Text key="UI.Field.Roles.Giant">Giant</Text>
+  <Text key="UI.Field.Roles.Boss">Immortal dragon</Text>
+  <Text key="UI.Field.Rarities.Common">Common</Text>
+  <Text key="UI.Field.Rarities.Uncommon">Uncommon</Text>
+  <Text key="UI.Field.Rarities.Rare">Rare</Text>
+  <Text key="UI.Field.Rarities.Epic">Epic</Text>
+  <Text key="UI.Field.Rarities.Legendary">Legendary</Text>
+  <Text key="UI.Field.Rarities.Unique">Unique</Text>
+  <Text key="UI.Field.Date.01">Y{0}  {1} {2,2}  {3:00}:{4:00}</Text>
+  <Text key="UI.Field.Field.01">Inspect   </Text>
+  <Text key="UI.Field.Field.02">Chop, dig or break a wall or pillar (auto tool).</Text>
+  <Text key="UI.Field.Field.03">Build where?</Text>
+  <Text key="UI.Field.Field.04">[Arrows/Numpad] Aim  [5/.] Here  [Esc] Cancel</Text>
+  <Text key="UI.Field.Field.05">[1] Refine or view geology</Text>
+  <Text key="UI.Field.Field.06">[2] Furniture and plans</Text>
+  <Text key="UI.Field.Field.07">Run  [Direction] Up to 20 tiles  [Esc] Cancel</Text>
+  <Text key="UI.Field.Field.08">Inspect  [Arrows] Move  [Shift+Arrows] 5 tiles  [Home] Here  [Enter] Select  [;/Esc] Back</Text>
+  <Text key="UI.FieldTools.SignActions.02">Read</Text>
+  <Text key="UI.Floors.DrawFloors.11">Here</Text>
+  <Text key="UI.Frontispiece.Paint.01">L E G E N D S   O F   R E S A N A G I A</Text>
+  <Text key="UI.Healing.PartState.01">Missing</Text>
+  <Text key="UI.Healing.PartState.02">Bleeding</Text>
+  <Text key="UI.Healing.PartState.03">Frostbite</Text>
+  <Text key="UI.Healing.PartState.04">Prosthetic arm</Text>
+  <Text key="UI.Healing.PartState.05">Prosthetic leg</Text>
+  <Text key="UI.Healing.FailureWarning.01">HP</Text>
+  <Text key="UI.Healing.FailureWarning.02">Core HP</Text>
+  <Text key="UI.Healing.FailureWarning.03">Organ failure    {0} −{1} per turn
+Regrow the missing part before {2} reaches zero.
+</Text>
+  <Text key="UI.Healing.LossAdvice.01">Prosthetic arm</Text>
+  <Text key="UI.Healing.LossAdvice.02">Prosthetic leg</Text>
+  <Text key="UI.Healing.Healing.01">Normal healing cannot restore missing parts.</Text>
+  <Text key="UI.Healing.Healing.02">Choose a treatment</Text>
+  <Text key="UI.Healing.Healing.03">Whole body</Text>
+  <Text key="UI.Healing.Healing.04">Heal each part by the normal amount, including frostbite. All treatments restore twice that amount of overall HP.
+</Text>
+  <Text key="UI.Healing.Healing.05">One body part</Text>
+  <Text key="UI.Healing.Healing.06">Heal wounds on one part by up to twice the normal amount.
+</Text>
+  <Text key="UI.Healing.Healing.07">No injured parts to treat.
+</Text>
+  <Text key="UI.Healing.Healing.08">One wound</Text>
+  <Text key="UI.Healing.Healing.09">Treat a single wound at up to three times the normal amount. Focus on deep cuts to stop bleeding.</Text>
+  <Text key="UI.Healing.Healing.10">No wounds to treat.
+</Text>
+  <Text key="UI.Healing.Healing.11">No item, MP or time is spent before confirmation.</Text>
+  <Text key="UI.Healing.LayerInfo.01">Internal    Inside {0}
+</Text>
+  <Text key="UI.Healing.LayerInfo.02">Hits to {0} have a {1}% chance of reaching this part.
+</Text>
+  <Text key="UI.Healing.LayerInfo.03">Damage is 50% of the HP lost by the outer part.</Text>
+  <Text key="UI.Healing.LayerInfo.04">External    Takes direct hits</Text>
+  <Text key="UI.Healing.LayerInfo.05">
+
+Chance of internal injury
+</Text>
+  <Text key="UI.Healing.LayerInfo.06">
+
+Internal parts take 50% of actual HP lost.</Text>
+  <Text key="UI.Healing.HealthRows.01">Health and wounds</Text>
+  <Text key="UI.Healing.HealthRows.02">Poison {0}   {1}
+
+</Text>
+  <Text key="UI.Healing.HealthRows.03">
+
+Natural healing  {0}%    Wounds {1}
+</Text>
+  <Text key="UI.Healing.HealthRows.04">Regrow lost parts with potions, spells or church services.
+[↑↓] Inspect parts and wounds</Text>
+  <Text key="UI.Healing.HealthRows.05">[VITAL] </Text>
+  <Text key="UI.Healing.HealthRows.06">
+
+Prosthesis equipped. The part is lost again if it breaks.</Text>
+  <Text key="UI.Healing.HealthRows.07">
+
+[I] Potions and scrolls    [K] Healing spells</Text>
+  <Text key="UI.Healing.Health.01">Wounds</Text>
+  <Text key="UI.Healing.Health.02">Resistances</Text>
+  <Text key="UI.Healing.Health.03">Mutations</Text>
+  <Text key="UI.Healing.Health.04">Innate {0:+0;-0;±0}   Full gear {1:+0;-0;±0}
+</Text>
+  <Text key="UI.Healing.Health.05">None</Text>
+  <Text key="UI.Healing.Health.06">Ward    {0}
+
+</Text>
+  <Text key="UI.Healing.Health.07">Total by body part, damage and effect multiplier
+</Text>
+  <Text key="UI.Healing.Health.08">{0}    {1:+0;-0;±0}    {2}%
+</Text>
+  <Text key="UI.Healing.Health.09">{0}    Whole body {1:+0;-0;±0}</Text>
+  <Text key="UI.Healing.Health.10">
+5% per rank, up to ±20 ranks.
+Magic resistance also applies to spells.</Text>
+  <Text key="UI.Healing.Health.11">[Mutation] Your body is {0}.
+
+{1}</Text>
+  <Text key="UI.Healing.Health.12">No mutations</Text>
+  <Text key="UI.Healing.Health.13">Mutation potions and chaos can permanently change your body.</Text>
+  <Text key="UI.Healing.Health.14">Health    /    {0}    /    {1}</Text>
+  <Text key="UI.Healing.Health.15">[Tab] Wounds / Resistances / Mutations</Text>
+  <Text key="UI.Log.RecordText.01">Here</Text>
+  <Text key="UI.Log.RecordText.02">From here </Text>
+  <Text key="UI.Log.DrawLog.01">Journey log</Text>
+  <Text key="UI.Log.DrawLog.02">Lines {0}–{1} / {2}</Text>
+  <Text key="UI.Log.DrawLog.03">No messages yet.</Text>
+  <Text key="UI.Log.DrawLog.04">[↑↓] Line  [PgUp/Dn] Page  [Home] Oldest  [End] Latest  [/] Back</Text>
+  <Text key="UI.Markets.MarketActions.07">Here</Text>
+  <Text key="UI.Mining.MiningMenu.07">None</Text>
+  <Text key="UI.Pause.Resume">Resume</Text>
+  <Text key="UI.Pause.Help">Help</Text>
+  <Text key="UI.Pause.Options">Options</Text>
+  <Text key="UI.Pause.SaveAndQuit">Save and return to title</Text>
+  <Text key="UI.Pause.DrawPause.01">Paused</Text>
+  <Text key="UI.Pause.DrawPause.02">Resume your journey.</Text>
+  <Text key="UI.Pause.DrawPause.03">Controls and symbols</Text>
+  <Text key="UI.Pause.DrawPause.04">Sound, display, and keys</Text>
+  <Text key="UI.Pause.DrawPause.05">Save and leave.</Text>
+  <Text key="UI.Pause.DrawPause.06">[Up/Down] Select    [A-D/Enter] Confirm    [F1] Help    [Esc] Resume</Text>
+  <Text key="UI.Pause.DrawPause.07">{0}   Seed {1}   Gen {2}</Text>
+  <Text key="UI.Options.Sound">Sound</Text>
+  <Text key="UI.Options.Graphics">Graphics</Text>
+  <Text key="UI.Options.Keys">Key bindings</Text>
+  <Text key="UI.Pause.Toggles.01">Menu chime</Text>
+  <Text key="UI.Pause.Toggles.02">On</Text>
+  <Text key="UI.Pause.Toggles.03">Off</Text>
+  <Text key="UI.Pause.Toggles.04">Chime on selection.</Text>
+  <Text key="UI.Pause.Toggles.05">Save notifications</Text>
+  <Text key="UI.Pause.Toggles.06">Chime on save. Warn on failure.</Text>
+  <Text key="UI.Pause.Toggles.07">Display mode</Text>
+  <Text key="UI.Pause.Toggles.08">Full screen</Text>
+  <Text key="UI.Pause.Toggles.09">Windowed</Text>
+  <Text key="UI.Pause.Toggles.10">Switch between full screen and windowed.</Text>
+  <Text key="UI.Pause.Toggles.11">Hint contrast</Text>
+  <Text key="UI.Pause.Toggles.12">High</Text>
+  <Text key="UI.Pause.Toggles.13">Normal</Text>
+  <Text key="UI.Pause.Toggles.14">Brighten hints. Visibility stays the same.</Text>
+  <Text key="UI.Pause.Apply.01">Could not save preferences.  </Text>
+  <Text key="UI.Pause.CaptureShortcut.01">Added {1} to {0}.</Text>
+  <Text key="UI.Pause.OptionsKey.01">Shortcut removed.</Text>
+  <Text key="UI.Pause.OptionsKey.02">Reset shortcuts</Text>
+  <Text key="UI.Pause.OptionsKey.03">Clear extra shortcuts? Defaults remain.</Text>
+  <Text key="UI.Pause.OptionsKey.04">All shortcuts reset.</Text>
+  <Text key="UI.Pause.DrawOptions.01">Options</Text>
+  <Text key="UI.Pause.DrawOptions.02">Changes saved automatically</Text>
+  <Text key="UI.Pause.DrawOptions.03">Windows controls notification volume.</Text>
+  <Text key="UI.Pause.DrawOptions.04">Settings persist across games.</Text>
+  <Text key="UI.Pause.DrawOptions.05">Assign a key.   [Esc] Cancel</Text>
+  <Text key="UI.Pause.DrawOptions.06">[Left/Right/Tab] Tabs   [Up/Down] Select   [Letter/Enter] Change   [Esc] Back</Text>
+  <Text key="UI.Pause.DrawShortcuts.01">Action</Text>
+  <Text key="UI.Pause.DrawShortcuts.02">Default key</Text>
+  <Text key="UI.Pause.DrawShortcuts.03">Extra key</Text>
+  <Text key="UI.Pause.DrawShortcuts.04">{0} / {1}     [PgUp/Dn] Page</Text>
+  <Text key="UI.Pause.DrawShortcuts.05">Listening</Text>
+  <Text key="UI.Pause.DrawShortcuts.06">Press a key</Text>
+  <Text key="UI.Pause.DrawShortcuts.07">Field shortcuts</Text>
+  <Text key="UI.Pause.DrawShortcuts.08">Add one shortcut per action. Defaults remain active.</Text>
+  <Text key="UI.Pause.DrawShortcuts.09">Assigned    {0}</Text>
+  <Text key="UI.Pause.DrawShortcuts.10">Each key can only have one action.</Text>
+  <Text key="UI.Pause.DrawShortcuts.11">[Del] Clear   [Shift+R] Clear all   [Home/End] First/Last</Text>
+  <Text key="UI.Progression.AptitudeRow.04">Action</Text>
+  <Text key="UI.Records.Journal.03">Unknown</Text>
+  <Text key="UI.Records.Journal.07">Something</Text>
+  <Text key="UI.Records.ControlGuide.01">Arrows or numpad to move or attack. Numpad 3 goes southeast.</Text>
+  <Text key="UI.Records.ControlGuide.02">Letters select rows. Tab opens actions. / searches.</Text>
+  <Text key="UI.Records.ControlGuide.03">Esc  Pause → Options → Key bindings</Text>
+  <Text key="UI.Records.ControlGuide.04">Extra shortcuts are shown first. Defaults stay active.</Text>
+  <Text key="UI.Records.Help.01">Guide    /    LEGENDS OF RESANAGIA</Text>
+  <Text key="UI.Records.Help.02">Field controls</Text>
+  <Text key="UI.Records.Help.03">Reading the sidebar</Text>
+  <Text key="UI.Records.Help.04">World, weather, time and place.
+HP, MP, hunger and the three worst injuries.
+Breath appears underwater.
+
+Nearby creatures are listed by distance. Red means hostile, teal means friendly. Full knowledge reveals current and maximum HP, or core HP for creatures without general HP.
+
+[h] Examine wounds.</Text>
+  <Text key="UI.Records.Help.05">Search and creature lore</Text>
+  <Text key="UI.Records.Help.06">[s] Search for traps and secret doors.
+[c] Choose a known trap to disarm.
+[.] Wait one turn.
+[h] Check your health.
+
+</Text>
+  <Text key="UI.Records.Help.07">
+A red ^ marks a floor trap. A red = marks a trapped container. If you fail to disarm a trap, it goes off.
+
+Press [J] then Left to view creature lore. Learn by fighting or pay an informant to research a creature you have seen.
+
+Your world map records each region you visit and all eight neighbors. Future travelers inherit this map and your creature lore.</Text>
+  <Text key="UI.Records.Help.08">Find and favorite actions</Text>
+  <Text key="UI.Records.Help.09">Press the letter beside an entry, or move with the arrows and press Enter. Letters restart on each page.
+[PgUp/Dn] Page   [Shift+PgUp/Dn] Details
+
+[Enter] Nearby   [Tab] All actions
+[/] Search   [F] Favorite
+[Esc] Clear search or go back.</Text>
+  <Text key="UI.Records.Help.10">Movement, inspection and log</Text>
+  <Text key="UI.Records.Help.11">[Shift + direction] Run up to 20 steps. Stop at junctions and before danger. Any key stops you. Esc also pauses the game.
+
+[;] or [X] Inspect. Move one tile at a time, or hold Shift for five tiles. Enter selects a target. Press [;] again to leave.
+
+[/] or [L] Toggle the log. Use Up and Down to scroll by line or PgUp and PgDn to scroll by page. Home shows the oldest entries and End shows the newest.</Text>
+  <Text key="UI.Records.Help.12">01   Blood of Immortality</Text>
+  <Text key="UI.Records.Help.13">Find the Lair of the Immortal Dragon and challenge Resanagia, the blue D on the fourth underground level.
+
+The dragon's breath ignores the resistances of any body part it touches. Bring strong gear, healing potions and companions.
+Defeat the dragon and receive the Blood of Immortality for {0}. You can keep adventuring afterwards.</Text>
+  <Text key="UI.Records.Help.14">02   Your first day</Text>
+  <Text key="UI.Records.Help.15">Use [V] to locate the tavern. Walk to the entrance, stand beside someone and press [T] for rumors. Hire a mercenary for 35 G.
+
+Read the book of identification in [I]. Consider buying a book of fire arrows from a magic shop.
+
+Choose a confirmed clue in [J] to see its location on the map.</Text>
+  <Text key="UI.Records.Help.16">03   Moving and inspecting</Text>
+  <Text key="UI.Records.Help.17">Move with the arrows or numpad. Use 7, 9, 1 and 3 for diagonals. Q, E and Z also move northwest, northeast and southwest. Walk into an enemy to attack.
+
+[.] Wait one turn. [Space] Wait one action.
+[;] or [X] Inspect. Move the cursor, press Enter to select and [;] to leave.
+[G] Pick up or open what lies at your feet.
+[F] Eat grass or berries.
+[/] or [L] Toggle the log. Up and Down scroll.</Text>
+  <Text key="UI.Records.Help.18">04   Towns and companions</Text>
+  <Text key="UI.Records.Help.19">[T] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
+[V] Check a town's facilities. Every layout is different.
+[Shift+B] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
+[Shift+B] In the wild, settle your companions and found a village.
+[P] View party members and give them food.</Text>
+  <Text key="UI.Records.Help.20">05   Gear, magic and clues</Text>
+  <Text key="UI.UseItems.ConfirmUnidentified.04">&#10;&#10;You'll recognize it next time. Appraise it to learn its name and properties.</Text>
+  <Text key="UI.Records.Help.21">[I] Appraise an unidentified item to see its name and properties.
+Common through Epic items list up to two effects in the name.
+[W] Equip gear. [K] Cast spells. Cast an unknown spell once to learn its name.
+[J] Compare clues. [Shift+H] History. [Tab] Change tabs.</Text>
+  <Text key="UI.Records.Help.22">06   Rest and danger</Text>
+  <Text key="UI.Records.Help.23">[R] Sleep. Carry a torch at night and sleep at an inn for safety. You die instantly if your head, neck, torso or brain reaches zero HP. Arm wounds lower accuracy. Leg wounds hinder dodging. Beware of cliffs, poison and extreme temperatures.
+
+After death, two years pass. Continue in the same world as a surviving child or a new traveler.</Text>
+  <Text key="UI.Records.Help.24">07   Reading symbols</Text>
+  <Text key="UI.Records.Help.37">08   Maps and records</Text>
+  <Text key="UI.Records.Help.39">09   Stairs, shafts and cliffs</Text>
+  <Text key="UI.Records.Help.41">10   Seas, rivers and rafts</Text>
+  <Text key="UI.Records.Help.43">11   Travel magic</Text>
+  <Text key="UI.Records.Help.45">12   Depths and pursuit</Text>
+  <Text key="UI.Records.Help.47">13   Pack and speed</Text>
+  <Text key="UI.Records.Help.49">14   Wounds and treatment</Text>
+  <Text key="UI.Records.Help.51">15   Gear proficiency</Text>
+  <Text key="UI.Records.Help.53">16   Elements and mutation</Text>
+  <Text key="UI.Records.Help.55">17   Technology and museum</Text>
+  <Text key="UI.Records.Help.57">18   Arrows and potions</Text>
+  <Text key="UI.Records.Help.58">Buy arrows at a smithy. Use [Shift+O] to choose a stack. Material affects weight and damage. One potion coats the remaining arrows in a stack.
+
+Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press [Enter] to select. Fire with [O]. Even a miss costs one arrow.</Text>
+  <Text key="UI.Records.Help.59">19   Shelves and payment</Text>
+  <Text key="UI.Records.Help.61">20   Roads and hideouts</Text>
+  <Text key="UI.Records.Help.63">21   Family and succession</Text>
+  <Text key="UI.Records.Help.65">22   Guilds</Text>
+  <Text key="UI.Records.Help.67">23   Captives and rebellion</Text>
+  <Text key="UI.Records.Help.69">24   Attributes and growth</Text>
+  <Text key="UI.Records.Help.71">25   Skills and spells</Text>
+  <Text key="UI.Records.Help.73">26   Fishing and cooking</Text>
+  <Text key="UI.Records.Help.74">Buy a rod and bait at a market. At the edge of a sea, river or pond, press [Shift+G]. Choose an open stretch of water and press [Enter] to cast. Each cast costs one bait and trains Fishing. Watch out for poisonous fish.
+
+Use [Shift+F] for cooking over a fire or in a travel pot and for butchering carcasses. With [A] a butcher knife can harvest meat and organs from an unconscious target. This kills the target. Learn recipes with [T] or try two ingredients with seasoning.</Text>
+  <Text key="UI.Records.Help.75">27   Smithing and tools</Text>
+  <Text key="UI.Records.Help.77">28   Brewing and books</Text>
+  <Text key="UI.Records.Help.79">29   Farming and spread</Text>
+  <Text key="UI.Records.Help.81">30   Potion and spell research</Text>
+  <Text key="UI.Records.Help.83">31   Aiming and lingering effects</Text>
+  <Text key="UI.Records.Help.84">Choose a visible enemy with [Shift+T] and [Enter]. Bows and ranged spells track the target until you lose sight of it. Clear with [Shift+T] and [Delete].
+
+Cast with [K] or use a scroll or potion from [I]. Move the cursor or use [Tab] to cycle, [Home] to center and [Enter] to cast. Rays pierce. Projectiles strike the first body. Place traps and mist on the ground. Explosions can hit you.</Text>
+  <Text key="UI.Records.Help.85">32   Requests and rewards</Text>
+  <Text key="UI.Records.Help.86">Press [Shift+J] beside a board (?) or talk to a resident with [T]. Deliver herbs, goods, meat or fresh fish, or hunt a named outlaw. Check the species and suggested waters before fishing. Keep the fish whole and raw.
+
+Check active requests with [Shift+J]. The board changes on days 1 and 16 of each season. Report back with [T] before the deadline to earn rewards and trust.</Text>
+  <Text key="UI.Records.Help.87">33   Tavern informants</Text>
+  <Text key="UI.Records.Help.89">34   Witnesses to raids</Text>
+  <Text key="UI.Records.Help.91">35   Logging and mining</Text>
+  <Text key="UI.Records.Help.93">36   Building and furniture</Text>
+  <Text key="UI.Records.Help.95">37   HP and unconsciousness</Text>
+  <Text key="UI.Records.Help.97">38   Personality and intellect</Text>
+  <Text key="UI.Records.Help.99">39   Wands</Text>
+  <Text key="UI.Records.Help.101">40   Shared storage</Text>
+  <Text key="UI.Records.Help.103">41   Local furniture</Text>
+  <Text key="UI.Records.Help.105">42   Disputes</Text>
+  <Text key="UI.Records.Help.107">43   Building bridges</Text>
+  <Text key="UI.Records.Help.109">44   Collapse and pillars</Text>
+  <Text key="UI.Records.Help.110">Floors may collapse {0} steps from the nearest rock, wall, pillar or built staircase. Diagonals count as one step.
+
+A collapse can bring down more floors and injure anyone caught below.
+[B] Build a pillar you can walk through.</Text>
+  <Text key="UI.Records.Help.111">45   Flowing liquids</Text>
+  <Text key="UI.Records.Help.113">46   Floors and stairs</Text>
+  <Text key="UI.Research.Herbarium.01">All</Text>
+  <Text key="UI.Research.Herbarium.02">Crop</Text>
+  <Text key="UI.Research.Herbarium.03">In pack</Text>
+  <Text key="UI.Research.Herbarium.04">Local</Text>
+  <Text key="UI.Research.Herbarium.05">Fixed species</Text>
+  <Text key="UI.Research.Herbarium.06">Herbarium    /    {0}    /    {1}</Text>
+  <Text key="UI.Research.Herbarium.07">Endemic</Text>
+  <Text key="UI.Research.Herbarium.08">
+
+In pack    Seeds and spores {0}    Produce {1}</Text>
+  <Text key="UI.Research.Herbarium.09">
+Research    Potions {0}    Spells {1}</Text>
+  <Text key="UI.Research.Herbarium.10">
+[Enter] Research based on this species</Text>
+  <Text key="UI.Research.Herbarium.11">[Tab] Crops / Herbs / Fungi / Pack / Local / Fixed</Text>
+  <Text key="UI.Title.Continue">Continue</Text>
+  <Text key="UI.Title.NewWorld">Create a world</Text>
+  <Text key="UI.Title.Museum">Museum</Text>
+  <Text key="UI.Title.Help">Guide</Text>
+  <Text key="UI.Title.Options">Options</Text>
+  <Text key="UI.Title.Exit">Quit</Text>
+  <Text key="UI.Screens.Draw.01">[↑↓] Select    [Enter] Confirm    [M] Museum</Text>
+  <Text key="UI.Screens.Draw.02">[F1] Help</Text>
+  <Text key="UI.Victory">*VICTORY*</Text>
+  <Text key="UI.Screens.Draw.03">Blood of Immortality</Text>
+  <Text key="UI.Screens.Draw.04">Journey's End</Text>
+  <Text key="UI.Screens.Draw.05">“You have proven your worth. Take my blood.”</Text>
+  <Text key="UI.Screens.Draw.06">In year {0}, {2} fell on the journey of generation {1}.</Text>
+  <Text key="UI.Screens.Draw.07">You passed Resanagia's trial and received the Blood of Immortality.</Text>
+  <Text key="UI.Screens.Draw.08">The name of {0} lives on in the history of {1}.</Text>
+  <Text key="UI.Screens.Draw.09">A surviving child may take your place in two years.</Text>
+  <Text key="UI.Screens.Draw.10">Continue   [Enter]</Text>
+  <Text key="UI.Screens.Draw.11">Advance two years   [Enter]</Text>
+  <Text key="UI.Screens.Draw.12">Save and quit to title   [Esc]</Text>
+  <Text key="UI.Screens.Draw.13">Write a sign    /    40 characters</Text>
+  <Text key="UI.Screens.Draw.14">To erase the text, leave the field empty and confirm on the next screen.</Text>
+  <Text key="UI.Screens.Draw.15">[Enter] Write    [Esc] Cancel</Text>
+  <Text key="UI.Screens.DrawCreate.01">{0}    Year {1}</Text>
+  <Text key="UI.Screens.DrawCreate.02">New world</Text>
+  <Text key="UI.Screens.DrawCreate.03">Create a character</Text>
+  <Text key="UI.Screens.DrawCreate.04">Inherited world    {0}    Year {1}</Text>
+  <Text key="UI.Screens.Preview.01">, </Text>
+  <Text key="UI.Screens.Preview.02">None</Text>
+  <Text key="UI.Screens.DrawCreate.05">Talent  {0}</Text>
+  <Text key="UI.Screens.DrawCreate.06">Weak  {0}</Text>
+  <Text key="UI.Screens.DrawCreate.07">&gt;   Set out   &lt;</Text>
+  <Text key="UI.Screens.DrawCreate.08">Start   [Shift+Enter]</Text>
+  <Text key="UI.Screens.DrawCreate.09">Life expectancy  {0} years</Text>
+  <Text key="UI.Screens.DrawCreate.10">[Enter] Accept    [Esc] Cancel</Text>
+  <Text key="UI.Screens.DrawCreate.11">[A-Z] Select   [↑↓] Field   [←→] Change   [Enter] Edit   [R] Randomize   [Esc] Back</Text>
+  <Text key="UI.Screens.Open.01">No entries</Text>
+  <Text key="UI.Screens.Open.02">No matching records.</Text>
+  <Text key="UI.Screens.Confirm.01">No</Text>
+  <Text key="UI.Screens.Confirm.02">Yes</Text>
+  <Text key="UI.Screens.DrawList.01">[Shift+PgUp/Dn] Details   {0}–{1} / {2}</Text>
+  <Text key="UI.Screens.DrawList.02">[↑↓] Select  [PgUp/Dn] Page  [Enter] Confirm</Text>
+  <Text key="UI.Screens.DrawList.03">  [Esc] Back</Text>
+  <Text key="UI.Sidebar.DrawSidebar.01">Flooded</Text>
+  <Text key="UI.Sidebar.DrawSidebar.02">{0}  Depth {1}</Text>
+  <Text key="UI.Sidebar.DrawSidebar.03">↕ Stairs</Text>
+  <Text key="UI.Sidebar.DrawSidebar.04">&lt; Up</Text>
+  <Text key="UI.Sidebar.DrawSidebar.05">&gt; Down</Text>
+  <Text key="UI.Sidebar.DrawSidebar.06">=  Trapped  </Text>
+  <Text key="UI.Sidebar.DrawSidebar.07">{0} turns</Text>
+  <Text key="UI.Sidebar.DrawSidebar.08">Head HP</Text>
+  <Text key="UI.Sidebar.DrawSidebar.09">HP</Text>
+  <Text key="UI.Sidebar.DrawSidebar.10">Core HP</Text>
+  <Text key="UI.Sidebar.DrawSidebar.11">Food</Text>
+  <Text key="UI.Sidebar.DrawSidebar.12">Air</Text>
+  <Text key="UI.Sidebar.Speed">Speed</Text>
+  <Text key="UI.Sidebar.Load">Weight</Text>
+  <Text key="UI.Sidebar.DrawConditions.01">HP</Text>
+  <Text key="UI.Sidebar.DrawConditions.02">Core HP</Text>
+  <Text key="UI.Sidebar.DrawConditions.03">Failing organs  {0}−{1}/turn</Text>
+  <Text key="UI.Sidebar.DrawConditions.04">Unconscious until {0} HP</Text>
+  <Text key="UI.Sidebar.DrawConditions.05">Poison {0}</Text>
+  <Text key="UI.Sidebar.DrawConditions.06">Hunger</Text>
+  <Text key="UI.Sidebar.DrawConditions.07">Cold</Text>
+  <Text key="UI.Sidebar.DrawConditions.08">Hot</Text>
+  <Text key="UI.Sidebar.DrawConditions.09">Recovering</Text>
+  <Text key="UI.Sidebar.DrawConditions.10">Afloat</Text>
+  <Text key="UI.Sidebar.DrawConditions.11">Raft</Text>
+  <Text key="UI.Sidebar.DrawConditions.12">Lit {0}</Text>
+  <Text key="UI.Sidebar.DrawNearbyHp.01">Nearby creatures</Text>
+  <Text key="UI.Sidebar.DrawNearbyHp.02">None in sight</Text>
+  <Text key="UI.Traps.SearchHint.01">Search visible tiles within {0} steps and containers in your pack. Detection and dexterity improve your chances.</Text>
+  <Text key="UI.Traps.DisarmMenu.03">Here</Text>
+  <Text key="UI.Travel.InspectText.06">Surface</Text>
+  <Text key="UI.Travel.LookKey.03"> banner</Text>
+  <Text key="UI.UseItems.UseVerb.01">Read</Text>
+  <Text key="UI.Floors.LevelSite.01">Your building</Text>
+  <Text key="UI.Floors.LevelSite.02">Mine</Text>
+  <Text key="UI.Floors.LevelSite.03">Ravine</Text>
+  <Text key="UI.Floors.FloorKey.01">Viewing another floor. Press Home to return.</Text>
+  <Text key="UI.Floors.FloorKey.02">No known stairs.</Text>
+  <Text key="UI.Floors.DrawFloors.01">Floors   /   </Text>
+  <Text key="UI.Floors.DrawFloors.02">You are on   </Text>
+  <Text key="UI.Floors.DrawFloors.03">Top</Text>
+  <Text key="UI.Floors.DrawFloors.04">Bottom</Text>
+  <Text key="UI.Floors.DrawFloors.05">Unexplored</Text>
+  <Text key="UI.Floors.DrawFloors.06">@  Current floor</Text>
+  <Text key="UI.Floors.DrawFloors.07">&lt; Up   &gt; Down   ↕ Both   ○ Shaft   ▼ Cliff   O Pillar   = Bridge   Blank Unexplored</Text>
+  <Text key="UI.Floors.DrawFloors.08">No known stairs.</Text>
+  <Text key="UI.Floors.DrawFloors.09">&lt;  Ascend</Text>
+  <Text key="UI.Floors.DrawFloors.10">&gt;  Descend</Text>
+  <Text key="UI.Floors.DrawFloors.12">Above</Text>
+  <Text key="UI.Floors.DrawFloors.13">Below</Text>
+  <Text key="UI.Floors.DrawFloors.14">   Other floor</Text>
+  <Text key="UI.Floors.DrawFloors.15">{0}   {1}   {2}   {3}</Text>
+  <Text key="UI.Floors.DrawFloors.16">[Up/Down] Floor   [PgUp/Dn] 10 floors   [Home] Current floor   [Tab] Next stairs   [Esc] Back</Text>
+  <Text key="UI.Floors.DrawFloors.17">[Letter/Enter] Walk to stairs or use them underfoot.</Text>
+  <Text key="UI.Museum.RegisterItem.01">Added to museum.</Text>
+  <Text key="UI.Museum.RegisterItem.02">Already on display.</Text>
+  <Text key="UI.Museum.RegisterItem.03">Registration failed.  </Text>
+  <Text key="UI.Museum.VisitMuseum.01">Museum unavailable.  </Text>
+  <Text key="UI.Museum.MuseumKey.01">Removal failed.  </Text>
+  <Text key="UI.Museum.DrawMuseum.01">Museum of Resanagia</Text>
+  <Text key="UI.Museum.DrawMuseum.02">{0,6} exhibits</Text>
+  <Text key="UI.Museum.DrawMuseum.03">No exhibits</Text>
+  <Text key="UI.Museum.DrawMuseum.04">Register identified unique items from your inventory.</Text>
+  <Text key="UI.Museum.DrawMuseum.05">The collection persists across worlds.</Text>
+  <Text key="UI.Museum.DrawMuseum.06">Exhibits   {0} / {1}</Text>
+  <Text key="UI.Museum.DrawMuseum.07">{0}   Gen {1}   {2}</Text>
+  <Text key="UI.Museum.DrawMuseum.08">{0}   Seed {1}   Year {2}   Gen {3}  {4}</Text>
+  <Text key="UI.Museum.DrawMuseum.09">Item      [History]</Text>
+  <Text key="UI.Museum.DrawMuseum.10">[Item]      History</Text>
+  <Text key="UI.Museum.DrawMuseum.11">[PgUp/Dn] Read   {0}-{1} / {2}</Text>
+  <Text key="UI.Museum.DrawMuseum.12">Delete this record?   [Y] Delete   [Esc] Cancel</Text>
+  <Text key="UI.Museum.DrawMuseum.13">[Esc] Back</Text>
+  <Text key="UI.Museum.DrawMuseum.14">[Up/Down] Exhibit   [Letter/Enter] Select and toggle   [Tab] Item/History   [Del] Remove   [Esc] Back</Text>
+  <Text key="UI.Museum.Pages">[Numpad 4/6] Previous/next page</Text>
+  <Text key="UI.Errands.ErrandList.12">[Shift+J] at the board (?) or [T] next to a resident.
+Expired jobs disappear, even if accepted.</Text>
+  <Text key="UI.Errands.ErrandList.17">    /    Every {0} days</Text>
+  <Text key="UI.Family.RestOptions.01">
+5 G, meal included.</Text>
+  <Text key="UI.Family.RestOptions.02">
+Watch for enemies outdoors.</Text>
+  <Text key="UI.Family.RestOptions.03">Rest at the inn</Text>
+  <Text key="UI.Family.RestOptions.04">Rest with your spouse</Text>
+  <Text key="UI.Family.RestOptions.05">Sleep</Text>
+  <Text key="UI.Family.RestOptions.06">Choose how long to sleep.</Text>
+  <Text key="UI.Family.RestOptions.07">Spend the night together</Text>
+  <Text key="UI.Family.RestOptions.08">Sleep with {0} for 8 hours.
+
+</Text>
+  <Text key="UI.Family.RestOptions.09">{0} will conceive and give birth in {1} days.</Text>
+  <Text key="UI.Records.Service.07">Cure poison and wounds (12 G). For regrowth, visit the church ({0}).</Text>
+</Language>

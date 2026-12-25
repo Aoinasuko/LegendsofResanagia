@@ -1,0 +1,33 @@
+<Language>
+  <Text key="Items.Smith">Made by {0} using {3} and the design for {2} from year {1}.</Text>
+  <Text key="Research.Cold">cold extraction</Text>
+  <Text key="Research.Double">double distillation</Text>
+  <Text key="Research.Layer">lamination</Text>
+  <Text key="Research.Weight">weight distribution</Text>
+  <Text key="Research.Model">{0} Mk {1}</Text>
+  <Text key="Research.Recipe">Artisans in {0} adapted {1} using {2}.</Text>
+  <Text key="Research.Seal">{1} bearing the seal of {0}</Text>
+  <Text key="Research.Bottle">Vial</Text>
+  <Text key="Research.Dose">{0} potency rose from {1} to {2}</Text>
+  <Text key="Research.Defense">defense improved and weight fell by {0} g</Text>
+  <Text key="Window.Title">Legends of Resanagia</Text>
+  <Text key="Window.FocusLost">The game lost focus.</Text>
+  <Text key="Save.WrongVersion">This save belongs to an earlier version. Please create a new world.</Text>
+  <Text key="Save.InvalidPosition">The saved position is invalid.</Text>
+  <Text key="Items.Gear">{0} {1}</Text>
+  <Text key="Items.MadeOf">{0} {1}</Text>
+  <Text key="Items.Kana">{0} {1}</Text>
+  <Text key="Items.Formula.Book">Spellbook</Text>
+  <Text key="Items.Formula.Scroll">Scroll</Text>
+  <Text key="Items.Formula.Potion">Potion</Text>
+  <Text key="Items.Unique">★{0} “{1}”</Text>
+  <Text key="Items.Named">{0} · {1}</Text>
+  <Text key="Settings.Language">Language</Text>
+  <Text key="Settings.Music">Music</Text>
+  <Text key="Settings.Music.Help">Play MIDI music for the current scene.</Text>
+  <Text key="Settings.Music.Volume">Music volume</Text>
+  <Text key="Settings.Music.Volume.Help">Enter cycles from 10% to 100% in steps of 10%.</Text>
+  <Text key="Settings.Music.Unavailable">No playable tracks. Check your MIDI output and Sound folder.</Text>
+  <Text key="Settings.Restart">Restart to apply the language change.</Text>
+  <Text key="Save.ContentOrder">Content mismatch. Saved [{0}] Current [{1}]</Text>
+</Language>

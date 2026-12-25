@@ -36,12 +36,12 @@
 
 ## Skills.xml の編集
 
-[Core/XML/Skills.xml](../Core/XML/Skills.xml) を編集して再起動する。技能は種類と ID の組で識別する。同じ名前でも、種類が違えば経験は別になる。
+[XML/Skills.xml](../XML/Skills.xml) を編集して再起動する。技能は種類と ID の組で識別する。同じ名前でも、種類が違えば経験は別になる。
 
 | 要素 | `id` の指定 |
 |---|---|
-| `Action` | [組み込みの行動](../Content/Skills/Talents.cs) はすべてに 1 件ずつ必要。[釣り](Fishing.md)のように独立した行動も追加可能 |
-| `Weapon` | [Weapons.xml](../Core/XML/Weapons.xml) の武器 ID。材質と品質が違っても同種なら共通 |
+| `Action` | [組み込みの行動](../src/Content/Skills/Talents.cs) はすべてに 1 件ずつ必要。[釣り](Fishing.md)のように独立した行動も追加可能 |
+| `Weapon` | [Weapons.xml](../XML/Weapons.xml) の武器 ID。材質と品質が違っても同種なら共通 |
 | `Spell` | 呪文・属性攻撃・特技の名前。魔法書と巻物で共通 |
 | `Technique` | 自分で決めた派生技能の ID。`source` に指定した技能を使うと、同時に練習する |
 
@@ -64,7 +64,7 @@
 <Spell id="火矢" rate="110" />
 ```
 
-種族ごとの変更は、該当する `Race` の中に `Aptitude` を置く。[Races.xml](../Core/XML/Races.xml) の種族名を使う。魔物や動物にも [Creatures.xml](../Core/XML/Creatures.xml) の生物名で適性を追加できる。指定した項目だけを上書きし、1 種族につき同じ技能を 2 回は指定できない。
+種族ごとの変更は、該当する `Race` の中に `Aptitude` を置く。[Races.xml](../XML/Races.xml) の種族名を使う。魔物や動物にも [Creatures.xml](../XML/Creatures.xml) の生物名で適性を追加できる。指定した項目だけを上書きし、1 種族につき同じ技能を 2 回は指定できない。
 
 ```xml
 <Race name="エルフ">
@@ -83,4 +83,4 @@
 
 味見は標準で料理 1 回につき 1.5 点、2 回で Lv が 1 上がる。昇級するたび `stat` に指定した[六大能力](Progression.md)へ `reward` の経験を与える。範囲は 1 ～ 100 点。種族別の指定には `skill="Technique:tasting"` を使う。`source` は `Action`・`Weapon`・`Spell` が対象。元の技能が上限に達しても、派生技能はそれぞれ Lv 99 まで成長する。
 
-[読込と経験の計算](../Content/Skills/SkillDefinitions.cs) ／ [検証項目](../Checks/SkillChecks.cs)
+[読込と経験の計算](../src/Content/Skills/SkillDefinitions.cs) ／ [検証項目](../Test/SkillChecks.cs)

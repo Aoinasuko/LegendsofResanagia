@@ -6,17 +6,20 @@
 
 ## 導入先
 
-配布版は [Play/Mods](../Play/Mods)、ソースからの `dotnet run` は [Mods](../Mods) を使う。ゲームを閉じ、MOD ごとにサブフォルダを作って展開する。再起動時にすべての定義を検査する。
+配布版は [Play/Mods](../Play/Mods)、ソースからの `dotnet run --project src` は [Mods](../Mods) を使う。ゲームを閉じ、MOD ごとにサブフォルダを作って展開する。再起動時にすべての定義を検査する。
 
 ```text
-Core/
+CoreData/
   XML/                         本体のデータ定義
+  Sound/                       本体の MIDI
   Language/                    日本語と翻訳・生成用の語彙
 Mods/
   ModList.xml                  利用者の設定
   TrailFood/
     Mod.xml                    必須
     XML/Items.xml              追加・変更する定義だけを記述
+    XML/Bgm.xml                楽曲の登録と再生条件
+    Sound/                     この MOD の MIDI
     Language/English/XML/Items.xml
   SunCharm/
     Mod.xml
@@ -24,6 +27,8 @@ Mods/
     XML/
     Language/
 ```
+
+[BGM を追加する例と DLL での条件指定](Bgm.md)
 
 ## タイトルから構成を変更する
 
@@ -46,7 +51,7 @@ Mods/
 
 ### 起動に失敗したら
 
-MOD の読込に失敗すると、Core だけで一覧を開く。画面下のエラーを確認し、問題の MOD を無効にして **R → Y** で再起動する。DLL の実行を避けて最初からこの画面を開く場合は `LegendsOfResanagia.exe --manage-mods` または `dotnet run -c Release -- --manage-mods` を使う。
+MOD の読込に失敗すると、Core だけで一覧を開く。画面下のエラーを確認し、問題の MOD を無効にして **R → Y** で再起動する。DLL の実行を避けて最初からこの画面を開く場合は `LegendsOfResanagia.exe --manage-mods` または `dotnet run --project src -c Release -- --manage-mods` を使う。
 
 `Mod.xml` や `ModList.xml` 自体が壊れていて一覧を作れない場合は、ファイルを修正して **L** を押す。既存の設定を一覧から変更したときは、保存直前の内容が `Mods/ModList.xml.bak` に残る。再起動に失敗した場合は画面を閉じずに **R** で再試行できる。
 
@@ -70,7 +75,7 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
 </Items>
 ```
 
-[Core/XML](../Core/XML) と同じファイル名、ルート要素、属性名を使う。サブフォルダにも分割できる。独自のファイル名を追加するには、許可された DLL で [RegisterDefinitions](../Engine/Modding/ModExtensions.cs) から登録する。記号は `XmlData.Glyph` の検査に従う。新しい処理が必要なら [SunCharm のソース](../Examples/SunCharm) を参照する。
+[XML](../XML) と同じファイル名、ルート要素、属性名を使う。サブフォルダにも分割できる。独自のファイル名を追加するには、許可された DLL で [RegisterDefinitions](../src/Engine/Modding/ModExtensions.cs) から登録する。記号は `XmlData.Glyph` の検査に従う。新しい処理が必要なら [SunCharm のソース](../SampleMods/SunCharm) を参照する。
 
 | 操作 | 結果 |
 |---|---|
@@ -83,6 +88,8 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
 
 ## 前提と競合
 
+v0.01 の本体を前提とする場合は、内部のデータ形式番号を使い、`<Requires id="Core" minVersion="23" />` と書く。配布版の表示名と MOD API の番号はそれぞれ別に管理する。
+
 `Mod.xml` に、前提の数だけ `Requires`、競合の数だけ `Conflicts` を書く。下の例は「葦原の釣り場」を使うために本体 22 以上と Harbor 1.2 以上を必要とし、Ice と併用できない。
 
 ```xml
@@ -94,7 +101,7 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
 ```
 
 - `minVersion` は省略可。指定する場合は双方の版を 1～4 個の整数で表し、各要素の数値を順に比べる。例えば 1.10 は 1.2 より新しい。足りない桁は 0 として扱う。
-- `apiVersion` は省略可。指定する場合は一覧右上の [ModApi.Version](../Engine/Modding/ModApi.cs) と一致する整数を使う。本体の開発版や MOD 自身の版とは別に扱う。
+- `apiVersion` は省略可。指定する場合は一覧右上の [ModApi.Version](../src/Engine/Modding/ModApi.cs) と一致する整数を使う。本体の開発版や MOD 自身の版とは別に扱う。
 - 前提は利用者が有効にする。前提不足、古い版、循環、競合、API の不一致があると画面下に理由を表示し、保存を止める。競合は片方の宣言だけで有効。
 
 ## 順序と記録
@@ -110,8 +117,8 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
 
 1. 本体を先頭に置き、前提をすべて読んだ MOD から `order` が最小のものを順に読み込む。同値なら ID の序数順。上の例では Harbor の `order` が 50 でも Reeds より先になる。
 2. 既定は有効、順序 0、バージョン 1。同一 MOD 内の同名 XML はパスの序数順で読む。すべての変更を適用した後に本体と同じ検査を行う。
-3. XML 定義または DLL 許可のある MOD の ID、バージョン、順序、コード許可状態を世界と一緒に記録する。再開できない場合は表示された保存時の構成に戻す。内容に互換性のない変更を入れた作者は `version` を更新する。翻訳だけの MOD は `XML` を作らず `Language` 以下に配置すれば冒険の構成に含まれない。
+3. XML 定義または DLL 許可のある MOD の ID、バージョン、順序、コード許可状態を世界と一緒に記録する。再開できない場合は表示された保存時の構成に戻す。内容に互換性のない変更を入れた作者は `version` を更新する。DLL を使わず `XML` の定義が `Bgm.xml` だけの MOD は後から着脱できる。翻訳だけの MOD は `XML` を作らず `Language` 以下に配置すれば冒険の構成に含まれない。
 
 ## 検査
 
-プロジェクト直下で `dotnet run -c Release -- --validate-data` を実行すると、現在の構成で読込を確認できる。英語の定義も検査する場合は `--language English` を追加する。結果は `artifacts/report.txt` に残る。複数の MOD が同じ属性に異なる値を上書きすると `WARN XML merge` に変更元を記録する。この警告だけでは起動を止めない。DLL を許可した環境では検査時にもコードが動く。標準の全項目テストは MOD を無効にした日本語の本体で実行する。
+プロジェクト直下で `dotnet run --project src -c Release -- --validate-data` を実行すると、現在の構成で読込を確認できる。英語の定義も検査する場合は `--language English` を追加する。結果は `artifacts/report.txt` に残る。複数の MOD が同じ属性に異なる値を上書きすると `WARN XML merge` に変更元を記録する。この警告だけでは起動を止めない。DLL を許可した環境では検査時にもコードが動く。標準の全項目テストは MOD を無効にした日本語の本体で実行する。

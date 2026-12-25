@@ -1,0 +1,15 @@
+<Language>
+  <Text key="UI.Title.Subtitle">リザナギアの伝説   {0}</Text>
+  <Text key="Page.Open">読む・書く</Text>
+  <Text key="UI.Grave.Epitaph">安らかに眠れ</Text>
+  <Text key="UI.Grave.Hero">第{0}代   {1}</Text>
+  <Text key="UI.Grave.Place">{0}にて</Text>
+  <Text key="UI.Menu.Letters">[{0}] 選択</Text>
+  <Text key="UI.Menu.Accept">   [Enter] 決定</Text>
+  <Text key="UI.Menu.Pages">   [PgUp/Dn] 頁</Text>
+  <Text key="UI.Menu.Confirm">   [Y] 実行   [N] 戻る</Text>
+  <Text key="Guide.Legacy">47   旅の手帳と金貨</Text>
+  <Text key="Guide.Legacy.Text">[I] → 手帳か白紙の巻物 → 読む・書く。&#10;覚えた製法や品の効能を記録できる。&#10;[G] で足元の箱を開き、[Tab] で収納。&#10;金貨は枚数を指定。空欄なら全額。&#10;支払いは手持ちの金貨だけ。&#10;次の旅人で箱を探し、手帳を読もう。</Text>
+  <Text key="Guide.Design">48   家具を創作</Text>
+  <Text key="Guide.Design.Text">[B] → 方角 → 家具を創作。&#10;知っている品と家具の形を選ぶ。&#10;名前を空欄にすると自動で名付ける。&#10;材料は1個。解体しても戻らない。&#10;完成すると同じ家具を作れる。&#10;手帳や巻物に書けば次の世代に伝わる。</Text>
+</Language>

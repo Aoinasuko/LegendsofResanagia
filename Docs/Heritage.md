@@ -25,7 +25,7 @@
 | `\|` | 衝立 | 講和後の領土割譲、天文台や迷路の建設。 |
 | `]` | 飾り棚 | 魔術師の研究や採掘。標本や鉱石を並べるため、魔法店や鍛冶屋を優先して置く。 |
 
-国の紋飾りは同じ意匠が複数の集落に伝わる。絨毯、鉢、食卓、椅子は村や街ごとに作る。素材は [Materials.xml](../Core/XML/Materials.xml)、観葉植物はその世界に存在する品種から選ぶ。近隣に候補がないときは、庭師が故郷から持ち込んだ鉢になる。
+国の紋飾りは同じ意匠が複数の集落に伝わる。絨毯、鉢、食卓、椅子は村や街ごとに作る。素材は [Materials.xml](../XML/Materials.xml)、観葉植物はその世界に存在する品種から選ぶ。近隣に候補がないときは、庭師が故郷から持ち込んだ鉢になる。
 
 家具のマスは歩いて通れる。鉢は観賞用で、栽培や採取の対象にはならない。郷土の家具は街の住民の持ち物で、その場で来歴を調べられる。自分で設置して使ったり解体したりする家具は[建築と家具](Construction.md)を参照。
 
@@ -39,6 +39,6 @@
 
 ## データと検証
 
-[WorldStructures.cs](../Content/Structures/WorldStructures.cs) で街の半径、街路と区画を決め、[WorldHistory.cs](../Content/History/WorldHistory.cs) の史実をもとに [Heritage.cs](../Content/Furniture/Heritage.cs) が意匠を作る。`Game.Decor` に制作記録を保存し、年代記の `DecorId` と座標ごとの `Game.Interiors` が同じ記録を参照する。保存した後に支配国が変わっても制作時の国と発祥地を照合できる。
+[WorldStructures.cs](../src/Content/Structures/WorldStructures.cs) で街の半径、街路と区画を決め、[WorldHistory.cs](../src/Content/History/WorldHistory.cs) の史実をもとに [Heritage.cs](../src/Content/Furniture/Heritage.cs) が意匠を作る。`Game.Decor` に制作記録を保存し、年代記の `DecorId` と座標ごとの `Game.Interiors` が同じ記録を参照する。保存した後に支配国が変わっても制作時の国と発祥地を照合できる。
 
-[HeritageChecks.cs](../Checks/HeritageChecks.cs) で街と建物の広さ、各部屋への配置、入口や商品棚との重複、開拓と築城、廃墟での来歴、保存と再開、キーボード操作を検査する。全施設への歩行経路は [WorldChecks.cs](../Checks/WorldChecks.cs) の 100 世界検査で確認する。
+[HeritageChecks.cs](../Test/HeritageChecks.cs) で街と建物の広さ、各部屋への配置、入口や商品棚との重複、開拓と築城、廃墟での来歴、保存と再開、キーボード操作を検査する。全施設への歩行経路は [WorldChecks.cs](../Test/WorldChecks.cs) の 100 世界検査で確認する。

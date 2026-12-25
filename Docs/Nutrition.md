@@ -42,7 +42,7 @@
 
 ## 食料の栄養を編集する
 
-[Items.xml](../Core/XML/Items.xml) の `Food` に `nutrition` を付ける。次の例は川魚の串焼きの定義。
+[Items.xml](../XML/Items.xml) の `Food` に `nutrition` を付ける。次の例は川魚の串焼きの定義。
 
 ```xml
 <Food id="fish" weight="240" name="川魚の串焼き" power="42"
@@ -53,4 +53,4 @@
 - `nutrition` を省略した食料は満腹度だけを回復する。未定義の能力名、重複、不正な数値は読み込み時にエラーになる。
 - 食料の ID から起動時の栄養定義を参照する。編集後にゲームを再起動すると、持っている食料にも新しい設定が適用される。
 
-[XML の読み込み](../Content/Items/ItemDefinitions.cs) ／ [栄養の計算](../Content/Cooking/Nutrition.cs) ／ [採食](../Simulation/SimEnvironment.cs) ／ [検証](../Checks/NutritionChecks.cs)
+[XML の読み込み](../src/Content/Items/ItemDefinitions.cs) ／ [栄養の計算](../src/Content/Cooking/Nutrition.cs) ／ [採食](../src/Simulation/SimEnvironment.cs) ／ [検証](../Test/NutritionChecks.cs)

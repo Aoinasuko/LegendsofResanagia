@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="tide" origin="The ancient prince {name} had this sword forged for a coronation in the strait at low tide." />
+  <Def id="oath" origin="The ancient chieftain {name} cut the war banner to shreds with this dagger as a pledge of peace." />
+  <Def id="frost" origin="The ancient smith {name} forged this greatsword to slay a dragon sleeping beneath a glacier." />
+  <Def id="bell" origin="The ancient bell keeper {name} commissioned it to fend off the beasts of the belfry." />
+  <Def id="stars" origin="The ancient stargazer {name} carved the positions of unnamed stars into this staff." />
+  <Def id="whale" origin="The ancient fisher {name} used this spear to catch a fish larger than the boat." />
+  <Def id="harbor" origin="The ancient shipwright {name} built an ark with this hatchet on the eve of the great flood." />
+  <Def id="gate" origin="The ancient mason {name} carved the gate of the mountain city from a cliff with this hammer." />
+  <Def id="dusk" origin="The ancient queen {name} gave this longsword to a guard who vanished at sunset." />
+  <Def id="mask" origin="The ancient duelist {name} carried this rapier to a masked ball." />
+  <Def id="thorn" origin="The ancient woodcutter {name} cleared a century of thorns from a buried castle with this axe." />
+  <Def id="orchard" origin="The ancient gardener {name} cut the last branch of the deathless tree with this cleaver." />
+  <Def id="moon" origin="The ancient bladesmith {name} worked on this blade only when the moon was waning." />
+  <Def id="sowing" origin="The ancient farmer {name} reaped the first grain after the famine with this scythe." />
+  <Def id="pass" origin="The ancient gatekeeper {name} guarded a caravan of refugees through the pass with this halberd." />
+  <Def id="wind" origin="The ancient hunter {name} made this bow to shoot down a bird that fed on the wind." />
+  <Def id="song" origin="The ancient singer {name} stitched the words of a lost lullaby into the collar." />
+  <Def id="forge" origin="The ancient armorer {name} made this armor for an apprentice's first battle." />
+  <Def id="abyss" origin="The ancient diver {name} ordered this mail as ballast for the descent to a sunken temple." />
+  <Def id="pilgrim" origin="The ancient paladin {name} added a crest at every stop on a pilgrimage." />
+  <Def id="snow" origin="The ancient weaver {name} made this coat for a courier crossing the snowfields." />
+  <Def id="dawn" origin="The ancient priest {name} first wore this robe at the end of the long night." />
+  <Def id="nest" origin="The ancient dragon keeper {name} kept a hatchling's claw marks on this breastplate." />
+  <Def id="river" origin="The ancient dyer {name} marked the back with the name of a river that has since run dry." />
+  <Def id="chain" origin="The ancient smith {name} made this mail from the shackles of freed prisoners." />
+  <Def id="coal" origin="The ancient fire keeper {name} wore this pauldron to carry offerings to the volcano god." />
+  <Def id="sun" origin="The ancient general {name} is said to have signaled allies by reflecting the sunrise in this shield." />
+  <Def id="arena" origin="The ancient gladiator {name} left this buckler in the arena on the day of emancipation." />
+  <Def id="crown" origin="The ancient rebel leader {name} chose this helmet in place of a crown." />
+  <Def id="rain" origin="The ancient rain caller {name} added a bead for every raindrop in the year of drought." />
+  <Def id="hawk" origin="The ancient falconer {name} commissioned this gauntlet to tame a hawk from a thundercloud." />
+  <Def id="marsh" origin="The ancient scout {name} made these greaves to cross a marsh teeming with vipers." />
+  <Def id="road" origin="The ancient surveyor {name} ordered these boots to measure the continent on foot." />
+  <Def id="vow" origin="The ancient jeweler {name} made this ring for a spouse setting out on a long journey." />
+  <Def id="treaty" origin="The ancient scribe {name} sealed the pact of the seven islands with this ring." />
+  <Def id="dream" origin="The ancient dream reader {name} tied this amulet beside a sleepless child's pillow." />
+  <Def id="shore" origin="The ancient pearl diver {name} made this necklace the night before the island sank." />
+</Language>

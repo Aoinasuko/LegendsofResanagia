@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Furniture>
+  <!-- groups の中から一種の材質を選び units 個を使う。parts は別に必要な材料。 -->
+  <Plan id="wall" name="壁" kind="Wall" glyph="#" color="C9AC89" groups="wood stone metal" units="2" teachers="Market Smith" />
+  <Plan id="door" name="ドア" kind="Door" glyph="+" color="FFC259" groups="wood stone metal" units="2" teachers="Market Smith" />
+  <Plan id="pillar" name="支柱" kind="Pillar" glyph="O" color="DDD5C0" groups="wood stone metal" units="2" teachers="Market Smith" />
+  <Plan id="bridge" name="橋" kind="Bridge" glyph="=" color="DABA86" groups="wood stone" units="1" teachers="Market Smith" />
+  <!-- 床と階段は初めから使える基本工法。 -->
+  <Plan id="floor" name="床" kind="Floor" glyph="." color="E1BE94" groups="wood stone metal" units="1" teachers="Market Smith" />
+  <Plan id="stairs" name="階段" kind="Stairs" glyph="&lt;" color="79DFD5" groups="wood stone metal" units="2" teachers="Market Smith" />
+  <Plan id="bed" name="ベッド" kind="Bed" glyph="b" color="8DDBB2" groups="wood stone" units="2" parts="cotton:1" teachers="Market Smith" />
+  <Plan id="sconce" name="星火の壁掛けたいまつ" kind="Sconce" glyph="t" color="FFB764" groups="wood metal" units="1" parts="wax:1" teachers="Market Smith Magic" />
+  <Plan id="rack" name="防具立て" kind="Rack" glyph="A" color="BDD7F2" groups="wood metal stone" units="3" teachers="Market Smith" />
+  <!-- 特殊な家具は再使用までのターン数と効果量を調整できる。 -->
+  <Plan id="moon" name="月光の魔力炉" kind="Mana" glyph="m" color="83CEFF" groups="stone gem" units="2" parts="flower:1" teachers="Magic" power="12" interval="144" />
+  <Plan id="purify" name="清めの聖杯" kind="Antidote" glyph="u" color="6EE1CD" groups="metal gem" units="2" parts="herb:2" teachers="Magic" power="10" interval="144" />
+  <Plan id="altar" name="古竜の守護祭壇" kind="Ward" glyph="a" color="CB9FFF" groups="stone metal" units="3" parts="quartz:1" teachers="Magic" power="12" interval="288" />
+  <!-- 覚えたベース品を一つ加工する創作家具。工法と違い店では習わない。 -->
+  <Design id="artStatue" name="彫像" kind="Ornament" glyph="S" color="CCD5E4" />
+  <Design id="artLamp" name="飾り灯" kind="Ornament" glyph="*" color="FFCC70" light="2" />
+  <Design id="artCouch" name="長椅子" kind="Bed" glyph="b" color="B5E897" />
+  <Design id="artRack" name="衣桁" kind="Rack" glyph="A" color="C5ABFF" />
+</Furniture>

@@ -21,4 +21,4 @@
 - 巻物を読む、杖を振る、商人に鑑定や充填を頼む場合は、詠唱の MP や全体HPを消費しない。同じ術が使える道具を持っていても、不明な魔法を自分で唱えるまでは未判明のまま残る。
 - NPC と全体HPのない生物は、MP が足りないと詠唱できない。
 
-費用と気絶判定は [Mana.cs](../Content/Alchemy/Mana.cs)、詠唱の検証は [ManaChecks.cs](../Checks/ManaChecks.cs) を参照。
+費用と気絶判定は [Mana.cs](../src/Content/Alchemy/Mana.cs)、詠唱の検証は [ManaChecks.cs](../Test/ManaChecks.cs) を参照。

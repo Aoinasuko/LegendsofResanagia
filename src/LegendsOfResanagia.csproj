@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <RootNamespace>Resanagia</RootNamespace>
+    <AssemblyName>LegendsOfResanagia</AssemblyName>
+    <Version>0.0.1</Version>
+    <InformationalVersion>v0.01</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <IncludeChecks Condition="'$(IncludeChecks)' == '' and Exists('$(MSBuildProjectDirectory)/../Test/Verification.cs')">true</IncludeChecks>
+    <StartupObject Condition="'$(IncludeChecks)' == 'true'">Resanagia.Verification</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Test/**/*.cs" Exclude="../Test/**/bin/**;../Test/**/obj/**" Condition="'$(IncludeChecks)' == 'true'" />
+    <None Include="../README.md;../update.md;../credits.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Include="../XML/**/*.xml" Exclude="../XML/Language/**" Link="CoreData/XML/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Include="../XML/Language/**/*.xml" Link="CoreData/Language/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Include="../Ref/Sound/**/*.mid;../Ref/Sound/**/*.midi" Link="CoreData/Sound/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <Target Name="PrepareSound" AfterTargets="Build">
+    <MakeDir Directories="$(TargetDir)CoreData/Sound" />
+  </Target>
+  <Target Name="PrepareContent" AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir)Mods;$(PublishDir)CoreData/Sound" />
+    <Copy Condition="!Exists('$(PublishDir)Mods/ModList.xml')" SourceFiles="../Mods/ModList.xml" DestinationFolder="$(PublishDir)Mods" />
+  </Target>
+</Project>

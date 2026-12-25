@@ -60,6 +60,6 @@
 
 ## XML と実装
 
-- [Alchemy.xml](../Core/XML/Alchemy.xml) の `interval` は創世中の研究の間隔で 3 ～ 25 年。`spells` に「罠 発射物 接触 光線 自己中心 霧」、`potions` に「霧 飛散 液溜まり 塗布」から候補を空白区切りで設定する。同じ形態を複数回書くと、その分選ばれやすい。`Liquid` の `source` は採取地、`effects` は効能の候補、`min` と `max` は濃さの下限と上限。蒸留水の ID は `water`。
-- [Reactions.xml](../Core/XML/Reactions.xml) の `Path` で各発生手段に使える発動条件を定める。主成分は接触または体内。副成分には個別に滞在の抽選もあり、罠・霧・液溜まりは `zoneLinger`、ほかは `linger` を使う。初期値はそれぞれ 70％ と 25％。残留のない植物には滞在を割り当てない。
-- [研究の生成](../Content/Alchemy/Alchemy.cs) ／ [調薬と仕入れ](../Content/Alchemy/Apothecary.cs) ／ [発動条件](../Content/Reactions/Exposure.cs) ／ [残留と滞在](../Content/Alchemy/Residual.cs) ／ [検証](../Checks/AlchemyChecks.cs)
+- [Alchemy.xml](../XML/Alchemy.xml) の `interval` は創世中の研究の間隔で 3 ～ 25 年。`spells` に「罠 発射物 接触 光線 自己中心 霧」、`potions` に「霧 飛散 液溜まり 塗布」から候補を空白区切りで設定する。同じ形態を複数回書くと、その分選ばれやすい。`Liquid` の `source` は採取地、`effects` は効能の候補、`min` と `max` は濃さの下限と上限。蒸留水の ID は `water`。
+- [Reactions.xml](../XML/Reactions.xml) の `Path` で各発生手段に使える発動条件を定める。主成分は接触または体内。副成分には個別に滞在の抽選もあり、罠・霧・液溜まりは `zoneLinger`、ほかは `linger` を使う。初期値はそれぞれ 70％ と 25％。残留のない植物には滞在を割り当てない。
+- [研究の生成](../src/Content/Alchemy/Alchemy.cs) ／ [調薬と仕入れ](../src/Content/Alchemy/Apothecary.cs) ／ [発動条件](../src/Content/Reactions/Exposure.cs) ／ [残留と滞在](../src/Content/Alchemy/Residual.cs) ／ [検証](../Test/AlchemyChecks.cs)

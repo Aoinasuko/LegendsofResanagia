@@ -33,4 +33,4 @@
 
 依頼の生成には世界の種、集落 ID、次の更新日を使う。受注状況、討伐の記録、報酬受取済みの状態、期限を保存する。世代交代では 2 年進むため掲示板の内容も変わる。
 
-[依頼と報酬](../Society/Errands.cs) ／ [掲示板と会話](../Interface/Errands.cs) ／ [一連の操作と期限の検証](../Checks/ErrandChecks.cs)
+[依頼と報酬](../src/Society/Errands.cs) ／ [掲示板と会話](../src/Interface/Errands.cs) ／ [一連の操作と期限の検証](../Test/ErrandChecks.cs)

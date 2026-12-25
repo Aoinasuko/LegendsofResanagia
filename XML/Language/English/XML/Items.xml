@@ -1,0 +1,101 @@
+<Language>
+  <Def id="gold" name="Gold coin" />
+  <Def id="journal" name="Travel journal" />
+  <Def id="blankScroll" name="Blank scroll" />
+  <Def id="fishingRod" name="Fishing Rod" appearance="Slender rod" effect="Use with bait from the shore of a sea, river or pond." />
+  <Def id="fishingBait" name="Fishing Bait" appearance="Packet of bait" effect="Use with a fishing rod. Each cast consumes one bait, even on a miss." />
+  <Def id="lantern" name="Lantern" appearance="Copper lamp" effect="Burns for 180 turns per 25 durability. Refill with lamp oil." />
+  <Def id="rope" name="Hemp rope" appearance="Coiled rope" effect="Descend a nearby shaft or cliff up to six floors without falling. Single use. Leaves no stairs." />
+  <Def id="tinderbox" name="Tinderbox" appearance="Scorched box" effect="Light a cooking fire for 36 turns without a torch. Five uses." />
+  <Def id="compass" name="Compass" appearance="Dial with a needle" effect="On the surface, find the bearing and distance to the nearest other known settlement." />
+  <Def id="spyglass" name="Spyglass" appearance="Collapsible tube" effect="Survey up to three map cells away from high ground by daylight." />
+  <Def id="bandage" name="Bandage" appearance="Roll of white cloth" effect="Treat up to 12 points of the deepest cut. Single use." />
+  <Def id="splint" name="Splint" appearance="Cloth-bound board" effect="Treat one arm or leg wound for up to 10 points. Cannot treat frostbite or missing limbs. Single use." />
+  <Def id="whetstone" name="Whetstone" appearance="Flat stone" effect="Restore 20 durability to the most worn equipped weapon. Five uses." />
+  <Def id="sewingKit" name="Sewing kit" appearance="Needle and thread" effect="Restore 25 durability to the most worn equipped cloth or hide armor. Five uses." />
+  <Def id="waterskin" name="Waterskin" appearance="Stoppered skin" effect="Douse yourself to put out flames and reduce heat stress by 10. Single use." />
+  <Def id="bedroll" name="Bedroll" appearance="Thick roll of fur" effect="When carried directly, sleep as well as in a bed. Use to sleep for one hour." />
+  <Def id="handbell" name="Handbell" appearance="Small bell" effect="Wake all sleeping creatures within six steps, friend or foe." />
+  <Def id="airBladder" name="Air bladder" appearance="Inflated skin" effect="Recover up to 8 breath underwater. Single use." />
+  <Def id="smellingSalts" name="Smelling salts" appearance="Pungent vial" effect="Reduce drowsiness and dizziness by 12 each. Single use." />
+  <Def id="lampOil" name="Lamp oil" appearance="Vial of oil" effect="Fully refill the emptiest ordinary lantern in your pack. Single use." />
+  <Def id="charcoalTablets" name="Medicinal charcoal" appearance="Black pellets" effect="Reduce poisoning by 5 points. Single use." />
+  <Def id="handLens" name="Hand lens" appearance="Quartz with a handle" effect="Search for traps and hidden doors once with a bonus of 15." />
+  <Def id="trailChalk" name="Trail chalk" appearance="White stick" effect="Set your current surface location as a travel destination, replacing any previous marker. Ten uses." />
+  <Def id="handWarmer" name="Hand warmer" appearance="Warm pouch" effect="Reduce cold stress by 12. Single use." />
+  <Def id="baitNet" name="Bait net" appearance="Small net" effect="Collect two pieces of bait at a fishing spot. Five uses." />
+  <Def id="healing" name="Healing Potion" />
+  <Def id="mana" name="Mana Potion" />
+  <Def id="antidote" name="Antidote" />
+  <Def id="balm" name="Vitality Elixir" />
+  <Def id="mutation" name="Mutation Potion" />
+  <Def id="fireBook" name="Book of Fire Arrows" />
+  <Def id="healBook" name="Book of Healing" />
+  <Def id="lightBook" name="Book of Light" />
+  <Def id="loreBook" name="Book of Identification" />
+  <Def id="wardBook" name="Book of Warding" />
+  <Def id="chargeBook" name="Book of Recharge" />
+  <Def id="fireScroll" name="Scroll of Fire Arrows" />
+  <Def id="healScroll" name="Scroll of Healing" />
+  <Def id="lightScroll" name="Scroll of Light" />
+  <Def id="loreScroll" name="Scroll of Identification" />
+  <Def id="wardScroll" name="Scroll of Warding" />
+  <Def id="chargeScroll" name="Scroll of Recharge" />
+  <Def id="wand" name="Wand" />
+  <Def id="sign" name="Wooden Sign" />
+  <Def id="loggingAxe" name="Wood Axe" />
+  <Def id="butcherKnife" name="Butcher's Knife" />
+  <Def id="shovel" name="Shovel" effect="[D] Dig a pit beneath your feet. Descend using a rope or build stairs." />
+  <Def id="pickaxe" name="Pickaxe" />
+  <Def id="prosthetic-arm" name="Prosthetic Arm" />
+  <Def id="prosthetic-leg" name="Prosthetic Leg" />
+  <Def id="cage" name="Iron Cage" />
+  <Def id="arrow" name="Arrow" />
+  <Def id="fireOil" name="Fire Oil" />
+  <Def id="stormOil" name="Storm Oil" />
+  <Def id="nerveOil" name="Neurotoxin" />
+  <Def id="bag" name="Travel Bag" />
+  <Def id="dryBag" name="Waterproof Bag" />
+  <Def id="box" name="Crate" />
+  <Def id="chest" name="Chest" />
+  <Def id="rations" name="Rations" />
+  <Def id="bread" name="Rye Bread" />
+  <Def id="pear" name="Wild Pear" />
+  <Def id="fish" name="Grilled River Fish" />
+  <Def id="porridge" name="Honey Porridge" />
+  <Def id="stew" name="Hunter's Stew" />
+  <Def id="meat" name="Game Meat" />
+  <Def id="torch" name="Torch" />
+  <Def id="moonSalt" name="Moon Salt" />
+  <Def id="redCoral" name="Red Coral" />
+  <Def id="amber" name="Amber" />
+  <Def id="ring" name="Bronze Loop" />
+  <Def id="immortal" name="Blood of Immortality" />
+  <Def id="alchemyUrn" name="Crucible" effect="Ancient vessel" />
+  <Def id="greatFeather" name="Flight Feather" effect="Ancient vessel" />
+  <Def id="artificialEye" name="Glass Eye" effect="Ancient vessel" />
+  <Def id="flute" name="Flute" effect="Ancient vessel" />
+  <Def id="warHorn" name="Horn" effect="Ancient vessel" />
+  <Def id="foldingFan" name="Fan" effect="Ancient vessel" />
+  <Def id="astrolabe" name="Astrolabe" effect="Ancient vessel" />
+  <Def id="pendulum" name="Pendulum" effect="Ancient vessel" />
+  <Def id="hourglass" name="Hourglass" effect="Ancient vessel" />
+  <Def id="rainChime" name="Bell" effect="Ancient vessel" />
+  <Def id="seedPurse" name="Seed Pouch" effect="Ancient vessel" />
+  <Def id="chalice" name="Cup" effect="Ancient vessel" />
+  <Def id="conch" name="Conch" effect="Ancient vessel" />
+  <Def id="linenVeil" name="Linen Cloth" effect="Ancient vessel" />
+  <Def id="fang" name="Fang" effect="Ancient vessel" />
+  <Def id="bronzeMirror" name="Mirror" effect="Ancient vessel" />
+  <Def id="needle" name="Needle" effect="Ancient vessel" />
+  <Def id="wardKey" name="Key" effect="Ancient vessel" />
+  <Def id="pillow" name="Pillow" effect="Ancient vessel" />
+  <Def id="carvedDie" name="Die" effect="Ancient vessel" />
+  <Def id="drum" name="Drum" effect="Ancient vessel" />
+  <Def id="stamp" name="Seal" effect="Ancient vessel" />
+  <Def id="quill" name="Quill" effect="Ancient vessel" />
+  <Def id="wolfVisor" name="Mask" effect="Ancient vessel" />
+  <Def id="manaCell" name="Capacitor" effect="Ancient vessel" />
+  <Def id="worryStone" name="Polished Stone" effect="Ancient vessel" />
+  <Def id="windChimes" name="Wind Chime" effect="Ancient vessel" />
+</Language>

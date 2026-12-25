@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="well" origin="The ancient well digger {name} sealed the last drop of a spring inside. Each time the bottle is drained, another drop wells up." />
+  <Def id="pilgrim" origin="An elder who showed the ancient pilgrim {name} the way through the wilderness gave them this bottle. The pilgrim promised to pass it on once it was empty." />
+  <Def id="toast" origin="The ancient brewer {name} prepared a single bottle for a toast with the envoys of a hundred islands." />
+  <Def id="dew" origin="The ancient apothecary {name} etched a charm to gather morning dew on the inside of the bottle." />
+  <Def id="river" origin="The ancient ferryman {name} pierced the base of the bottle with a tiny opening to the headwaters." />
+  <Def id="contest" origin="The ancient alchemist {name} offered the workshop to whoever could count every drop. Nobody has finished counting." />
+  <Def id="pearl" origin="The ancient pearl diver {name} placed a pearl that wept at high tide in the bottom of this flask." />
+  <Def id="clock" origin="The ancient clockmaker {name} fitted the bottle with a mechanism that turns back time by one sip inside the glass." />
+  <Def id="mirror" origin="The ancient mirror maker {name} lined the base of this bottle with a looking glass. Tilt it to drink and the potion pours out of its reflection too." />
+  <Def id="winter" origin="The ancient hunter {name} put a piece of ice in this potion that was said to take a century to melt. A century later, it was still the same size." />
+  <Def id="seam" origin="The ancient glassblower {name} joined two bottles at the base. For one of them it is still the day it was first filled." />
+  <Def id="watch" origin="The ancient sentry {name} passed this bottle along the wall for each guard to take a sip. It came back full." />
+  <Def id="rain" origin="The ancient rainmaker {name} presented a tiny rain cloud to a desert king. It still rains inside the bottle." />
+  <Def id="ration" origin="The ancient army surgeon {name} prayed for enough medicine to reach the last soldier in line. The line ran out first." />
+  <Def id="kitchen" origin="The ancient cook {name} had a secret starter that could turn a drop of broth into a potful. Some slipped into a medicine bottle." />
+  <Def id="reef" origin="The ancient pearl merchant {name} set this potion before a dragon bent on drinking the sea dry. The dragon gave up after three days." />
+  <Def id="bell" origin="The ancient bell founder {name} cast this flask to resonate with a distant bell. At its toll, clear drops run down the inside." />
+  <Def id="mourning" origin="The ancient widow {name} poured a measure on her husband's grave each morning. The little flower there has never faded." />
+  <Def id="seed" origin="The ancient gardener {name} grew a tiny tree inside this flask. Each fruit dissolves into a drop of potion as it ripens." />
+  <Def id="auction" origin="The ancient auctioneer {name} sold this potion by the sip. When there were no bidders left, the full bottle stayed on the block." />
+  <Def id="canvas" origin="The ancient muralist {name} filled this vial from the cup of a painted goddess. They say her cup is still pouring, though the wall has fallen." />
+  <Def id="tideglass" origin="The ancient diver {name} won this bottle for reaching the sunken city on a single breath. Drink and you can hear waves deep inside." />
+  <Def id="coronation" origin="The ancient queen {name} commissioned a single potion from seven witches so that everyone at her coronation could share one cup." />
+  <Def id="serpent" origin="The ancient snake charmer {name} left a white serpent biting its own tail to guard this bottle. Each time it sheds its skin, the potion is renewed." />
+  <Def id="lesson" origin="The ancient tutor {name} told an apprentice to drink just half the potion. However fine the marks on the bottle, the level never seemed to fall." />
+  <Def id="list" origin="An inventory drawn up by the ancient storekeeper {name}. The last item kept arriving long after the shelves were bare." />
+  <Def id="print" origin="The ancient printmaker {name} used an ink that gave weight to the objects it depicted." />
+  <Def id="offering" origin="The ancient priest {name} wrote a prayer to keep offerings coming to an untended shrine." />
+  <Def id="order" origin="The ancient merchant {name} signed a standing order with a spirit. The space for the recipient is still blank." />
+  <Def id="cargo" origin="The ancient captain {name} wrote a spell on the back of a chart to recover a sunken cargo piece by piece." />
+  <Def id="paper" origin="The ancient papermaker {name} made this sheet from the bark of a fruit tree. It still bears goods from time to time." />
+  <Def id="debt" origin="The ancient lender {name} drew up this contract to receive interest in goods. The original loan remains unpaid." />
+  <Def id="sketch" origin="The ancient painter {name} drew a market stall. At times the shopkeeper in the picture holds out an item." />
+  <Def id="stage" origin="The ancient troupe leader {name} added a spell to a play when the company ran short of props. The scroll still produces them on cue." />
+  <Def id="mill" origin="The ancient miller {name} took a rubbing of a millstone that made goods with every turn. The stone cracked, but the grooves on the paper still turn." />
+  <Def id="harbor" origin="The ancient lighthouse keeper {name} received this letter from across the sea. Its sender kept sending gifts in the hope of a reply." />
+  <Def id="prize" origin="An oracle foretold a century of victories for the ancient archer {name}. The prizes arrive by way of this certificate." />
+  <Def id="siege" origin="The ancient courier {name} tied this scroll to an arrow and shot it into a besieged fort. Supplies kept coming long after the last arrow fell." />
+  <Def id="fold" origin="The ancient artisan {name} folded an entire warehouse into this scroll. Every time a crease comes loose, an item tumbles out." />
+  <Def id="tithe" origin="The ancient tax collector {name} added a village found on no map to the rolls. The next year its tribute began to arrive in full." />
+  <Def id="loom" origin="The ancient weaver {name} worked the wares of a dream into silk. A pattern that steps off the cloth weaves itself anew overnight." />
+  <Def id="banquet" origin="The ancient steward {name} issued this voucher to a banquet guest. The steward forgot to put an expiry date on the back." />
+  <Def id="canal" origin="The ancient lock keeper {name} caught lost goods drifting down the canal on a sheet of paper. Its edges are still wet." />
+  <Def id="dice" origin="The ancient gambler {name} kept score on this sheet while playing the god of luck. Each time the god concedes a round, the stakes roll onto the paper." />
+  <Def id="comb" origin="The ancient beekeeper {name} drew little hexagons in beeswax. Invisible bees still stock the cells with goods." />
+  <Def id="will" origin="The ancient notary {name} drew up a will to divide an estate among all descendants. When the line died out, the bearer became the heir." />
+  <Def id="nest" origin="The ancient falconer {name} moved a messenger bird's nest onto this parchment. A flutter of wings announces a parcel still warm from the flight." />
+  <Def id="charcoal" origin="The ancient charcoal burner {name} sketched a village lost to fire. When its chimneys smoke, the neighbors leave something to share on the doorstep." />
+  <Def id="oath" origin="The ancient thief {name} signed a pledge in blood to return every stolen item. The signature has faded, but restitution continues." />
+  <Def id="festival" origin="The ancient dancer {name} sealed a festival parade in a long strip of paper. Each passing float tosses a gift into the crowd." />
+  <Def id="balloon" origin="The ancient balloonist {name} stitched a bag from cloud thread to spare the cargo from being tossed overboard." />
+  <Def id="scales" origin="Customs seized this bag from the ancient trader {name}. The ledger never agreed with the scales." />
+  <Def id="shadow" origin="The ancient tailor {name} sewed in a lining that makes the owner's shadow share the burden." />
+  <Def id="mountain" origin="The ancient climber {name} wove this bag from the wool of a goat that grew lighter near the summit." />
+  <Def id="mule" origin="The ancient muleteer {name} bargained with a wind spirit for this bag to ease the load of an aging companion." />
+  <Def id="feather" origin="The ancient bird keeper {name} stitched in feathers from migrating birds. A south wind stirs when the bag opens." />
+  <Def id="pulley" origin="The ancient mason {name} linked the bottom of the bag to a pulley in a distant workshop." />
+  <Def id="saddle" origin="The ancient rider {name} commissioned this saddlebag for a journey with no fresh mounts along the way." />
+  <Def id="raft" origin="The ancient raftsman {name} carved the base of this bag from driftwood that stayed afloat under any load." />
+  <Def id="ant" origin="The ancient naturalist {name} embroidered a column of giant ants on this bag. Listen closely and you can hear the patter of countless feet." />
+  <Def id="statue" origin="The ancient sculptor {name} carved a giant carrying a bag. Pack this one and the statue leans a little farther forward in a distant temple." />
+  <Def id="post" origin="The ancient post rider {name} collapsed under the weight of undelivered letters. The next morning a small child lifted the bag." />
+  <Def id="anchor" origin="The ancient shipwright {name} paired this bag with the great harbor anchor. The heavier the cargo, the deeper the anchor digs into the seabed." />
+  <Def id="kite" origin="The ancient kite maker {name} tied the string of a soaring kite to the handle. The line disappears into the clouds." />
+  <Def id="court" origin="The ancient jester {name} boasted of carrying the royal strongbox in one hand. The king lost the wager and the jester vanished, leaving this bag." />
+  <Def id="spider" origin="The ancient tightrope walker {name} wove this bag from the web of a spider that fastens its threads to the moon. The strands pull taut under a load." />
+  <Def id="sutra" origin="The ancient monk {name} copied a teaching on laying down burdens onto leather. A disciple gave it practical form by sewing the leather into a bag." />
+  <Def id="quarry" origin="The ancient quarry worker {name} made a clasp from a stone found beneath a floating island. It still longs to return to the sky." />
+  <Def id="tortoise" origin="The ancient island keeper {name} reinforced the back of this bag with a piece of shell given by the great turtle that bears the island." />
+  <Def id="refuge" origin="The ancient elder {name} stitched together every charm pouch in the village so that even the frailest could cross the pass on foot." />
+  <Def id="reed" origin="The ancient piper {name} played a tune into the clasp that could set even luggage dancing. Rattle the clasp and it softly plays the next few notes." />
+  <Def id="shell" origin="The ancient fisher {name} hauled up this bag in place of a lost cargo. Everything inside feels as light as if it were floating in water." />
+  <Def id="crane" origin="The ancient weaver {name} made this bag from a bolt of cloth given by a crane she freed from a snare. Shoulder it and you can hear wings beating." />
+  <Def id="hammer" origin="The ancient smith {name} transferred the weight of this bag to a hammer. In time, no one could lift the hammer." />
+  <Def id="receipts" origin="The ancient money changer {name} deposited a little of the bag's weight at each inn along the road. The inns are gone, but the receipts remain inside." />
+  <Def id="atlas" origin="The ancient surveyor {name} bound the journal so that its last page would appear only at the edge of the world." />
+  <Def id="names" origin="The ancient grave keeper {name} crossed the world in search of endless paper to record the names of all the forgotten." />
+  <Def id="tale" origin="The ancient storyteller {name} made a spine that grows blank pages for a story with no ending." />
+  <Def id="snow" origin="The ancient scribe {name} inscribed a spell on the flyleaf to turn snowflakes into paper. A fresh page appears each time the book opens." />
+  <Def id="stars" origin="The ancient stargazer {name} reserved a page for each star in the night sky. No one has found the last star yet." />
+  <Def id="hive" origin="The ancient librarian {name} tucked a nest of white papermaking wasps into the spine. Late at night, tiny wings can be heard." />
+  <Def id="margin" origin="The ancient commentator {name} wrote notes on notes. A margin grew into a page, complete with margins of its own." />
+  <Def id="dream" origin="The ancient dream reader {name} brought back a page from each dream. Someone is still reading this journal in their sleep." />
+  <Def id="courtship" origin="On their wedding day, the ancient poet {name} vowed to list every virtue of their beloved. A grandchild is still adding to the list." />
+  <Def id="verdict" origin="The god of justice gave this book to the ancient judge {name} so that no plea would ever be turned away for lack of paper." />
+  <Def id="herbarium" origin="The ancient herbalist {name} pressed a paper-thin leaf here. Its veins took root in the binding thread and put out white shoots." />
+  <Def id="riddle" origin="The ancient riddler {name} wrote the answer on the last page. Each time a leaf is turned, a blank one slips in ahead of it." />
+  <Def id="ink" origin="The ancient ink seller {name} gave these journals away to keep customers coming back for more ink. This is the last surviving copy." />
+  <Def id="choir" origin="The ancient choirmaster {name} took down a hymn from heaven, one verse at a time. The temple is in ruins, but the hymn and the pages go on." />
+  <Def id="quill" origin="The ancient copyist {name} bound this book with a phoenix feather. Reach the end and fresh paper appears with a scent of ash." />
+  <Def id="border" origin="The ancient gatekeeper {name} recorded every traveler who passed. The gate is gone, but the road remains and the pages keep coming." />
+  <Def id="play" origin="The ancient playwright {name} kept revising the last act to please the crown. With every new monarch, a sheaf of blank pages appeared." />
+  <Def id="library" origin="The ancient bookbinder {name} linked the blank leaves of every volume in the capital's library. Each new acquisition adds pages." />
+  <Def id="sand" origin="The ancient caravan leader {name} asked a sand spirit for a page per grain of sand that got into those boots. Seven desert crossings followed." />
+  <Def id="penance" origin="The ancient apprentice {name} had to fill a book with apologies for a prank. The master chose this journal." />
+  <Def id="alphabet" origin="The ancient linguist {name} left a page for every word yet to be spoken." />
+  <Def id="tunnel" origin="The ancient miner {name} mapped each new stretch of tunnel. Breaking through rock at the far end revealed another blank page in the journal." />
+  <Def id="caterpillar" origin="The ancient silk farmer {name} wrapped the cover in a cocoon spun by a sleepless silkworm. Inside, the thread still forms thin sheets." />
+  <Def id="labyrinth" origin="The ancient maze builder {name} folded a single sheet into an endless corridor. A tiny door can be seen in the corner of each page." />
+  <Def id="tomorrow" origin="The ancient calendar maker {name} secured a promise from the god of time that there would always be a blank page for tomorrow." />
+</Language>

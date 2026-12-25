@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Gold.Amount">Gold coins ({0}G)</Text>
+  <Text key="Gold.Legend">{0} Gold coins  {1} Travel journal
+
+</Text>
+  <Text key="Gold.Description">Each coin is worth 1G. Only loose coins can be spent. Store them in a chest for the next generation. 1,000 coins weigh 1g.</Text>
+  <Text key="Gold.Drop">Drop 1–{0}G (blank for all)</Text>
+  <Text key="Gold.Deposit">Store 1–{0}G (blank for all)</Text>
+  <Text key="Gold.Withdraw">Take 1–{0}G (blank for all)</Text>
+  <Text key="Gold.Invalid">Enter 1–{0}G, or leave blank for all.</Text>
+  <Text key="Gold.TooMany">You cannot carry that much gold.</Text>
+</Language>

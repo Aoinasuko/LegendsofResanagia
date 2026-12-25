@@ -1,0 +1,28 @@
+<Language>
+  <Text key="Items.OneEffect">{1} of {0}</Text>
+  <Text key="Items.TwoEffects">{2} of {0} and {1}</Text>
+  <Text key="Items.Unidentified">Unidentified {0}</Text>
+  <Text key="Items.Bread">Bread</Text>
+  <Text key="Items.ArrowBundle">{1} {0} Arrows</Text>
+  <Text key="Items.FireArrow">Fire Arrows</Text>
+  <Text key="Items.FireOil">Fire Oil</Text>
+  <Text key="Items.StormOil">Storm Oil</Text>
+  <Text key="Items.Learned">You learned how to use this {0}.</Text>
+  <Text key="Items.Kind.Weapon">Weapon</Text>
+  <Text key="Items.Kind.Armor">Armor</Text>
+  <Text key="Items.Kind.Food">Food</Text>
+  <Text key="Items.Kind.Torch">Torch</Text>
+  <Text key="Items.Kind.Material">Material</Text>
+  <Text key="Items.Kind.Blood">Blood</Text>
+  <Text key="Items.Kind.Container">Container</Text>
+  <Text key="Items.Kind.Arrow">Arrows</Text>
+  <Text key="Items.Kind.Sign">Sign</Text>
+  <Text key="Items.Kind.Cage">Cage</Text>
+  <Text key="Items.Kind.Corpse">Corpse</Text>
+  <Text key="Items.Kind.Ingredient">Ingredient</Text>
+  <Text key="Items.Kind.Tool">Tool</Text>
+  <Text key="Items.Kind.Resource">Resource</Text>
+  <Text key="Items.Kind.Seed">Seeds</Text>
+  <Text key="Items.Kind.Wand">Wand</Text>
+  <Text key="Items.Kind.Journal">Journal</Text>
+</Language>

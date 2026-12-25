@@ -1,0 +1,15 @@
+<Language>
+  <Text key="Artifact.Urn">Turn one identified item into {0}% of its value in gold. Excludes relics, stolen goods, written records and filled containers.</Text>
+  <Text key="Artifact.Prospect">Find the nearest mineable ore or gem within {0} tiles on this floor.</Text>
+  <Text key="Artifact.Storm">Shock all visible enemies within 4 tiles for {0}.</Text>
+  <Text key="Artifact.Interval">Recovery time {0} turns. {1} left.</Text>
+  <Text key="Artifact.Choose">Choose an item to turn into gold</Text>
+  <Text key="Artifact.Wait">Ready in {0} turns.</Text>
+  <Text key="Artifact.NoVein">No veins nearby.</Text>
+  <Text key="Artifact.NoFoe">No enemies nearby.</Text>
+  <Text key="Artifact.Vein">Detected {0}. {1} {2} tiles.</Text>
+  <Text key="Artifact.Activated">You unleashed the power of {0}.</Text>
+  <Text key="Artifact.Gold">{0} turned into {1} G.</Text>
+  <Text key="Artifact.Confirm">Destroy one {0} for {1} G? This cannot be undone.</Text>
+  <Text key="Artifact.NoItem">No eligible items.</Text>
+</Language>

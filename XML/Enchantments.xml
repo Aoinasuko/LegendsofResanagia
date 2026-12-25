@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Enchantments>
+  <!-- normal は通常効果、special は唯一品専用。いずれも上下限を含む。 -->
+  <Count rarity="Common"    normalMin="2"  normalMax="3"  specialMin="0" specialMax="0" />
+  <Count rarity="Uncommon"  normalMin="3"  normalMax="5"  specialMin="0" specialMax="0" />
+  <Count rarity="Rare"      normalMin="4"  normalMax="6"  specialMin="0" specialMax="0" />
+  <Count rarity="Epic"      normalMin="6"  normalMax="8"  specialMin="0" specialMax="0" />
+  <Count rarity="Legendary" normalMin="8"  normalMax="10" specialMin="0" specialMax="0" />
+  <Count rarity="Unique"    normalMin="10" normalMax="10" specialMin="1" specialMax="3" />
+
+  <!-- weight は相対抽選重み。異なる効果で長所と短所が生まれる。 -->
+  <!-- itemName は品名の前に付ける語。「の」は結合時に付ける。低下や弱点には負の行の語を使う。 -->
+  <Normal>
+    <Bonus id="normalBonusAttack" target="攻撃" min="1" max="2" weight="16" itemName="強撃" />
+    <Bonus id="normalBonusDefense" target="防御" min="1" max="2" weight="16" itemName="守護" />
+    <Bonus id="normalBonusAccuracy" target="命中" min="1" max="5" weight="18" itemName="精密" />
+    <Bonus id="normalBonusEvasion" target="回避" min="1" max="4" weight="16" itemName="身かわし" />
+    <Bonus id="normalBonusSpeed" target="速度" min="1" max="4" weight="11" itemName="俊足" />
+    <Bonus id="normalBonusRegeneration" target="再生" min="1" max="1" weight="6" itemName="再生" />
+    <Bonus id="normalBonusSpellPower" target="魔力" min="1" max="3" weight="10" itemName="魔法増幅" />
+    <Bonus id="normalBonusAttackDown" target="攻撃" min="-2" max="-1" weight="6" itemName="鈍撃" />
+    <Bonus id="normalBonusDefenseDown" target="防御" min="-2" max="-1" weight="6" itemName="脆弱" />
+    <Bonus id="normalBonusAccuracyDown" target="命中" min="-5" max="-1" weight="6" itemName="手ぶれ" />
+    <Bonus id="normalBonusEvasionDown" target="回避" min="-4" max="-1" weight="6" itemName="鈍重" />
+    <Bonus id="normalBonusSpeedDown" target="速度" min="-4" max="-1" weight="5" itemName="鈍足" />
+    <Bonus id="normalBonusRegenerationDown" target="再生" min="-1" max="-1" weight="3" itemName="衰弱" />
+    <Bonus id="normalBonusSpellPowerDown" target="魔力" min="-2" max="-1" weight="4" itemName="魔法減衰" />
+
+    <!-- Stat は六つの能力値を補正する。Bonus の魔力は術威力への直接加算。 -->
+    <Stat id="normalStatStrength" target="筋力" min="1" max="2" weight="10" itemName="筋力" />
+    <Stat id="normalStatEndurance" target="耐久" min="1" max="2" weight="10" itemName="頑健" />
+    <Stat id="normalStatDexterity" target="器用" min="1" max="2" weight="10" itemName="技巧" />
+    <Stat id="normalStatIntellect" target="知力" min="1" max="2" weight="10" itemName="知恵" />
+    <Stat id="normalStatMagic" target="魔力" min="1" max="2" weight="10" itemName="魔力" />
+    <Stat id="normalStatCharm" target="魅力" min="1" max="2" weight="10" itemName="魅力" />
+    <Stat id="normalStatStrengthDown" target="筋力" min="-2" max="-1" weight="4" itemName="非力" />
+    <Stat id="normalStatEnduranceDown" target="耐久" min="-2" max="-1" weight="4" itemName="虚弱" />
+    <Stat id="normalStatDexterityDown" target="器用" min="-2" max="-1" weight="4" itemName="不器用" />
+    <Stat id="normalStatIntellectDown" target="知力" min="-2" max="-1" weight="4" itemName="愚鈍" />
+    <Stat id="normalStatMagicDown" target="魔力" min="-2" max="-1" weight="4" itemName="魔力低下" />
+    <Stat id="normalStatCharmDown" target="魅力" min="-2" max="-1" weight="4" itemName="無愛想" />
+
+    <!-- whole がない耐性は装着部位と品物自体を守る。 -->
+    <Resist id="normalResistFire" target="火炎" min="1" max="4" weight="24" itemName="対炎" />
+    <Resist id="normalResistFrost" target="氷結" min="1" max="4" weight="24" itemName="対氷" />
+    <Resist id="normalResistShock" target="電撃" min="1" max="4" weight="20" itemName="対雷" />
+    <Resist id="normalResistPoison" target="毒"   min="1" max="4" weight="20" itemName="対毒" />
+    <Resist id="normalResistMind" target="精神" min="1" max="3" weight="6" itemName="対精神" />
+    <Resist id="normalResistHoly" target="神聖" min="1" max="4" weight="12" itemName="対聖" />
+    <Resist id="normalResistChaos" target="混沌" min="1" max="4" weight="12" itemName="対混沌" />
+    <Resist id="normalResistPhysical" target="物理" min="1" max="2" weight="3" itemName="対物理" />
+    <Resist id="normalResistMagic" target="魔法" min="1" max="2" weight="3" itemName="対魔法" />
+    <Resist id="normalResistFireDown" target="火炎" min="-3" max="-1" weight="7" itemName="弱点・炎" />
+    <Resist id="normalResistFrostDown" target="氷結" min="-3" max="-1" weight="7" itemName="弱点・氷" />
+    <Resist id="normalResistShockDown" target="電撃" min="-3" max="-1" weight="7" itemName="弱点・雷" />
+    <Resist id="normalResistPoisonDown" target="毒"   min="-3" max="-1" weight="7" itemName="弱点・毒" />
+    <Resist id="normalResistMindDown" target="精神" min="-3" max="-1" weight="4" itemName="弱点・精神" />
+    <Resist id="normalResistHolyDown" target="神聖" min="-3" max="-1" weight="5" itemName="弱点・聖" />
+    <Resist id="normalResistChaosDown" target="混沌" min="-3" max="-1" weight="5" itemName="弱点・混沌" />
+    <Resist id="normalResistFireWhole" target="火炎" min="1" max="2" weight="6" whole="true" itemName="対炎" />
+    <Resist id="normalResistFrostWhole" target="氷結" min="1" max="2" weight="6" whole="true" itemName="対氷" />
+    <Resist id="normalResistShockWhole" target="電撃" min="1" max="2" weight="5" whole="true" itemName="対雷" />
+    <Resist id="normalResistPoisonWhole" target="毒"   min="1" max="2" weight="5" whole="true" itemName="対毒" />
+    <Resist id="normalResistMindWhole" target="精神" min="1" max="2" weight="2" whole="true" itemName="対精神" />
+    <Resist id="normalResistHolyWhole" target="神聖" min="1" max="2" weight="3" whole="true" itemName="対聖" />
+    <Resist id="normalResistChaosWhole" target="混沌" min="1" max="2" weight="3" whole="true" itemName="対混沌" />
+    <Resist id="normalResistPhysicalWhole" target="物理" min="1" max="1" weight="1" whole="true" itemName="対物理" />
+    <Resist id="normalResistMagicWhole" target="魔法" min="1" max="1" weight="1" whole="true" itemName="対魔法" />
+    <!-- Sense は透明な相手を看破できる範囲。複数の装備の歩数を合算し最大 20 歩。 -->
+    <Sense id="normalSenseInfrared" target="赤外線" min="4" max="9" weight="5" itemName="赤外線" />
+    <Sense id="normalSenseTelepathy" target="テレパシー" min="3" max="7" weight="3" itemName="読心" />
+  </Normal>
+  <Special>
+    <!-- Slayer は対象の種族に固定値の追加攻撃。Burst は命中時に chance % で発動。 -->
+    <Slayer id="specialSlayerDragon" target="ドラゴン" min="14" max="28" weight="6" itemName="竜殺し" />
+    <Slayer id="specialSlayerDemon" target="悪魔" min="18" max="36" weight="6" itemName="悪魔祓い" />
+    <Slayer id="specialSlayerGiant" target="巨人" min="18" max="36" weight="6" itemName="巨人殺し" />
+    <Slayer id="specialSlayerBeast" target="幻獣" min="16" max="30" weight="6" itemName="幻獣狩り" />
+    <Slayer id="specialSlayerSkeleton" target="骸骨" min="14" max="26" weight="5" itemName="骨砕き" />
+    <Slayer id="specialSlayerHuman" target="人間" min="10" max="22" weight="4" itemName="人狩り" />
+    <Burst id="specialBurstFire" target="火炎" min="9" max="18" chance="20" weight="15" itemName="火柱" />
+    <Burst id="specialBurstFrost" target="氷結" min="8" max="16" chance="25" weight="8" itemName="氷結" />
+    <Burst id="specialBurstShock" target="電撃" min="12" max="20" chance="15" weight="8" itemName="電撃" />
+    <Burst id="specialBurstChaos" target="混沌" min="8" max="16" chance="20" weight="7" itemName="混沌" />
+    <Bonus id="specialBonusAttack" target="攻撃" min="5" max="9" weight="6" itemName="剛撃" />
+    <Bonus id="specialBonusDefense" target="防御" min="4" max="8" weight="6" itemName="鉄壁" />
+    <Bonus id="specialBonusAccuracy" target="命中" min="12" max="22" weight="5" itemName="狙撃" />
+    <Bonus id="specialBonusEvasion" target="回避" min="10" max="18" weight="5" itemName="見切り" />
+    <Bonus id="specialBonusSpeed" target="速度" min="12" max="24" weight="6" itemName="神速" />
+    <Bonus id="specialBonusSpellPower" target="魔力" min="6" max="12" weight="5" itemName="魔導" />
+    <Bonus id="specialBonusRegeneration" target="再生" min="2" max="4" weight="5" itemName="超再生" />
+    <Bonus id="specialBonusAttackDown" target="攻撃" min="-8" max="-4" weight="5" itemName="無力" />
+    <Bonus id="specialBonusDefenseDown" target="防御" min="-8" max="-4" weight="5" itemName="崩壊" />
+    <Bonus id="specialBonusAccuracyDown" target="命中" min="-20" max="-12" weight="5" itemName="乱撃" />
+    <Bonus id="specialBonusSpeedDown" target="速度" min="-24" max="-12" weight="5" itemName="足枷" />
+    <Bonus id="specialBonusRegenerationDown" target="再生" min="-4" max="-2" weight="5" itemName="衰退" />
+    <Stat id="specialStatStrength" target="筋力" min="4" max="6" weight="5" itemName="怪力" />
+    <Stat id="specialStatEndurance" target="耐久" min="4" max="6" weight="5" itemName="不屈" />
+    <Stat id="specialStatDexterity" target="器用" min="4" max="6" weight="5" itemName="妙技" />
+    <Stat id="specialStatIntellect" target="知力" min="4" max="6" weight="5" itemName="叡智" />
+    <Stat id="specialStatMagic" target="魔力" min="4" max="6" weight="5" itemName="霊力" />
+    <Stat id="specialStatCharm" target="魅力" min="4" max="6" weight="5" itemName="魅惑" />
+    <Stat id="specialStatStrengthDown" target="筋力" min="-6" max="-4" weight="3" itemName="脱力" />
+    <Stat id="specialStatEnduranceDown" target="耐久" min="-6" max="-4" weight="3" itemName="消耗" />
+    <Stat id="specialStatDexterityDown" target="器用" min="-6" max="-4" weight="3" itemName="不手際" />
+    <Stat id="specialStatIntellectDown" target="知力" min="-6" max="-4" weight="3" itemName="愚昧" />
+    <Stat id="specialStatMagicDown" target="魔力" min="-6" max="-4" weight="3" itemName="魔力枯渇" />
+    <Stat id="specialStatCharmDown" target="魅力" min="-6" max="-4" weight="3" itemName="嫌悪" />
+    <Resist id="specialResistFireWhole" target="火炎" min="7" max="12" weight="6" whole="true" itemName="対炎" />
+    <Resist id="specialResistFrostWhole" target="氷結" min="7" max="12" weight="6" whole="true" itemName="対氷" />
+    <Resist id="specialResistPoisonWhole" target="毒" min="7" max="12" weight="6" whole="true" itemName="対毒" />
+    <Resist id="specialResistMagicWhole" target="魔法" min="4" max="6" weight="1" whole="true" itemName="対魔法" />
+    <Resist id="specialResistPhysicalWhole" target="物理" min="4" max="6" weight="1" whole="true" itemName="対物理" />
+    <Resist id="specialResistChaosWholeDown" target="混沌" min="-12" max="-6" weight="6" whole="true" itemName="弱点・混沌" />
+    <Resist id="specialResistFireWholeDown" target="火炎" min="-12" max="-6" weight="6" whole="true" itemName="弱点・炎" />
+    <Resist id="specialResistFrostWholeDown" target="氷結" min="-12" max="-6" weight="6" whole="true" itemName="弱点・氷" />
+    <Sense id="specialSenseInfrared" target="赤外線" min="12" max="20" weight="4" itemName="赤外線" />
+    <Sense id="specialSenseTelepathy" target="テレパシー" min="10" max="20" weight="4" itemName="読心" />
+  </Special>
+</Enchantments>

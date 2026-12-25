@@ -34,7 +34,7 @@
 
 ![旅人の登録画面と種族の初期値](Images/Create.png)
 
-[種族定義](../Core/XML/Races.xml) の各 `Race` に「筋力」「耐久」「器用」「知力」「魔力」「魅力」を 1 ～ 99 の整数で指定する。子の能力は [血統の比率](Family.md) で種族の初期値を平均し、端数を四捨五入する。両親が後から得た装備・変異・経験は遺伝しない。実子へ操作を引き継いだ場合、その子自身が身に付けた能力と技能を保持する。
+[種族定義](../XML/Races.xml) の各 `Race` に「筋力」「耐久」「器用」「知力」「魔力」「魅力」を 1 ～ 99 の整数で指定する。子の能力は [血統の比率](Family.md) で種族の初期値を平均し、端数を四捨五入する。両親が後から得た装備・変異・経験は遺伝しない。実子へ操作を引き継いだ場合、その子自身が身に付けた能力と技能を保持する。
 
 野生動物や敵は各生物に定義された部位 HP と MP を使う。初期筋力は個体の攻撃力、器用は速度に応じて変わる。戦闘と食事による成長は NPC にも適用する。
 
@@ -87,4 +87,4 @@
 - 鑑定は「成長分 ＋ 知力差」が 5 以上で 2 MP、10 以上で 1 MP。基本消費は 3 MP。渡りの術は 1 ターンに 1,000 ＋ 成長分 × 50 歩を移動できる。
 - 敵の通常の特技にも技能経験・命中・威力を適用する。リザナギアの不死のブレスは従来どおり、射線上の生物に対して回避と耐性を無視する。
 
-[能力の計算](../Content/Skills/Stats.cs) ／ [技能の計算](../Content/Skills/Talents.cs) ／ [表示](../Interface/Progression.cs) ／ [成長の検証](../Checks/ProgressionChecks.cs) ／ [達成値の検証](../Checks/ContestChecks.cs)
+[能力の計算](../src/Content/Skills/Stats.cs) ／ [技能の計算](../src/Content/Skills/Talents.cs) ／ [表示](../src/Interface/Progression.cs) ／ [成長の検証](../Test/ProgressionChecks.cs) ／ [達成値の検証](../Test/ContestChecks.cs)

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Bgm fadeMs="350">
+  <Playlist id="Title" scenes="Title,Creation">
+    <Track id="mutopia85" file="Bach/85.mid" />
+  </Playlist>
+  <Playlist id="Morning" scenes="World" startHour="6" endHour="12">
+    <Track id="mutopia70" file="Bach/70.mid" />
+    <Track id="mutopia61" file="Bach/61.mid" />
+    <Track id="mutopia62" file="Bach/62.mid" />
+    <Track id="mutopia72" file="Bach/72.mid" />
+    <Track id="mutopia83" file="Bach/83.mid" />
+    <Track id="mutopia561" file="Bach/561.mid" />
+    <Track id="mutopia1496" file="Bach/1496.mid" />
+    <Track id="mutopia963" file="Bach/963.mid" />
+    <Track id="mutopia569" file="Bach/569.mid" />
+    <Track id="mutopia1045" file="Bach/1045.mid" />
+  </Playlist>
+  <Playlist id="Day" scenes="World" startHour="12" endHour="18">
+    <Track id="mutopia55" file="Bach/55.mid" />
+    <Track id="mutopia71" file="Bach/71.mid" />
+    <Track id="mutopia59" file="Bach/59.mid" />
+    <Track id="mutopia68" file="Bach/68.mid" />
+    <Track id="mutopia86" file="Bach/86.mid" />
+    <Track id="mutopia82" file="Bach/82.mid" />
+    <Track id="mutopia964" file="Bach/964.mid" />
+    <Track id="mutopia1375" file="Bach/1375.mid" />
+    <Track id="mutopia670" file="Bach/670.mid" />
+    <Track id="mutopia974" file="Bach/974.mid" />
+  </Playlist>
+  <Playlist id="Night" scenes="World" startHour="18" endHour="6">
+    <Track id="mutopia58" file="Bach/58.mid" />
+    <Track id="mutopia73" file="Bach/73.mid" />
+    <Track id="mutopia596" file="Bach/596.mid" />
+    <Track id="mutopia988" file="Bach/988.mid" />
+    <Track id="mutopia563" file="Bach/563.mid" />
+    <Track id="mutopia597" file="Bach/597.mid" />
+    <Track id="mutopia545" file="Bach/545.mid" />
+    <Track id="mutopia805" file="Bach/805.mid" />
+    <Track id="mutopia806" file="Bach/806.mid" />
+    <Track id="mutopia1563" file="Bach/1563.mid" />
+  </Playlist>
+  <Playlist id="Battle" scenes="World" combat="true" priority="100">
+    <Track id="mutopia84" file="Bach/84.mid" />
+    <Track id="mutopia550" file="Bach/550.mid" />
+    <Track id="mutopia538" file="Bach/538.mid" />
+    <Track id="mutopia546" file="Bach/546.mid" />
+    <Track id="mutopia807" file="Bach/807.mid" />
+  </Playlist>
+  <Playlist id="GameOver" scenes="GameOver">
+    <Track id="mutopia562" file="Bach/562.mid" />
+  </Playlist>
+</Bgm>

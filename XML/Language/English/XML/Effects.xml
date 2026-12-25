@@ -1,0 +1,95 @@
+<Language>
+  <Def id="Heal" itemName="Healing" />
+  <Def id="Mana" itemName="Mana" />
+  <Def id="Antidote" itemName="Detoxification" />
+  <Def id="Light" itemName="Light" />
+  <Def id="Ward" itemName="Warding" />
+  <Def id="Food" itemName="Nourishment" />
+  <Def id="Poison" itemName="Poison" />
+  <Def id="Paralysis" itemName="Nerve Poison" />
+  <Def id="Pain" itemName="Agony" />
+  <Def id="Fire" itemName="Fire" />
+  <Def id="Frost" itemName="Frost" />
+  <Def id="Shock" itemName="Lightning" />
+  <Def id="Mutation" itemName="Mutation" />
+  <Def id="Sleep" itemName="Slumber" />
+  <Def id="Ignite" itemName="Burning" />
+  <Def id="Blast" itemName="Blasting" />
+  <Def id="Drowsy" itemName="Drowsiness" />
+  <Def id="Air" itemName="Breath" />
+  <Def id="Repair" itemName="Repair" />
+  <Def id="Map" itemName="Ruin Finding" />
+  <Def id="Rescue" itemName="Aid" />
+  <Def id="Shelter" itemName="Adaptation" />
+  <Def id="Scorch" itemName="Scorching" />
+  <Def id="BurnPaper" itemName="Book Burning" />
+  <Def id="Acid" itemName="Corrosion" />
+  <Def id="Choke" itemName="Choking" />
+  <Def id="Soak" itemName="Drenching" />
+  <Def id="Taint" itemName="Taint" />
+  <Def id="Frostbite" itemName="Frostbite" />
+  <Def id="Conduct" itemName="Conduction" />
+  <Def id="Shatter" itemName="Gem Breaking" />
+  <Def id="Stun" itemName="Electrocution" />
+  <Def id="SlowPoison" itemName="Slow Poison" />
+  <Def id="Dizzy" itemName="Dazing" />
+  <Def id="HolyBurn" itemName="Holy Fire" />
+  <Def id="Cut" itemName="Wounding" />
+  <Def id="Drain" itemName="Mana Drain" />
+  <Def id="Quake" itemName="Tremors" />
+  <Def id="Vampire" itemName="Blood Drinking" />
+  <Def id="DragonBreath" itemName="Dragon Breath" />
+  <Def id="Identify" itemName="Identification" />
+  <Def id="Charge" itemName="Recharging" />
+  <Def id="Douse" itemName="Quenching" />
+  <Def id="Pillar" itemName="Fire Pillars" />
+  <Def id="Spill" itemName="Pools" />
+  <Def id="Nova" itemName="Arcing" />
+  <Def id="Briar" itemName="Thorns" />
+  <Def id="Rime" itemName="Rime" />
+  <Def id="Miasma" itemName="Miasma" />
+  <Def id="Mine" itemName="Lightning Traps" />
+  <Def id="Spring" itemName="Healing Springs" />
+  <Def id="Refuge" itemName="Barriers" />
+  <Def id="Glitter" itemName="Stardust" />
+  <Def id="Blink" itemName="Blinking" />
+  <Def id="Exchange" itemName="Swapping" />
+  <Def id="Shove" itemName="Repulsion" />
+  <Def id="Reel" itemName="Pulling" />
+  <Def id="Vortex" itemName="Vortices" />
+  <Def id="Scatter" itemName="Scattering" />
+  <Def id="Rally" itemName="Rallying" />
+  <Def id="Escape" itemName="Escape" />
+  <Def id="StairCall" itemName="Stair Travel" />
+  <Def id="Ambush" itemName="Ambush" />
+  <Def id="Chain" itemName="Chain Lightning" />
+  <Def id="Cinder" itemName="Spreading Fire" />
+  <Def id="Steam" itemName="Steam" />
+  <Def id="Thunder" itemName="Thunder" />
+  <Def id="Solar" itemName="Sunlight" />
+  <Def id="Lunar" itemName="Moonlight" />
+  <Def id="Avalanche" itemName="Rockfall" />
+  <Def id="Caltrops" itemName="Caltrops" />
+  <Def id="Aftershock" itemName="Aftershocks" />
+  <Def id="Lure" itemName="Beacon Fires" />
+  <Def id="Ripen" itemName="Plenty" />
+  <Def id="Blight" itemName="Blight" />
+  <Def id="SeedRain" itemName="Sowing" />
+  <Def id="WildGift" itemName="Foraging" />
+  <Def id="Thaw" itemName="Thawing" />
+  <Def id="StillAir" itemName="Clear Skies" />
+  <Def id="WashAway" itemName="Cleansing" />
+  <Def id="Feast" itemName="Feasting" />
+  <Def id="Famine" itemName="Famine" />
+  <Def id="FloodLungs" itemName="Drowning" />
+  <Def id="Foresight" itemName="Revelation" />
+  <Def id="DispelTraps" itemName="Trap Removal" />
+  <Def id="Magnet" itemName="Magnetism" />
+  <Def id="Alarm" itemName="Alarm" />
+  <Def id="Silence" itemName="Silence" />
+  <Def id="Confuse" itemName="Confusion" />
+  <Def id="Veil" itemName="Darkness" />
+  <Def id="Echo" itemName="Echoes" />
+  <Def id="MirrorPool" itemName="Reflection" />
+  <Def id="Offering" itemName="Offerings" />
+</Language>

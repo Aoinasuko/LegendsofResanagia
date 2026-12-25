@@ -1,0 +1,52 @@
+<Language>
+  <Def id="ShatterGear" itemName="Sundering" />
+  <Def id="InstantHeal" itemName="Full Healing" />
+  <Def id="InstantDeath" itemName="Instant Death" />
+  <Def id="DeathClock" itemName="Doom" />
+  <Def id="EraseSpecies" itemName="Eradication" />
+  <Def id="BreakCurse" itemName="Curse Removal" />
+  <Def id="Staunch" itemName="Clotting" />
+  <Def id="PurgeStone" itemName="Stonebreaking" />
+  <Def id="DeepScar" itemName="Frozen Wounds" />
+  <Def id="LifeDrain" itemName="Life Drain" />
+  <Def id="ShareWounds" itemName="Shared Pain" />
+  <Def id="VitalSurge" itemName="Revival" />
+  <Def id="LastBreath" itemName="Last Chances" />
+  <Def id="ManaBurn" itemName="Mana Burn" />
+  <Def id="ManaSiphon" itemName="Mana Leakage" />
+  <Def id="BloodPrice" itemName="Blood Magic" />
+  <Def id="Dispel" itemName="Dispelling" />
+  <Def id="ToxicBloom" itemName="Venom Release" />
+  <Def id="Petrify" itemName="Petrification" />
+  <Def id="Vertigo" itemName="Grounding" />
+  <Def id="Lacerate" itemName="Laceration" />
+  <Def id="Knockout" itemName="Concussion" />
+  <Def id="SnuffLight" itemName="Light Drain" />
+  <Def id="Disarm" itemName="Disarming" />
+  <Def id="MendGear" itemName="Balance" />
+  <Def id="InvertAffix" itemName="Curse Reversal" />
+  <Def id="StripRune" itemName="Rune Removal" />
+  <Def id="Appraise" itemName="Appraisal" />
+  <Def id="BlankPage" itemName="Erasure" />
+  <Def id="Dilute" itemName="Dilution" />
+  <Def id="SealBag" itemName="Waterproofing" />
+  <Def id="ScatterPack" itemName="Spillage" />
+  <Def id="RechargeWand" itemName="Wand Resonance" />
+  <Def id="DrainWand" itemName="Wand Discharge" />
+  <Def id="Fletching" itemName="Fletching" />
+  <Def id="SpoilFood" itemName="Rot" />
+  <Def id="HoneBlade" itemName="Honing" />
+  <Def id="TemperArmor" itemName="Greater Warding" />
+  <Def id="Salvage" itemName="Salvage" />
+  <Def id="NullPoison" itemName="Venom Eating" />
+  <Def id="Awaken" itemName="Awakening" />
+  <Def id="Haste" itemName="Haste" />
+  <Def id="Wither" itemName="Wasting" />
+  <Def id="Fever" itemName="Fever" />
+  <Def id="StillBlood" itemName="Stasis" />
+  <Def id="TrainTalent" itemName="Training" />
+  <Def id="Amnesia" itemName="Amnesia" />
+  <Def id="Growth" itemName="Growth" />
+  <Def id="Reforge" itemName="Reforging" />
+  <Def id="ManaShield" itemName="Mana Shields" />
+</Language>

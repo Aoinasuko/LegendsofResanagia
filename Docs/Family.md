@@ -55,7 +55,7 @@
 
 ## XML と実装
 
-[Races.xml](../Core/XML/Races.xml) の `Race` は、[Creatures.xml](../Core/XML/Creatures.xml) にある `People` の名前ごとに一つずつ必要になる。
+[Races.xml](../XML/Races.xml) の `Race` は、[Creatures.xml](../XML/Creatures.xml) にある `People` の名前ごとに一つずつ必要になる。
 
 | 種族 | 住民の生成年齢 | 平均寿命 | 個体差 |
 |---|---:|---:|---:|
@@ -67,8 +67,8 @@
 | フェアリー | 18 ～ 510 | 640 年 | ±112 年 |
 
 - `minAge` と `maxAge` が初期年齢の範囲、`life` が平均寿命、`spread` が寿命の個体差。住民の寿命は個体を作ったときに決める。旅人は作成時に自由な年齢を指定でき、プレイヤーを操作している間は老衰死しない。
-- `heritage` は子が受け継ぐ特徴の説明。数値の元になる能力は `People` と [部位構成](../Core/XML/Bodies.xml) を使う。
-- [Creatures.xml](../Core/XML/Creatures.xml) の `sex` に「ランダム」「男性」「女性」「不明」を指定する。ランダムなら住民や野生個体は男女を等確率で抽選し、旅人は登録時に選べる。固定ならこの値を旅人にも適用する。子は主な血統の種族設定に従う。
+- `heritage` は子が受け継ぐ特徴の説明。数値の元になる能力は `People` と [部位構成](../XML/Bodies.xml) を使う。
+- [Creatures.xml](../XML/Creatures.xml) の `sex` に「ランダム」「男性」「女性」「不明」を指定する。ランダムなら住民や野生個体は男女を等確率で抽選し、旅人は登録時に選べる。固定ならこの値を旅人にも適用する。子は主な血統の種族設定に従う。
 - `Races` の `marriage` に婚姻に必要な友好度を 1 ～ 100 で設定する。
 
-[種族・遺伝](../Content/Races/Family.cs) ／ [家族の時間経過](../Content/Races/Households.cs) ／ [交友と王位継承](../Content/Races/Lineage.cs) ／ [操作画面](../Interface/Family.cs) ／ [検証](../Checks/FamilyChecks.cs)
+[種族・遺伝](../src/Content/Races/Family.cs) ／ [家族の時間経過](../src/Content/Races/Households.cs) ／ [交友と王位継承](../src/Content/Races/Lineage.cs) ／ [操作画面](../src/Interface/Family.cs) ／ [検証](../Test/FamilyChecks.cs)

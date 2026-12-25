@@ -4,21 +4,21 @@
 
 ## 「潮読みの旅」を試す
 
-[作例の XML](../Examples/Tidewatch/XML) と [C#](../Examples/Tidewatch/Tidewatch.cs) は一つの物語を追加する。本体の釣りはこの MOD がなくても **Shift+G** で遊べる。
+[作例の XML](../SampleMods/Tidewatch/XML) と [C#](../SampleMods/Tidewatch/Tidewatch.cs) は一つの物語を追加する。本体の釣りはこの MOD がなくても **Shift+G** で遊べる。
 
 1. 配布の作例から `Tidewatch` を `Mods` に入れ、タイトルで **D** を押す。DLL を許可し **R → Y** で再起動する。
 2. 新しい世界を選び、登録画面の「物語」で左右を押して「潮読みの旅」を選ぶ。**Shift+Enter** で出発すると釣り竿、餌 20 個、糧食 4 個、武具、24 G と種族の初期資金を持っている。
 3. 起きている住民の近くで **Shift+V**、または **Tab** から「水辺の話を聞く」を選ぶ。相手を選んで承諾すると 2 行動分の時間が進み「潮読み」が育つ。確認画面で **Esc** を押せば取り消せる。
-4. [釣り](Fishing.md)を繰り返して「釣り」を Lv 6 にすると一人前の漁師として認められ、鞄を得る。右下の進捗は **Esc → オプション → MOD** で切り替えられる。達成後も **Enter** で冒険を続けられる。
+4. [釣り](Fishing.md)を Lv 6 まで鍛えれば＊勝利＊。一人前の漁師として認められ、師匠の鞄を得る。**A** または **Enter** で冒険を続けられる。右下の進捗は **Esc → オプション → MOD** で切り替えられる。
 
 ![登録画面で物語を選ぶ](Images/Journey.png)
 ![右下に釣りと潮読みのレベルを表示](Images/JourneyField.png)
 ![進捗の表示を切り替える](Images/JourneyOptions.png)
 ![物語ごとの結末](Images/JourneyEnding.png)
 
-## 30　物語と達成条件
+## 30　物語と＊勝利＊の条件
 
-[Scenarios.xml](../Core/XML/Scenarios.xml) に `Scenario` を追加する。ルートの `default` が先頭の物語。候補が 1 つのときと世代交代時は選択欄を出さない。選択中の物語、討伐数、達成の有無を世界に保存する。途中で物語を外すと再開できない。
+[Scenarios.xml](../XML/Scenarios.xml) に `Scenario` を追加する。ルートの `default` が先頭の物語。候補が 1 つのときと世代交代時は選択欄を出さない。選択中の物語、討伐数、＊勝利＊の有無を世界に保存する。途中で物語を外すと再開できない。
 
 ```xml
 <Scenarios>
@@ -28,9 +28,11 @@
 </Scenarios>
 ```
 
-`name` は日本語の既定名、`glyph` は結末に使う記号 1 文字。本文には [翻訳キー](../Examples/Tidewatch/Language/Japanese/Keys) を指定する。`background` は編集前の経歴、`welcome` は開始時のログ、`title`、`speech`、`ending` は結末、`log` は達成時のログ、`history`、`event` は年表の本文と事件名。`{0}` は welcome では出発地、history では主人公の名前。
+`name` は日本語の既定名、`glyph` は物語の記号 1 文字。本文には [翻訳キー](../SampleMods/Tidewatch/Language/Japanese/Keys) を指定する。`background` は編集前の経歴、`welcome` は開始時のログ、`log` は＊勝利＊の際のログ、`history`、`event` は年表の本文と事件名。`{0}` は `welcome` では出発地、`history` では主人公の名前。
 
-| goal | 達成条件 |
+結末の画面では王冠の文字絵の下に「＊勝利＊」が現れ、その下に物語ごとの見出し（`title`）、台詞（`speech`）、結びの文（`ending`）が続く。最後に冒険を続けるか、セーブしてタイトルに戻るかを選べる。
+
+| goal | ＊勝利＊の条件 |
 |---|---|
 | Boss | リザナギアの死亡。標準報酬は `immortal` |
 | Hunt | 主人公か仲間が `target` の種族を `count` 体討伐 |
@@ -39,11 +41,11 @@
 | Skill | `target` の行動技能が `count` Lv 以上 |
 | Custom | DLL の `Scenario_Behavior.Achieved` で判定。class 必須 |
 
-死亡処理と行動成立後に判定。DLL はどの目標でも判定結果を補正できる。達成時は任意の `reward` を 1 点支給し、入りきらなければ足元に置く。`OnCompleted` と `GameMod.OnScenarioCompleted` を一度だけ呼ぶ。
+死亡処理と行動成立後に判定。DLL はどの目標でも判定結果を補正できる。＊勝利＊の際に `reward` が指定されていれば 1 点支給し、入りきらなければ足元に置く。`OnCompleted` と `GameMod.OnScenarioCompleted` を一度だけ呼ぶ。
 
 ## 03　旅支度
 
-[StartingKits.xml](../Core/XML/StartingKits.xml) の `Kit` は `scenario`、`species`、経歴の部分一致 `background`、`Kit_Behavior.Eligible` で絞る。`priority` が高い順に調べ、同点なら定義順。合わなければ条件なしの `default` を使用する。`home` で Village などを優先し、敵のいない開始地候補から `HomeScore` で選べる。
+[StartingKits.xml](../XML/StartingKits.xml) の `Kit` は `scenario`、`species`、経歴の部分一致 `background`、`Kit_Behavior.Eligible` で絞る。`priority` が高い順に調べ、同点なら定義順。合わなければ条件なしの `default` を使用する。`home` で Village などを優先し、敵のいない開始地候補から `HomeScore` で選べる。
 
 - `gold` は種族ボーナス加算前の所持金。`Skill id="tideWatch" points="2"` は初期経験点を指定する。
 - `Equip slot="MainHand"` と `Equip slot="Body"` は装備可能な初期品を抽選する。品目を固定するには `item` を指定する。手の競合などで装備できなければ所持品に回す。
@@ -52,7 +54,7 @@
 
 ## 02　戦利品
 
-[Loot.xml](../Core/XML/Loot.xml) の例。床・宝箱・死亡時の追加品から抽選する。敵の所持品や歴史上の唯一品には別の規則がある。
+[Loot.xml](../XML/Loot.xml) の例。床・宝箱・死亡時の追加品から抽選する。敵の所持品や歴史上の唯一品には別の規則がある。
 
 ```xml
 <Loot>
@@ -69,11 +71,11 @@
 
 ## 04　道具の自動選択
 
-[ToolUses.xml](../Core/XML/ToolUses.xml) の `uses` に Fell、Dig、Mine を空白区切りで指定。`targets` には材質 ID、系統、[材質タグ](ModWorld.md)を混ぜて指定できる。いずれかに一致すれば候補になる。省略すると採取物のない地面でも使える。[山守の斧](../Examples/RangerTools/XML/ToolUses.xml)は木材用。`Tool_Behavior.Score` が 0 なら選ばれない。`efficiency` は作業効率、`wear` は完了時の耐久消費。`OnUsed` は作業対象の位置を受け取る。
+[ToolUses.xml](../XML/ToolUses.xml) の `uses` に Fell、Dig、Mine を空白区切りで指定。`targets` には材質 ID、系統、[材質タグ](ModWorld.md)を混ぜて指定できる。いずれかに一致すれば候補になる。省略すると採取物のない地面でも使える。[山守の斧](../SampleMods/RangerTools/XML/ToolUses.xml)は木材用。`Tool_Behavior.Score` が 0 なら選ばれない。`efficiency` は作業効率、`wear` は完了時の耐久消費。`OnUsed` は作業対象の位置を受け取る。
 
 ## 09・10　行動と技能
 
-[Skills.xml](../Core/XML/Skills.xml) で独立した行動技能を作り、[Actions.xml](../Core/XML/Actions.xml) の `Action` に結び付ける。[潮読みの行動例](../Examples/Tidewatch/XML/Actions.xml)では以下を指定している。
+[Skills.xml](../XML/Skills.xml) で独立した行動技能を作り、[Actions.xml](../XML/Actions.xml) の `Action` に結び付ける。[潮読みの行動例](../SampleMods/Tidewatch/XML/Actions.xml)では以下を指定している。
 
 - `group` は Explore、Items、Society、Craft、Records。`nearby` で周辺行動にも掲載できる。`key` は本体が予約していない数字か Shift と英字の組み合わせ。重複は読込エラー。個人のキー割り当てと重なれば個人設定を優先する。キーを省いても検索・お気に入りから呼べる。
 - `target` は Self（既定）、Visible、Enemy、Friendly。Self 以外は視認できる生物を `range`（1～20）内で選ぶ。`Action_Behavior.Unavailable` は実行できない理由、`Candidate` は対象条件。実行直前に再確認する。
@@ -82,13 +84,13 @@
 
 ## 31　画面と MOD 設定
 
-[Display.xml](../Core/XML/Display.xml) で施設の文字・色、品種の文字、希少度の色、付近の生物数 `nearby`（1～5）を変更する。色は RGB 6 桁、記号は `XmlData.Glyph` で検査する。施設の記号は重複できない。
+[Display.xml](../XML/Display.xml) で施設の文字・色、品種の文字、希少度の色、付近の生物数 `nearby`（1～5）を変更する。色は RGB 6 桁、記号は `XmlData.Glyph` で検査する。施設の記号は重複できない。
 
-`Option` に ID、日本語の `name` と `info`、初期値 `default` を指定すると「MOD」タブが現れる。真偽値は `settings.json` に保存し、`ModApi.Option(id)` で参照できる。[Panel](../Examples/Tidewatch/XML/Display.xml) の `option` で表示条件にできる。`Panel_Behavior.Status` は右下、`Inspect` は視認中で知識が確信的な相手の調査欄に追記する。描画時に乱数やゲーム状態を変えないこと。
+`Option` に ID、日本語の `name` と `info`、初期値 `default` を指定すると「MOD」タブが現れる。真偽値は `settings.json` に保存し、`ModApi.Option(id)` で参照できる。[Panel](../SampleMods/Tidewatch/XML/Display.xml) の `option` で表示条件にできる。`Panel_Behavior.Status` は右下、`Inspect` は視認中で知識が確信的な相手の調査欄に追記する。描画時に乱数やゲーム状態を変えないこと。
 
 ## 32　難易度と時間
 
-[Difficulty.xml](../Core/XML/Difficulty.xml) は読み込み時に `active` の設定を適用する。次の差分は 32 種・40 kg まで持ち運べるようにし、過積載時の減速と行動時間を軽くする。
+[Difficulty.xml](../XML/Difficulty.xml) は読み込み時に `active` の設定を適用する。次の差分は 32 種・40 kg まで持ち運べるようにし、過積載時の減速と行動時間を軽くする。
 
 ```xml
 <Difficulty active="hike">

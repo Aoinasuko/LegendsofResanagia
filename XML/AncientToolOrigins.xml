@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AncientToolOrigins>
+  <Origin id="goldUrn01" tool="goldUrn" origin="古代の陶工{name}が砂金を練り込んだ壺。最初の金貨は窯から落ちた煉瓦だった。" />
+  <Origin id="goldUrn02" tool="goldUrn" origin="飢饉の年、{name}は王宮の銀食器をこの壺で金貨に換え、麦を買い戻した。" />
+  <Origin id="goldUrn03" tool="goldUrn" origin="両替商{name}の店で帳簿が一冊消えた。壺の底に表紙の紋入りの金貨があった。" />
+  <Origin id="goldUrn04" tool="goldUrn" origin="海賊{name}は戦利品を分けるたびに喧嘩する船員たちに、この壺を与えた。" />
+  <Origin id="goldUrn05" tool="goldUrn" origin="古代の王{name}は反乱を恐れ、武器庫の剣を残らずこの壺に投じた。" />
+  <Origin id="goldUrn06" tool="goldUrn" origin="錬金術師{name}の遺言は「壺に遺灰を入れるな」。弟子たちはその理由を知っていた。" />
+  <Origin id="goldUrn07" tool="goldUrn" origin="巡礼者{name}は旅費が尽きるたび、歩き潰した靴をこの壺に納めた。" />
+  <Origin id="goldUrn08" tool="goldUrn" origin="鋳掛屋{name}が壺に当てた銅板は、翌朝には金貨になって転がっていた。" />
+  <Origin id="goldUrn09" tool="goldUrn" origin="織工{name}は布の切れ端を入れては金を貯め、ついに織物市を丸ごと買った。" />
+  <Origin id="goldUrn10" tool="goldUrn" origin="墓掘り{name}が見つけたこの壺には、古代の歯形のついた金貨が三十二枚あった。" />
+
+  <Origin id="sunTorch01" tool="sunTorch" origin="古代の走者{name}が聖火を運んだ。競技場は森に戻ったが、火はまだ燃えている。" />
+  <Origin id="sunTorch02" tool="sunTorch" origin="鍛冶師{name}が竜のあくびに差し出した松明だという。" />
+  <Origin id="sunTorch03" tool="sunTorch" origin="{name}の一族はこの火で代々の花嫁のかまどに火を入れた。" />
+  <Origin id="sunTorch04" tool="sunTorch" origin="雪山で遭難した{name}が太陽に命乞いをすると、朝日が枝に宿った。" />
+  <Origin id="sunTorch05" tool="sunTorch" origin="王墓を開いた{name}は、千年前の衛兵がまだ掲げているこの火を見た。" />
+  <Origin id="sunTorch06" tool="sunTorch" origin="水没した神殿から{name}が拾った。湖底に揺れる赤い光が目印だった。" />
+  <Origin id="sunTorch07" tool="sunTorch" origin="火祭りの晩、{name}が星の尾で作った芯に火をつけた。それ以来、祭りは終わらない。" />
+  <Origin id="sunTorch08" tool="sunTorch" origin="坑夫{name}が落盤の中で握っていた。救助に七日かかっても、柄は少しも焦げなかった。" />
+  <Origin id="sunTorch09" tool="sunTorch" origin="火守{name}が一晩だけ眠りたいと精霊に頼んだ。精霊はいまも火の番をしている。" />
+  <Origin id="sunTorch10" tool="sunTorch" origin="海峡を泳いでくる恋人のために、{name}は岬に沈まぬ日を立てた。" />
+
+  <Origin id="moonLantern01" tool="moonLantern" origin="古代の灯台守{name}が灯火に満月を一枚重ねた。油差しはとうに錆びている。" />
+  <Origin id="moonLantern02" tool="moonLantern" origin="夜警{name}の忘れ物。城門が朽ちた後も、道行く人の足元を照らした。" />
+  <Origin id="moonLantern03" tool="moonLantern" origin="硝子職人{name}が冬至の月光を吹き込んだ。曇り夜にも銀色に灯る。" />
+  <Origin id="moonLantern04" tool="moonLantern" origin="迷子の{name}を家まで送った蛍が、別れ際にこの灯を残した。" />
+  <Origin id="moonLantern05" tool="moonLantern" origin="{name}は月に住む兎から一晩だけ灯りを借りた。月ではまだその晩だという。" />
+  <Origin id="moonLantern06" tool="moonLantern" origin="古代の書記{name}が星図を写すのに使った。天井には夜ごと星が映った。" />
+  <Origin id="moonLantern07" tool="moonLantern" origin="{name}の沈没船を探す者は、海中を歩くように揺れる灯を追った。" />
+  <Origin id="moonLantern08" tool="moonLantern" origin="雪国の郵便屋{name}が極夜を越えた灯。取っ手には配達先の村々の名がある。" />
+  <Origin id="moonLantern09" tool="moonLantern" origin="月食の折に{name}が空のランタンを開くと、隠れた月が中に逃げ込んだ。" />
+  <Origin id="moonLantern10" tool="moonLantern" origin="旅芸人{name}は影絵の幕を畳んだ後も、灯りだけは観客に残していった。" />
+
+  <Origin id="infiniteWand01" tool="infiniteWand" origin="古代の賢者{name}は生涯に一つしか術を覚えなかった。その一つを杖に刻み尽くした。" />
+  <Origin id="infiniteWand02" tool="infiniteWand" origin="術師{name}の最期の詠唱が、杖の中でこだまし続けている。" />
+  <Origin id="infiniteWand03" tool="infiniteWand" origin="{name}が天から落ちた文字を一つ拾い、杖の先に封じた。今も強い魔力を放つ。" />
+  <Origin id="infiniteWand04" tool="infiniteWand" origin="百人の魔術師がこの杖を囲み、くじを引いた。{name}の大魔法が選ばれた。" />
+  <Origin id="infiniteWand05" tool="infiniteWand" origin="杖職人{name}は呪文の終わりを始まりに結び、宝石の中に輪を作った。" />
+  <Origin id="infiniteWand06" tool="infiniteWand" origin="古代の試験官{name}は杖を使い切れば合格と告げた。合格者は出なかった。" />
+  <Origin id="infiniteWand07" tool="infiniteWand" origin="学院を追われた{name}が、没収される前に研究のすべてを一振りの杖に移した。" />
+  <Origin id="infiniteWand08" tool="infiniteWand" origin="魔王{name}の長い呪文を、捕らわれた職人が片手で放てるようにした。" />
+  <Origin id="infiniteWand09" tool="infiniteWand" origin="{name}が汲めども尽きぬ魔力の泉に浸した枝。最初に触れた魔法だけを覚えた。" />
+  <Origin id="infiniteWand10" tool="infiniteWand" origin="塔の主{name}が亡くなった晩、蔵書の文字がすべて消え、杖に一つの術が宿った。" />
+
+  <Origin id="phoenixFeather01" tool="phoenixFeather" origin="片腕の弓手{name}は不死鳥を撃つのをやめた。翌朝、両手でこの羽根を拾った。" />
+  <Origin id="phoenixFeather02" tool="phoenixFeather" origin="古代の医師{name}が不死鳥の灰をふるいにかけると、一本の羽根が生えた。" />
+  <Origin id="phoenixFeather03" tool="phoenixFeather" origin="{name}が助けた雛の礼。欠けた指に触れると、爪の古傷まで元通りになった。" />
+  <Origin id="phoenixFeather04" tool="phoenixFeather" origin="木彫り師{name}の義足から芽が出た。中には不死鳥の羽根が詰めてあった。" />
+  <Origin id="phoenixFeather05" tool="phoenixFeather" origin="古代の刃物師{name}が指を失うたび、炉に巣をかけた火の鳥が一本ずつ羽を落とした。" />
+  <Origin id="phoenixFeather06" tool="phoenixFeather" origin="舞姫{name}はこの羽根で足を取り戻し、不死鳥の舞を初めて踊った。" />
+  <Origin id="phoenixFeather07" tool="phoenixFeather" origin="刑場を逃れた{name}は、切られた耳が育つ間ずっと羽音を聞いた。" />
+  <Origin id="phoenixFeather08" tool="phoenixFeather" origin="金細工師{name}は翼を失った不死鳥に金の翼を贈り、代わりに生身の手を得た。" />
+  <Origin id="phoenixFeather09" tool="phoenixFeather" origin="古い戦場で{name}が拾った羽根。近くには主を失った義手が山と積まれていた。" />
+  <Origin id="phoenixFeather10" tool="phoenixFeather" origin="薬師{name}は新しい肉が育つ様子をこの羽根で記した。文字も消すそばから蘇った。" />
+
+  <Origin id="glassEye01" tool="glassEye" origin="古代の斥候{name}は失った目の代わりに水晶を入れ、雪の中の伏兵の熱を見た。" />
+  <Origin id="glassEye02" tool="glassEye" origin="硝子工{name}が炉の一番熱い色を閉じ込めた義眼。今も熱を色で語る。" />
+  <Origin id="glassEye03" tool="glassEye" origin="見えない客にも席を用意した宿主{name}の片目は、水晶だったという。" />
+  <Origin id="glassEye04" tool="glassEye" origin="狩人{name}が雪狐の消える術を破るため、氷河の奥で磨いた目。" />
+  <Origin id="glassEye05" tool="glassEye" origin="古代の判事{name}が無人の証言台を指すと、そこに隠れていた魔術師が観念した。" />
+  <Origin id="glassEye06" tool="glassEye" origin="鍛冶師{name}はこの目で剣の冷め具合を測った。ある夜、工房の隅に人の熱を見た。" />
+  <Origin id="glassEye07" tool="glassEye" origin="宮廷画家{name}だけが、姿なき王の肖像を描けた。画箱にこの目が残された。" />
+  <Origin id="glassEye08" tool="glassEye" origin="水晶の竜が盲目の友{name}に貸した目。竜は片目を閉じて待っている。" />
+  <Origin id="glassEye09" tool="glassEye" origin="{name}は湯気の向こうに潜む妖精を数える賭けに、この義眼で勝った。" />
+  <Origin id="glassEye10" tool="glassEye" origin="門番{name}が死ぬと、姿を消す盗賊たちが真っ先に奪いに来た。" />
+
+  <Origin id="windFlute01" tool="windFlute" origin="笛吹き{name}が追い風に指穴を教えた。今では風の方が先に歌い出す。" />
+  <Origin id="windFlute02" tool="windFlute" origin="伝令{name}はこの笛を吹き、矢文よりも早く和平を伝えた。" />
+  <Origin id="windFlute03" tool="windFlute" origin="古代の牧童{name}が風の子と競走して得た賞品。以来、羊が追いつけなくなった。" />
+  <Origin id="windFlute04" tool="windFlute" origin="{name}が嵐の折れた帆柱を削って作った。陸でも風をはらむ。" />
+  <Origin id="windFlute05" tool="windFlute" origin="旅回りの楽士{name}が一曲吹く間に、行列は国境を三つ越えた。" />
+  <Origin id="windFlute06" tool="windFlute" origin="{name}は馬を買う金でこの笛を買った。翌日には競馬の出場を断られた。" />
+  <Origin id="windFlute07" tool="windFlute" origin="精霊{name}は最初の春風を葦に通し、長い冬を急かした。" />
+  <Origin id="windFlute08" tool="windFlute" origin="雪崩から逃げた{name}の足跡は、笛を吹いたところから間隔が倍になっている。" />
+  <Origin id="windFlute09" tool="windFlute" origin="古代の踊り手{name}がこの笛で拍子を取ると、足が影を追い越した。" />
+  <Origin id="windFlute10" tool="windFlute" origin="盗賊{name}が逃げ足の秘訣を売った。金を払った衛兵にはこの笛が届いた。" />
+
+  <Origin id="oakHorn01" tool="oakHorn" origin="敗走した古王{name}が最後に一度吹くと、散った旗が丘に集まった。" />
+  <Origin id="oakHorn02" tool="oakHorn" origin="深い霧で仲間を失った{name}は、森の王から樫の角笛を授かった。" />
+  <Origin id="oakHorn03" tool="oakHorn" origin="{name}の船団は嵐の後、この角笛の音を目指して帰港した。" />
+  <Origin id="oakHorn04" tool="oakHorn" origin="古代の王女{name}が国中に散った七人の兄を食卓に呼んだ角笛。" />
+  <Origin id="oakHorn05" tool="oakHorn" origin="犬飼い{name}が王の狩りに持参した。犬も従者も一頭一人欠けずに戻った。" />
+  <Origin id="oakHorn06" tool="oakHorn" origin="{name}は迷宮で仲間を呼ぶため、出口まで糸を張る代わりに音を通した。" />
+  <Origin id="oakHorn07" tool="oakHorn" origin="王の葬列で{name}が吹いたときだけは、老いた近衛たちが若い日の足取りで集った。" />
+  <Origin id="oakHorn08" tool="oakHorn" origin="角笛の縁に{name}が戦友の名を彫った。別れのたびに一つずつ名が増えた。" />
+  <Origin id="oakHorn09" tool="oakHorn" origin="樫の大樹の下で{name}と仲間たちは、三度の笛に必ず応じると誓った。" />
+  <Origin id="oakHorn10" tool="oakHorn" origin="見張り台が落ちる直前、{name}はこの角笛で仲間全員を対岸に集めた。" />
+
+  <Origin id="silkFan01" tool="silkFan" origin="古代の妖精{name}は一扇ぎごとに客が消える舞踏会を催した。" />
+  <Origin id="silkFan02" tool="silkFan" origin="密偵{name}が王の寝室に残した扇。誰も入るところを見ていない。" />
+  <Origin id="silkFan03" tool="silkFan" origin="織姫{name}が朝霧のほどける瞬間を織り込んだ。" />
+  <Origin id="silkFan04" tool="silkFan" origin="恥ずかしがりの歌手{name}が舞台に立つたび、声だけが残った。" />
+  <Origin id="silkFan05" tool="silkFan" origin="{name}は扇で顔を隠すつもりだった。鏡には衣装すら映らなかった。" />
+  <Origin id="silkFan06" tool="silkFan" origin="蝶を追う{name}が見つけた扇。風下の花まで見えなくなったという。" />
+  <Origin id="silkFan07" tool="silkFan" origin="かくれんぼの達人{name}に妖精たちが使用を禁じた唯一の品。" />
+  <Origin id="silkFan08" tool="silkFan" origin="人目を嫌う女王{name}の散歩には、いつも扇の音だけが伴った。" />
+  <Origin id="silkFan09" tool="silkFan" origin="絵師{name}はこれを扇ぐ妖精を描こうとし、結局、風景画を仕上げた。" />
+  <Origin id="silkFan10" tool="silkFan" origin="舞台裏で{name}が拾った。幕が上がると無人の舞台で足音がした。" />
+
+  <Origin id="starCompass01" tool="starCompass" origin="古代の船長{name}は星が海に映る夜、羅針盤に陸の形を写し取った。" />
+  <Origin id="starCompass02" tool="starCompass" origin="地図師{name}が北極星に道を尋ねた。答えは針の下に描かれた。" />
+  <Origin id="starCompass03" tool="starCompass" origin="砂漠で{name}を救った羅針盤。砂に埋もれた街道まで示した。" />
+  <Origin id="starCompass04" tool="starCompass" origin="{name}が隕鉄を削って作った針は、地上を見下ろした頃を覚えている。" />
+  <Origin id="starCompass05" tool="starCompass" origin="迷子の星を空に返した{name}に、星々が贈った小さな世界。" />
+  <Origin id="starCompass06" tool="starCompass" origin="古代の測量士{name}の遺品。白紙だった海図に、一夜で群島が浮かんだ。" />
+  <Origin id="starCompass07" tool="starCompass" origin="旅を禁じられた王子{name}は塔の中でこの針を回し、国境の先を知った。" />
+  <Origin id="starCompass08" tool="starCompass" origin="渡り鳥の足から{name}が外した。鳥は道を覚えたらしく、翌年も来た。" />
+  <Origin id="starCompass09" tool="starCompass" origin="{name}の探検隊は白い海の果てまで行き、羅針盤の絵が正しいと証明した。" />
+  <Origin id="starCompass10" tool="starCompass" origin="星読み{name}の盤には、天の川のほかに地上の川も刻まれていた。" />
+
+  <Origin id="gemRod01" tool="gemRod" origin="坑夫{name}が結婚指輪を糸に吊るすと、壁の金脈に向かって揺れた。" />
+  <Origin id="gemRod02" tool="gemRod" origin="失くした銀貨を探していた{name}は、代わりに銀山を見つけた。" />
+  <Origin id="gemRod03" tool="gemRod" origin="古代の竜{name}の髭を結んだ振り子。宝石の眠る岩に引かれる。" />
+  <Origin id="gemRod04" tool="gemRod" origin="石工{name}が敷石を選ぶたびに振った。街道には宝石が一つも残っていない。" />
+  <Origin id="gemRod05" tool="gemRod" origin="{name}の親方は振り子が揺れた日だけ坑夫に肉を振る舞った。" />
+  <Origin id="gemRod06" tool="gemRod" origin="鍛冶師{name}が鉄を求めて作った。故郷の炉の下で最も強く振れた。" />
+  <Origin id="gemRod07" tool="gemRod" origin="古代の鉱山王{name}は献上された宝石で、この振り子の重りを飾った。" />
+  <Origin id="gemRod08" tool="gemRod" origin="地底湖で{name}が釣り上げた。水から上げても岩壁の方へ糸を引いた。" />
+  <Origin id="gemRod09" tool="gemRod" origin="金細工師{name}は娘の嫁入りに鉱脈を持たせようと、この振り子を贈った。" />
+  <Origin id="gemRod10" tool="gemRod" origin="{name}が最後に指した壁を掘ると、振り子と同じ青い石が続いていた。" />
+
+  <Origin id="timeGlass01" tool="timeGlass" origin="遅刻ばかりの魔術師{name}は、明日の朝を少しずつ借りる術を編み出した。" />
+  <Origin id="timeGlass02" tool="timeGlass" origin="決闘の前に{name}がひっくり返した。相手が瞬きする間に勝負はついた。" />
+  <Origin id="timeGlass03" tool="timeGlass" origin="時計師{name}の工房では、この砂が落ちる間だけ他の時計が遅れた。" />
+  <Origin id="timeGlass04" tool="timeGlass" origin="古代の産婆{name}は赤子が息をするまでの一瞬を、何度も借り足した。" />
+  <Origin id="timeGlass05" tool="timeGlass" origin="{name}は沈む夕日を描くため、砂時計に正午の余りを貯めた。" />
+  <Origin id="timeGlass06" tool="timeGlass" origin="死神と取引した{name}が受け取った前貸しの時。砂粒に小さな数字がある。" />
+  <Origin id="timeGlass07" tool="timeGlass" origin="{name}の楽団は最後の一小節だけ、この砂時計に合わせて奏でた。" />
+  <Origin id="timeGlass08" tool="timeGlass" origin="夜明けに城門が閉じる日、{name}はこの砂の力で最後の避難民を通した。" />
+  <Origin id="timeGlass09" tool="timeGlass" origin="古代の学者{name}は書きかけの本を終えるため、眠っていた頃の時を借りた。" />
+  <Origin id="timeGlass10" tool="timeGlass" origin="砂の精{name}は、旅人が道に迷って失った時間をこの中に集めた。" />
+
+  <Origin id="rainBell01" tool="rainBell" origin="火の手が鐘楼に迫ったとき、{name}が鳴らした小鈴だけが雨を呼んだ。" />
+  <Origin id="rainBell02" tool="rainBell" origin="雨乞い師{name}は最初の雨粒を銀で包み、鈴の中に吊るした。" />
+  <Origin id="rainBell03" tool="rainBell" origin="{name}が山火事から救った泉の精は、一声で駆けつけると誓った。" />
+  <Origin id="rainBell04" tool="rainBell" origin="古代の火消し{name}が腰につけた鈴。走るだけで道が濡れた。" />
+  <Origin id="rainBell05" tool="rainBell" origin="干ばつの年、{name}が空井戸に投げ込むと、井戸の中から雨の音がした。" />
+  <Origin id="rainBell06" tool="rainBell" origin="竜の火を恐れる村に{name}が残した鈴。焦げ跡は鈴の周りで途切れている。" />
+  <Origin id="rainBell07" tool="rainBell" origin="水竜{name}の首輪から外れた鈴だという。舌の先にいつも雫がある。" />
+  <Origin id="rainBell08" tool="rainBell" origin="花火師{name}が見習いに持たせた。初日は一発も打ち上がらなかった。" />
+  <Origin id="rainBell09" tool="rainBell" origin="古代の巫女{name}が焼け落ちる社で振った鈴。濡れた灰から見つかった。" />
+  <Origin id="rainBell10" tool="rainBell" origin="雲を飼う{name}が群れを呼ぶ鈴。水をいっぱいに含んだ雲が真っ先に来る。" />
+
+  <Origin id="seedPouch01" tool="seedPouch" origin="冬に埋葬された庭師{name}の墓だけが、一晩で花に覆われた。" />
+  <Origin id="seedPouch02" tool="seedPouch" origin="古代の農夫{name}が袋の底に春の初日を縫い込んだ。" />
+  <Origin id="seedPouch03" tool="seedPouch" origin="{name}が鳥から取り返した種袋には、南国の季節まで入っていた。" />
+  <Origin id="seedPouch04" tool="seedPouch" origin="飢饉の村を訪れた{name}が袋を振ると、麦が背丈を追い越した。" />
+  <Origin id="seedPouch05" tool="seedPouch" origin="森の精{name}は伐られた森の年輪を、この袋にしまっておいた。" />
+  <Origin id="seedPouch06" tool="seedPouch" origin="{name}は旅先で種を蒔き、昼寝から覚めると木陰で夕食をとった。" />
+  <Origin id="seedPouch07" tool="seedPouch" origin="古代の薬草師{name}は摘んではすぐ茂る庭の秘密を、娘にだけ教えた。" />
+  <Origin id="seedPouch08" tool="seedPouch" origin="荒城の壁を蔦で隠すため、{name}が一晩借りた妖精の種袋。" />
+  <Origin id="seedPouch09" tool="seedPouch" origin="{name}が婚礼に間に合わせた百本の花は、朝にはまだ双葉だった。" />
+  <Origin id="seedPouch10" tool="seedPouch" origin="風車守{name}の畑では、この袋を吊るした羽根が一回転するたび麦が伸びた。" />
+
+  <Origin id="frostCup01" tool="frostCup" origin="魔力の尽きた{name}が月の映る湖で汲んだ水は、杯ごと凍りついた。" />
+  <Origin id="frostCup02" tool="frostCup" origin="古代の宮廷術師{name}が大儀式の合間に口をつけた。縁に白い霜が残る。" />
+  <Origin id="frostCup03" tool="frostCup" origin="月の氷を彫った{name}は、最後の一削りに使った魔力を一口で取り戻した。" />
+  <Origin id="frostCup04" tool="frostCup" origin="雪の女王{name}が宮殿の灯りをともす術師たちに回した杯。" />
+  <Origin id="frostCup05" tool="frostCup" origin="{name}は砂漠を越える間、この冷気だけで毎晩の結界を支えた。" />
+  <Origin id="frostCup06" tool="frostCup" origin="月蝕の晩に{name}が拾った氷片は、呪文を聞くと澄んだ露を結んだ。" />
+  <Origin id="frostCup07" tool="frostCup" origin="{name}の師匠は弟子が術を使い果たすまでこの杯を棚から下ろさなかった。" />
+  <Origin id="frostCup08" tool="frostCup" origin="魔法競技で{name}が失格になったのは、休憩の水をこの杯で飲んだからだ。" />
+  <Origin id="frostCup09" tool="frostCup" origin="氷河の寺院で{name}が見つけた。杯の台座には「祈りの続きに」とある。" />
+  <Origin id="frostCup10" tool="frostCup" origin="魔術師{name}の枕元には、夢の中でも術を使えるようにこの杯が置かれた。" />
+
+  <Origin id="seaShell01" tool="seaShell" origin="古代の海女{name}は潜る前に、空の息を一つこの殻に吹き込んだ。" />
+  <Origin id="seaShell02" tool="seaShell" origin="人魚{name}が地上の友を海底の婚礼に招くために贈った巻貝。" />
+  <Origin id="seaShell03" tool="seaShell" origin="難破した{name}が耳を当てると、波音の代わりに新鮮な風が出てきた。" />
+  <Origin id="seaShell04" tool="seaShell" origin="海底の洞窟で{name}が発見した。螺旋の奥で小さな嵐が鳴っている。" />
+  <Origin id="seaShell05" tool="seaShell" origin="古代の船大工{name}が船底を直す間、ずっとくわえていた巻貝。" />
+  <Origin id="seaShell06" tool="seaShell" origin="潜水競べで{name}は日が暮れても浮かばず、審判は先に帰った。" />
+  <Origin id="seaShell07" tool="seaShell" origin="沈んだ都の郵便屋{name}の印がある。最後の配達先は珊瑚の塔だった。" />
+  <Origin id="seaShell08" tool="seaShell" origin="水牢を脱した{name}は、格子の隙間からこの貝を差し入れた者を探し続けた。" />
+  <Origin id="seaShell09" tool="seaShell" origin="海竜{name}が昼寝中に吐いた泡を一つ閉じ込めてある。" />
+  <Origin id="seaShell10" tool="seaShell" origin="漁師{name}は海中で網を繕いながら、この貝で舟歌を歌った。" />
+
+  <Origin id="saintCloth01" tool="saintCloth" origin="聖者{name}が戦場で裂いた袖。最後の兵の出血を止めても、布は白かった。" />
+  <Origin id="saintCloth02" tool="saintCloth" origin="織工{name}は血が流れるたび、糸が傷口に寄り添うように織った。" />
+  <Origin id="saintCloth03" tool="saintCloth" origin="古代の床屋{name}が王の喉を切りかけ、命拾いした布。" />
+  <Origin id="saintCloth04" tool="saintCloth" origin="{name}は敵将の傷をこの布で押さえた。血が止まると同時に戦も終わった。" />
+  <Origin id="saintCloth05" tool="saintCloth" origin="薔薇園で聖女{name}が指を包んだ布。棘に残る血まで消えた。" />
+  <Origin id="saintCloth06" tool="saintCloth" origin="決闘場の医師{name}は、止血のたびに布の端に小さな結び目を作った。" />
+  <Origin id="saintCloth07" tool="saintCloth" origin="巡礼者{name}が手負いの狼の脚に巻いた。翌朝、狼が洗って返しに来た。" />
+  <Origin id="saintCloth08" tool="saintCloth" origin="処刑人{name}が罪を悔い、生涯流した血に等しい数の糸で織った。" />
+  <Origin id="saintCloth09" tool="saintCloth" origin="聖堂を包囲した兵士{name}が白旗に使った。手の傷もそのとき塞がった。" />
+  <Origin id="saintCloth10" tool="saintCloth" origin="{name}の母は包帯が赤く染まるたびに祈った。七夜目に血が止まる布となった。" />
+
+  <Origin id="serpentFang01" tool="serpentFang" origin="毒見役{name}はこの牙だけを箸の脇に置き、毎朝王と同じものを食べた。" />
+  <Origin id="serpentFang02" tool="serpentFang" origin="罠を外してくれた{name}に、白蛇は自分の毒を消す牙を一本抜いて贈った。" />
+  <Origin id="serpentFang03" tool="serpentFang" origin="薬師{name}は解毒草をすり潰すうち、効いているのが乳棒の牙だと気づいた。" />
+  <Origin id="serpentFang04" tool="serpentFang" origin="毒殺を企てた{name}が心変わりし、杯に白い牙を沈めた。" />
+  <Origin id="serpentFang05" tool="serpentFang" origin="古代の蛇使い{name}は初めて噛まれた日にこの牙を拾い、天寿を全うした。" />
+  <Origin id="serpentFang06" tool="serpentFang" origin="{name}が毒沼を渡った際、牙の根元だけが真っ黒になった。" />
+  <Origin id="serpentFang07" tool="serpentFang" origin="白蛇の王{name}は毒の川に牙を落とした。翌朝、魚が戻ってきた。" />
+  <Origin id="serpentFang08" tool="serpentFang" origin="茸狩りの名人{name}が腰に下げた牙には、苦い歯形がいくつも残る。" />
+  <Origin id="serpentFang09" tool="serpentFang" origin="毒矢を受けた{name}の夢に白蛇が現れた。目覚めると傷口に牙があった。" />
+  <Origin id="serpentFang10" tool="serpentFang" origin="料理人{name}はこの牙を持つ者だけに、幻の毒魚を振る舞った。" />
+
+  <Origin id="sunMirror01" tool="sunMirror" origin="石像となった恋人の目に{name}が朝日を映すと、涙が一滴こぼれた。" />
+  <Origin id="sunMirror02" tool="sunMirror" origin="古代の彫刻家{name}はこの鏡で、生きていた石像と自分の作品を見分けた。" />
+  <Origin id="sunMirror03" tool="sunMirror" origin="太陽の司祭{name}が石化した村を一軒ずつ照らして歩いた。" />
+  <Origin id="sunMirror04" tool="sunMirror" origin="蛇女を討った{name}は、庭の石像すべてにこの鏡を見せてから帰った。" />
+  <Origin id="sunMirror05" tool="sunMirror" origin="鏡師{name}が溶けた岩で磨いた面には、今も石になる前の姿が映る。" />
+  <Origin id="sunMirror06" tool="sunMirror" origin="古代の女王{name}を石棺から救った鏡。棺の蓋には内側から押した跡がある。" />
+  <Origin id="sunMirror07" tool="sunMirror" origin="石になりかけた{name}は、夕日の最後の一筋をこの鏡で足元に導いた。" />
+  <Origin id="sunMirror08" tool="sunMirror" origin="{name}の石切場で使うことを禁じられた鏡。一度に九人の鉱夫が岩から戻った。" />
+  <Origin id="sunMirror09" tool="sunMirror" origin="旅人{name}が石の鳥に朝日を当てた。鳥は銀の羽根を一枚残して飛び去った。" />
+  <Origin id="sunMirror10" tool="sunMirror" origin="{name}の王都では春祭りに鏡を掲げ、石の兵士たちを里帰りさせた。" />
+
+  <Origin id="loomNeedle01" tool="loomNeedle" origin="星を縫う職人{name}が地上に落とした針。鉄の裂け目にもすっと通る。" />
+  <Origin id="loomNeedle02" tool="loomNeedle" origin="古代の従軍裁縫師{name}は鎖帷子を一晩で百着繕った。" />
+  <Origin id="loomNeedle03" tool="loomNeedle" origin="{name}の折れた剣には、刃を横切る星座のような縫い目が残る。" />
+  <Origin id="loomNeedle04" tool="loomNeedle" origin="夜空のほころびを直した{name}は、残った星屑で旅人の鎧を繕った。" />
+  <Origin id="loomNeedle05" tool="loomNeedle" origin="針子{name}は鍛冶場を継ぎ、金槌を一度も使わず名人となった。" />
+  <Origin id="loomNeedle06" tool="loomNeedle" origin="船乗り{name}が帆を直すときに見つけた針。錨のひびまで縫えたという。" />
+  <Origin id="loomNeedle07" tool="loomNeedle" origin="古代の騎士{name}が持つ盾は打たれるたび、縫い取りの星が増えた。" />
+  <Origin id="loomNeedle08" tool="loomNeedle" origin="{name}の祖母は戦から戻った孫の兜を、靴下と一緒に繕った。" />
+  <Origin id="loomNeedle09" tool="loomNeedle" origin="織神{name}は不器用な弟子に、どんな失敗も縫い直せる針を残した。" />
+  <Origin id="loomNeedle10" tool="loomNeedle" origin="星降る夜に{name}が拾った。針穴を覗くと、直す前から傷のない刃が見えた。" />
+
+  <Origin id="brassKey01" tool="brassKey" origin="罠師{name}が引退の日に作った、自分の仕掛けをすべて眠らせる鍵。" />
+  <Origin id="brassKey02" tool="brassKey" origin="盗賊{name}は宝箱から矢が飛ばないよう、この鍵で先にばねを休ませた。" />
+  <Origin id="brassKey03" tool="brassKey" origin="古代の王墓から{name}が持ち帰った。鍵穴のない敷石にまで合ったという。" />
+  <Origin id="brassKey04" tool="brassKey" origin="{name}は父の工房を継ぐ前に、入口の罠をこの鍵一本で解いた。" />
+  <Origin id="brassKey05" tool="brassKey" origin="時計師{name}が逆向きの歯を刻むと、動きかけた罠が元に戻った。" />
+  <Origin id="brassKey06" tool="brassKey" origin="古代の道化{name}が王座の下から抜いた鍵。暗殺者だけが笑わなかった。" />
+  <Origin id="brassKey07" tool="brassKey" origin="迷宮を掃除する{name}が、毎朝落とし穴を止めるために使った。" />
+  <Origin id="brassKey08" tool="brassKey" origin="財宝を諦めた{name}は、後から来る弟のために罠だけを外して帰った。" />
+  <Origin id="brassKey09" tool="brassKey" origin="弩の罠で片目を失った{name}が、二度と同じ音を聞かずに済むよう作った。" />
+  <Origin id="brassKey10" tool="brassKey" origin="{name}の遺した箱の蓋には「開ける前に床に使え」と刻んであった。" />
+
+  <Origin id="dreamPillow01" tool="dreamPillow" origin="古代の料理人{name}は夢でも宴を催した。客はみな満腹で目を覚ました。" />
+  <Origin id="dreamPillow02" tool="dreamPillow" origin="飢えた旅人{name}が麦藁を詰めて眠ると、夢の中で焼きたてのパンになった。" />
+  <Origin id="dreamPillow03" tool="dreamPillow" origin="宿屋の主人{name}はこの枕のある部屋だけ、夕食代込みで貸した。" />
+  <Origin id="dreamPillow04" tool="dreamPillow" origin="{name}は遠征先で故郷の食卓を夢見た。目覚めると口元にパン屑があった。" />
+  <Origin id="dreamPillow05" tool="dreamPillow" origin="妖精{name}が百の木の実の香りを枕に縫い込んだ。空腹の夜には甘く匂う。" />
+  <Origin id="dreamPillow06" tool="dreamPillow" origin="{name}が砂漠を渡る商隊に売った唯一の食料は、この枕だった。" />
+  <Origin id="dreamPillow07" tool="dreamPillow" origin="修行僧{name}は断食の間も丸々と太った。師はこの枕を取り上げた。" />
+  <Origin id="dreamPillow08" tool="dreamPillow" origin="冬眠する熊の洞で{name}が拾った。夢の献立は決まって鮭だった。" />
+  <Origin id="dreamPillow09" tool="dreamPillow" origin="古代の王子{name}は枕元の金皿を退け、夢の中の素朴な粥を好んだ。" />
+  <Origin id="dreamPillow10" tool="dreamPillow" origin="菓子職人{name}が昼寝のたびに満腹になるので、弟子が枕をほどいて調べた。" />
+
+  <Origin id="gateDie01" tool="gateDie" origin="古代の賭博師{name}が最後の一投で牢の外に出た賽子。" />
+  <Origin id="gateDie02" tool="gateDie" origin="門番{name}は六つの門を一人で守った。賽の目には各門の紋がある。" />
+  <Origin id="gateDie03" tool="gateDie" origin="{name}が扉の蝶番を溶かして鋳た。投げるたび見えない扉が開く。" />
+  <Origin id="gateDie04" tool="gateDie" origin="奇術師{name}は姿を消す芸を得意とした。戻る場所だけは選べなかった。" />
+  <Origin id="gateDie05" tool="gateDie" origin="迷宮の設計者{name}は帰り道を忘れたときのために、この賽を懐に忍ばせた。" />
+  <Origin id="gateDie06" tool="gateDie" origin="古代の王{name}が振ると、玉座に冠だけが残った。" />
+  <Origin id="gateDie07" tool="gateDie" origin="追い詰められた{name}が橋の上で投げた。対岸にはもう足跡があった。" />
+  <Origin id="gateDie08" tool="gateDie" origin="旅人{name}は行き先を賽で決めた。やがて歩く手間も要らなくなった。" />
+  <Origin id="gateDie09" tool="gateDie" origin="転移陣を六つに畳んだ{name}は、それぞれの面に一つずつ封じた。" />
+  <Origin id="gateDie10" tool="gateDie" origin="{name}が隠し部屋で見つけた。入口はなく、床には賽の転がる音だけが響いた。" />
+
+  <Origin id="thunderDrum01" tool="thunderDrum" origin="雷神{name}が夕立を始めるとき、最初に叩く太鼓だった。" />
+  <Origin id="thunderDrum02" tool="thunderDrum" origin="古代の軍楽隊長{name}が合図を打つと、敵陣の槍に雷が落ちた。" />
+  <Origin id="thunderDrum03" tool="thunderDrum" origin="嵐の夜に{name}が雷獣の抜け毛で鼓面を縫った。" />
+  <Origin id="thunderDrum04" tool="thunderDrum" origin="祭囃子の名手{name}は一打で村中の避雷針を光らせた。" />
+  <Origin id="thunderDrum05" tool="thunderDrum" origin="{name}が山彦を閉じ込めようとした太鼓。代わりに雷鳴が入った。" />
+  <Origin id="thunderDrum06" tool="thunderDrum" origin="包囲された城で{name}がこの太鼓を打った。晴天から稲妻が降った。" />
+  <Origin id="thunderDrum07" tool="thunderDrum" origin="竜の寝床から{name}が盗んだ太鼓。指先で触れただけで鱗に火花が散った。" />
+  <Origin id="thunderDrum08" tool="thunderDrum" origin="古代の船長{name}は海賊が舷に集まるのを待って、ばちを振り下ろした。" />
+  <Origin id="thunderDrum09" tool="thunderDrum" origin="雷雲を追っていた{name}は、太鼓の中からも同じ音が追ってくることに気づいた。" />
+  <Origin id="thunderDrum10" tool="thunderDrum" origin="鍛冶師{name}が落雷で割れた鐘を打ち直し、雷を呼ぶ胴に仕立てた。" />
+
+  <Origin id="sacredSeal01" tool="sacredSeal" origin="古代の神官{name}が最後の聖域を掌に収まる印に縮めた。" />
+  <Origin id="sacredSeal02" tool="sacredSeal" origin="{name}は戦場へ赴く子の盾に、故郷の聖堂と同じ守りを押した。" />
+  <Origin id="sacredSeal03" tool="sacredSeal" origin="聖域の門が破られた夜、{name}が扉の紋を切り取って持ち出した。" />
+  <Origin id="sacredSeal04" tool="sacredSeal" origin="僧兵{name}はこの印を頼りに、矢の雨の中で負傷者を運んだ。" />
+  <Origin id="sacredSeal05" tool="sacredSeal" origin="{name}が守護獣の足跡に銀を流し込んで作った印。" />
+  <Origin id="sacredSeal06" tool="sacredSeal" origin="古代の旅商人{name}は祈りを売り歩いた。最後の一つをこの印に残した。" />
+  <Origin id="sacredSeal07" tool="sacredSeal" origin="守る国を失った騎士{name}が、王印を旅人の護符に作り替えた。" />
+  <Origin id="sacredSeal08" tool="sacredSeal" origin="{name}の一族は城壁の代わりにこの印を受け継いだ。" />
+  <Origin id="sacredSeal09" tool="sacredSeal" origin="修道院の鐘が割れたとき、{name}は余韻を印に封じて守りを絶やさなかった。" />
+  <Origin id="sacredSeal10" tool="sacredSeal" origin="神殿を離れられない守護者{name}が、巡礼者に分けた小さな聖域。" />
+
+  <Origin id="inkQuill01" tool="inkQuill" origin="鑑定士{name}の羽根ペンは、値札より先に品の正体を書いた。" />
+  <Origin id="inkQuill02" tool="inkQuill" origin="古代の贋作者{name}は、自分の偽物を見分けるためにこのペンを作った。" />
+  <Origin id="inkQuill03" tool="inkQuill" origin="物覚えの悪い書記{name}が買ったペン。今では持ち主より多くを覚えている。" />
+  <Origin id="inkQuill04" tool="inkQuill" origin="{name}の競売場でこの羽根がひとりでに動き、無銘の剣に王の名を記した。" />
+  <Origin id="inkQuill05" tool="inkQuill" origin="古代の魔術師{name}が瓶の札をすべて失くした日、飼い烏がこの羽根を落とした。" />
+  <Origin id="inkQuill06" tool="inkQuill" origin="遺跡の目録を作る{name}が、品物に自分の名を語らせる術を込めた。" />
+  <Origin id="inkQuill07" tool="inkQuill" origin="蔵書家{name}が白紙の巻物に走らせたところ、隠れた呪文が姿を現した。" />
+  <Origin id="inkQuill08" tool="inkQuill" origin="質屋{name}が盗品の素性を問うと、羽根は持ち主の嘘まで書きつけた。" />
+  <Origin id="inkQuill09" tool="inkQuill" origin="{name}の師が遺したペンは、弟子の鑑定が誤るたびに赤いインクをにじませた。" />
+  <Origin id="inkQuill10" tool="inkQuill" origin="名を食う鳥を捕まえた{name}は、羽根一本と引き換えに逃がしてやった。" />
+
+  <Origin id="wolfMask01" tool="wolfMask" origin="古代の猟師{name}はこれを被り、遠吠えの前に群れの考えを聞いた。" />
+  <Origin id="wolfMask02" tool="wolfMask" origin="狼に育てられた{name}が、人里に戻っても兄弟の声を忘れぬよう彫った。" />
+  <Origin id="wolfMask03" tool="wolfMask" origin="雪崩に埋もれた仲間を探す{name}に、仮面の奥から助けを求める声が届いた。" />
+  <Origin id="wolfMask04" tool="wolfMask" origin="森の王{name}が群れの夢を一つにするために作らせた仮面。" />
+  <Origin id="wolfMask05" tool="wolfMask" origin="耳の聞こえない斥候{name}は、岩陰の兵の恐れを聞き取った。" />
+  <Origin id="wolfMask06" tool="wolfMask" origin="仮面舞踏会で{name}がこれを被ると、広間は口に出せない言葉で騒がしくなった。" />
+  <Origin id="wolfMask07" tool="wolfMask" origin="調教師{name}はこの面をつけて初めて、狼にも人の呼び名があると知った。" />
+  <Origin id="wolfMask08" tool="wolfMask" origin="古代の牢番{name}が脱獄の計画を先回りできた秘密。" />
+  <Origin id="wolfMask09" tool="wolfMask" origin="旅人{name}は仮面の耳を塞いでも、壁の向こうの空腹を感じた。" />
+  <Origin id="wolfMask10" tool="wolfMask" origin="彫刻家{name}は目の穴を開けなかった。木の奥からすでに人の気配が伝わった。" />
+
+  <Origin id="arcBattery01" tool="arcBattery" origin="古代の技師{name}は嵐の夜に余った魔力を蓄え、空の魔法杖に移した。" />
+  <Origin id="arcBattery02" tool="arcBattery" origin="宮廷術師{name}が杖を取り替えるたびに落ちる火花を、一つ残らず集めた器。" />
+  <Origin id="arcBattery03" tool="arcBattery" origin="{name}の工房では杖を捨てる前に、必ずこの蓄電器に繋いだ。" />
+  <Origin id="arcBattery04" tool="arcBattery" origin="魔法学校の用務員{name}が、授業の合間に百本の杖を満たしたという。" />
+  <Origin id="arcBattery05" tool="arcBattery" origin="{name}は砂漠で雷を売った。客は空になった杖を差し出した。" />
+  <Origin id="arcBattery06" tool="arcBattery" origin="古代の守備隊が使った最後の杖は、{name}の蓄電器で冬の間もちこたえた。" />
+  <Origin id="arcBattery07" tool="arcBattery" origin="銅細工師{name}が魔力を逃がさぬよう、蛇のとぐろを手本に線を巻いた。" />
+  <Origin id="arcBattery08" tool="arcBattery" origin="竜を眠らせる術を絶やさぬため、{name}は杖の傍らに第二の心臓を置いた。" />
+  <Origin id="arcBattery09" tool="arcBattery" origin="{name}が雷雲の上で拾った箱。杖を近づけると遠雷の音がした。" />
+  <Origin id="arcBattery10" tool="arcBattery" origin="古代の発明家{name}が百回目に作った試作品。初めて杖の方に魔力が流れた。" />
+
+  <Origin id="hearthStone01" tool="hearthStone" origin="北国の{name}は故郷の炉の温もりと、井戸の冷たさをこの石に移した。" />
+  <Origin id="hearthStone02" tool="hearthStone" origin="古代の商人{name}は雪山でも砂漠でも同じ薄着で旅をした。" />
+  <Origin id="hearthStone03" tool="hearthStone" origin="火の精と雪の精の婚礼で、{name}が二人の手を重ねて作った石。" />
+  <Origin id="hearthStone04" tool="hearthStone" origin="{name}は冬の間この石を枕元に、夏には水差しの下に置いた。" />
+  <Origin id="hearthStone05" tool="hearthStone" origin="溶岩の川と氷河が出会う谷で、{name}は春の温度をした石を拾った。" />
+  <Origin id="hearthStone06" tool="hearthStone" origin="古代の乳母{name}が王子の産着に縫い込んだ。季節が変わっても寝顔は穏やかだった。" />
+  <Origin id="hearthStone07" tool="hearthStone" origin="鍛冶師{name}が灼熱の炉から素手で取り出した、たった一つの石。" />
+  <Origin id="hearthStone08" tool="hearthStone" origin="雪の中で{name}が見つけた石の周りだけ、菫が咲いていた。" />
+  <Origin id="hearthStone09" tool="hearthStone" origin="砂漠の案内人{name}はこの石を握り、昼の熱を夜の寒さと取り替えた。" />
+  <Origin id="hearthStone10" tool="hearthStone" origin="古代の家守{name}が旅立つ家族のため、暖炉を小石一つに畳んだ。" />
+
+  <Origin id="lifeChime01" tool="lifeChime" origin="古代の軍医{name}は両手がふさがると、風鈴に残りの仲間の手当てを託した。" />
+  <Origin id="lifeChime02" tool="lifeChime" origin="{name}が病室の窓に吊るした。風の強い朝ほど空き寝台が多かった。" />
+  <Origin id="lifeChime03" tool="lifeChime" origin="傷ついた群れを守るため、羊飼い{name}が癒やしの歌を鈴に閉じ込めた。" />
+  <Origin id="lifeChime04" tool="lifeChime" origin="巡礼団の最後尾を歩いた{name}の杖には、仲間の傷を癒やす鈴があった。" />
+  <Origin id="lifeChime05" tool="lifeChime" origin="古代の楽士{name}が仲間の鼓動を音階に写した。傷ついた者の音ほどよく響く。" />
+  <Origin id="lifeChime06" tool="lifeChime" origin="砦の中で{name}が夜通し扇いだ風鈴。夜明けには守備隊が立ち上がった。" />
+  <Origin id="lifeChime07" tool="lifeChime" origin="{name}が助けた鶴が一声ずつ鳴き声を残した。三声目に仲間の傷が塞がった。" />
+  <Origin id="lifeChime08" tool="lifeChime" origin="医師{name}の帰りを待つ村人が軒に掛けた。いつしか鈴の方が先に傷を癒やした。" />
+  <Origin id="lifeChime09" tool="lifeChime" origin="{name}の隊商が盗賊に襲われた日、風もないのに鈴が鳴り、仲間の血が止まった。" />
+  <Origin id="lifeChime10" tool="lifeChime" origin="古代の巫女{name}は仲間の無事を祈る短冊を風鈴に結んだ。文字が消え、祈りが音になった。" />
+</AncientToolOrigins>

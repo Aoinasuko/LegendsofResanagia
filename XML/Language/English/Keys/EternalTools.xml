@@ -1,0 +1,21 @@
+<Language>
+  <Text key="Eternal.LightAction">Light</Text>
+  <Text key="Eternal.DouseAction">Extinguish</Text>
+  <Text key="Eternal.Off">You put out {0}.</Text>
+  <Text key="Eternal.On">You light {0}.</Text>
+  <Text key="Eternal.Lit">Lit. Use to extinguish. Only shines when carried directly. </Text>
+  <Text key="Eternal.Unlit">Unlit. Use to light. Carry directly in your pack. </Text>
+  <Text key="Eternal.Sun">Never burns out. Light radius 12. Warmth +5.</Text>
+  <Text key="Eternal.Moon">Needs no fuel. Light radius 16.</Text>
+  <Text key="Eternal.Glow">Everlight</Text>
+  <Text key="Eternal.Ray">Ancient {0} Ray</Text>
+  <Text key="Eternal.Bolt">Ancient {0} Bolt</Text>
+  <Text key="Eternal.Description">{0}    Unlimited uses    Power {1}
+Shaft    {2}    Catalyst    {3}
+{4}
+</Text>
+  <Text key="Eternal.Wand">Zap wand    Unlimited uses</Text>
+  <Text key="Eternal.Aim">Aim and press [Enter]. No MP or recharge needed.</Text>
+  <Text key="Eternal.Charges">   Unlimited</Text>
+  <Text key="Eternal.Aiming">Wand  Unlimited</Text>
+</Language>

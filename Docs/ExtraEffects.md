@@ -1,6 +1,6 @@
 # 追加効能 60 種
 
-[共通効能の抽選ルール](SharedEffects.md)　｜　[XML 定義](../Core/XML/ExtraEffects.xml)　｜　[発動の処理](../Content/ExtraEffects/ExtraEffects.cs)　｜　[60 種の検証](../Checks/ExtraEffectChecks.cs)
+[共通効能の抽選ルール](SharedEffects.md)　｜　[XML 定義](../XML/ExtraEffects.xml)　｜　[発動の処理](../src/Content/ExtraEffects/ExtraEffects.cs)　｜　[60 種の検証](../Test/ExtraEffectChecks.cs)
 
 同じ XML に収録した「欠損再生」は[部位と再生](Anatomy.md)を参照。
 

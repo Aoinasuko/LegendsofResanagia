@@ -2,6 +2,8 @@
 
 **B → 方角 → 建築物と材質を選択 → Enter** でその場所に建てる。テンキーで斜めも指定できる。足元は **5** または **.**。方向や選択を取り消すときは **Esc**。
 
+**B → 方角 → 家具を創作** では、知っている品から自分で名付けた家具を作れる。作り方を手帳や巻物に書いて次の世代に伝える方法は[家具の創作](Creations.md)を参照。
+
 **床と階段は最初から建てられる。** ほかの工法は店主から教わろう。**2** または **Shift＋F → 建築と家具** で工法一覧を開く。作り方を知らないときでも、各品の効果や必要な材料、どの店で学べるかを確認できる。
 
 ![建築・家具の一覧と壁を建てるための材料](Images/Construction.png)
@@ -35,7 +37,7 @@
 
 一覧の分数は実際のゲーム内の作業時間。主材料の系統・重さ・必要数と副材料の数で作業量が決まる。木材は加工が速く、同じ工法でも金属、石材、宝石は手間がかかる。器用・筋力・道具製作の技能・行動速度が高ければ短縮できる。作業中も 5 分ごとに周囲の生物が動く。作業中に負傷したり、意識を失ったりすると中断する。完成時にも場所と材料を調べ、設置できた場合だけ材料を消費する。
 
-[作業時間の計算](../Simulation/Fieldwork.cs)　｜　[方向指定と建築一覧](../Interface/Construction.cs)
+[作業時間の計算](../src/Simulation/Fieldwork.cs)　｜　[方向指定と建築一覧](../src/Interface/Construction.cs)
 
 ## 設置したものを使う
 
@@ -64,7 +66,7 @@
 
 ## XML で追加する
 
-[Core/XML/Furniture.xml](../Core/XML/Furniture.xml) の `Furniture` に `Plan` を追加する。各工法には重複しない `id`、表示名 `name`、半角英数字・記号１文字の `glyph`、RGB ６桁の `color` を指定する。
+[XML/Furniture.xml](../XML/Furniture.xml) の `Furniture` に `Plan` を追加する。各工法には重複しない `id`、表示名 `name`、半角英数字・記号１文字の `glyph`、RGB ６桁の `color` を指定する。
 
 ```xml
 <Plan id="starwell" name="星の井戸" kind="Mana" glyph="*" color="A9CDFF"
@@ -72,10 +74,10 @@
       power="8" interval="72" />
 ```
 
-- `kind` は `Wall`、`Door`、`Pillar`、`Bridge`、`Floor`、`Stairs`、`Bed`、`Sconce`、`Rack`、`Mana`、`Antidote`、`Ward` のいずれか。同じ仕組みの別の工法は XML だけで追加できる。新しい動作の種類にはコードの追加が必要。
+- `kind` は `Wall`、`Door`、`Pillar`、`Bridge`、`Floor`、`Stairs`、`Bed`、`Sconce`、`Rack`、`Mana`、`Antidote`、`Ward`、`Shrine`、`Ornament` のいずれか。創作家具の形には [`Design`](Creations.md) を使う。
 - `Floor` と `Stairs` は新規作成時も子供への引き継ぎ時も習得済み。上り階段の `<` は XML で `glyph="&lt;"` と書く。
-- `groups` には [Workshop.xml](../Core/XML/Workshop.xml) と [Materials.xml](../Core/XML/Materials.xml) にある主材料の系統を空白区切りで書く。`units` は 1 ～ 99。任意の `parts` は追加材料の ID と必要数を組にして並べる。主材料との重複は不可。
+- `groups` には [Workshop.xml](../XML/Workshop.xml) と [Materials.xml](../XML/Materials.xml) にある主材料の系統を空白区切りで書く。`units` は 1 ～ 99。任意の `parts` は追加材料の ID と必要数を組にして並べる。主材料との重複は不可。
 - `teachers` は `Market`、`Smith`、`Magic` のうち教える店を空白区切りで指定する。
 - `Mana`、`Antidote`、`Ward` には `power` を 1 ～ 35、`interval` を 1 ～ 34560 ターンで指定する。`Ward` の持続時間は `power` の４倍。
 
-[設置と効果](../Content/Furniture/Construction.cs) ／ [床と階段の接続・解体](../Content/Furniture/Storeys.cs) ／ [画面と操作](../Interface/Construction.cs) ／ [建築、保存・再開、キーボード操作の検証](../Checks/ConstructionChecks.cs)
+[設置と効果](../src/Content/Furniture/Construction.cs) ／ [床と階段の接続・解体](../src/Content/Furniture/Storeys.cs) ／ [画面と操作](../src/Interface/Construction.cs) ／ [建築、保存・再開、キーボード操作の検証](../Test/ConstructionChecks.cs)

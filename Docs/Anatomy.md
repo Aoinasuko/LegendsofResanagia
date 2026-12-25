@@ -61,8 +61,8 @@ HP が 0 になった部位は欠損する。その部位の傷と出血は消�
 
 ## 生物ごとの身体
 
-[Bodies.xml](../Core/XML/Bodies.xml) に 33 種の体型がある。人間の 25 部位に対して、フェアリーは腕と翼を別々に持つ 27 部位。鳥や竜には前肢の位置に翼があり、浮遊する精霊は翼を持たない。動物・魔物・植物・菌類・構造体にもそれぞれの身体がある。ランダム生物は前肢が翼なら左右の部位も翼になる。
+[Bodies.xml](../XML/Bodies.xml) に 33 種の体型がある。人間の 25 部位に対して、フェアリーは腕と翼を別々に持つ 27 部位。鳥や竜には前肢の位置に翼があり、浮遊する精霊は翼を持たない。動物・魔物・植物・菌類・構造体にもそれぞれの身体がある。ランダム生物は前肢が翼なら左右の部位も翼になる。
 
 各 `Part` の `slot` は部位の働き、`name` は表示名、`percent` は基準 HP に対する割合を指定する。先頭の 6 領域は頭・胴・左右の前肢または翼・左右の後肢。[内層の定義](Creatures.md)には外側の部位を示す `inside` と、損傷が届く確率 `chance` を使う。目は頭の防具で直接守られ、頭へのダメージが減ると脳に伝わる損傷も小さくなる。`optionalWings="true"` の体型は、飛ぶ種にだけ追加の左右の翼を作る。
 
-[体型の読込](../Content/Creatures/CreatureDefinitions.cs)　｜　[欠損と再生](../Content/Bodies/AnatomyRules.cs)　｜　[命中部位と死亡](../Simulation/SimCombat.cs)　｜　[回復と経過](../Content/Bodies/SimHealth.cs)　｜　[部位の検証](../Checks/AnatomyChecks.cs)　｜　[首と不死の骸の検証](../Checks/DeathlessChecks.cs)
+[体型の読込](../src/Content/Creatures/CreatureDefinitions.cs)　｜　[欠損と再生](../src/Content/Bodies/AnatomyRules.cs)　｜　[命中部位と死亡](../src/Simulation/SimCombat.cs)　｜　[回復と経過](../src/Content/Bodies/SimHealth.cs)　｜　[部位の検証](../Test/AnatomyChecks.cs)　｜　[首と不死の骸の検証](../Test/DeathlessChecks.cs)

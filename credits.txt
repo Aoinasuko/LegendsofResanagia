@@ -1,0 +1,138 @@
+Legends of Resanagia / リザナギアの伝説
+
+【BGM】 Johann Sebastian Bach (1685–1750)
+The Mutopia Project  https://www.mutopiaproject.org/
+全37曲は各配布ページで Public Domain と表示された MIDI です。
+https://www.mutopiaproject.org/legal.html#publicdomain
+
+底本　Bach-Gesellschaft Ausgabe, Breitkopf & Härtel, Leipzig
+  BWV 772–786   Vol. III      C. F. Becker, 1853
+  BWV 806–811   Vol. XIII/2   Wilhelm Rust, 1865
+  BWV 846–893   Vol. XIV      Franz Kroll, 1866
+https://imslp.org/wiki/Bach-Gesellschaft_Ausgabe_(Bach,_Johann_Sebastian)
+
+曲名 / BWV番号 / Mutopiaのデータ管理者 / 出典ページ・MIDI
+CoreData/Sound/Bach/ のファイル名には各曲のMutopia番号を使用しています。
+
+【タイトル・キャラクター作成】
+85.mid  English Suite I: Bourree I / BWV 806 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=85
+  https://www.mutopiaproject.org/ftp/BachJS/BWV806/bach-english-suite-1-bourree-1/bach-english-suite-1-bourree-1.mid
+
+【朝】
+70.mid  Invention 3 / BWV 774 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=70
+  https://www.mutopiaproject.org/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.mid
+61.mid  Invention 8 / BWV 779 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=61
+  https://www.mutopiaproject.org/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.mid
+62.mid  Invention 10 / BWV 781 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=62
+  https://www.mutopiaproject.org/ftp/BachJS/BWV781/bach-invention-10/bach-invention-10.mid
+72.mid  Invention 14 / BWV 785 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=72
+  https://www.mutopiaproject.org/ftp/BachJS/BWV785/bach-invention-14/bach-invention-14.mid
+83.mid  English Suite II: Bourree II / BWV 807 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=83
+  https://www.mutopiaproject.org/ftp/BachJS/BWV807/bach-english-suite-2-bourree-2/bach-english-suite-2-bourree-2.mid
+561.mid  Das Wohltemperierte Clavier I, Praeludium III / BWV 848 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=561
+  https://www.mutopiaproject.org/ftp/BachJS/BWV848/bwv848a/bwv848a.mid
+1496.mid  Das Wohltemperierte Clavier I, Praeludium V / BWV 850 / Itay Perl
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1496
+  https://www.mutopiaproject.org/ftp/BachJS/BWV850/bwv850a/bwv850a.mid
+963.mid  Das Wohltemperierte Clavier I, Praeludium XI / BWV 856 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=963
+  https://www.mutopiaproject.org/ftp/BachJS/BWV856/BWV856_Praeludium11/BWV856_Praeludium11.mid
+569.mid  Das Wohltemperierte Clavier I, Fuga III / BWV 848 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=569
+  https://www.mutopiaproject.org/ftp/BachJS/BWV848/bwv848b/bwv848b.mid
+1045.mid  Das Wohltemperierte Clavier I, Praeludium XVII / BWV 862 / Andrew Hawryluk
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1045
+  https://www.mutopiaproject.org/ftp/BachJS/BWV862/bach-prelude17/bach-prelude17.mid
+
+【昼】
+55.mid  Invention 5 / BWV 776 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=55
+  https://www.mutopiaproject.org/ftp/BachJS/BWV776/bach-invention-05/bach-invention-05.mid
+71.mid  Invention 11 / BWV 782 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=71
+  https://www.mutopiaproject.org/ftp/BachJS/BWV782/bach-invention-11/bach-invention-11.mid
+59.mid  Invention 13 / BWV 784 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=59
+  https://www.mutopiaproject.org/ftp/BachJS/BWV784/bach-invention-13/bach-invention-13.mid
+68.mid  Invention 15 / BWV 786 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=68
+  https://www.mutopiaproject.org/ftp/BachJS/BWV786/bach-invention-15/bach-invention-15.mid
+86.mid  English Suite I: Bourree II / BWV 806 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=86
+  https://www.mutopiaproject.org/ftp/BachJS/BWV806/bach-english-suite-1-bourree-2/bach-english-suite-1-bourree-2.mid
+82.mid  English Suite II: Bourree I / BWV 807 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=82
+  https://www.mutopiaproject.org/ftp/BachJS/BWV807/bach-english-suite-2-bourree-1/bach-english-suite-2-bourree-1.mid
+964.mid  Das Wohltemperierte Clavier I, Fuga XI / BWV 856 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=964
+  https://www.mutopiaproject.org/ftp/BachJS/BWV856/BWV856_Fugue11/BWV856_Fugue11.mid
+1375.mid  Das Wohltemperierte Clavier I, Fuga XVII / BWV 862 / Andrew Hawryluk
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1375
+  https://www.mutopiaproject.org/ftp/BachJS/BWV862/bach-fugue17/bach-fugue17.mid
+670.mid  Das Wohltemperierte Clavier I, Praeludium XX / BWV 865 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=670
+  https://www.mutopiaproject.org/ftp/BachJS/BWV865/BWV865_Praeludium20/BWV865_Praeludium20.mid
+974.mid  Das Wohltemperierte Clavier II, Praeludium VI / BWV 875 / Gwenaël Joret
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=974
+  https://www.mutopiaproject.org/ftp/BachJS/BWV875/bwv875a/bwv875a.mid
+
+【夜】
+58.mid  Invention 2 / BWV 773 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=58
+  https://www.mutopiaproject.org/ftp/BachJS/BWV773/bach-invention-02/bach-invention-02.mid
+73.mid  Invention 7 / BWV 778 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=73
+  https://www.mutopiaproject.org/ftp/BachJS/BWV778/bach-invention-07/bach-invention-07.mid
+596.mid  Das Wohltemperierte Clavier I, Fuga IV / BWV 849 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=596
+  https://www.mutopiaproject.org/ftp/BachJS/BWV849/bwv849b/bwv849b.mid
+988.mid  Das Wohltemperierte Clavier I, Fuga VI / BWV 851 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=988
+  https://www.mutopiaproject.org/ftp/BachJS/BWV851/bwv851_fugue06/bwv851_fugue06.mid
+563.mid  Das Wohltemperierte Clavier I, Praeludium VIII / BWV 853 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=563
+  https://www.mutopiaproject.org/ftp/BachJS/BWV853/bwv853a/bwv853a.mid
+597.mid  Das Wohltemperierte Clavier I, Fuga VIII / BWV 853 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=597
+  https://www.mutopiaproject.org/ftp/BachJS/BWV853/bwv853b/bwv853b.mid
+545.mid  Das Wohltemperierte Clavier I, Praeludium X / BWV 855 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=545
+  https://www.mutopiaproject.org/ftp/BachJS/BWV855/bwv855a/bwv855a.mid
+805.mid  Das Wohltemperierte Clavier I, Fuga XVI / BWV 861 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=805
+  https://www.mutopiaproject.org/ftp/BachJS/BWV861/BWV861_Fuga16/BWV861_Fuga16.mid
+806.mid  Das Wohltemperierte Clavier I, Praeludium XVI / BWV 861 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=806
+  https://www.mutopiaproject.org/ftp/BachJS/BWV861/BWV861_Praeludium16/BWV861_Praeludium16.mid
+1563.mid  Das Wohltemperierte Clavier I, Fuga XXIV / BWV 869 / Itay Perl
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1563
+  https://www.mutopiaproject.org/ftp/BachJS/BWV869/bwv869b/bwv869b.mid
+
+【戦闘】
+84.mid  English Suite II: Gigue / BWV 807 / Allen Garvin
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=84
+  https://www.mutopiaproject.org/ftp/BachJS/BWV807/bach-english-suite-2-prelude/bach-english-suite-2-prelude.mid
+550.mid  Das Wohltemperierte Clavier I, Praeludium II / BWV 847 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=550
+  https://www.mutopiaproject.org/ftp/BachJS/BWV847/bwv847a/bwv847a.mid
+538.mid  Das Wohltemperierte Clavier I, Praeludium VI / BWV 851 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=538
+  https://www.mutopiaproject.org/ftp/BachJS/BWV851/bwv851a/bwv851a.mid
+546.mid  Das Wohltemperierte Clavier I, Fuga X / BWV 855 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=546
+  https://www.mutopiaproject.org/ftp/BachJS/BWV855/bwv855b/bwv855b.mid
+807.mid  Das Wohltemperierte Clavier I, Fuga XX / BWV 865 / Stelios Samelis
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=807
+  https://www.mutopiaproject.org/ftp/BachJS/BWV865/BWV865_Fuga20/BWV865_Fuga20.mid
+
+【ゲームオーバー】
+562.mid  Das Wohltemperierte Clavier I, Praeludium IV / BWV 849 / Davide Castellone
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=562
+  https://www.mutopiaproject.org/ftp/BachJS/BWV849/bwv849a/bwv849a.mid

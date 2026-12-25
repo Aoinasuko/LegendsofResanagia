@@ -30,4 +30,4 @@
 
 ## 定義と検証
 
-[Items.xml](../Core/XML/Items.xml) の `Tool` に `prosthetic-arm` と `prosthetic-leg` を定義する。[Restoration.cs](../Content/Bodies/Restoration.cs) が入荷、装着時の支払い状況、教会の料金と適用条件を扱う。[RestorationChecks.cs](../Checks/RestorationChecks.cs) で入荷から会計、左右別の装着、保存と再開、教会の治療とキャンセルまでを検証する。
+[Items.xml](../XML/Items.xml) の `Tool` に `prosthetic-arm` と `prosthetic-leg` を定義する。[Restoration.cs](../src/Content/Bodies/Restoration.cs) が入荷、装着時の支払い状況、教会の料金と適用条件を扱う。[RestorationChecks.cs](../Test/RestorationChecks.cs) で入荷から会計、左右別の装着、保存と再開、教会の治療とキャンセルまでを検証する。

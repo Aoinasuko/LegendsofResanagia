@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="story01" origin="At a mountain tea house, a stranger left this with {name} to hear how a tale of the road ended."/>
+  <Def id="story02" origin="When {name} set a signpost upright, a ghost lost at that corner for ten years gave this in thanks."/>
+  <Def id="story03" origin="The day the forest reclaimed the old road, someone left this beside {name} on the last coach."/>
+  <Def id="story04" origin="A whistling bird showed the way, and {name}, a traveling player, followed it to this discovery."/>
+  <Def id="story05" origin="Builders working from opposite banks gave this to their foreman {name} when the two halves of the bridge met."/>
+  <Def id="story06" origin="After guiding a party to shelter through a blizzard, {name} woke to find this beside the pillow."/>
+  <Def id="story07" origin="On the hundredth mountain pass, the god of the peaks gave the porter {name} this treasure as a refund of all past tolls."/>
+  <Def id="story08" origin="When a traveler shared a meal, the highway robber {name} returned this piece of plunder from ten years before."/>
+  <Def id="story09" origin="The caravan ledger lists it as missing. Only the guide {name} remembered which spring they left it by."/>
+  <Def id="story10" origin="Having lost a pair of shoes on the road, {name} won this on a wager by walking barefoot to the capital."/>
+  <Def id="story11" origin="When nobody bid at the fair, the auctioneer {name} bought it for the price of lunch."/>
+  <Def id="story12" origin="Second prize in the centennial raffle went to {name}. The pasture that took first prize now lies under a lake."/>
+  <Def id="story13" origin="After the money changer {name} spotted a false coin, the king revealed his disguise and presented this reward."/>
+  <Def id="story14" origin="At the close of market, {name} walked a lost child home. The parents gave this in thanks."/>
+  <Def id="story15" origin="Even the shrewd bargainer {name} paid double the asking price for this. The reason went to the grave."/>
+  <Def id="story16" origin="At the yearly night market, {name} paid for this by lending out a shadow until dawn."/>
+  <Def id="story17" origin="The year the spice fleet was late, the merchant {name} bought this for three peppercorns."/>
+  <Def id="story18" origin="On the last day of business, the antique dealer {name} took the price tag off just one treasure."/>
+  <Def id="story19" origin="For a long service award, {name} of the lost property office chose this from the unclaimed goods."/>
+  <Def id="story20" origin="Thirty years after the famine, a wandering knight settled a debt for bread with this gift to the baker {name}."/>
+  <Def id="story21" origin="When the inheritance was divided, {name} offered house and fields in exchange for this alone."/>
+  <Def id="story22" origin="Playing hide-and-seek in the attic, young {name} found this beside a portrait of an ancestor."/>
+  <Def id="story23" origin="Three times it went out with the spring cleaning. Three times the family dog brought it back to {name}."/>
+  <Def id="story24" origin="When {name} came of age, a grandmother handed down this heirloom and finally spoke the true family name."/>
+  <Def id="story25" origin="The day the twins left for different lands, {name} took this heirloom while the younger twin took the letter telling its story."/>
+  <Def id="story26" origin="Always forgetting family birthdays, {name} once gave twelve presents at the same time. This was one."/>
+  <Def id="story27" origin="Both newlyweds asked for this, so their matchmaker {name} declared it their first joint possession."/>
+  <Def id="story28" origin="Until a distant daughter could come home, {name} kept this at her empty place at the table."/>
+  <Def id="story29" origin="Last of the family line, {name} bequeathed this heirloom to all the children of the village."/>
+  <Def id="story30" origin="While rebuilding the house, {name} found this under the old threshold beside the handprint of its first owner."/>
+  <Def id="story31" origin="After missing the signal for retreat and spending a night in the enemy camp, the bugler {name} somehow came home with this."/>
+  <Def id="story32" origin="On a truce day when both armies shared one spring, the sentry {name} traded keepsakes with a soldier across the water."/>
+  <Def id="story33" origin="As the castle fell, the royal cook {name} guarded this last piece of the crown's property."/>
+  <Def id="story34" origin="The standard-bearer {name} brought this home. Asked to name the battlefield, the veteran gave a different flower each time."/>
+  <Def id="story35" origin="General {name} declined a triumphal parade and dismounted just long enough to accept this gift."/>
+  <Def id="story36" origin="While searching a battlefield for a brother, {name} received this from an enemy soldier who bore his name."/>
+  <Def id="story37" origin="At the peace talks each king insisted the other should have it. The interpreter {name} took it into safekeeping."/>
+  <Def id="story38" origin="On the last night in the fort, the garrison staked this on a board game. A recruit named {name} won."/>
+  <Def id="story39" origin="The story goes that {name} arrived late for the division of spoils and picked this up in the supposedly empty hall."/>
+  <Def id="story40" origin="After leaving the army, {name} parted with this to pay for repairs to the village well."/>
+  <Def id="story41" origin="On an islet that rises with the ebb tide, the fisher {name} found this beside a gull's nest."/>
+  <Def id="story42" origin="For reasons unknown, a survivor named {name} added this item's name to the crew list of a sunken ship."/>
+  <Def id="story43" origin="During forty windless days at sea, Captain {name} offered this reward to anyone who could make the crew laugh."/>
+  <Def id="story44" origin="To thank the sea turtle that towed a dismasted ship into port, {name} returned this treasure to the sea."/>
+  <Def id="story45" origin="On the day of relief, the lighthouse keeper {name} passed it to the next watch. The custom outlived the tower."/>
+  <Def id="story46" origin="While breaking up a ship that weathered a great storm, the shipwright {name} drew this from beneath the keel."/>
+  <Def id="story47" origin="Of all the treasures buried by the pirate {name}, this alone lay where the map said it would."/>
+  <Def id="story48" origin="In port, {name} sold a parrot fluent in seven tongues. In an eighth, the bird revealed where this lay hidden."/>
+  <Def id="story49" origin="At a port absent from every chart, {name} bought salt and received this in place of change."/>
+  <Def id="story50" origin="Counting the steps of a sunken stair, the pearl diver {name} found this on the hundredth."/>
+  <Def id="story51" origin="The woodcutter {name} found this at the foot of the only oak that kept its leaves through autumn."/>
+  <Def id="story52" origin="On the bed of a dry lake, the shepherd {name} discovered an old village square and this relic."/>
+  <Def id="story53" origin="A bear waking from winter sleep left this for the hunter {name} in thanks for the loan of a den."/>
+  <Def id="story54" origin="Deep in the forest, {name} passed the same clearing seven times. Only on the eighth visit did this catch the eye."/>
+  <Def id="story55" origin="When {name} took this from a boulder split by lightning, every sleeping bird in the valley began to sing."/>
+  <Def id="story56" origin="A sandstorm uncovered a paved road across the fields of {name} overnight. The road ended here, at this treasure."/>
+  <Def id="story57" origin="Following an underground river, the explorer {name} found this in the one place sunlight reached."/>
+  <Def id="story58" origin="When a tree flowered for the first time in a century, the forest elder {name} laid this beneath its branches."/>
+  <Def id="story59" origin="When the gardener {name} shifted a single stone, this came to light along with the plans for the garden."/>
+  <Def id="story60" origin="Following deer fleeing a wildfire, {name} came upon a hill where this rested among untouched blades of grass."/>
+  <Def id="story61" origin="An apprentice scribe named {name}, only just literate, entered this in the royal archive's catalog."/>
+  <Def id="story62" origin="Proofreading the chronicles, {name} discovered that three kings had all reported losing this in the same year."/>
+  <Def id="story63" origin="The historian {name} filled nine volumes with rumors about this object. The confirmed facts fit in the preface."/>
+  <Def id="story64" origin="Copying an epitaph, {name} found both the location of this treasure and a disturbing detail. The grave bore the scribe's own name."/>
+  <Def id="story65" origin="A tiny map in the margin of a manuscript led the student {name} to this treasure on a lark."/>
+  <Def id="story66" origin="On opening day, the curator {name} personally carried this into the museum as its very first exhibit."/>
+  <Def id="story67" origin="After a fire destroyed the records, the librarian {name} told one story about this relic each night."/>
+  <Def id="story68" origin="An island chief and the scholar {name} began learning each other's languages by pointing at this object."/>
+  <Def id="story69" origin="The observatory log records that {name} brought this in on the night a star went missing."/>
+  <Def id="story70" origin="At the end of a trial that lasted years, Judge {name} entrusted this piece of evidence to the children of both families."/>
+  <Def id="story71" origin="This object appears in every portrait by {name}, from the king to the miller."/>
+  <Def id="story72" origin="A lord offered this treasure to hear the singer {name} improvise a single song."/>
+  <Def id="story73" origin="In the festival play this served as the great treasure. Only the stagehand {name} knew it was genuine."/>
+  <Def id="story74" origin="The sculptor {name} kept this nearby as a model of courage while carving the hero in the town square."/>
+  <Def id="story75" origin="The bard {name} wove this item's name into a final song. A line of it survives in a lullaby."/>
+  <Def id="story76" origin="The bell founder {name} sought out the farthest house within earshot of a new bell and gave this to its occupants."/>
+  <Def id="story77" origin="The riddle in the craft exam stumped every apprentice. The cleaner {name} solved it and claimed this prize."/>
+  <Def id="story78" origin="An envoy from a distant court traded this for a royal banner that took the weaver {name} a year to make."/>
+  <Def id="story79" origin="The city's artisans pooled their money to buy this for {name}, who first set the hands of the clock tower in motion."/>
+  <Def id="story80" origin="Leaving the shop to three apprentices, {name} accepted this in payment and set out to find a fourth."/>
+  <Def id="story81" origin="A single word misread by the oracle {name} led to a century of worship at the next village's temple."/>
+  <Def id="story82" origin="Having borrowed this from a dragon in a dream, {name} spent every evening searching for a way back to return it."/>
+  <Def id="story83" origin="The fairies gave their guest {name} this parting gift after a feast. Back in the village, every face was strange."/>
+  <Def id="story84" origin="After winning this in a wager with a demon, {name} could no longer remember the stakes."/>
+  <Def id="story85" origin="The king of the giants bestowed this on {name} in friendship, witnessed by ambassadors from both realms."/>
+  <Def id="story86" origin="A monk named {name} slept through midnight prayers and woke in an empty chapel to find this on the altar."/>
+  <Def id="story87" origin="When the priest {name} spoke a forgotten god's true name, this appeared before the idol."/>
+  <Def id="story88" origin="Claiming to have returned from the land of the dead, {name} showed this as proof of a paid ferry fare."/>
+  <Def id="story89" origin="At the spring of a hundred wishes, {name} spent the last wish to see the very first offering. This rose to the surface."/>
+  <Def id="story90" origin="Before the mountain spirit faded, {name} swore to guard this gift until the mountain sang again."/>
+  <Def id="story91" origin="In the year a day was added to the calendar, the villagers set this aside for {name}, the only child born that day."/>
+  <Def id="story92" origin="The capital changed its name three times while the gatekeeper {name} put this back on the same shelf each morning."/>
+  <Def id="story93" origin="After declining the crown, {name} received permission to take just this one keepsake home."/>
+  <Def id="story94" origin="On the winter solstice, the longest shadow in the square belonged to {name}, who received this honor."/>
+  <Def id="story95" origin="When {name} returned after a hundred days away, the feast in celebration even had a chair for this treasure."/>
+  <Def id="story96" origin="On release from prison, {name} received this farewell gift from the guards in gratitude for a story every night."/>
+  <Def id="story97" origin="When the council split evenly, {name} cast the deciding vote and became the custodian of this treasure."/>
+  <Def id="story98" origin="Mayor for a day, {name} performed just one official act and placed this treasure on public display."/>
+  <Def id="story99" origin="After disbanding a band of thieves, {name} left this with the temple. It was the only prize whose owner could never be found."/>
+  <Def id="story100" origin="On a hilltop, {name} left this for a traveler a thousand years hence, with a letter of just two words. “Safe travels.”"/>
+</Language>

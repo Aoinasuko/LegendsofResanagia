@@ -10,8 +10,8 @@
 
 ## 編集するファイル
 
-- [日本語の History.xml](../Core/Language/Japanese/Strings/History.xml) に **2,000 種の異なる文章パーツ**がある。内訳は構文 56、史実の言い回し 84、16 テーマの語句 1,281、共通語句 579。情景と史実の配置、引用を使うかどうかも抽選する。
-- [英語の History.xml](../Core/Language/English/Strings/History.xml) は、27 種の史実と各テーマの短い描写に対応する簡易版。人名、地名、事件名、既存の技術説明、建設理由など、別の処理から渡される語句や他の年表記事には日本語も残る。
+- [日本語の History.xml](../XML/Language/Japanese/Strings/History.xml) に **2,000 種の異なる文章パーツ**がある。内訳は構文 56、史実の言い回し 84、16 テーマの語句 1,281、共通語句 579。情景と史実の配置、引用を使うかどうかも抽選する。
+- [英語の History.xml](../XML/Language/English/Strings/History.xml) は、27 種の史実と各テーマの短い描写に対応する簡易版。人名、地名、事件名、既存の技術説明、建設理由など、別の処理から渡される語句や他の年表記事には日本語も残る。
 - MOD の場合は `Mods/<フォルダ名>/Language/Japanese/Strings/History.xml` に増やしたい部分だけを書く。日本語の Core、同言語の有効 MOD、選択言語の Core、同言語の有効 MOD の順で読み込む。
 - 記録は発生時の言語で保存する。言語や MOD を変えても既存の年表や噂を再抽選しない。
 
@@ -75,4 +75,4 @@
 | Loss | 国、亡くなった後継者 | Memory |
 | Heir、Birth | 国または集落、親 1、親 2、子 | Birth |
 
-[文章の組み立て](../Content/History/HistoryStories.cs)　｜　[歴史の進行](../Content/History/WorldHistory.cs)　｜　[検証](../Checks/HistoryStoryChecks.cs)
+[文章の組み立て](../src/Content/History/HistoryStories.cs)　｜　[歴史の進行](../src/Content/History/WorldHistory.cs)　｜　[検証](../Test/HistoryStoryChecks.cs)

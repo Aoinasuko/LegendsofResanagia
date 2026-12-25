@@ -10,7 +10,7 @@
 | Shift+T | [標的を指定](Targeting.md)する。Tab で次の敵、Enter で決定、Delete で解除する。 |
 | O | 弓で指定した敵を撃つ。指定がなければ射程内で見える相手を選ぶ。敵対していない相手を撃つ前には確認が入る。 |
 
-耐久の残った武具なら[未鑑定でも装備できる](ItemKnowledge.md)。初めて装備すると名前を覚える。性能は自分で身に着けたまま鑑定できる。
+耐久の残った武具なら[未鑑定でも装備できる](ItemKnowledge.md)。一度装備すると同じ品を見分けられる。性能は自分で身に着けたまま鑑定できる。
 
 交換時には、着ける品を取り出して外す品を戻した結果が持ち物の上限 27 種類に収まるか判定する。破損した装備は防御・保温・付与効果を失い、武器としても働かない。仲間にした動物の隣では、W の一覧に動物ごとの装備欄が現れる。獣衣と獣鎧は各ペットにどちらか 1 着を装備できる。
 
@@ -38,7 +38,7 @@
 - 二刀流では右手から攻撃し、反撃を受けても左手の武器を保持し、戦闘を続けられる場合は左手でも攻撃する。各攻撃の命中、部位、特効、追撃、技能経験は別々に判定する。二撃目は命中 −10 ポイント、防御を差し引く前の威力は 2/3。左手だけに武器を持った場合は一撃となり、この補正はない。
 - 刃物と矢は切傷、メイスなどの打撃は打撲を与える。弓の射程は初期設定で 10 歩。同じ階で壁や他の生物に遮られない場合に射撃できる。[Shift＋O で矢の束を選ぶ](Arrows.md)。矢の威力を攻撃に加え、命中した相手には塗った薬も作用する。外れても 1 本ずつ消費する。
 - **Shift＋B → ギルド支部を訪れる → 戦士ギルド** で [武器ごとの修練](Guilds.md) を購入できる。修練中に同じ種類の訓練を追加すると、その間の熟練度の伸びが増す。
-- 武器種は [Weapons.xml](../Core/XML/Weapons.xml) の `id` ごとに区別する。例として剣は材質や銘が変わっても技能を共有し、短剣・メイスは別々に成長する。[使用者の種族・血統](Skills.md)に応じて初期レベルと経験倍率が変わる。標準は Lv 1 から始まり、空振りも含め 1 回 1 点、6 点ごとに Lv が 1 上がり、Lv 99 で止まる。攻撃前に射線で阻まれた射撃は数えない。
+- 武器種は [Weapons.xml](../XML/Weapons.xml) の `id` ごとに区別する。例として剣は材質や銘が変わっても技能を共有し、短剣・メイスは別々に成長する。[使用者の種族・血統](Skills.md)に応じて初期レベルと経験倍率が変わる。標準は Lv 1 から始まり、空振りも含め 1 回 1 点、6 点ごとに Lv が 1 上がり、Lv 99 で止まる。攻撃前に射線で阻まれた射撃は数えない。
 - 威力補正は `(Lv + 2) / 4`、命中補正は `Lv / 2` ポイントで端数切り捨て。Lv 99 でそれぞれ +25、+49 となる。最終命中率は 1 ～ 100% に収める。
 
 ![武器の種類ごとの熟練度と命中・威力補正](Images/Skills.png)
@@ -64,9 +64,9 @@
 
 ## データ定義
 
-[Weapons.xml](../Core/XML/Weapons.xml) の `hands` は 1 または 2、`style` は `Blade`、`Blunt`、`Bow`。弓は両手に設定し、`range` に 2 ～ 20 の射程を指定する。[Armor.xml](../Core/XML/Armor.xml) の `slot` は `Shield`、`Head`、`Body`、`Arms`、`Legs`、`Feet`、`Ring`、`Neck`、`Pet` のいずれか。どちらのファイルでも `weight` は材質倍率を掛ける前のグラム数。
+[Weapons.xml](../XML/Weapons.xml) の `hands` は 1 または 2、`style` は `Blade`、`Blunt`、`Bow`。弓は両手に設定し、`range` に 2 ～ 20 の射程を指定する。[Armor.xml](../XML/Armor.xml) の `slot` は `Shield`、`Head`、`Body`、`Arms`、`Legs`、`Feet`、`Ring`、`Neck`、`Pet` のいずれか。どちらのファイルでも `weight` は材質倍率を掛ける前のグラム数。
 
-[Enchantments.xml](../Core/XML/Enchantments.xml) の `Count` で希少度別の抽選回数を指定する。付与数は同じ効果をまとめる前の値で、専用効果を含む表示には ★ が付く。
+[Enchantments.xml](../XML/Enchantments.xml) の `Count` で希少度別の抽選回数を指定する。付与数は同じ効果をまとめる前の値で、専用効果を含む表示には ★ が付く。
 
 | 希少度 | 通常効果 Normal | 専用効果 Special |
 |---|---:|---:|
@@ -92,7 +92,7 @@
 
 ### 共通効能を付与する
 
-[Enchantments.xml](../Core/XML/Enchantments.xml) の `Normal` または `Special` に次のような候補を追加できる。使える ID は [Effects.xml](../Core/XML/Effects.xml) と [BodyEffects.xml](../Core/XML/BodyEffects.xml) を参照。
+[Enchantments.xml](../XML/Enchantments.xml) の `Normal` または `Special` に次のような候補を追加できる。使える ID は [Effects.xml](../XML/Effects.xml) と [BodyEffects.xml](../XML/BodyEffects.xml) を参照。
 
 ```xml
 <Burst target="効能・Silence" min="3" max="6" weight="2" chance="15" />

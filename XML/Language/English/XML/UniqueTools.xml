@@ -1,0 +1,102 @@
+<Language>
+  <Def id="FlaskHealA" name="Red Thread Elixir" />
+  <Def id="FlaskManaA" name="Blue Ribbon Elixir" />
+  <Def id="FlaskAntidoteA" name="Fire Serpent Elixir" />
+  <Def id="FlaskMealA" name="Golden Wheat Elixir" />
+  <Def id="FlaskLampA" name="Beacon Keeper Elixir" />
+  <Def id="FlaskAirA" name="Seven Seas Elixir" />
+  <Def id="FlaskWardA" name="Portcullis Elixir" />
+  <Def id="FlaskRepairA" name="Blacksmith Elixir" />
+  <Def id="FlaskMapA" name="Weather Vane Elixir" />
+  <Def id="FlaskRescueA" name="Battlefield Elixir" />
+  <Def id="FlaskShelterA" name="Brazier Elixir" />
+  <Def id="FlaskHealB" name="Thaw Elixir" />
+  <Def id="FlaskManaB" name="Nebula Elixir" />
+  <Def id="FlaskAntidoteB" name="Silver Asp Elixir" />
+  <Def id="FlaskMealB" name="White Peach Elixir" />
+  <Def id="FlaskLampB" name="Firefly Elixir" />
+  <Def id="FlaskAirB" name="Mermaid Elixir" />
+  <Def id="FlaskWardB" name="Chapel Elixir" />
+  <Def id="FlaskRepairB" name="Silver Needle Elixir" />
+  <Def id="FlaskMapB" name="Waymark Elixir" />
+  <Def id="FlaskRescueB" name="Mercy Elixir" />
+  <Def id="FlaskShelterB" name="Down Elixir" />
+  <Def id="SatchelHealA" name="Medic Satchel" />
+  <Def id="SatchelManaA" name="Spellblade Satchel" />
+  <Def id="SatchelAntidoteA" name="Taster Satchel" />
+  <Def id="SatchelMealA" name="Quartermaster Satchel" />
+  <Def id="SatchelLampA" name="Night Watch Satchel" />
+  <Def id="SatchelAirA" name="Diver Satchel" />
+  <Def id="SatchelWardA" name="Guardian Satchel" />
+  <Def id="SatchelRepairA" name="Armorer Satchel" />
+  <Def id="SatchelMapA" name="Surveyor Satchel" />
+  <Def id="SatchelRescueA" name="Rescuer Satchel" />
+  <Def id="SatchelShelterA" name="Polar Explorer Satchel" />
+  <Def id="SatchelHealB" name="Pilgrim Healer Satchel" />
+  <Def id="SatchelManaB" name="Astrologer Satchel" />
+  <Def id="SatchelAntidoteB" name="Herbalist Satchel" />
+  <Def id="SatchelMealB" name="Cook Satchel" />
+  <Def id="SatchelLampB" name="Lamplighter Satchel" />
+  <Def id="SatchelAirB" name="Ship Surgeon Satchel" />
+  <Def id="SatchelWardB" name="Priest Satchel" />
+  <Def id="SatchelRepairB" name="Clockmaker Satchel" />
+  <Def id="SatchelMapB" name="Cartographer Satchel" />
+  <Def id="SatchelRescueB" name="Patron Satchel" />
+  <Def id="SatchelShelterB" name="Tailor Satchel" />
+  <Def id="scrollrationsA" name="Waybread Scroll" />
+  <Def id="scrollbreadA" name="Hearth Bread Scroll" />
+  <Def id="scrollpearA" name="Pear Grove Scroll" />
+  <Def id="scrollfishA" name="Good Catch Scroll" />
+  <Def id="scrollporridgeA" name="Morning Porridge Scroll" />
+  <Def id="scrollstewA" name="Simmering Pot Scroll" />
+  <Def id="scrollmeatA" name="Hunter Scroll" />
+  <Def id="scrolltorchA" name="Torchbearer Scroll" />
+  <Def id="scrollmoonSaltA" name="Moon Salt Scroll" />
+  <Def id="scrollredCoralA" name="Coral Reef Scroll" />
+  <Def id="scrollamberA" name="Amber Light Scroll" />
+  <Def id="scrollringA" name="Ring Maker Scroll" />
+  <Def id="scrollhealingA" name="Medicine Cabinet Scroll" />
+  <Def id="scrollmanaA" name="Mana Vial Scroll" />
+  <Def id="scrollantidoteA" name="Antivenom Scroll" />
+  <Def id="scrolllightScrollA" name="Copied Flame Scroll" />
+  <Def id="scrollloreScrollA" name="Appraiser Scroll" />
+  <Def id="scrollrationsB" name="Midnight Snack Scroll" />
+  <Def id="scrollbreadB" name="Night Bakery Scroll" />
+  <Def id="scrollpearB" name="Moon Pear Scroll" />
+  <Def id="scrollfishB" name="Night Fishing Scroll" />
+  <Def id="scrollporridgeB" name="Late Porridge Scroll" />
+  <Def id="scrollstewB" name="Deep Kettle Scroll" />
+  <Def id="scrollmeatB" name="Smoked Meat Scroll" />
+  <Def id="scrolltorchB" name="Embers Scroll" />
+  <Def id="endlessJournal" name="Endless Travel Journal" />
+  <Def id="goldUrn" name="Alchemist's Urn" />
+  <Def id="sunTorch" name="Everlasting Torch" />
+  <Def id="moonLantern" name="Everlasting Lantern" />
+  <Def id="infiniteWand" name="Wand of Infinity" />
+  <Def id="phoenixFeather" name="Phoenix Feather" />
+  <Def id="glassEye" name="Crystal Eye" />
+  <Def id="windFlute" name="Wind Flute" />
+  <Def id="oakHorn" name="King's Horn" />
+  <Def id="silkFan" name="Fairy Fan" />
+  <Def id="starCompass" name="Star Compass" />
+  <Def id="gemRod" name="Vein Seeker" />
+  <Def id="timeGlass" name="Hourglass of Borrowed Time" />
+  <Def id="rainBell" name="Rain Bell" />
+  <Def id="seedPouch" name="Pouch of Spring" />
+  <Def id="frostCup" name="Moonfrost Chalice" />
+  <Def id="seaShell" name="Abyssal Conch" />
+  <Def id="saintCloth" name="Saint's Shroud" />
+  <Def id="serpentFang" name="White Serpent's Fang" />
+  <Def id="sunMirror" name="Sun Mirror" />
+  <Def id="loomNeedle" name="Starweaver's Needle" />
+  <Def id="brassKey" name="Brass Key" />
+  <Def id="dreamPillow" name="Dreamwalker's Pillow" />
+  <Def id="gateDie" name="Gate Die" />
+  <Def id="thunderDrum" name="Thunder Drum" />
+  <Def id="sacredSeal" name="Seal of Sanctuary" />
+  <Def id="inkQuill" name="Quill of Memory" />
+  <Def id="wolfMask" name="Wolf Mask" />
+  <Def id="arcBattery" name="Arcane Battery" />
+  <Def id="hearthStone" name="Hearthstone" />
+  <Def id="lifeChime" name="Chime of Life" />
+</Language>

@@ -1,6 +1,6 @@
 # MOD で広げる街と歴史
 
-[拡張候補一覧](ModExpansionAudit.md) の 01、07、08、25〜29 に対応する。実例は [川開きの祭り](../Examples/RiverFair/) にある。DLL は不要。フォルダごと `Mods/RiverFair` にコピーし、タイトルで有効にして新しい世界を作る。導入した状態で `dotnet run -c Release -- --check-mods` を実行すると、支部・情報屋・入荷・会計・依頼・唯一品を検証する。
+[拡張候補一覧](ModExpansionAudit.md) の 01、07、08、25〜29 に対応する。実例は [川開きの祭り](../SampleMods/RiverFair/) にある。DLL は不要。フォルダごと `Mods/RiverFair` にコピーし、タイトルで有効にして新しい世界を作る。導入した状態で `dotnet run --project src -c Release -- --check-mods` を実行すると、支部・情報屋・入荷・会計・依頼・唯一品を検証する。
 
 1. 最初の街でギルド一覧から漁師組合を開く。4 G で釣り糸の結び方を習える。
 2. 通常都市では酒場に釣り餌が入荷し、行商人も仕入れを優先する。掲示板には期限 7 日の餌の納品依頼が出る。
@@ -8,17 +8,17 @@
 
 ## 定義の置き方
 
-`Mods/<MOD名>/XML` に以下と同名の XML を置く。Core の同名ファイルに重ねて読み込まれる。新規の行は MOD 固有の `id` で追加し、既存の行は `op="merge"` と既存の `id` で変更する。ルートの属性は指定したものだけを上書きできる。数値の `chance` は 0〜100 の百分率。集落種別 `town` には `Town`、`Village`、`Slum`、`Tribe` がある。`polity` は [政体語彙](../Core/Language/Japanese/Strings/Vocabulary.xml) の `WorldHistory.Polities` の Word ID で、王国は `001`。
+`Mods/<MOD名>/XML` に以下と同名の XML を置く。Core の同名ファイルに重ねて読み込まれる。新規の行は MOD 固有の `id` で追加し、既存の行は `op="merge"` と既存の `id` で変更する。ルートの属性は指定したものだけを上書きできる。数値の `chance` は 0〜100 の百分率。集落種別 `town` には `Town`、`Village`、`Slum`、`Tribe` がある。`polity` は [政体語彙](../XML/Language/Japanese/Strings/Vocabulary.xml) の `WorldHistory.Polities` の Word ID で、王国は `001`。
 
-日本語は定義に直接書く。英訳は `Language/English/XML/同名.xml` の `<Language><Def id="..." .../></Language>` に置く。対象は Guild の name、Service の name・info・note、Request の goal・brief、Event の story。[英訳例](../Examples/RiverFair/Language/English/XML/) も参照。文を翻訳しても判定に使う ID は同じにする。
+日本語は定義に直接書く。英訳は `Language/English/XML/同名.xml` の `<Language><Def id="..." .../></Language>` に置く。対象は Guild の name、Service の name・info・note、Request の goal・brief、Event の story。[英訳例](../SampleMods/RiverFair/Language/English/XML/) も参照。文を翻訳しても判定に使う ID は同じにする。
 
 DLL の `class` には以下の `Resanagia` 名前空間の公開クラスを継承した型の完全名を記述する。インスタンスは定義ごとに共有される。可否や重みを返す処理はメニュー表示や再検査でも呼ばれるので、ここで所持品や状態を変えない。保存する値はゲーム側に置く。例外になったインスタンスは停止する。DLL が変更した値は自動では巻き戻らない。
 
 ## 01　店と行商
 
-[ShopStocks.xml](../Core/XML/ShopStocks.xml) の `Stock` は従来の `shops`、`item`、`material`、`count`、`chance` に加えて、`town`、`polity`、`minYear`、`minLevel`（店主）を指定できる。`tech="Potion"`（薬）か `tech="Armor"`（防具）と `stage="2"` を併記すると、その街で第 2 段階以上の製法が普及した場合に限り入荷する。設定した条件すべてを満たした店が対象になる。独自の技術条件は `Stock_Behavior.Quantity` で店主の所属先を参照し、条件外なら 0 を返す。
+[ShopStocks.xml](../XML/ShopStocks.xml) の `Stock` は従来の `shops`、`item`、`material`、`count`、`chance` に加えて、`town`、`polity`、`minYear`、`minLevel`（店主）を指定できる。`tech="Potion"`（薬）か `tech="Armor"`（防具）と `stage="2"` を併記すると、その街で第 2 段階以上の製法が普及した場合に限り入荷する。設定した条件すべてを満たした店が対象になる。独自の技術条件は `Stock_Behavior.Quantity` で店主の所属先を参照し、条件外なら 0 を返す。
 
-[Trade.xml](../Core/XML/Trade.xml) では隊数上限 `caravans`、一度の訪問での仕入れ候補数 `purchases`、一店舗あたりの候補数 `perShop`、売り込み点数 `sales`、発明品の加点 `discoveryBonus` を調整する。
+[Trade.xml](../XML/Trade.xml) では隊数上限 `caravans`、一度の訪問での仕入れ候補数 `purchases`、一店舗あたりの候補数 `perShop`、売り込み点数 `sales`、発明品の加点 `discoveryBonus` を調整する。
 
 ```xml
 <Trade>
@@ -30,7 +30,7 @@ DLL の `class` には以下の `Resanagia` 名前空間の公開クラスを継
 
 ## 07　掲示板と依頼
 
-[Requests.xml](../Core/XML/Requests.xml) の `period` は 1〜120 日、`slots` は 1〜50。標準の `Type` は金額帯、好感度、掲示率、追加報酬の分母 `bonusOneIn`（0 は無し）を変更できる。物資の報酬は商品代に金額帯を足す。鮮魚依頼の個別設定は [Fishing.xml](../Core/XML/Fishing.xml) の Delivery にある。
+[Requests.xml](../XML/Requests.xml) の `period` は 1〜120 日、`slots` は 1〜50。標準の `Type` は金額帯、好感度、掲示率、追加報酬の分母 `bonusOneIn`（0 は無し）を変更できる。物資の報酬は商品代に金額帯を足す。鮮魚依頼の個別設定は [Fishing.xml](../XML/Fishing.xml) の Delivery にある。
 
 ```xml
 <Requests>
@@ -63,7 +63,7 @@ public sealed class Visit : Request_Behavior
 
 ## 08・29　施設、ギルド、会話、情報屋
 
-[Services.xml](../Core/XML/Services.xml) の `Lot` は既存区画の配置率を小集落 `compact`、スラム `slum`、一般都市 `town` に分けて持つ。`Facility_Behavior.PlacementChance` で補正できる。最初の街には各施設が揃い、宿舎・民家・雑貨屋は全村に置かれる。他の街で区画候補が揃いすぎたときは従来通り一部を間引く。新サービスには既存の施設や下記の支部を利用する。
+[Services.xml](../XML/Services.xml) の `Lot` は既存区画の配置率を小集落 `compact`、スラム `slum`、一般都市 `town` に分けて持つ。`Facility_Behavior.PlacementChance` で補正できる。最初の街には各施設が揃い、宿舎・民家・雑貨屋は全村に置かれる。他の街で区画候補が揃いすぎたときは従来通り一部を間引く。新サービスには既存の施設や下記の支部を利用する。
 
 ```xml
 <Guilds>
@@ -79,14 +79,14 @@ public sealed class Visit : Request_Behavior
 </Services>
 ```
 
-- 上は [Guilds.xml](../Core/XML/Guilds.xml)、下は Services.xml。Custom 支部には対応する Service が一つ以上必要。料金は支部の `fee` が初期値。
+- 上は [Guilds.xml](../XML/Guilds.xml)、下は Services.xml。Custom 支部には対応する Service が一つ以上必要。料金は支部の `fee` が初期値。
 - `guild` を外すと会話に追加される。`role`、`facility`、情報屋限定の `broker`、必要好感度 `required`、好感度変化 `affinity` は会話専用。会話可能な距離、睡眠、敵対、指名手配も確認する。
 - 営業時間は `start` 時から `end` 時の直前まで。夜をまたげる。`once` は主人公ごとに一回。`note` は手帳、`skill` は行動技能の練習、`effect` と `power` は利用者への共通効能。`Service_Behavior.Available` は表示条件、`Execute` が成功した場合だけ本体が代金を徴収して標準効果を実行する。会話なら speaker、支部なら branch だけが渡される。
 - 情報屋の金額はルートの `hearsay`、`investigation`、`lesson`、`appraisal`、生物情報はレベルあたり `perLevel` G、情報屋のレベルに `extraLevels` を足したところまで。既に発見した対象を調べられる。`certainty` は高額調査が確実になる率。明確な情報を調査すれば確実になる。購入後の `GameMod.OnInformationBought` は話題と金額を渡す。
 
 ## 25・26　年ごとの事件と唯一品
 
-[HistoryEvents.xml](../Core/XML/HistoryEvents.xml) を初期史 1〜500 年、通常の年越し、死亡後の経過年で共用する。年次処理の終わりに事件 ID と年から独立して抽選する。
+[HistoryEvents.xml](../XML/HistoryEvents.xml) を初期史 1〜500 年、通常の年越し、死亡後の経過年で共用する。年次処理の終わりに事件 ID と年から独立して抽選する。
 
 ```xml
 <HistoryEvents>
@@ -107,7 +107,7 @@ public sealed class Visit : Request_Behavior
 
 ## 27　証言と討伐隊
 
-[Justice.xml](../Core/XML/Justice.xml) は `Law id="default"` を必須とし、`town` と `polity` に最後に一致した追加法令を優先する。
+[Justice.xml](../XML/Justice.xml) は `Law id="default"` を必須とし、`town` と `polity` に最後に一致した追加法令を優先する。
 
 ```xml
 <Justice>
@@ -124,7 +124,7 @@ public sealed class Visit : Request_Behavior
 
 ## 28　家族と王位
 
-[Races.xml](../Core/XML/Races.xml) の `gestation` は母親の妊娠期間、`infancy` と `youth` は子の出生から各段階が終わるまでの日数。種族別に上書きできる。1 年で 13 歳の規則は共通。
+[Races.xml](../XML/Races.xml) の `gestation` は母親の妊娠期間、`infancy` と `youth` は子の出生から各段階が終わるまでの日数。種族別に上書きできる。1 年で 13 歳の規則は共通。
 
 ```xml
 <Races>

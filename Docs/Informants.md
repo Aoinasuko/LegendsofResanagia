@@ -25,4 +25,4 @@
 
 [店の未鑑定品](Markets.md)　｜　[料理](Cooking.md)　｜　[製薬と製本](Workshop.md)　｜　[襲撃後の取引拒否](Justice.md)
 
-[情報の抽選と鑑定](../Society/Informants.cs)　｜　[会話と記録画面](../Interface/Informants.cs)　｜　[検証](../Checks/InformantChecks.cs)
+[情報の抽選と鑑定](../src/Society/Informants.cs)　｜　[会話と記録画面](../src/Interface/Informants.cs)　｜　[検証](../Test/InformantChecks.cs)

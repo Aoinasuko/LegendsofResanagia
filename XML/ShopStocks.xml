@@ -1,0 +1,34 @@
+<ShopStocks minDays="5" maxDays="7" unknown="30">
+  <Stock id="axe" shops="Market Smith" item="loggingAxe" count="1" chance="100"/>
+  <Stock id="spade" shops="Market Smith" item="shovel" count="1" chance="100"/>
+  <Stock id="pick" shops="Market Smith" item="pickaxe" count="1" chance="100"/>
+  <Stock id="rod" shops="Market" item="fishingRod" count="1" chance="100"/>
+  <Stock id="bait" shops="Market" item="fishingBait" count="8" chance="100"/>
+  <Stock id="baitTavern" shops="Tavern" item="fishingBait" count="4" chance="100"/>
+  <Stock id="blankScroll" shops="Market Magic" item="blankScroll" count="2" chance="100"/>
+  <Stock id="journal" shops="Market" item="journal" count="1" chance="100"/>
+  <Stock id="leatherJournal" shops="Market Magic" item="journal" rarity="Uncommon" count="1" chance="40"/>
+  <Stock id="silkJournal" shops="Market Magic" item="journal" rarity="Rare" count="1" chance="20"/>
+  <Stock id="silverJournal" shops="Market Magic" item="journal" rarity="Epic" count="1" chance="8"/>
+  <Stock id="giltJournal" shops="Market Magic" item="journal" rarity="Legendary" count="1" chance="3"/>
+  <Stock id="expedition.lantern" shops="Market" item="lantern" count="1" chance="100"/>
+  <Stock id="expedition.rope" shops="Market" item="rope" count="2" chance="100"/>
+  <Stock id="expedition.tinderbox" shops="Market" item="tinderbox" count="1" chance="52"/>
+  <Stock id="expedition.compass" shops="Market" item="compass" count="1" chance="34"/>
+  <Stock id="expedition.spyglass" shops="Market" item="spyglass" count="1" chance="20"/>
+  <Stock id="expedition.bandage" shops="Market Tavern" item="bandage" count="2" chance="70"/>
+  <Stock id="expedition.splint" shops="Market" item="splint" count="1" chance="48"/>
+  <Stock id="expedition.whetstone" shops="Market Smith" item="whetstone" count="1" chance="45"/>
+  <Stock id="expedition.sewingKit" shops="Market" item="sewingKit" count="1" chance="50"/>
+  <Stock id="expedition.waterskin" shops="Market Tavern" item="waterskin" count="1" chance="64"/>
+  <Stock id="expedition.bedroll" shops="Market Inn" item="bedroll" count="1" chance="36"/>
+  <Stock id="expedition.handbell" shops="Market" item="handbell" count="1" chance="32"/>
+  <Stock id="expedition.airBladder" shops="Market" item="airBladder" count="1" chance="45"/>
+  <Stock id="expedition.smellingSalts" shops="Market Tavern" item="smellingSalts" count="1" chance="40"/>
+  <Stock id="expedition.lampOil" shops="Market" item="lampOil" count="1" chance="80"/>
+  <Stock id="expedition.charcoalTablets" shops="Market Tavern" item="charcoalTablets" count="1" chance="44"/>
+  <Stock id="expedition.handLens" shops="Market" item="handLens" count="1" chance="35"/>
+  <Stock id="expedition.trailChalk" shops="Market" item="trailChalk" count="1" chance="42"/>
+  <Stock id="expedition.handWarmer" shops="Market Tavern" item="handWarmer" count="1" chance="50"/>
+  <Stock id="expedition.baitNet" shops="Market" item="baitNet" count="1" chance="35"/>
+</ShopStocks>

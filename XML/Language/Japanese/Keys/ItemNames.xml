@@ -1,0 +1,28 @@
+<Language>
+  <Text key="Items.OneEffect">{0}の{1}</Text>
+  <Text key="Items.TwoEffects">{0}の{1}の{2}</Text>
+  <Text key="Items.Unidentified">未鑑定の{0}</Text>
+  <Text key="Items.Bread">パン</Text>
+  <Text key="Items.ArrowBundle">{0}の矢 {1}本</Text>
+  <Text key="Items.FireArrow">火矢</Text>
+  <Text key="Items.FireOil">火油</Text>
+  <Text key="Items.StormOil">雷油</Text>
+  <Text key="Items.Learned">【品物の知識】{0}の使い方を覚えた。</Text>
+  <Text key="Items.Kind.Weapon">武器</Text>
+  <Text key="Items.Kind.Armor">防具</Text>
+  <Text key="Items.Kind.Food">食料</Text>
+  <Text key="Items.Kind.Torch">松明</Text>
+  <Text key="Items.Kind.Material">素材</Text>
+  <Text key="Items.Kind.Blood">血</Text>
+  <Text key="Items.Kind.Container">容器</Text>
+  <Text key="Items.Kind.Arrow">矢</Text>
+  <Text key="Items.Kind.Sign">看板</Text>
+  <Text key="Items.Kind.Cage">檻</Text>
+  <Text key="Items.Kind.Corpse">死体</Text>
+  <Text key="Items.Kind.Ingredient">食材</Text>
+  <Text key="Items.Kind.Tool">道具</Text>
+  <Text key="Items.Kind.Resource">資材</Text>
+  <Text key="Items.Kind.Seed">種</Text>
+  <Text key="Items.Kind.Wand">魔法杖</Text>
+  <Text key="Items.Kind.Journal">手帳</Text>
+</Language>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UniqueTools ancientChance="40">
+  <!-- 同じ型の候補から世界につき一つだけ選ぶ。source は Wonders.xml の効能の組。 -->
+  <Tool id="FlaskHealA" name="赤糸の霊薬" base="healing" source="Flask/Heal/火炎 Flask/Heal/電撃 Flask/Heal/毒 Flask/Heal/物理" />
+  <Tool id="FlaskManaA" name="青縞の霊薬" base="mana" source="Flask/Mana/火炎 Flask/Mana/電撃 Flask/Mana/毒 Flask/Mana/物理" />
+  <Tool id="FlaskAntidoteA" name="火蛇の霊薬" base="antidote" source="Flask/Antidote/火炎 Flask/Antidote/電撃 Flask/Antidote/毒 Flask/Antidote/物理" />
+  <Tool id="FlaskMealA" name="黄金麦の霊薬" base="healing" source="Flask/Meal/火炎 Flask/Meal/電撃 Flask/Meal/毒 Flask/Meal/物理" />
+  <Tool id="FlaskLampA" name="灯台守の霊薬" base="healing" source="Flask/Lamp/火炎 Flask/Lamp/電撃 Flask/Lamp/毒 Flask/Lamp/物理" />
+  <Tool id="FlaskAirA" name="七海の霊薬" base="healing" source="Flask/Air/火炎 Flask/Air/電撃 Flask/Air/毒 Flask/Air/物理" />
+  <Tool id="FlaskWardA" name="城門の霊薬" base="healing" source="Flask/Ward/火炎 Flask/Ward/電撃 Flask/Ward/毒 Flask/Ward/物理" />
+  <Tool id="FlaskRepairA" name="鍛冶屋の霊薬" base="healing" source="Flask/Repair/火炎 Flask/Repair/電撃 Flask/Repair/毒 Flask/Repair/物理" />
+  <Tool id="FlaskMapA" name="風見の霊薬" base="healing" source="Flask/Map/火炎 Flask/Map/電撃 Flask/Map/毒 Flask/Map/物理" />
+  <Tool id="FlaskRescueA" name="野戦の霊薬" base="healing" source="Flask/Rescue/火炎 Flask/Rescue/電撃 Flask/Rescue/毒 Flask/Rescue/物理" />
+  <Tool id="FlaskShelterA" name="火鉢の霊薬" base="healing" source="Flask/Shelter/火炎 Flask/Shelter/電撃 Flask/Shelter/毒 Flask/Shelter/物理" />
+  <Tool id="FlaskHealB" name="雪解けの霊薬" base="balm" source="Flask/Heal/氷結 Flask/Heal/精神 Flask/Heal/神聖 Flask/Heal/混沌 Flask/Heal/魔法" />
+  <Tool id="FlaskManaB" name="星雲の霊薬" base="mana" source="Flask/Mana/氷結 Flask/Mana/精神 Flask/Mana/神聖 Flask/Mana/混沌 Flask/Mana/魔法" />
+  <Tool id="FlaskAntidoteB" name="銀蛇の霊薬" base="antidote" source="Flask/Antidote/氷結 Flask/Antidote/精神 Flask/Antidote/神聖 Flask/Antidote/混沌 Flask/Antidote/魔法" />
+  <Tool id="FlaskMealB" name="白桃の霊薬" base="balm" source="Flask/Meal/氷結 Flask/Meal/精神 Flask/Meal/神聖 Flask/Meal/混沌 Flask/Meal/魔法" />
+  <Tool id="FlaskLampB" name="蛍火の霊薬" base="balm" source="Flask/Lamp/氷結 Flask/Lamp/精神 Flask/Lamp/神聖 Flask/Lamp/混沌 Flask/Lamp/魔法" />
+  <Tool id="FlaskAirB" name="人魚の霊薬" base="balm" source="Flask/Air/氷結 Flask/Air/精神 Flask/Air/神聖 Flask/Air/混沌 Flask/Air/魔法" />
+  <Tool id="FlaskWardB" name="聖堂の霊薬" base="balm" source="Flask/Ward/氷結 Flask/Ward/精神 Flask/Ward/神聖 Flask/Ward/混沌 Flask/Ward/魔法" />
+  <Tool id="FlaskRepairB" name="銀針の霊薬" base="balm" source="Flask/Repair/氷結 Flask/Repair/精神 Flask/Repair/神聖 Flask/Repair/混沌 Flask/Repair/魔法" />
+  <Tool id="FlaskMapB" name="道しるべの霊薬" base="balm" source="Flask/Map/氷結 Flask/Map/精神 Flask/Map/神聖 Flask/Map/混沌 Flask/Map/魔法" />
+  <Tool id="FlaskRescueB" name="慈愛の霊薬" base="balm" source="Flask/Rescue/氷結 Flask/Rescue/精神 Flask/Rescue/神聖 Flask/Rescue/混沌 Flask/Rescue/魔法" />
+  <Tool id="FlaskShelterB" name="羽毛の霊薬" base="balm" source="Flask/Shelter/氷結 Flask/Shelter/精神 Flask/Shelter/神聖 Flask/Shelter/混沌 Flask/Shelter/魔法" />
+  <Tool id="SatchelHealA" name="衛生兵の鞄" base="bag" source="Satchel/Heal/Weapon Satchel/Heal/Armor Satchel/Heal/Food Satchel/Heal/Material" />
+  <Tool id="SatchelManaA" name="魔剣士の鞄" base="bag" source="Satchel/Mana/Weapon Satchel/Mana/Armor Satchel/Mana/Food Satchel/Mana/Material" />
+  <Tool id="SatchelAntidoteA" name="毒見役の鞄" base="bag" source="Satchel/Antidote/Weapon Satchel/Antidote/Armor Satchel/Antidote/Food Satchel/Antidote/Material" />
+  <Tool id="SatchelMealA" name="兵糧係の鞄" base="bag" source="Satchel/Meal/Weapon Satchel/Meal/Armor Satchel/Meal/Food Satchel/Meal/Material" />
+  <Tool id="SatchelLampA" name="夜警の鞄" base="bag" source="Satchel/Lamp/Weapon Satchel/Lamp/Armor Satchel/Lamp/Food Satchel/Lamp/Material" />
+  <Tool id="SatchelAirA" name="潜水士の鞄" base="bag" source="Satchel/Air/Weapon Satchel/Air/Armor Satchel/Air/Food Satchel/Air/Material" />
+  <Tool id="SatchelWardA" name="番人の鞄" base="bag" source="Satchel/Ward/Weapon Satchel/Ward/Armor Satchel/Ward/Food Satchel/Ward/Material" />
+  <Tool id="SatchelRepairA" name="甲冑師の鞄" base="bag" source="Satchel/Repair/Weapon Satchel/Repair/Armor Satchel/Repair/Food Satchel/Repair/Material" />
+  <Tool id="SatchelMapA" name="測量士の鞄" base="bag" source="Satchel/Map/Weapon Satchel/Map/Armor Satchel/Map/Food Satchel/Map/Material" />
+  <Tool id="SatchelRescueA" name="救援隊の鞄" base="bag" source="Satchel/Rescue/Weapon Satchel/Rescue/Armor Satchel/Rescue/Food Satchel/Rescue/Material" />
+  <Tool id="SatchelShelterA" name="極地探検家の鞄" base="bag" source="Satchel/Shelter/Weapon Satchel/Shelter/Armor Satchel/Shelter/Food Satchel/Shelter/Material" />
+  <Tool id="SatchelHealB" name="巡礼医の鞄" base="dryBag" source="Satchel/Heal/Book Satchel/Heal/Scroll Satchel/Heal/Torch Satchel/Heal/Potion" />
+  <Tool id="SatchelManaB" name="占星術師の鞄" base="dryBag" source="Satchel/Mana/Book Satchel/Mana/Scroll Satchel/Mana/Torch Satchel/Mana/Potion" />
+  <Tool id="SatchelAntidoteB" name="薬草師の鞄" base="dryBag" source="Satchel/Antidote/Book Satchel/Antidote/Scroll Satchel/Antidote/Torch Satchel/Antidote/Potion" />
+  <Tool id="SatchelMealB" name="旅料理人の鞄" base="dryBag" source="Satchel/Meal/Book Satchel/Meal/Scroll Satchel/Meal/Torch Satchel/Meal/Potion" />
+  <Tool id="SatchelLampB" name="灯明師の鞄" base="dryBag" source="Satchel/Lamp/Book Satchel/Lamp/Scroll Satchel/Lamp/Torch Satchel/Lamp/Potion" />
+  <Tool id="SatchelAirB" name="船医の鞄" base="dryBag" source="Satchel/Air/Book Satchel/Air/Scroll Satchel/Air/Torch Satchel/Air/Potion" />
+  <Tool id="SatchelWardB" name="司祭の鞄" base="dryBag" source="Satchel/Ward/Book Satchel/Ward/Scroll Satchel/Ward/Torch Satchel/Ward/Potion" />
+  <Tool id="SatchelRepairB" name="時計師の鞄" base="dryBag" source="Satchel/Repair/Book Satchel/Repair/Scroll Satchel/Repair/Torch Satchel/Repair/Potion" />
+  <Tool id="SatchelMapB" name="地図職人の鞄" base="dryBag" source="Satchel/Map/Book Satchel/Map/Scroll Satchel/Map/Torch Satchel/Map/Potion" />
+  <Tool id="SatchelRescueB" name="慈善家の鞄" base="dryBag" source="Satchel/Rescue/Book Satchel/Rescue/Scroll Satchel/Rescue/Torch Satchel/Rescue/Potion" />
+  <Tool id="SatchelShelterB" name="仕立屋の鞄" base="dryBag" source="Satchel/Shelter/Book Satchel/Shelter/Scroll Satchel/Shelter/Torch Satchel/Shelter/Potion" />
+  <Tool id="scrollrationsA" name="遠足の巻物" base="lightScroll" source="Parchment/Always/rations Parchment/Day/rations Parchment/Above/rations Parchment/Town/rations Parchment/Journey/rations Parchment/Summer/rations" />
+  <Tool id="scrollbreadA" name="朝窯の巻物" base="lightScroll" source="Parchment/Always/bread Parchment/Day/bread Parchment/Above/bread Parchment/Town/bread Parchment/Journey/bread Parchment/Summer/bread" />
+  <Tool id="scrollpearA" name="梨園の巻物" base="lightScroll" source="Parchment/Always/pear Parchment/Day/pear Parchment/Above/pear Parchment/Town/pear Parchment/Journey/pear Parchment/Summer/pear" />
+  <Tool id="scrollfishA" name="大漁の巻物" base="lightScroll" source="Parchment/Always/fish Parchment/Day/fish Parchment/Above/fish Parchment/Town/fish Parchment/Journey/fish Parchment/Summer/fish" />
+  <Tool id="scrollporridgeA" name="朝粥の巻物" base="lightScroll" source="Parchment/Always/porridge Parchment/Day/porridge Parchment/Above/porridge Parchment/Town/porridge Parchment/Journey/porridge Parchment/Summer/porridge" />
+  <Tool id="scrollstewA" name="煮込みの巻物" base="lightScroll" source="Parchment/Always/stew Parchment/Day/stew Parchment/Above/stew Parchment/Town/stew Parchment/Journey/stew Parchment/Summer/stew" />
+  <Tool id="scrollmeatA" name="狩人の巻物" base="lightScroll" source="Parchment/Always/meat Parchment/Day/meat Parchment/Above/meat Parchment/Town/meat Parchment/Journey/meat Parchment/Summer/meat" />
+  <Tool id="scrolltorchA" name="点火の巻物" base="lightScroll" source="Parchment/Always/torch Parchment/Day/torch Parchment/Above/torch Parchment/Town/torch Parchment/Journey/torch Parchment/Summer/torch" />
+  <Tool id="scrollmoonSaltA" name="月塩の巻物" base="lightScroll" source="Parchment/Always/moonSalt Parchment/Day/moonSalt Parchment/Above/moonSalt Parchment/Town/moonSalt Parchment/Journey/moonSalt Parchment/Summer/moonSalt Parchment/Night/moonSalt Parchment/Underground/moonSalt Parchment/Wilderness/moonSalt Parchment/Alone/moonSalt Parchment/Winter/moonSalt Parchment/Rest/moonSalt" />
+  <Tool id="scrollredCoralA" name="珊瑚礁の巻物" base="lightScroll" source="Parchment/Always/redCoral Parchment/Day/redCoral Parchment/Above/redCoral Parchment/Town/redCoral Parchment/Journey/redCoral Parchment/Summer/redCoral Parchment/Night/redCoral Parchment/Underground/redCoral Parchment/Wilderness/redCoral Parchment/Alone/redCoral Parchment/Winter/redCoral Parchment/Rest/redCoral" />
+  <Tool id="scrollamberA" name="琥珀灯の巻物" base="lightScroll" source="Parchment/Always/amber Parchment/Day/amber Parchment/Above/amber Parchment/Town/amber Parchment/Journey/amber Parchment/Summer/amber Parchment/Night/amber Parchment/Underground/amber Parchment/Wilderness/amber Parchment/Alone/amber Parchment/Winter/amber Parchment/Rest/amber" />
+  <Tool id="scrollringA" name="指輪職人の巻物" base="lightScroll" source="Parchment/Always/ring Parchment/Day/ring Parchment/Above/ring Parchment/Town/ring Parchment/Journey/ring Parchment/Summer/ring Parchment/Night/ring Parchment/Underground/ring Parchment/Wilderness/ring Parchment/Alone/ring Parchment/Winter/ring Parchment/Rest/ring" />
+  <Tool id="scrollhealingA" name="薬棚の補充の巻物" base="lightScroll" source="Parchment/Always/healing Parchment/Day/healing Parchment/Above/healing Parchment/Town/healing Parchment/Journey/healing Parchment/Summer/healing Parchment/Night/healing Parchment/Underground/healing Parchment/Wilderness/healing Parchment/Alone/healing Parchment/Winter/healing Parchment/Rest/healing" />
+  <Tool id="scrollmanaA" name="魔力瓶の巻物" base="lightScroll" source="Parchment/Always/mana Parchment/Day/mana Parchment/Above/mana Parchment/Town/mana Parchment/Journey/mana Parchment/Summer/mana Parchment/Night/mana Parchment/Underground/mana Parchment/Wilderness/mana Parchment/Alone/mana Parchment/Winter/mana Parchment/Rest/mana" />
+  <Tool id="scrollantidoteA" name="蛇の解毒の巻物" base="lightScroll" source="Parchment/Always/antidote Parchment/Day/antidote Parchment/Above/antidote Parchment/Town/antidote Parchment/Journey/antidote Parchment/Summer/antidote Parchment/Night/antidote Parchment/Underground/antidote Parchment/Wilderness/antidote Parchment/Alone/antidote Parchment/Winter/antidote Parchment/Rest/antidote" />
+  <Tool id="scrolllightScrollA" name="写し火の巻物" base="lightScroll" source="Parchment/Always/lightScroll Parchment/Day/lightScroll Parchment/Above/lightScroll Parchment/Town/lightScroll Parchment/Journey/lightScroll Parchment/Summer/lightScroll Parchment/Night/lightScroll Parchment/Underground/lightScroll Parchment/Wilderness/lightScroll Parchment/Alone/lightScroll Parchment/Winter/lightScroll Parchment/Rest/lightScroll" />
+  <Tool id="scrollloreScrollA" name="鑑定士の巻物" base="lightScroll" source="Parchment/Always/loreScroll Parchment/Day/loreScroll Parchment/Above/loreScroll Parchment/Town/loreScroll Parchment/Journey/loreScroll Parchment/Summer/loreScroll Parchment/Night/loreScroll Parchment/Underground/loreScroll Parchment/Wilderness/loreScroll Parchment/Alone/loreScroll Parchment/Winter/loreScroll Parchment/Rest/loreScroll" />
+  <Tool id="scrollrationsB" name="夜食の巻物" base="lightScroll" source="Parchment/Night/rations Parchment/Underground/rations Parchment/Wilderness/rations Parchment/Alone/rations Parchment/Winter/rations Parchment/Rest/rations" />
+  <Tool id="scrollbreadB" name="夜窯の巻物" base="lightScroll" source="Parchment/Night/bread Parchment/Underground/bread Parchment/Wilderness/bread Parchment/Alone/bread Parchment/Winter/bread Parchment/Rest/bread" />
+  <Tool id="scrollpearB" name="月梨の巻物" base="lightScroll" source="Parchment/Night/pear Parchment/Underground/pear Parchment/Wilderness/pear Parchment/Alone/pear Parchment/Winter/pear Parchment/Rest/pear" />
+  <Tool id="scrollfishB" name="夜釣りの巻物" base="lightScroll" source="Parchment/Night/fish Parchment/Underground/fish Parchment/Wilderness/fish Parchment/Alone/fish Parchment/Winter/fish Parchment/Rest/fish" />
+  <Tool id="scrollporridgeB" name="夜粥の巻物" base="lightScroll" source="Parchment/Night/porridge Parchment/Underground/porridge Parchment/Wilderness/porridge Parchment/Alone/porridge Parchment/Winter/porridge Parchment/Rest/porridge" />
+  <Tool id="scrollstewB" name="深鍋の巻物" base="lightScroll" source="Parchment/Night/stew Parchment/Underground/stew Parchment/Wilderness/stew Parchment/Alone/stew Parchment/Winter/stew Parchment/Rest/stew" />
+  <Tool id="scrollmeatB" name="燻製の巻物" base="lightScroll" source="Parchment/Night/meat Parchment/Underground/meat Parchment/Wilderness/meat Parchment/Alone/meat Parchment/Winter/meat Parchment/Rest/meat" />
+  <Tool id="scrolltorchB" name="種火の巻物" base="lightScroll" source="Parchment/Night/torch Parchment/Underground/torch Parchment/Wilderness/torch Parchment/Alone/torch Parchment/Winter/torch Parchment/Rest/torch" />
+  <Tool id="endlessJournal" name="尽きぬ頁の旅の手帳" base="journal" source="Journal/Endless" />
+  <!-- 古代限定。専用の動作または共通効能を参照する。interval は再使用までのターン数。 -->
+  <Tool id="goldUrn" name="錬金術の壺" base="alchemyUrn" source="Transmute" ancientOnly="true" power="75" />
+  <Tool id="sunTorch" name="消えない松明" base="torch" source="EternalTorch" ancientOnly="true" />
+  <Tool id="moonLantern" name="消えないランタン" base="lantern" source="EternalLantern" ancientOnly="true" />
+  <Tool id="infiniteWand" name="無尽の魔法杖" base="wand" source="InfiniteWand" ancientOnly="true" />
+  <Tool id="phoenixFeather" name="不死鳥の羽根" base="greatFeather" source="Regrow" ancientOnly="true" power="1" interval="720" />
+  <Tool id="glassEye" name="水晶の義眼" base="artificialEye" source="Infrared" ancientOnly="true" power="18" interval="40" />
+  <Tool id="windFlute" name="風の笛" base="flute" source="Haste" ancientOnly="true" power="9" interval="48" />
+  <Tool id="oakHorn" name="王の角笛" base="warHorn" source="Rally" ancientOnly="true" power="6" interval="36" />
+  <Tool id="silkFan" name="妖精の扇" base="foldingFan" source="Invisibility" ancientOnly="true" power="10" interval="72" />
+  <Tool id="starCompass" name="星の羅針盤" base="astrolabe" source="Map" ancientOnly="true" power="2" interval="144" />
+  <Tool id="gemRod" name="鉱脈の振り子" base="pendulum" source="Prospect" ancientOnly="true" power="8" interval="24" />
+  <Tool id="timeGlass" name="時借りの砂時計" base="hourglass" source="BorrowedTime" ancientOnly="true" power="12" interval="36" />
+  <Tool id="rainBell" name="雨乞いの鈴" base="rainChime" source="Douse" ancientOnly="true" power="1" interval="8" />
+  <Tool id="seedPouch" name="春の種袋" base="seedPurse" source="Ripen" ancientOnly="true" power="6" interval="144" />
+  <Tool id="frostCup" name="月氷の杯" base="chalice" source="Mana" ancientOnly="true" power="40" interval="72" />
+  <Tool id="seaShell" name="深海の巻貝" base="conch" source="Air" ancientOnly="true" power="16" interval="12" />
+  <Tool id="saintCloth" name="聖者の布" base="linenVeil" source="Staunch" ancientOnly="true" power="12" interval="20" />
+  <Tool id="serpentFang" name="白蛇の牙" base="fang" source="Antidote" ancientOnly="true" power="40" interval="60" />
+  <Tool id="sunMirror" name="日輪の鏡" base="bronzeMirror" source="PurgeStone" ancientOnly="true" power="12" interval="48" />
+  <Tool id="loomNeedle" name="星縫いの針" base="needle" source="Repair" ancientOnly="true" power="30" interval="72" />
+  <Tool id="brassKey" name="真鍮の鍵" base="wardKey" source="DispelTraps" ancientOnly="true" power="5" interval="84" />
+  <Tool id="dreamPillow" name="夢渡りの枕" base="pillow" source="Food" ancientOnly="true" power="50" interval="144" />
+  <Tool id="gateDie" name="門の賽子" base="carvedDie" source="Blink" ancientOnly="true" power="6" interval="24" />
+  <Tool id="thunderDrum" name="雷鳴の太鼓" base="drum" source="Storm" ancientOnly="true" power="14" interval="60" />
+  <Tool id="sacredSeal" name="聖域の印" base="stamp" source="Ward" ancientOnly="true" power="12" interval="90" />
+  <Tool id="inkQuill" name="記憶の羽根ペン" base="quill" source="Identify" ancientOnly="true" power="1" interval="72" />
+  <Tool id="wolfMask" name="狼の仮面" base="wolfVisor" source="Telepathy" ancientOnly="true" power="18" interval="48" />
+  <Tool id="arcBattery" name="魔力の蓄電器" base="manaCell" source="Charge" ancientOnly="true" power="8" interval="96" />
+  <Tool id="hearthStone" name="炉心石" base="worryStone" source="Shelter" ancientOnly="true" power="30" interval="36" />
+  <Tool id="lifeChime" name="命の風鈴" base="windChimes" source="Rescue" ancientOnly="true" power="28" interval="84" />
+</UniqueTools>

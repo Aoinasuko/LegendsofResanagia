@@ -26,4 +26,4 @@
 
 反乱度は 3 時間ごとに通常 ＋9、待遇改善中は −3。空腹度が 25 以下ならさらに ＋12、傷があれば ＋4 される。70 以上になると警告が出る。100 に達すると拘束が解け、反乱を起こして旅人を狙う。旅人が死亡し世代が交代すると、残っていた拘束は解除される。
 
-[状態と時間経過](../Society/Detention.cs) ／ [操作](../Interface/Captives.cs) ／ [検証](../Checks/FieldChecks.cs)
+[状態と時間経過](../src/Society/Detention.cs) ／ [操作](../src/Interface/Captives.cs) ／ [検証](../Test/FieldChecks.cs)

@@ -1,0 +1,63 @@
+<Language>
+  <Def id="Infrared" itemName="Heat Vision" />
+  <Def id="Telepathy" itemName="Telepathy" />
+  <Def id="Invisibility" itemName="Invisibility" />
+  <Def id="SensoryShock" itemName="Numbness" />
+  <Def id="Survey" itemName="Surveying" />
+  <Def id="Dowsing" itemName="Dowsing" />
+  <Def id="TreasureHunt" itemName="Treasure Seeking" />
+  <Def id="TrapSense" itemName="Chest Sight" />
+  <Def id="Heritage" itemName="Memories" />
+  <Def id="Trail" itemName="Guidance" />
+  <Def id="Anchor" itemName="Return" />
+  <Def id="Tripwire" itemName="Shadow Binding" />
+  <Def id="Snare" itemName="Quicksand" />
+  <Def id="FaminePact" itemName="Hunger" />
+  <Def id="Deadeye" itemName="Marksmanship" />
+  <Def id="EvasionDance" itemName="Evasion" />
+  <Def id="BorrowedTime" itemName="Pendulums" />
+  <Def id="ManaDebt" itemName="Mana Debt" />
+  <Def id="Sanctuary" itemName="Fasting" />
+  <Def id="Nightmare" itemName="Nightmares" />
+  <Def id="Reprieve" itemName="Reprieve" />
+  <Def id="BurningWill" itemName="Fortitude" />
+  <Def id="Crystallize" itemName="Crystallization" />
+  <Def id="Molt" itemName="Molting" />
+  <Def id="Panic" itemName="Panic" />
+  <Def id="TransmutePain" itemName="Pain Conversion" />
+  <Def id="MindOverBody" itemName="Phantom Limbs" />
+  <Def id="Catalysis" itemName="Catalysis" />
+  <Def id="Shiver" itemName="Chills" />
+  <Def id="Afterglow" itemName="Afterglow" />
+  <Def id="Execution" itemName="Execution" />
+  <Def id="Mercy" itemName="Mercy" />
+  <Def id="Shackle" itemName="Crushing" />
+  <Def id="MirrorStrike" itemName="Shield Breaking" />
+  <Def id="CoinShot" itemName="Coin Shot" />
+  <Def id="DreamFeast" itemName="Dream Eating" />
+  <Def id="NullStrike" itemName="Emptiness" />
+  <Def id="PackStrike" itemName="Isolation" />
+  <Def id="WallPin" itemName="Entrapment" />
+  <Def id="FrostShock" itemName="Flash Freezing" />
+  <Def id="Rescribe" itemName="Bookbinding" />
+  <Def id="SpellTrade" itemName="Spell Transfer" />
+  <Def id="Unbind" itemName="Unbinding" />
+  <Def id="Temper" itemName="Smelting" />
+  <Def id="Featherweight" itemName="Featherweight" />
+  <Def id="BrittleWand" itemName="Wand Cracking" />
+  <Def id="CollectTithe" itemName="Tithes" />
+  <Def id="DryRation" itemName="Drying" />
+  <Def id="Germinate" itemName="Sprouting" />
+  <Def id="Distill" itemName="Distillation" />
+  <Def id="TreasureTax" itemName="Alchemy" />
+  <Def id="Kindling" itemName="Kindling" />
+  <Def id="Fumigate" itemName="Weed Control" />
+  <Def id="Pollinate" itemName="Pollination" />
+  <Def id="Mildew" itemName="Mildew" />
+  <Def id="FallFruit" itemName="Fruit Renewal" />
+  <Def id="Prolong" itemName="Lingering" />
+  <Def id="Inversion" itemName="Trap Seizure" />
+  <Def id="Discharge" itemName="Early Release" />
+  <Def id="Deflection" itemName="Substitution" />
+  <Def id="Regrow" itemName="Regrowth" />
+</Language>

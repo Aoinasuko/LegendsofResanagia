@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="goldUrn01" origin="The ancient potter {name} mixed gold dust into the clay. The first coin was a loose brick from the kiln." />
+  <Def id="goldUrn02" origin="In the famine, {name} turned the palace silver into coins to buy back the wheat." />
+  <Def id="goldUrn03" origin="A ledger vanished from the shop of {name} the money changer. A coin in the urn bore the crest of its cover." />
+  <Def id="goldUrn04" origin="The pirate {name} gave this urn to a crew forever fighting over the spoils." />
+  <Def id="goldUrn05" origin="Fearing revolt, the ancient king {name} fed every sword in the armory to this urn." />
+  <Def id="goldUrn06" origin="“Keep my ashes out of the urn,” wrote {name} the alchemist. The apprentices knew why." />
+  <Def id="goldUrn07" origin="Whenever the pilgrim {name} ran short of coin, a pair of worn shoes went into the urn." />
+  <Def id="goldUrn08" origin="By morning the copper patch {name} the tinker had fitted inside lay loose as a gold coin." />
+  <Def id="goldUrn09" origin="The weaver {name} saved the gold from every scrap of cloth and eventually bought the whole cloth market." />
+  <Def id="goldUrn10" origin="The gravedigger {name} found thirty-two gold coins in this urn, each bearing the shape of an ancient tooth." />
+
+  <Def id="sunTorch01" origin="The ancient runner {name} carried this sacred flame. The stadium is forest again, but the flame burns on." />
+  <Def id="sunTorch02" origin="The smith {name} is said to have held this torch up to a yawning dragon." />
+  <Def id="sunTorch03" origin="For generations the family of {name} lit each bride’s hearth from this torch." />
+  <Def id="sunTorch04" origin="Lost in the snow, {name} begged the sun for mercy. The dawn took root in a branch." />
+  <Def id="sunTorch05" origin="Inside the royal tomb {name} saw a guard still holding this flame after a thousand years." />
+  <Def id="sunTorch06" origin="A red glow dancing on the lake bed led {name} to this torch in a drowned temple." />
+  <Def id="sunTorch07" origin="At the fire festival {name} lit a wick spun from a comet’s tail. The festival has never ended." />
+  <Def id="sunTorch08" origin="The miner {name} held this through seven days under a cave-in. The handle bears no scorch marks." />
+  <Def id="sunTorch09" origin="The keeper {name} asked a spirit for one night of rest. The spirit still tends the fire." />
+  <Def id="sunTorch10" origin="To guide a lover swimming the strait, {name} planted a sun that never sets on the headland." />
+
+  <Def id="moonLantern01" origin="The ancient lighthouse keeper {name} laid a full moon over the flame. The oil can has long since rusted." />
+  <Def id="moonLantern02" origin="Left behind by {name} on night watch, this lamp lit the road long after the gate crumbled." />
+  <Def id="moonLantern03" origin="The glassblower {name} blew solstice moonlight into the panes. Even on cloudy nights they shine silver." />
+  <Def id="moonLantern04" origin="A firefly guided a lost child named {name} home and left this light as a parting gift." />
+  <Def id="moonLantern05" origin="{name} borrowed a lamp from the moon hare for one night. On the moon it is still that night." />
+  <Def id="moonLantern06" origin="The ancient scribe {name} copied star charts by this lamp. Stars appeared on the ceiling each night." />
+  <Def id="moonLantern07" origin="Those seeking the wreck of {name} followed a light that bobbed like a walker beneath the waves." />
+  <Def id="moonLantern08" origin="The courier {name} crossed the polar night with this lamp. Every village on the route is carved into its handle." />
+  <Def id="moonLantern09" origin="During an eclipse {name} opened an empty lantern and the missing moon fled inside." />
+  <Def id="moonLantern10" origin="When the puppet show was over, {name} packed away the screen but left the audience the light." />
+
+  <Def id="infiniteWand01" origin="The ancient sage {name} learned just one spell in a lifetime and carved every last detail into this wand." />
+  <Def id="infiniteWand02" origin="The last incantation of {name} the mage echoes endlessly inside the wand." />
+  <Def id="infiniteWand03" origin="{name} caught a single letter falling from heaven and sealed it in the tip. It still radiates power." />
+  <Def id="infiniteWand04" origin="A hundred mages drew lots around this wand. The great spell of {name} won." />
+  <Def id="infiniteWand05" origin="The wand maker {name} joined the end of a spell to its beginning in a ring inside the gem." />
+  <Def id="infiniteWand06" origin="The ancient examiner {name} promised to pass anyone who exhausted this wand. Nobody graduated." />
+  <Def id="infiniteWand07" origin="Expelled from the academy, {name} hid a lifetime of research in one wand before the confiscation." />
+  <Def id="infiniteWand08" origin="A captive artisan put the long incantation of the sorcerer king {name} within a flick of the wrist." />
+  <Def id="infiniteWand09" origin="{name} dipped a branch into a bottomless spring of mana. It remembers only the first spell it touched." />
+  <Def id="infiniteWand10" origin="When {name} died in the tower, every book went blank and one spell took up residence in this wand." />
+
+  <Def id="phoenixFeather01" origin="The one-armed archer {name} spared a phoenix. At dawn the archer picked up this feather with both hands." />
+  <Def id="phoenixFeather02" origin="When {name} the ancient physician sifted phoenix ashes, a single feather sprouted." />
+  <Def id="phoenixFeather03" origin="A hatchling rescued by {name} gave this feather in thanks. It restored a lost finger down to a scar on the nail." />
+  <Def id="phoenixFeather04" origin="The wooden leg of {name} the carver sprouted leaves. Inside was a lining of phoenix down." />
+  <Def id="phoenixFeather05" origin="Each time the bladesmith {name} lost a finger, the firebird nesting in the forge shed a feather." />
+  <Def id="phoenixFeather06" origin="After regaining a foot with this feather, {name} danced the first dance of the phoenix." />
+  <Def id="phoenixFeather07" origin="After escaping the scaffold, {name} heard wings beating all the while a severed ear grew back." />
+  <Def id="phoenixFeather08" origin="The goldsmith {name} fashioned golden wings for a maimed phoenix and received a living hand in return." />
+  <Def id="phoenixFeather09" origin="{name} found this feather on an old battlefield beside a heap of abandoned prosthetic arms." />
+  <Def id="phoenixFeather10" origin="The healer {name} used this quill to document regrowth. Even the words grew back when erased." />
+
+  <Def id="glassEye01" origin="The ancient scout {name} fitted crystal in an empty socket and saw the warmth of soldiers hidden in the snow." />
+  <Def id="glassEye02" origin="The glassworker {name} trapped the hottest color of the furnace in this eye. It still paints heat in colors." />
+  <Def id="glassEye03" origin="The innkeeper {name} set a place even for invisible guests. One eye was said to be crystal." />
+  <Def id="glassEye04" origin="Deep in a glacier the hunter {name} polished this eye to foil the vanishing trick of the snow fox." />
+  <Def id="glassEye05" origin="When the ancient judge {name} pointed at the empty witness stand, the hidden sorcerer surrendered." />
+  <Def id="glassEye06" origin="The smith {name} watched steel cool through this eye. One night a human glow appeared in the corner." />
+  <Def id="glassEye07" origin="Only {name} could paint the unseen monarch. The court painter left this eye in a paint box." />
+  <Def id="glassEye08" origin="A crystal dragon lent this eye to a blind friend named {name}. The dragon waits with one eye closed." />
+  <Def id="glassEye09" origin="With this eye {name} won a wager by counting the fairies hiding in the steam." />
+  <Def id="glassEye10" origin="When the gatekeeper {name} died, thieves who could vanish were the first to come for this eye." />
+
+  <Def id="windFlute01" origin="The piper {name} taught the tailwind the finger holes. Now the wind starts the tune first." />
+  <Def id="windFlute02" origin="The herald {name} played this flute and brought news of peace ahead of the messenger arrow." />
+  <Def id="windFlute03" origin="The shepherd {name} won this racing a child of the wind. The sheep never caught up again." />
+  <Def id="windFlute04" origin="{name} carved this from a storm-broken mast. It catches the wind even on land." />
+  <Def id="windFlute05" origin="While the wandering minstrel {name} played a single tune, the procession crossed three borders." />
+  <Def id="windFlute06" origin="{name} spent the horse money on this flute and was barred from the races the next day." />
+  <Def id="windFlute07" origin="The spirit {name} blew the first spring wind through a reed to hurry winter along." />
+  <Def id="windFlute08" origin="The tracks of {name} fleeing an avalanche double in stride where the flute began to play." />
+  <Def id="windFlute09" origin="When the ancient dancer {name} kept time on this flute, feet outpaced their shadows." />
+  <Def id="windFlute10" origin="The thief {name} sold the secret of a swift escape. The guard who paid received this flute." />
+
+  <Def id="oakHorn01" origin="When the defeated king {name} sounded one last call, the scattered banners rallied on the hill." />
+  <Def id="oakHorn02" origin="Lost in fog and parted from companions, {name} received this oak horn from the forest king." />
+  <Def id="oakHorn03" origin="After each storm the fleet of {name} followed the horn home to port." />
+  <Def id="oakHorn04" origin="The ancient princess {name} called seven brothers scattered across the realm to dinner with this horn." />
+  <Def id="oakHorn05" origin="The hound keeper {name} took this on a royal hunt. Every dog and every attendant came back." />
+  <Def id="oakHorn06" origin="To summon companions in the maze, {name} threaded a sound through the passages in place of twine." />
+  <Def id="oakHorn07" origin="At the king’s funeral {name} blew this horn and the old guard mustered with the step of youth." />
+  <Def id="oakHorn08" origin="{name} carved the names of comrades around the rim. Each parting added another name." />
+  <Def id="oakHorn09" origin="Beneath the great oak, {name} and friends swore always to answer three calls of the horn." />
+  <Def id="oakHorn10" origin="Just before the watchtower fell, {name} gathered the entire company on the far bank with this horn." />
+
+  <Def id="silkFan01" origin="The fairy {name} held a ball where another guest vanished with each flick of the fan." />
+  <Def id="silkFan02" origin="The spy {name} left this in the royal bedchamber. Nobody saw the spy enter." />
+  <Def id="silkFan03" origin="The weaver {name} wove in the instant when morning mist dissolves." />
+  <Def id="silkFan04" origin="Whenever the shy singer {name} took the stage, only a voice remained." />
+  <Def id="silkFan05" origin="{name} meant to hide a blush. Even the gown vanished from the mirror." />
+  <Def id="silkFan06" origin="{name} found this chasing butterflies. Even the flowers downwind were said to vanish." />
+  <Def id="silkFan07" origin="The fairies banned just one thing from the hide-and-seek games of {name}. This fan." />
+  <Def id="silkFan08" origin="On the walks of the reclusive queen {name}, only the rustle of a fan betrayed her presence." />
+  <Def id="silkFan09" origin="{name} tried to paint a fairy waving this fan. The finished painting was a landscape." />
+  <Def id="silkFan10" origin="{name} found it backstage. The curtain rose to footsteps on an empty stage." />
+
+  <Def id="starCompass01" origin="The captain {name} traced the shores into this compass one night when stars covered the sea." />
+  <Def id="starCompass02" origin="The mapmaker {name} asked the pole star for directions. Its reply appeared beneath the needle." />
+  <Def id="starCompass03" origin="This compass saved {name} in the desert by showing even the roads buried in sand." />
+  <Def id="starCompass04" origin="{name} fashioned the needle from a meteorite. It remembers looking down upon the world." />
+  <Def id="starCompass05" origin="The stars gave {name} this little world for returning a lost star to the sky." />
+  <Def id="starCompass06" origin="The surveyor {name} left this behind. Islands appeared overnight on a blank chart." />
+  <Def id="starCompass07" origin="Forbidden to travel, Prince {name} spun this needle in the tower to learn what lay beyond the border." />
+  <Def id="starCompass08" origin="{name} untied this from a migrating bird. It knew the way well enough to return the next year." />
+  <Def id="starCompass09" origin="The expedition of {name} reached the end of the white sea and proved the compass chart true." />
+  <Def id="starCompass10" origin="The dial of {name} the stargazer traced the rivers of earth alongside the Milky Way." />
+
+  <Def id="gemRod01" origin="The miner {name} hung a wedding ring on a thread. It swung toward a vein of gold." />
+  <Def id="gemRod02" origin="Looking for a lost silver coin, {name} found a silver mine instead." />
+  <Def id="gemRod03" origin="A whisker from the dragon {name} draws this pendulum toward rock that harbors gems." />
+  <Def id="gemRod04" origin="The mason {name} swung this over every paving stone. No gems remain in the road." />
+  <Def id="gemRod05" origin="The foreman of {name} served meat to the miners only on days the pendulum swung." />
+  <Def id="gemRod06" origin="The smith {name} made this to find iron. Its strongest pull was beneath the family forge." />
+  <Def id="gemRod07" origin="The mining magnate {name} adorned its weight with gems received as tribute." />
+  <Def id="gemRod08" origin="{name} fished this out of an underground lake. Even ashore the line pulled toward the cliff." />
+  <Def id="gemRod09" origin="The goldsmith {name} gave this to a daughter so she could find a gold vein for her dowry." />
+  <Def id="gemRod10" origin="The last wall {name} pointed to concealed a seam of the same blue stone as the pendulum." />
+
+  <Def id="timeGlass01" origin="The chronically late wizard {name} devised a way to borrow a little of tomorrow morning." />
+  <Def id="timeGlass02" origin="{name} turned the glass before a duel. It was over in the blink of an eye." />
+  <Def id="timeGlass03" origin="In the workshop of {name}, the other clocks fell behind only while this sand ran." />
+  <Def id="timeGlass04" origin="The midwife {name} borrowed moment after moment until a newborn took a breath." />
+  <Def id="timeGlass05" origin="To paint the setting sun, {name} saved spare minutes from noon in this glass." />
+  <Def id="timeGlass06" origin="This was the advance {name} received in a bargain with Death. Each grain bears a tiny number." />
+  <Def id="timeGlass07" origin="The orchestra of {name} played only the final bar to the beat of this hourglass." />
+  <Def id="timeGlass08" origin="When the gates shut at dawn, {name} used these sands to slip the last refugees through." />
+  <Def id="timeGlass09" origin="The scholar {name} borrowed time once spent asleep to finish a book." />
+  <Def id="timeGlass10" origin="The sand spirit {name} gathered the time travelers lost wandering off the road." />
+
+  <Def id="rainBell01" origin="As fire reached the belfry, only the little bell rung by {name} called down rain." />
+  <Def id="rainBell02" origin="The rainmaker {name} coated the first raindrop in silver and hung it inside this bell." />
+  <Def id="rainBell03" origin="The spring spirit {name} saved from a forest fire swore to come at a single chime." />
+  <Def id="rainBell04" origin="The firefighter {name} wore this bell at the hip. Running alone drenched the road." />
+  <Def id="rainBell05" origin="In a drought {name} cast this down a dry well. The sound of rain rose from below." />
+  <Def id="rainBell06" origin="{name} left this bell in a village that feared dragon fire. The scorch marks stop around it." />
+  <Def id="rainBell07" origin="This bell fell from the collar of the water dragon {name}. A drop always hangs from the clapper." />
+  <Def id="rainBell08" origin="The pyrotechnician {name} gave it to an apprentice. Not one firework went up that first night." />
+  <Def id="rainBell09" origin="The priestess {name} rang it as the shrine burned. It was found in wet ashes." />
+  <Def id="rainBell10" origin="The cloud herder {name} called the flock with this bell. The heaviest rainclouds came first." />
+
+  <Def id="seedPouch01" origin="Buried in winter, the gardener {name} had the only grave to bloom overnight." />
+  <Def id="seedPouch02" origin="The farmer {name} stitched the first day of spring into the bottom of the pouch." />
+  <Def id="seedPouch03" origin="The seed pouch {name} recovered from a bird held a whole southern growing season." />
+  <Def id="seedPouch04" origin="When {name} shook this pouch in a starving village, the wheat grew taller than the villagers." />
+  <Def id="seedPouch05" origin="The woodland spirit {name} tucked the growth rings of a felled forest into this pouch." />
+  <Def id="seedPouch06" origin="{name} sowed seeds before a nap and woke in time to dine in their shade." />
+  <Def id="seedPouch07" origin="The herbalist {name} told only a daughter why the garden grew back as soon as it was picked." />
+  <Def id="seedPouch08" origin="{name} borrowed this fairy pouch for one night to cover the ruined walls in ivy." />
+  <Def id="seedPouch09" origin="The hundred flowers {name} raised for a wedding had only two leaves each that morning." />
+  <Def id="seedPouch10" origin="The miller {name} hung this pouch on a sail. With every turn the grain grew taller." />
+
+  <Def id="frostCup01" origin="Out of mana, {name} drew water from a moonlit lake. The water and cup froze as one." />
+  <Def id="frostCup02" origin="The court mage {name} drank from this between great rites. White frost rims the lip." />
+  <Def id="frostCup03" origin="Carving moon ice, {name} recovered the mana of the final cut in one sip." />
+  <Def id="frostCup04" origin="The snow queen {name} passed this cup among the mages who lit the palace." />
+  <Def id="frostCup05" origin="Crossing the desert, {name} renewed the nightly wards on the chill of this cup alone." />
+  <Def id="frostCup06" origin="The shard of ice {name} found during an eclipse gathered drops of clear dew at the sound of spells." />
+  <Def id="frostCup07" origin="The master of {name} kept this cup on the shelf until the apprentice had spent every spell." />
+  <Def id="frostCup08" origin="{name} was disqualified from the magic games for drinking water from this cup at halftime." />
+  <Def id="frostCup09" origin="{name} found this in a glacial temple. The base reads, “For the rest of your prayer.”" />
+  <Def id="frostCup10" origin="The mage {name} kept this cup at the bedside to fuel spells even in dreams." />
+
+  <Def id="seaShell01" origin="Before each dive the pearl fisher {name} blew a breath of sky into this shell." />
+  <Def id="seaShell02" origin="The mermaid {name} sent this shell to a friend on land with an invitation to an undersea wedding." />
+  <Def id="seaShell03" origin="Shipwrecked, {name} held this to an ear. Fresh air came out in place of the sound of waves." />
+  <Def id="seaShell04" origin="{name} discovered this in a sea cave. A little storm rumbles deep in the spiral." />
+  <Def id="seaShell05" origin="The shipwright {name} kept this shell between the teeth while repairing the hull underwater." />
+  <Def id="seaShell06" origin="At a diving contest {name} stayed under until after sunset. The judges went home first." />
+  <Def id="seaShell07" origin="This bears the seal of {name}, courier of the sunken city. The last delivery was to a coral tower." />
+  <Def id="seaShell08" origin="After escaping a flooded cell, {name} sought whoever had slipped this shell through the bars." />
+  <Def id="seaShell09" origin="One bubble breathed by the sleeping sea dragon {name} is trapped inside." />
+  <Def id="seaShell10" origin="The fisher {name} sang shanties through this shell while mending nets underwater." />
+
+  <Def id="saintCloth01" origin="Saint {name} tore off a sleeve on the battlefield. Even after the last soldier stopped bleeding it was white." />
+  <Def id="saintCloth02" origin="The weaver {name} taught the threads to draw together around a bleeding wound." />
+  <Def id="saintCloth03" origin="This cloth saved the barber {name} after a close shave with the king’s throat." />
+  <Def id="saintCloth04" origin="{name} pressed this cloth to the enemy general’s wound. The bleeding and the war ended together." />
+  <Def id="saintCloth05" origin="Saint {name} wrapped a pricked finger in this cloth. Even the blood on the thorn vanished." />
+  <Def id="saintCloth06" origin="The dueling ground physician {name} tied a knot in the hem each time it stopped bleeding." />
+  <Def id="saintCloth07" origin="The pilgrim {name} bound a wolf’s wounded leg. At dawn the wolf brought the cloth back washed." />
+  <Def id="saintCloth08" origin="The penitent executioner {name} wove a thread for every drop of blood once spilled." />
+  <Def id="saintCloth09" origin="Besieging the cathedral, {name} raised this as a white flag and the cut on the hand closed." />
+  <Def id="saintCloth10" origin="The mother of {name} prayed whenever the bandage turned red. On the seventh night it learned to stop blood." />
+
+  <Def id="serpentFang01" origin="The royal taster {name} kept this fang beside the chopsticks at every breakfast." />
+  <Def id="serpentFang02" origin="Freed from a trap by {name}, the white snake gave a fang that drew out its own poison." />
+  <Def id="serpentFang03" origin="Grinding herbs, the apothecary {name} realized the cure was the fang used as a pestle." />
+  <Def id="serpentFang04" origin="The poisoner {name} had a change of heart and slipped a white fang into the cup." />
+  <Def id="serpentFang05" origin="On the day of the first bite, the snake charmer {name} found this fang and lived to a ripe old age." />
+  <Def id="serpentFang06" origin="As {name} crossed the venom marsh, only the root of this fang turned black." />
+  <Def id="serpentFang07" origin="The white serpent king {name} dropped a fang in a poisoned river. By dawn the fish were back." />
+  <Def id="serpentFang08" origin="The mushroom hunter {name} carried this fang at the belt. It bears the marks of many bitter bites." />
+  <Def id="serpentFang09" origin="Struck by a poisoned arrow, {name} dreamed of a white snake and woke with this fang in the wound." />
+  <Def id="serpentFang10" origin="The cook {name} served a fabled poisonous fish only to guests carrying this fang." />
+
+  <Def id="sunMirror01" origin="When {name} reflected dawn into the stone eyes of a beloved, a single tear fell." />
+  <Def id="sunMirror02" origin="The sculptor {name} used this mirror to tell petrified people from statues made by hand." />
+  <Def id="sunMirror03" origin="The sun priest {name} carried its light from door to door in a petrified village." />
+  <Def id="sunMirror04" origin="After slaying the snake woman, {name} showed the mirror to every garden statue before leaving." />
+  <Def id="sunMirror05" origin="Polished in molten rock by {name}, the mirror shows each figure as it was before turning to stone." />
+  <Def id="sunMirror06" origin="This mirror freed Queen {name} from a stone coffin. The lid bears handprints on the inside." />
+  <Def id="sunMirror07" origin="As stone crept up the legs of {name}, this mirror caught the last ray of sunset and turned it downward." />
+  <Def id="sunMirror08" origin="Banned from the quarry of {name} after nine miners emerged from the rock at once." />
+  <Def id="sunMirror09" origin="The traveler {name} cast dawn on a stone bird. It flew away, leaving a silver feather." />
+  <Def id="sunMirror10" origin="At the spring festival in the capital of {name}, this mirror freed the stone soldiers for a visit home." />
+
+  <Def id="loomNeedle01" origin="The star stitcher {name} dropped this needle to earth. It slips through tears in iron." />
+  <Def id="loomNeedle02" origin="The army tailor {name} mended a hundred coats of mail in a night." />
+  <Def id="loomNeedle03" origin="A seam like a constellation crosses the once broken blade of {name}." />
+  <Def id="loomNeedle04" origin="After mending the sky, {name} used the leftover stardust to patch a traveler’s armor." />
+  <Def id="loomNeedle05" origin="The seamstress {name} inherited a forge and earned a master’s name without lifting a hammer." />
+  <Def id="loomNeedle06" origin="Sailor {name} found this needle patching a sail. It could even sew up a cracked anchor." />
+  <Def id="loomNeedle07" origin="Every blow to the shield of the knight {name} added a new embroidered star." />
+  <Def id="loomNeedle08" origin="When {name} came home from war, grandmother darned the helmet along with the socks." />
+  <Def id="loomNeedle09" origin="The weaving god {name} left a clumsy apprentice a needle that could mend any mistake." />
+  <Def id="loomNeedle10" origin="{name} found it during a meteor shower. Through the eye the blade already looked whole." />
+
+  <Def id="brassKey01" origin="On retiring, the trap maker {name} made a key to put every old contraption to sleep." />
+  <Def id="brassKey02" origin="The thief {name} eased the springs with this key before any chest could fire an arrow." />
+  <Def id="brassKey03" origin="{name} returned from a royal tomb with a key that fit even flagstones with no keyhole." />
+  <Def id="brassKey04" origin="Before taking over the family workshop, {name} disarmed the entrance traps with this key alone." />
+  <Def id="brassKey05" origin="The clockmaker {name} cut the teeth backward and a trap about to spring wound itself down." />
+  <Def id="brassKey06" origin="The jester {name} drew this key from under the throne. Only the assassin failed to laugh." />
+  <Def id="brassKey07" origin="Each morning {name} used this key to secure the pits before sweeping the labyrinth." />
+  <Def id="brassKey08" origin="Forsaking the treasure, {name} used this key to disarm the traps for a younger brother following behind." />
+  <Def id="brassKey09" origin="After a crossbow trap took an eye, {name} made this key to silence that sound forever." />
+  <Def id="brassKey10" origin="The lid of the chest left by {name} read, “Use on the floor before opening.”" />
+
+  <Def id="dreamPillow01" origin="The cook {name} held feasts even in dreams. Every guest woke full." />
+  <Def id="dreamPillow02" origin="The starving traveler {name} stuffed this pillow with straw. In dreams it became fresh bread." />
+  <Def id="dreamPillow03" origin="The innkeeper {name} charged for supper only in the room with this pillow." />
+  <Def id="dreamPillow04" origin="On campaign {name} dreamed of the family table and woke with crumbs on the lips." />
+  <Def id="dreamPillow05" origin="The fairy {name} stitched a hundred nut scents into the pillow. It smells sweet on hungry nights." />
+  <Def id="dreamPillow06" origin="This pillow was the only provision {name} sold a caravan crossing the desert." />
+  <Def id="dreamPillow07" origin="The monk {name} grew plump even while fasting. The master confiscated this pillow." />
+  <Def id="dreamPillow08" origin="{name} found it in a hibernating bear’s den. The dream menu was always salmon." />
+  <Def id="dreamPillow09" origin="Prince {name} pushed aside golden dishes for a simple bowl of porridge in dreams." />
+  <Def id="dreamPillow10" origin="The confectioner {name} was so full after every nap that an apprentice unpicked the pillow to investigate." />
+
+  <Def id="gateDie01" origin="With one last roll, the gambler {name} landed outside the prison." />
+  <Def id="gateDie02" origin="The lone guard {name} watched six gates. Each face bears a gate’s crest." />
+  <Def id="gateDie03" origin="{name} cast this die from melted hinges. Every roll opens an invisible door." />
+  <Def id="gateDie04" origin="The magician {name} excelled at disappearing acts. Choosing the return spot was another matter." />
+  <Def id="gateDie05" origin="The architect {name} carried this die in case the way out of the labyrinth slipped from memory." />
+  <Def id="gateDie06" origin="When King {name} rolled the die, only a crown remained on the throne." />
+  <Def id="gateDie07" origin="Cornered on the bridge, {name} rolled the die. Footprints already marked the far bank." />
+  <Def id="gateDie08" origin="The traveler {name} let dice choose the destination. Eventually even walking became unnecessary." />
+  <Def id="gateDie09" origin="{name} folded a travel circle into six pieces and sealed one in each face." />
+  <Def id="gateDie10" origin="{name} found it in a room with no entrance. Only the sound of rolling dice crossed the floor." />
+
+  <Def id="thunderDrum01" origin="The thunder god {name} beat this drum to start the evening storms." />
+  <Def id="thunderDrum02" origin="When the bandmaster {name} beat the signal, lightning struck the enemy spears." />
+  <Def id="thunderDrum03" origin="On a stormy night {name} stitched the drumhead with hair shed by a thunder beast." />
+  <Def id="thunderDrum04" origin="With one beat {name} lit every lightning rod in the village." />
+  <Def id="thunderDrum05" origin="{name} meant to trap an echo in the drum. Thunder got in instead." />
+  <Def id="thunderDrum06" origin="In a besieged castle {name} beat the drum. Lightning fell from a clear sky." />
+  <Def id="thunderDrum07" origin="{name} stole this from a dragon’s bed. One tap sent sparks leaping across the scales." />
+  <Def id="thunderDrum08" origin="Captain {name} waited for pirates to crowd the rail before bringing down the drumstick." />
+  <Def id="thunderDrum09" origin="Chasing a storm cloud, {name} heard the same thunder in pursuit from inside the drum." />
+  <Def id="thunderDrum10" origin="The smith {name} reforged a bell split by lightning into a drum shell that calls lightning back." />
+
+  <Def id="sacredSeal01" origin="The priest {name} shrank the last sanctuary into a seal small enough for one palm." />
+  <Def id="sacredSeal02" origin="With this seal {name} stamped the protection of the village chapel onto a child’s shield before battle." />
+  <Def id="sacredSeal03" origin="On the night the sanctuary fell, {name} cut the crest from the door and carried it away." />
+  <Def id="sacredSeal04" origin="Shielded by this seal, the warrior monk {name} carried the wounded through a rain of arrows." />
+  <Def id="sacredSeal05" origin="{name} cast this seal by pouring silver into the footprint of a guardian beast." />
+  <Def id="sacredSeal06" origin="The traveling merchant {name} sold prayers on the road and kept the last one in this seal." />
+  <Def id="sacredSeal07" origin="With no kingdom left to guard, the knight {name} turned the royal seal into a traveler’s ward." />
+  <Def id="sacredSeal08" origin="Instead of castle walls, the family of {name} passed down this seal." />
+  <Def id="sacredSeal09" origin="When the abbey bell cracked, {name} sealed its fading note here to keep the ward alive." />
+  <Def id="sacredSeal10" origin="Bound to the temple, its guardian {name} gave pilgrims a sanctuary to carry." />
+
+  <Def id="inkQuill01" origin="The quill of {name} the appraiser wrote down the true nature of a thing before its price." />
+  <Def id="inkQuill02" origin="The forger {name} made this pen to recognize old counterfeits from the workshop." />
+  <Def id="inkQuill03" origin="The forgetful clerk {name} bought a pen that now remembers more than its owner." />
+  <Def id="inkQuill04" origin="At the auction of {name} this quill moved by itself and wrote a king’s name beside an unsigned blade." />
+  <Def id="inkQuill05" origin="On the day the mage {name} lost every bottle label, a pet raven shed this feather." />
+  <Def id="inkQuill06" origin="Cataloging a ruin, {name} enchanted this pen to let objects tell their own names." />
+  <Def id="inkQuill07" origin="When the collector {name} ran this quill over a blank scroll, a hidden spell emerged." />
+  <Def id="inkQuill08" origin="Asked by {name} the pawnbroker about stolen goods, the quill even recorded the seller’s lies." />
+  <Def id="inkQuill09" origin="The pen left to {name} by a teacher bled red ink at every mistaken appraisal." />
+  <Def id="inkQuill10" origin="{name} caught a bird that ate names and set it free in exchange for one feather." />
+
+  <Def id="wolfMask01" origin="Wearing this mask, the hunter {name} heard the pack’s thoughts before the howl." />
+  <Def id="wolfMask02" origin="Raised by wolves, {name} carved this mask to remember the voices of the pack among humans." />
+  <Def id="wolfMask03" origin="Searching an avalanche for friends, {name} heard their silent pleas from inside the mask." />
+  <Def id="wolfMask04" origin="The forest king {name} commissioned this mask to bring the dreams of the pack together." />
+  <Def id="wolfMask05" origin="The deaf scout {name} heard the fear of soldiers hiding behind rocks." />
+  <Def id="wolfMask06" origin="When {name} wore it to a masquerade, the hall filled with words no one dared speak." />
+  <Def id="wolfMask07" origin="Only after donning this mask did the trainer {name} learn that wolves have names for people too." />
+  <Def id="wolfMask08" origin="This was how the jailer {name} always stayed a thought ahead of escape plans." />
+  <Def id="wolfMask09" origin="Even with the ears of the mask covered, {name} could sense hunger beyond the wall." />
+  <Def id="wolfMask10" origin="The carver {name} left out the eyeholes. The wood already sensed nearby minds." />
+
+  <Def id="arcBattery01" origin="The engineer {name} stored surplus mana on stormy nights and fed it into spent wands." />
+  <Def id="arcBattery02" origin="This device caught every spark shed when the court mage {name} changed wands." />
+  <Def id="arcBattery03" origin="In the workshop of {name} every wand met this battery before the scrap heap." />
+  <Def id="arcBattery04" origin="The academy caretaker {name} is said to have refilled a hundred wands between classes." />
+  <Def id="arcBattery05" origin="{name} sold lightning in the desert. Customers held out their empty wands." />
+  <Def id="arcBattery06" origin="The garrison’s last wand lasted all winter on power stored by {name} in this battery." />
+  <Def id="arcBattery07" origin="The coppersmith {name} coiled the wire like a snake to keep mana from slipping away." />
+  <Def id="arcBattery08" origin="To sustain the spell keeping a dragon asleep, {name} gave the wand a second heart." />
+  <Def id="arcBattery09" origin="{name} found this box above a thundercloud. A wand brought near it stirred distant thunder." />
+  <Def id="arcBattery10" origin="The hundredth prototype by {name} was the first to send power into the wand." />
+
+  <Def id="hearthStone01" origin="From a northern home {name} took the warmth of the hearth and the coolness of the well into this stone." />
+  <Def id="hearthStone02" origin="The merchant {name} traveled through snowy mountains and deserts in the same light clothes." />
+  <Def id="hearthStone03" origin="At the wedding of fire and snow spirits, {name} made this stone by joining their hands." />
+  <Def id="hearthStone04" origin="{name} kept this stone beside the pillow in winter and beneath the water jug in summer." />
+  <Def id="hearthStone05" origin="Where lava met a glacier, {name} found a stone as mild as spring." />
+  <Def id="hearthStone06" origin="The nurse {name} stitched it into a prince’s swaddling clothes. The seasons changed and the child slept peacefully." />
+  <Def id="hearthStone07" origin="The only stone the smith {name} ever drew barehanded from a blazing furnace." />
+  <Def id="hearthStone08" origin="In the snow, violets bloomed only around the stone {name} found." />
+  <Def id="hearthStone09" origin="The desert guide {name} clasped this stone to trade the heat of day for the chill of night." />
+  <Def id="hearthStone10" origin="The household spirit {name} folded the fireplace into a pebble for a family leaving home." />
+
+  <Def id="lifeChime01" origin="When both hands were busy, the army surgeon {name} left the other wounded comrades to this chime." />
+  <Def id="lifeChime02" origin="{name} hung this by the infirmary window. Windy mornings brought more empty beds." />
+  <Def id="lifeChime03" origin="To care for an injured flock, the shepherd {name} sealed a healing song in the chime." />
+  <Def id="lifeChime04" origin="Walking at the rear of the pilgrims, {name} carried this healing chime on a staff." />
+  <Def id="lifeChime05" origin="The musician {name} tuned it to the heartbeats of friends. The notes of the wounded ring clearest." />
+  <Def id="lifeChime06" origin="{name} fanned this chime all night in a besieged fort. At dawn the garrison stood again." />
+  <Def id="lifeChime07" origin="A crane rescued by {name} left its cries in the chime one by one. The third closed the companions’ wounds." />
+  <Def id="lifeChime08" origin="Villagers hung it while waiting for the physician {name}. Soon the chime was healing wounds before help arrived." />
+  <Def id="lifeChime09" origin="When bandits attacked the caravan of {name}, the chime rang without wind and the wounded stopped bleeding." />
+  <Def id="lifeChime10" origin="The priestess {name} tied a written prayer for friends to this chime. The letters faded and the prayer became sound." />
+</Language>
