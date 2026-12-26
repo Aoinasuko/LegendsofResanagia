@@ -250,7 +250,7 @@ internal static partial class Wonders
             var preview = template ?? new Item { BaseId = product.Id, Kind = product.Kind, Name = product.Name };
             if (!Society.CanCarry(p, [preview])) continue;
             var created = template?.MakeCopy(g, true) ?? ItemDefinitions.Supply(g, product.Id);
-            p.Bag.Add(created);
+            p.ReceiveItem(created);
             item.WonderCharge = 0;
             g.Log(Loc.T("Log.Wonders.Tick.02", item.Label, created.Label));
         }

@@ -39,7 +39,7 @@ public static partial class Sim
     internal static int Scale(int amount, int steps) => (amount * (20 - Math.Clamp(steps, -20, 20)) + 10) / 20;
 
     // Isolate secondary effects, including those on remote floors, from encounter and pathfinding rolls.
-    static int EffectRoll(Game g, int bound)
+    internal static int EffectRoll(Game g, int bound)
     {
         if (g.EffectState == 0) g.EffectState = unchecked((uint)g.Seed * 2246822519u) | 1;
         uint n = g.EffectState;
@@ -170,10 +170,15 @@ public static partial class Sim
                 int drained = Math.Min(target.Mp, n);
                 target.Mp -= drained;
                 if (caster != null) caster.Mp = Math.Min(caster.MaxMp, caster.Mp + drained);
-                if (Witnessed(g, caster, target)) g.Log(Loc.T("Log.SimElements.Ail.01", source, Who(g, target), drained));
+                if (drained > 0 && Witnessed(g, caster, target)) Afflicted(g, target, "Drained");
                 return;
         }
-        if (Ally(target)) g.Log($"{source} → {Who(g, target)}  " + (rule.Op == EffectOp.Venom ? Loc.T("Log.SimElements.Ail.02", target.Poison) : Statuses(target)));
+        if (Witnessed(g, caster, target)) Afflicted(g, target, rule.Op switch
+        {
+            EffectOp.Ignite => "Burning", EffectOp.Dizzy => "Dizzy", EffectOp.Stun => "Stunned",
+            EffectOp.Petrify => "Stone", EffectOp.Nerve => "Paralyzed", EffectOp.Venom => "Poison",
+            _ => ""
+        });
     }
 
     static void AffectItems(Game g, Actor target, ElementAttack attack, EffectRule rule, int power, bool magic)
@@ -189,34 +194,22 @@ public static partial class Sim
         int ward = Society.Resistance(target, -1, attack.Element);
         int spell = magic ? Society.Resistance(target, -1, "魔法") : 0;
         if (!Applies(g, rule.Chance, ward, spell)) return;
-        bool water = rule.Op is EffectOp.Soak or EffectOp.Taint;
+        if (rule.Op is EffectOp.Soak or EffectOp.Taint)
+        {
+            SoakItems(g, target, cold: true, magic: magic, taint: rule.Op == EffectOp.Taint);
+            return;
+        }
         if (rule.Op == EffectOp.Shatter) ExposeGear(g, target, Hazard.Lightning, rule.Amount, magic);
-        var candidates = Inventory.Exposed(target, water).Where(i =>
+        var candidates = Inventory.Exposed(target, false).Where(i =>
         {
             var m = MaterialDefinitions.Of(i);
             if (m == null) return false;
-            if (water) return m.WaterWeak && i.Kind is Kind.Book or Kind.Scroll or Kind.Potion;
             return rule.Op == EffectOp.Shatter ? m.Group == "gem" : m.Burns;
         }).ToArray();
         if (candidates.Length == 0) return;
         Item item = candidates[EffectRoll(g, candidates.Length)];
         string label = item.Label;
-        if (water)
-        {
-            if (ItemGuard.Blocks(g, target, item)) return;
-            if (item.Kind == Kind.Potion)
-            {
-                item.Effect = rule.Op == EffectOp.Taint ? "毒液" : "水";
-                item.Name = item.Appearance = item.Effect;
-                item.Formula = null;
-                item.Identified = true;
-                item.Price = 1;
-                item.Rarity = Rarity.Common;
-            }
-            else Journals.Blank(item);
-            if (Ally(target)) g.Log(Loc.T("Log.SimElements.AffectItems.01", label, item.Label));
-        }
-        else if (Inventory.Destroy(target, item, g) && Ally(target))
+        if (Inventory.Destroy(target, item, g) && Ally(target))
             g.Log(Loc.T("Log.SimElements.AffectItems.02", label) + (rule.Op == EffectOp.Shatter ? Loc.T("Log.SimElements.AffectItems.03") : Loc.T("Log.SimElements.AffectItems.04")));
     }
 

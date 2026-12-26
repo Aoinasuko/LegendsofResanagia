@@ -39,27 +39,18 @@ internal sealed partial class Adventure
         {
             case 0: CloseMenu(); break;
             case 1: Help(); break;
-            case 2: page = Page.Options; break;
+            case 2: optionDetail = 0; page = Page.Options; break;
             case 3: ToTitle(); break;
         }
     }
 
     void DrawPause(Grid c)
     {
-        c.Clear();
-        c.Print(28, 11, Loc.T("UI.Pause.DrawPause.01"), Gold);
-        c.Print(70, 11, Grid.Cut(Date, 46), Dim);
-        for (int i = 0; i < PauseItems.Length; i++)
-        {
-            int y = 15 + i * 2;
-            MenuLetters.Mark(c, 26, y, i, cursor == i);
-            c.Print(32, y, PauseItems[i], cursor == i ? Aqua : Paper);
-        }
-        c.Print(70, 15, "@  " + Grid.Cut(P.Name, 38), Sun);
-        c.Print(70, 17, Grid.Cut(Location, 42), Paper);
-        c.Print(70, 19, TravelLayer(Here, P.Z), Paper);
-        c.Print(70, 21, Grid.Cut(Loc.T("UI.Pause.DrawPause.07", g.Name, g.Seed, g.Generation), 54), Dim);
-        c.Print(28, 26, Loc.T("UI.Pause.DrawPause.06"), Dim);
+        ListHead(c, Loc.T("UI.Pause.DrawPause.01"), Date, 1, 1, cursor + 1, PauseItems.Length);
+        for (int i = 0; i < PauseItems.Length; i++) ListLine(c, i, PauseItems[i], cursor == i);
+        ReadPane(c, "@  " + P.Name, SplitText(Location + "\n" + TravelLayer(Here, P.Z) + "\n" +
+            Loc.T("UI.Pause.DrawPause.07", g.Name, g.Seed, g.Generation)));
+        Guide(c, PauseItems.Length, false, false, true, extra: Ui("Help"));
     }
 
     enum SettingTab { Sound, Graphics, Keys, Mods }
@@ -75,7 +66,7 @@ internal sealed partial class Adventure
         if (key is >= Keys.A and <= Keys.Z &&
             page is Page.Title or Page.Create or Page.Pause or Page.Options or Page.List or Page.Actions
                 or Page.Floors or Page.Dead or Page.End or Page.Museum or Page.Mods) return true;
-        if (page is Page.RunDirection or Page.InteractDirection || key is Keys.Escape or Keys.Enter or Keys.F1) return true;
+        if (page is Page.RunDirection or Page.SquareDirection || key is Keys.Escape or Keys.Enter or Keys.F1) return true;
         if (page == Page.Play)
             return shift || (Direction(KeypadKey(key)) == (0, 0) && key is not (Keys.Space or Keys.OemPeriod or Keys.Decimal or Keys.NumPad5));
         return page == Page.Options && captureKey || key is Keys.Space or Keys.R or Keys.F or Keys.Tab ||
@@ -89,8 +80,7 @@ internal sealed partial class Adventure
         DisplayRules.Options.Select(o => (o.Name, Loc.T(DisplayRules.Enabled(o.Id) ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"), o.Info)).ToArray()
         : settingTab == SettingTab.Sound ?
     [
-        (Loc.T("UI.Pause.Toggles.01"), Settings.MenuSound ? Loc.T("UI.Pause.Toggles.02") : Loc.T("UI.Pause.Toggles.03"),
-            Loc.T("UI.Pause.Toggles.04")),
+        (Loc.T("UI.Pause.Toggles.01"), Settings.MenuSound ? Loc.T("UI.Pause.Toggles.02") : Loc.T("UI.Pause.Toggles.03"), ""),
         (Loc.T("UI.Pause.Toggles.05"), Settings.SaveSound ? Loc.T("UI.Pause.Toggles.02") : Loc.T("UI.Pause.Toggles.03"),
             Loc.T("UI.Pause.Toggles.06")),
         (Loc.T("Settings.Music"), Loc.T(Settings.Music ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"),
@@ -98,8 +88,7 @@ internal sealed partial class Adventure
         (Loc.T("Settings.Music.Volume"), $"{Settings.MusicVolume}%", Loc.T("Settings.Music.Volume.Help"))
     ] :
     [
-        (Loc.T("UI.Pause.Toggles.07"), Settings.Fullscreen ? Loc.T("UI.Pause.Toggles.08") : Loc.T("UI.Pause.Toggles.09"),
-            Loc.T("UI.Pause.Toggles.10")),
+        (Loc.T("UI.Pause.Toggles.07"), Settings.Fullscreen ? Loc.T("UI.Pause.Toggles.08") : Loc.T("UI.Pause.Toggles.09"), ""),
         (Loc.T("UI.Pause.Toggles.11"), Settings.HighContrast ? Loc.T("UI.Pause.Toggles.12") : Loc.T("UI.Pause.Toggles.13"),
             Loc.T("UI.Pause.Toggles.14")),
         (Loc.T("Settings.Language"), Loc.DisplayName(Settings.Language), Loc.T("Settings.Restart"))
@@ -133,33 +122,60 @@ internal sealed partial class Adventure
         MenuSignal();
     }
 
+    int optionDetail;
+    readonly Dictionary<(SettingTab Tab, int First), int> savedSettings = [];
+    List<(SettingTab Tab, int First)> SettingPages()
+    {
+        var pages = new List<(SettingTab, int)>();
+        for (int i = 0; i < TabNames.Length; i++)
+        {
+            var tab = (SettingTab)i;
+            int count = tab switch
+            {
+                SettingTab.Keys => Shortcuts.Actions.Length,
+                SettingTab.Mods => DisplayRules.Options.Count,
+                _ => 1
+            };
+            for (int j = 0; j < count; j += tab == SettingTab.Keys ? ShortcutPage : TogglePage)
+                pages.Add((tab, j));
+        }
+        return pages;
+    }
+
     void OptionsKey(Keys key, bool shift)
     {
         if (key == Keys.Escape) { page = active ? Page.Pause : Page.Title; return; }
-        if (key is Keys.Left or Keys.Right or Keys.Tab)
+        if (Direction(key).X != 0)
         {
-            int step = key == Keys.Left || key == Keys.Tab && shift ? -1 : 1;
-            settingTab = (SettingTab)Cycle((int)settingTab + step, TabNames.Length);
+            optionDetail = Cycle(optionDetail + Direction(key).X, SettingsInfo().Length);
             return;
         }
+        optionDetail = 0;
         bool keyboard = settingTab == SettingTab.Keys;
         int count = keyboard ? Shortcuts.Actions.Length : Toggles().Length;
         int pageSize = keyboard ? ShortcutPage : TogglePage;
         ref int row = ref settingRows[(int)settingTab];
+        int start = MenuLetters.Start(row, pageSize);
+        if (IsTurn(key))
+        {
+            var pages = SettingPages();
+            savedSettings[(settingTab, start)] = row;
+            int step = Step(key, shift);
+            int index = key == Keys.Tab ? Cycle(pages.IndexOf((settingTab, start)) + step, pages.Count) :
+                pages.IndexOf(((SettingTab)Cycle((int)settingTab + step, TabNames.Length), 0));
+            var next = pages[index];
+            settingTab = next.Tab;
+            settingRows[(int)settingTab] = savedSettings.GetValueOrDefault(next, next.First);
+            return;
+        }
         if (!shift && key is >= Keys.A and <= Keys.Z)
         {
-            int start = MenuLetters.Start(row, pageSize);
             int choice = MenuLetters.Index(key, Math.Min(pageSize, count - start));
             if (choice < 0) return;
             row = start + choice;
             key = Keys.Enter;
         }
-        if (key == Keys.Home) row = 0;
-        if (key == Keys.End) row = count - 1;
-        if (key is Keys.PageUp or Keys.PageDown)
-            row = Math.Clamp(row + (key == Keys.PageUp ? -pageSize : pageSize), 0, count - 1);
-        int dy = Direction(key).Y;
-        if (dy != 0) row = Cycle(row + dy, count);
+        row = MoveRow(key, row, start, Math.Min(pageSize, count - start));
         if (keyboard)
         {
             if (key is Keys.Enter or Keys.Space) captureKey = true;
@@ -188,82 +204,71 @@ internal sealed partial class Adventure
             if (Apply(Settings with { ModOptions = settings })) MenuSignal();
             return;
         }
-        var next = (settingTab, row) switch
+        if (settingTab == SettingTab.Sound && row == 3 || settingTab == SettingTab.Graphics && row == 2)
+        {
+            void Return() { page = Page.Options; cursor = active ? 2 : 4; }
+            if (settingTab == SettingTab.Sound)
+                Open(Loc.T("Settings.Music.Volume"), Enumerable.Range(1, 10).Select(n => new Row($"{n * 10}%",
+                    "", () => { Apply(Settings with { MusicVolume = n * 10 }); Return(); })),
+                    Return, Settings.MusicVolume / 10 - 1);
+            else
+                Open(Loc.T("Settings.Language"), Loc.Languages.Select(id => new Row(Loc.DisplayName(id),
+                    Loc.T("Settings.Restart"), () => { Apply(Settings with { Language = id }); Return(); })),
+                    Return, Array.IndexOf(Loc.Languages, Settings.Language));
+            return;
+        }
+        var changed = (settingTab, row) switch
         {
             (SettingTab.Sound, 0) => Settings with { MenuSound = !Settings.MenuSound },
             (SettingTab.Sound, 1) => Settings with { SaveSound = !Settings.SaveSound },
             (SettingTab.Sound, 2) => Settings with { Music = !Settings.Music },
-            (SettingTab.Sound, _) => Settings with { MusicVolume = Settings.MusicVolume % 100 + 10 },
             (SettingTab.Graphics, 0) => Settings with { Fullscreen = !Settings.Fullscreen },
 
             (SettingTab.Graphics, 1) => Settings with { HighContrast = !Settings.HighContrast },
-            _ => Settings with { Language = Loc.Next(Settings.Language) }
+            _ => Settings
         };
-        if (Apply(next)) MenuSignal();
+        if (Apply(changed)) MenuSignal();
+    }
+
+    string[][] SettingsInfo()
+    {
+        if (settingTab != SettingTab.Keys) return SplitText(Toggles()[SettingRow].Info);
+        var (_, cmd) = Shortcuts.Actions[SettingRow];
+        return SplitText(string.Join("\n", Loc.T("UI.Pause.DrawShortcuts.02") + "  " + Shortcuts.Label(cmd),
+            Loc.T("UI.Pause.DrawShortcuts.03") + "  " + (Settings.Bindings.TryGetValue(cmd, out var added) ? Shortcuts.Label(added) : "-"),
+            Loc.T("UI.Pause.DrawShortcuts.08"), Shortcuts.Allowed,
+            Loc.T("UI.Pause.DrawShortcuts.09", Settings.Bindings.Count), Loc.T("UI.Pause.DrawShortcuts.10")));
     }
 
     void DrawOptions(Grid c)
     {
-        c.Clear();
-        c.Print(16, 5, Loc.T("UI.Pause.DrawOptions.01"), Gold);
-        c.Print(87, 5, Loc.T("UI.Pause.DrawOptions.02"), Dim);
-        for (int i = 0; i < TabNames.Length; i++)
+        bool keyboard = settingTab == SettingTab.Keys;
+        var values = keyboard ? [] : Toggles();
+        int count = keyboard ? Shortcuts.Actions.Length : values.Length;
+        int size = keyboard ? ShortcutPage : TogglePage;
+        int first = MenuLetters.Start(SettingRow, size);
+        int n = Math.Min(size, count - first);
+        var tabs = SettingPages();
+        int number = tabs.IndexOf((settingTab, first)) + 1;
+        ListHead(c, Loc.T("UI.Pause.DrawOptions.01") + "  " + Loc.T("UI.Pause.DrawOptions.02"),
+            TabNames[(int)settingTab], number, tabs.Count, SettingRow + 1, count);
+        for (int i = first; i < first + n; i++)
         {
-            int span = 105 / TabNames.Length;
-            int x = 16 + i * span;
-            bool selected = (int)settingTab == i;
-            c.Print(x, 8, selected ? "[" + TabNames[i] + "]" : TabNames[i], selected ? Aqua : Dim, width: span - 1);
-        }
-        if (settingTab == SettingTab.Keys) DrawShortcuts(c);
-        else
-        {
-            var items = Toggles();
-            int start = MenuLetters.Start(SettingRow, TogglePage);
-            if (items.Length > TogglePage)
-                c.Print(81, 11, Loc.T("UI.Pause.DrawShortcuts.04", SettingRow + 1, items.Length), Dim);
-            for (int i = start; i < Math.Min(start + TogglePage, items.Length); i++)
+            string name, value;
+            if (keyboard)
             {
-                int y = 13 + (i - start) * (items.Length <= 6 ? 2 : 1);
-                bool selected = i == SettingRow;
-                MenuLetters.Mark(c, 14, y, i - start, selected);
-                c.Print(20, y, Grid.Cut(items[i].Name, 59), selected ? Aqua : Paper);
-                c.Print(81, y, Grid.Cut(items[i].Value, 38), selected ? Sun : Paper);
+                var (label, key) = Shortcuts.Actions[i];
+                name = label;
+                value = Shortcuts.Label(key) + "  " + (Settings.Bindings.TryGetValue(key, out var extra) ? Shortcuts.Label(extra) : "-");
             }
-            int details = items.Length <= 6 ? 15 + items.Length * 2 : 25;
-            c.Paragraph(16, details, 104, items[SettingRow].Info, Paper, 5);
-            if (settingTab == SettingTab.Sound)
-                c.Print(16, details + 2, Loc.T(NoMusic ? "Settings.Music.Unavailable" : "UI.Pause.DrawOptions.03"), Dim);
+            else (name, value, _) = values[i];
+            ListLine(c, i - first, Grid.Cut(name, 35), i == SettingRow);
+            c.Print(43, i - first + 2, Grid.Cut(value, 23), i == SettingRow ? White : Dim);
         }
-        c.Print(16, 37, captureKey ? Loc.T("UI.Pause.DrawOptions.05") :
-            Loc.T("UI.Pause.DrawOptions.06"), Aqua);
-    }
-
-    void DrawShortcuts(Grid c)
-    {
-        int count = Shortcuts.Actions.Length;
-        int first = MenuLetters.Start(SettingRow, ShortcutPage);
-        c.Print(20, 12, Loc.T("UI.Pause.DrawShortcuts.01"), Dim);
-        c.Print(45, 12, Loc.T("UI.Pause.DrawShortcuts.02"), Dim);
-        c.Print(60, 12, Loc.T("UI.Pause.DrawShortcuts.03"), Dim);
-        c.Print(81, 12, Loc.T("UI.Pause.DrawShortcuts.04", SettingRow + 1, count), Dim);
-        for (int i = first; i < Math.Min(count, first + ShortcutPage); ++i)
-        {
-            int y = 15 + i - first;
-            var (name, cmd) = Shortcuts.Actions[i];
-            bool selected = i == SettingRow;
-            if (!captureKey) MenuLetters.Mark(c, 14, y, i - first, selected);
-            else if (selected) c.Print(14, y, ">", Aqua);
-            c.Print(20, y, Grid.Cut(name, 24), selected ? Aqua : Paper);
-            c.Print(45, y, Shortcuts.Label(cmd), Dim);
-            bool assigned = Settings.Bindings.TryGetValue(cmd, out var added);
-            c.Print(60, y, selected && captureKey ? Loc.T("UI.Pause.DrawShortcuts.05") : assigned ? Shortcuts.Label(added) : "-",
-                selected && captureKey ? Sun : assigned ? Moss : Dim);
-        }
-        c.Print(81, 15, captureKey ? Loc.T("UI.Pause.DrawShortcuts.06") : Loc.T("UI.Pause.DrawShortcuts.07"), captureKey ? Sun : Gold);
-        c.Paragraph(81, 17, 38, Loc.T("UI.Pause.DrawShortcuts.08"), Paper, 5);
-        c.Paragraph(81, 23, 38, Shortcuts.Allowed, Aqua, 4);
-        c.Print(81, 28, Loc.T("UI.Pause.DrawShortcuts.09", Settings.Bindings.Count), Dim);
-        c.Print(16, 34, captureKey ? Loc.T("UI.Pause.DrawShortcuts.10") :
-            Loc.T("UI.Pause.DrawShortcuts.11"), Paper);
+        var pages = SettingsInfo();
+        if (keyboard || values[SettingRow].Info.Length != 0)
+            ReadPane(c, keyboard ? Shortcuts.Actions[SettingRow].Name : values[SettingRow].Name, pages, optionDetail);
+        if (captureKey) c.Print(2, 43, Loc.T("UI.Pause.DrawOptions.05"), Sun);
+        else Guide(c, n, pages.Length > 1, true, true, extra: keyboard ? Ui("Change") : "", groups: true);
     }
 }

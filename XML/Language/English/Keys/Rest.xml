@@ -12,14 +12,9 @@
 Diurnal creatures rest at night. Nocturnal creatures rest by day. Demons never tire.</Text>
   <Text key="UI.Commands.Rest.01">Inn   /   5 G a night</Text>
   <Text key="UI.Commands.Rest.03"> h of sleep</Text>
-  <Text key="UI.Commands.Rest.04">Sleep restores body part HP and MP.
-Time passes and hunger grows. Pain wakes you.</Text>
   <Text key="UI.Commands.Rest.06">
 
 The price includes a meal.</Text>
-  <Text key="UI.Commands.Rest.07">
-
-Beware of predators if you sleep outdoors at night.</Text>
   <Text key="Log.Commands.Rest.01">You can't rest in the water.</Text>
   <Text key="Log.Commands.Rest.02">You can't afford a room.</Text>
   <Text key="UI.CreatureProfiles.FullCreatureStats.02">Food {0}%   Poison {1}   {2}

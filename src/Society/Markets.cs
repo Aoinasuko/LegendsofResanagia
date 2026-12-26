@@ -2,7 +2,7 @@ namespace Resanagia;
 
 public partial class Tile
 {
-    // Shelves on the threshold of a one-tile shop still function as doors.
+    // A shelf belongs to the shopkeeper. The doorway has its own ownership field.
     public int ShelfId;
 }
 
@@ -17,6 +17,8 @@ public partial class Item
 public sealed class Shopfront
 {
     public int X, Y, Z, NextDelivery;
+    public int DoorX = -1, DoorY;
+    public long DoorHoldUntil;
 }
 
 public partial class Actor
@@ -42,7 +44,7 @@ internal static partial class Markets
     public static void Generate(Game g)
     {
         g.MarketsReady = true;
-        foreach (var merchant in g.Actors.Where(LocalTrader)) Open(g, merchant);
+        foreach (var merchant in g.Actors.Where(LocalTrader)) Open(g, merchant, generating: true);
     }
 
     public static IEnumerable<Item> Stock(Game g, Actor merchant) =>
@@ -50,13 +52,14 @@ internal static partial class Markets
 
     public static void Display(Game g, Actor merchant, Item item)
     {
+        item.Egg = null; // Eggs sold for food cannot hatch after purchase.
         if (merchant.Shop is not { } shelf) { merchant.Bag.Add(item); return; }
         item.ShopId = merchant.Id;
         (item.X, item.Y, item.Z) = (shelf.X, shelf.Y, shelf.Z);
         g.Ground.Add(item);
     }
 
-    static (int X, int Y) Counter(Game g, Actor merchant, Site site)
+    static (int X, int Y, int DoorX, int DoorY) Counter(Game g, Actor merchant, Site site)
     {
         // A passing animal can be standing in the doorway when a new village
         // is founded. Keep the actual threshold available even in that case.
@@ -64,27 +67,36 @@ internal static partial class Markets
             (site.Kind == SiteKind.Tower || merchant.Distance(c.X, c.Y) == 1) && c.Tile.Pillar == null && c.Tile.ShelfId == 0 &&
             !c.Tile.Up && !c.Tile.Down && !g.At(c.X, c.Y, merchant.HomeZ + 1).Open &&
             (c.Tile.Terrain == Terrain.Door || c.Tile.Terrain == Terrain.Floor &&
-             g.Occupant(c.X, c.Y, merchant.HomeZ) == null)).ToList();
+             (site.Kind != SiteKind.Tower || g.Occupant(c.X, c.Y, merchant.HomeZ) == null))).ToList();
         if (site.Kind == SiteKind.Tower)
         {
             // A tower wizard leaves the landing and the holes between floors clear.
             var spot = cells.Where(c => c.Tile.Terrain == Terrain.Floor).MinBy(c => merchant.Distance(c.X, c.Y));
-            return (spot.X, spot.Y);
+            return (spot.X, spot.Y, -1, 0);
         }
         var door = cells.First(c => c.Tile.Terrain == Terrain.Door &&
             Math.Abs(c.X - merchant.HomeX) + Math.Abs(c.Y - merchant.HomeY) == 1);
-        var inside = cells.FirstOrDefault(c => c.Tile.Facility == merchant.Facility &&
-            Math.Max(Math.Abs(c.X - door.X), Math.Abs(c.Y - door.Y)) == 1);
-        return inside.Tile == null ? (door.X, door.Y) : (inside.X, inside.Y);
+        // In a tavern the recruit and the informant both need a seat at the front.
+        // Put the goods behind the keeper instead of cutting a seat into the wall.
+        var inside = cells.Where(c => c.Tile.Facility == merchant.Facility &&
+            c.Tile.BoardId == 0 && Heritage.At(g, c.X, c.Y, merchant.HomeZ) == null &&
+            Construction.At(g, c.X, c.Y, merchant.HomeZ) == null &&
+            Math.Max(Math.Abs(c.X - door.X), Math.Abs(c.Y - door.Y)) == (merchant.Facility == Facility.Tavern ? 2 : 1))
+            .OrderBy(c => g.Occupant(c.X, c.Y, merchant.HomeZ) != null).FirstOrDefault();
+        // A bystander may occupy a reserved square, but the shelf is permanent.
+        // Fall back to the keeper's indoor post, never to the door itself.
+        return inside.Tile == null ? (merchant.HomeX, merchant.HomeY, door.X, door.Y) : (inside.X, inside.Y, door.X, door.Y);
     }
 
-    public static void Open(Game g, Actor merchant)
+    public static void Open(Game g, Actor merchant, bool generating = false)
     {
         if (!merchant.Alive || !LocalTrader(merchant) || merchant.Shop != null ||
             g.Site(merchant.SiteId) is not { } town) return;
-        var (x, y) = Counter(g, merchant, town);
-        var shelf = merchant.Shop = new Shopfront { X = x, Y = y, Z = merchant.HomeZ };
+        var (x, y, doorX, doorY) = Counter(g, merchant, town);
+        var shelf = merchant.Shop = new Shopfront { X = x, Y = y, Z = merchant.HomeZ, DoorX = doorX, DoorY = doorY };
+        Doors.RegisterShop(g, merchant);
         g.At(x, y, shelf.Z).ShelfId = merchant.Id;
+        if (!generating) MartialArts.Restock(g, merchant);
         Receive(g, merchant, shelf, true);
         Workstations.FitShop(g, town, merchant);
     }
@@ -116,6 +128,7 @@ internal static partial class Markets
             Discipline.Stock(g, merchant, rng);
             if (merchant.Facility == Facility.Magic) Wands.Stock(g, merchant, rng);
             Restoration.Stock(g, merchant);
+            if (!opening) MartialArts.Restock(g, merchant);
             if (ModHooks.Active) ModHooks.Delivery(g, merchant, opening);
             // A delivery replaces unsold workshop stock, never traded goods,
             // regional designs, unique items or goods already held by the player.
@@ -286,6 +299,7 @@ internal static partial class Markets
         if (victim.Shop is not { } shelf) return;
         Theft(g, victim.Id);
         g.At(shelf.X, shelf.Y, shelf.Z).ShelfId = 0;
+        Doors.TransferShop(g, victim, 0);
         Workstations.TransferShop(g, victim.Id, 0);
         foreach (var item in g.Ground.Where(i => i.ShopId == victim.Id))
         {
@@ -300,7 +314,7 @@ internal static partial class Markets
     static bool TradeAllowed(Game g, Actor caravan, Actor merchant) =>
         caravan is { Alive: true, Unconscious: false, Role: Role.Merchant, CaravanId: not 0 } &&
         merchant.Alive && !merchant.Unconscious && Fixed(merchant) && !merchant.Detained && !merchant.Hostile &&
-        g.Site(merchant.SiteId)?.Tribute == "";
+        !Doors.ShopClosed(g, merchant) && g.Site(merchant.SiteId)?.Tribute == "";
 
     // Caravan trades transfer the actual item. No new item or recipe is created.
     public static bool BuyFromShop(Game g, Actor caravan, Actor merchant, Item item)
@@ -334,6 +348,7 @@ public static partial class Society
 {
     public static bool Pay(Game g, Actor merchant, Item? selected = null)
     {
+        if (Doors.ShopClosed(g, merchant)) return Fail(g, Loc.T("ShopHours.Closed"));
         if (Justice.Refuses(g, merchant)) return Fail(g, Loc.T("Log.Markets.Pay.01"));
         var p = g.Player;
         if (!Markets.Fixed(merchant) || merchant.Detained || !CanSpeak(g, merchant)) return false;

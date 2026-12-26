@@ -41,7 +41,7 @@ internal static partial class Workstations
         if (f.ShopOwnerId == 0) return p.Distance(f.X, f.Y) <= 1;
         if (g.At(p.X, p.Y, p.Z).SiteId != g.At(f.X, f.Y, f.Z).SiteId) return false;
         var owner = g.Actors.Find(a => a.Id == f.ShopOwnerId);
-        return owner != null && Smithing.Working(owner) && !Justice.Refuses(g, owner) &&
+        return owner != null && Smithing.Working(owner) && !Doors.ShopClosed(g, owner) && !Justice.Refuses(g, owner) &&
             (Markets.InsideShop(g, owner) || owner.Distance(p) <= 1 || p.Distance(f.X, f.Y) <= 1);
     }
 
@@ -61,7 +61,7 @@ internal static partial class Workstations
         if (f.ShopOwnerId != 0 || f.StationItem is not { } item) return false;
         if (!Society.CanCarry(g.Player, [item])) { g.Log(Inventory.Full); return false; }
         if (!Take(g, f)) return false;
-        g.Player.Bag.Add(ItemKnowledge.Track(g, item));
+        g.Player.ReceiveItem(ItemKnowledge.Track(g, item));
         BaseKnowledge.Learn(g.Player, item);
         g.Log(Loc.T("Log.SocietyEquipment.Pickup.03", item.Label));
         return true;

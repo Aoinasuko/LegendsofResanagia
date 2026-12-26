@@ -9,5 +9,5 @@
   <Text key="Requests.Goal">Complete the objective and report back to the client.</Text>
   <Text key="Requests.Report">Report success</Text>
   <Text key="Requests.Type">Special</Text>
-  <Text key="Requests.Posting">New postings every {0} days. Check each request for the deadline.</Text>
+  <Text key="Requests.Posting">New postings every {0} days.</Text>
 </Language>

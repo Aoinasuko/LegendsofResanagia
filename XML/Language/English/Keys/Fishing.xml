@@ -9,7 +9,8 @@
   <Text key="Fishing.OrderHint">Recommended fishing spot  {0}. Bought fish of the right species count too. No fillets or cooked fish.</Text>
   <Text key="Fishing.Spot">{0}    {1}    Catch chance {2}%</Text>
   <Text key="Fishing.Gear">Rod   {0}&#10;Bait  {1}</Text>
-  <Text key="Fishing.Guide">Stand by a sea, river or pond on the surface and choose where to cast. At least {0} water tiles must connect along their edges.&#10;&#10;Buy a rod and bait at the market. Taverns also sell bait. Carry paid and identified supplies.&#10;&#10;Each cast uses one bait and trains Fishing and Dexterity. Fish species and toxicity vary by world.</Text>
+  <Text key="Fishing.Guide">Shore of a sea, river or pond ({0}+ connected tiles)
+Identified rod    Bait ×1</Text>
   <Text key="Fishing.NoRod">No usable rod</Text>
   <Text key="Fishing.NoBait">No usable bait</Text>
   <Text key="Fishing.Unable">You cannot hold a rod</Text>

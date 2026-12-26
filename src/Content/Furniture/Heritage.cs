@@ -104,6 +104,14 @@ internal static class Heritage
         return new(emblem, rug, pot, table, seat, bed);
     }
 
+    // The three squares inside a tavern entrance belong to the keeper, recruit
+    // and informant. Keep the next square behind the keeper free for the shelf.
+    static bool TavernCounter(Game g, int x, int y) =>
+        g.At(x - 1, y).Facility == Facility.Tavern && g.At(x - 2, y).Terrain == Terrain.Door ||
+        g.At(x + 1, y).Facility == Facility.Tavern && g.At(x + 2, y).Terrain == Terrain.Door ||
+        g.At(x, y - 1).Facility == Facility.Tavern && g.At(x, y - 2).Terrain == Terrain.Door ||
+        g.At(x, y + 1).Facility == Facility.Tavern && g.At(x, y + 2).Terrain == Terrain.Door;
+
     // Group furniture around the centre and outer corners. Keep the doorway
     // and the three squares around its inner edge free for shopkeepers, shelves
     // and tavern staff. A piece is scenery on a walkable floor, never a wall.
@@ -116,7 +124,8 @@ internal static class Heritage
         List<(int X, int Y)> open = [];
         for (int y = top; y <= bottom; ++y)
             for (int x = left; x <= right; ++x)
-                if (Math.Max(Math.Abs(x - doorX), Math.Abs(y - doorY)) > 1) open.Add((x, y));
+                if (Math.Max(Math.Abs(x - doorX), Math.Abs(y - doorY)) > 1 &&
+                    (use != Facility.Tavern || !TavernCounter(g, x, y))) open.Add((x, y));
         void Put(DecorDesign design, int x, int y)
         {
             var spot = open.MinBy(c => Math.Abs(c.X - x) + Math.Abs(c.Y - y));
@@ -126,7 +135,9 @@ internal static class Heritage
         bool gathering = use is Facility.Home or Facility.Tavern or Facility.Inn or Facility.Hall;
         Put(gathering ? suite.Table : suite.Rug, midX, midY);
         Put(suite.Emblem, doorX <= midX ? right : left, doorY <= midY ? bottom : top);
-        if (use != Facility.Smith && use != Facility.Barracks && open.Count > Workstations.ForShop(use).Count() + 1)
+        // A small bar still needs a seat, a rug and a bed before a potted plant.
+        if (use != Facility.Smith && use != Facility.Barracks &&
+            open.Count > Workstations.ForShop(use).Count() + (use == Facility.Tavern ? 3 : 1))
             Put(suite.Plant, left, top);
         if (gathering)
         {
@@ -155,7 +166,8 @@ internal static class Heritage
         var rng = Style(g, town);
         int Score(int x, int y, Facility room)
         {
-            if (At(g, x, y, 0) != null || Construction.At(g, x, y, 0) != null) return -1;
+            if (At(g, x, y, 0) != null || Construction.At(g, x, y, 0) != null ||
+                room == Facility.Tavern && TavernCounter(g, x, y)) return -1;
             int score = (room == preferred ? 90 : room == Facility.Home ? 50 : 40) + rng.Next(8);
             for (int v = y - 1; v <= y + 1; ++v)
                 for (int u = x - 1; u <= x + 1; ++u)

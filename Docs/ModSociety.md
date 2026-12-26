@@ -65,6 +65,8 @@ public sealed class Visit : Request_Behavior
 
 ### 運送と調査の追加
 
+[フラシア攻略](../src/Content/Requests/FlasiaRequests.cs)の `Resanagia.Request_Flasia` は地殻変動に連動する。通常の `slots` に加えて各集落 1 件まで、期限は次の地殻変動まで。掲示率は `chance`、報酬額は `gold`、好感度は `goodwill` で設定する。通常の `Request_Expedition` はフラシアを調査先から除く。独自の依頼が `request.Destination(site, z)` でフラシアを指定した場合も、崩壊すると期限切れになる。
+
 標準の [運送と調査](../src/Content/Requests/TravelRequests.cs) も同じ `Request_Behavior` を使う。クラスを再利用すれば XML だけでも追加できる。以下を MOD 側の `XML/Requests.xml` に置く。
 
 ```xml

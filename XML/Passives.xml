@@ -181,7 +181,7 @@
   <Passive id="Rebound" name="危機脱出" type="Crisis" random="true" chance="1" target="Escape" amount="6" proc="100" />
   <Passive id="Sprint" name="逃げ足" type="Crisis" random="true" chance="1" target="Haste" amount="6" proc="100" />
   <Passive id="ManaGuard" name="追い詰められた賢者" type="Crisis" random="true" chance="1" target="ManaShield" amount="6" proc="100" />
-  <Passive id="Cleanse" name="起死の祓い" type="Crisis" random="true" chance="1" target="BreakCurse" amount="6" proc="100" />
+  <Passive id="Cleanse" name="起死の祓い" type="Crisis" random="true" chance="1" target="Purify" amount="6" proc="100" />
   <Passive id="Bandage" name="止血本能" type="Crisis" random="true" chance="1" target="Staunch" amount="6" proc="100" />
   <Passive id="Reforge" name="土壇場の修繕" type="Crisis" random="true" chance="1" target="MendGear" amount="6" proc="100" />
   <Passive id="FireTrap" name="捨て身の罠" type="Crisis" random="true" chance="1" target="Mine" amount="6" proc="100" />
@@ -205,7 +205,7 @@
   <Passive id="Despair" name="枯死の気配" type="Pulse" random="false" chance="1" target="Blight" amount="2" proc="100" interval="12" />
   <Passive id="Breeze" name="清風" type="Pulse" random="true" chance="1" target="StillAir" amount="2" proc="100" interval="12" />
   <Passive id="Prayer" name="祈祷の護符" type="Pulse" random="true" chance="1" target="Ward" amount="2" proc="100" interval="12" />
-  <Passive id="Focus" name="精神の手入れ" type="Pulse" random="true" chance="1" target="BreakCurse" amount="2" proc="100" interval="12" />
+  <Passive id="Focus" name="精神の手入れ" type="Pulse" random="true" chance="1" target="Purify" amount="2" proc="100" interval="12" />
   <Passive id="Rain" name="雨乞い" type="Pulse" random="false" chance="1" target="WashAway" amount="2" proc="100" interval="48" />
   <Passive id="Tinker" name="時計仕掛けの調整" type="Pulse" random="true" chance="1" target="Charge" amount="2" proc="100" interval="12" />
   <Passive id="Meal" name="食糧供給" type="Pulse" random="true" chance="1" target="Feast" amount="2" proc="100" interval="48" />

@@ -6,7 +6,7 @@ internal static partial class Family
 {
     static bool Eligible(Actor a) => a.Alive && !a.Hostile && !a.Detained && a.BandId == 0 && a.CaravanId == 0 &&
         a.Role is Role.Resident or Role.Merchant or Role.Guard or Role.Recruit or Role.Player &&
-        Races.ContainsKey(a.Species) && a.Sex != Sex.Unknown && Adult(a);
+        Races.ContainsKey(RaceId(a)) && Ecology.Of(a)?.Household == true && a.Sex != Sex.Unknown && OfAge(a);
 
     internal static bool SonOrDaughter(Actor parent, Actor child) =>
         child.Parents is { } line && (line.Mother == parent.Id || line.Father == parent.Id);
@@ -14,7 +14,7 @@ internal static partial class Family
     internal static Actor? Member(Game g, int id) => id <= 0 ? null :
         g.Player.Id == id ? g.Player : g.Actors.Find(a => a.Id == id);
 
-    static bool Related(Game g, Actor a, Actor b)
+    internal static bool Related(Game g, Actor a, Actor b)
     {
         if (a.Parents == null && b.Parents == null) return false;
         HashSet<int> Ancestors(Actor person)
@@ -26,7 +26,7 @@ internal static partial class Family
             {
                 if (!ids.Add(id) || Member(g, id)?.Parents is not { } line) continue;
                 queue.Enqueue(line.Mother);
-                queue.Enqueue(line.Father);
+                if (line.Father > 0) queue.Enqueue(line.Father);
             }
             return ids;
         }
@@ -128,14 +128,16 @@ internal static partial class Family
             Color = job.Colors[rng.Next(job.Colors.Length)]
         };
         var races = CreatureDefinitions.Residents;
-        Society.ResidentType(g.Site(clerk.SiteId), races[rng.Next(races.Length)]).Apply(clerk);
+        var race = Society.ResidentType(g.Site(clerk.SiteId), races[rng.Next(races.Length)]);
+        race.Apply(clerk);
         clerk.Attack = rng.Next(job.Attack, job.MaxAttack + 1);
         clerk.Defense = job.Defense;
         Person(g, clerk);
         Speeds.Assign(g, clerk);
-        ItemLevels.Spawn(g, clerk, true);
+        ItemLevels.Spawn(g, clerk, true, race);
         g.AddInhabitant(clerk);
         g.At(shelf.X, shelf.Y, shelf.Z).ShelfId = clerk.Id;
+        Doors.TransferShop(g, owner, clerk.Id);
         foreach (var item in Markets.Stock(g, owner)) item.ShopId = clerk.Id;
         Workstations.TransferShop(g, owner.Id, clerk.Id);
         owner.Shop = null;
@@ -210,7 +212,8 @@ internal static partial class Family
         }
         victim.SpouseId = 0;
         victim.SpouseName = "";
-        victim.Expected = null;
+        victim.Expected = victim.Litter = null;
+        victim.LitterDue = 0;
         victim.DeliveryDay = victim.PregnantDays = 0;
     }
 
@@ -220,6 +223,9 @@ internal static partial class Family
     {
         var former = g.Player;
         g.Player = next;
+        // An heir's belongings become available together when control changes.
+        foreach (var item in Society.Equipped(next).Concat(next.Bag))
+            next.RecordAcquisition(item);
         if (!g.Retired) return;
         g.Retired = false;
         former.Role = Role.Resident;
@@ -274,26 +280,18 @@ internal static partial class Family
         return null;
     }
 
-    static void Deliver(Game g, Actor mother, int date)
+    internal static Actor ResidentChild(Game g, Actor mother, Parentage line, int x, int y, int z, int site, int date, bool mine)
     {
-        if (mother.Expected is not { } line || FreeFloor(g, mother, 12) is not { } cell) return;
-        Actor? father = Member(g, line.Father);
         var rng = RandomFor(g, mother.Id, date);
         string name = FullName(g, rng, mother.Name.Split('・')[^1]);
-        bool mine = mother == g.Player || father == g.Player;
         var baby = new Actor
         {
             Id = g.Id(),
             Name = name,
             Role = Role.Resident,
             Color = Ink.Aqua,
-            X = cell.X,
-            Y = cell.Y,
-            Z = mother.Z,
-            HomeX = cell.X,
-            HomeY = cell.Y,
-            HomeZ = mother.Z,
-            SiteId = mother.SiteId,
+            X = x, Y = y, Z = z,
+            HomeX = x, HomeY = y, HomeZ = z, SiteId = site,
             Facility = Facility.Home,
             Companion = mine && g.Player.Alive && !g.AwaitingHeir,
             Age = "0",
@@ -305,6 +303,15 @@ internal static partial class Family
         };
         Inherit(g, baby, line);
         g.AddInhabitant(baby);
+        return baby;
+    }
+
+    static void Deliver(Game g, Actor mother, int date)
+    {
+        if (mother.Expected is not { } line || FreeFloor(g, mother, 12) is not { } cell) return;
+        Actor? father = Member(g, line.Father);
+        bool mine = mother == g.Player || father == g.Player;
+        var baby = ResidentChild(g, mother, line, cell.X, cell.Y, mother.Z, mother.SiteId, date, mine);
         mother.Expected = null;
         mother.DeliveryDay = mother.PregnantDays = 0;
         mother.ChildCount++;
@@ -327,18 +334,17 @@ internal static partial class Family
             int years = days switch
             {
                 _ when days < first => 0,
-                _ when days < second => 1 + (days - first) * 7 / (second - first),
-                < 120 => 8 + (days - second) * 5 / (120 - second),
-                _ => 12 + days / 120
+                _ when days < second => 1 + (days - first) * (stages.AdultAge - 1) / (second - first),
+                _ => stages.AdultAge + (days - second) / 120
             };
             a.Age = years.ToString();
             a.AgedOn = date;
-            if (days == first || days == second || days == 120)
+            if ((days == first || days == second) && (a.Role == Role.Resident || a.Companion))
             {
-                string text = $"{a.DisplayName(g)}が" + (days == first ? "幼児期を迎えた。" :
-                    days == second ? "少年期を迎えた。" : "満13歳になった。");
-                if (SonOrDaughter(g.Player, a)) g.Log(text);
-                if (days == 120) g.History.Add(new(date / 120, text, a.SiteId));
+                string text = days == second ? Loc.T("Race.Maturity", a.DisplayName(g), years)
+                    : Loc.T("Race.Infant", a.DisplayName(g));
+                if (SonOrDaughter(g.Player, a) || a.Companion) g.Log(text);
+                if (days == second && a.Role == Role.Resident) g.History.Add(new(date / 120, text, a.SiteId));
             }
         }
         else if (date - a.AgedOn >= 120 && BigInteger.TryParse(a.Age, out var age))
@@ -363,6 +369,7 @@ internal static partial class Family
         // calendar still processes childbirth and birthdays on their actual day.
         var people = g.Actors.Where(a => a.Alive && a.AgedOn != 0).ToList();
         if (g.Player.Alive && g.Player.AgedOn != 0) people.Add(g.Player);
+        var population = new EcologyPopulation(g);
         while (g.FamilyDay < now)
         {
             int date = ++g.FamilyDay;
@@ -377,6 +384,7 @@ internal static partial class Family
                 }
             }
             if (date % 30 == 0) VillageLife(g, date);
+            Ecology.Day(g, date, population);
             if (skipped && date < now && g.Actors.Count != 0)
             {
                 // Newborns must age even if the whole year was skipped.

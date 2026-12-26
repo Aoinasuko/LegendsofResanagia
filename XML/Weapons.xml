@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Weapons>
   <!-- materials は材質グループまたは個別の材質 ID を空白区切りで列挙する。 -->
-  <Weapon id="sword"      name="剣"   kana="ソード"    power="2" price="14" materials="metal stone gem dragonScale" weight="1100" hands="1" style="Blade" />
-  <Weapon id="dagger"     name="短剣" kana="ダガー"    power="1" price="12" materials="metal stone gem dragonScale" weight="320" hands="1" style="Blade" />
-  <Weapon id="greatsword" name="大剣" kana="クレイモア" power="3" price="16" materials="metal stone dragonScale" weight="2600" hands="2" style="Blade" />
-  <Weapon id="mace"       name="メイス" kana="メイス"  power="2" price="14" materials="metal stone wood gem" weight="1500" hands="1" style="Blunt" />
-  <Weapon id="staff"      name="杖"   kana="スタッフ"  power="1" price="12" materials="wood gem metal" weight="950" hands="2" style="Blunt" />
-  <Weapon id="spear"      name="槍"   kana="スピア"    power="2" price="14" materials="wood metal stone" weight="1750" hands="2" style="Blade" />
-  <Weapon id="axe"        name="手斧" kana="ハチェット" power="2" price="14" materials="metal stone" weight="1200" hands="1" style="Blade" />
-  <Weapon id="hammer"     name="戦鎚" kana="ウォーハンマー" power="3" price="16" materials="stone metal gem" weight="2400" hands="2" style="Blunt" />
-  <Weapon id="longsword"  name="長剣" kana="ロングソード" power="2" price="15" materials="metal dragonScale" weight="1400" hands="1" style="Blade" />
-  <Weapon id="rapier"     name="細剣" kana="レイピア"  power="1" price="13" materials="metal gem" weight="850" hands="1" style="Blade" />
-  <Weapon id="greataxe"   name="大斧" kana="バトルアクス" power="3" price="16" materials="metal stone" weight="2800" hands="2" style="Blade" />
-  <Weapon id="cleaver"    name="鉈"   kana="マチェット" power="2" price="13" materials="metal stone" weight="960" hands="1" style="Blade" />
-  <Weapon id="katana"     name="刀"   kana="カタナ"    power="2" price="15" materials="metal gem dragonScale" weight="1100" hands="1" style="Blade" />
-  <Weapon id="scythe"     name="鎌"   kana="サイズ"    power="2" price="13" materials="metal gem stone" weight="1850" hands="2" style="Blade" />
-  <Weapon id="halberd"    name="矛"   kana="ハルバード" power="3" price="16" materials="metal stone" weight="2450" hands="2" style="Blade" />
-  <!-- Blade は切傷、Blunt は打撲。Bow は射撃でき、どの弓も両手を使う。 -->
-  <Weapon id="bow" name="弓" kana="ボウ" power="2" price="15" materials="wood metal" weight="950" hands="2" style="Bow" range="10" />
+  <Weapon id="sword"      name="剣"   kana="ソード"    power="2" price="14" materials="metal stone gem dragonScale" weight="1100" hands="1" style="Blade" attacks="sword" />
+  <Weapon id="dagger"     name="短剣" kana="ダガー"    power="1" price="12" materials="metal stone gem dragonScale" weight="320" hands="1" style="Blade" attacks="dagger" />
+  <Weapon id="greatsword" name="大剣" kana="クレイモア" power="3" price="16" materials="metal stone dragonScale" weight="2600" hands="2" style="Blade" attacks="greatsword" />
+  <Weapon id="mace"       name="メイス" kana="メイス"  power="2" price="14" materials="metal stone wood gem" weight="1500" hands="1" style="Blunt" attacks="mace" />
+  <Weapon id="staff"      name="杖"   kana="スタッフ"  power="1" price="12" materials="wood gem metal" weight="950" hands="2" style="Blunt" attacks="staff" />
+  <Weapon id="spear"      name="槍"   kana="スピア"    power="2" price="14" materials="wood metal stone" weight="1750" hands="2" style="Blade" attacks="spear" />
+  <Weapon id="axe"        name="手斧" kana="ハチェット" power="2" price="14" materials="metal stone" weight="1200" hands="1" style="Blade" attacks="axe" />
+  <Weapon id="hammer"     name="戦鎚" kana="ウォーハンマー" power="3" price="16" materials="stone metal gem" weight="2400" hands="2" style="Blunt" attacks="hammer" />
+  <Weapon id="longsword"  name="長剣" kana="ロングソード" power="2" price="15" materials="metal dragonScale" weight="1400" hands="1" style="Blade" attacks="longsword" />
+  <Weapon id="rapier"     name="細剣" kana="レイピア"  power="1" price="13" materials="metal gem" weight="850" hands="1" style="Blade" attacks="rapier" />
+  <Weapon id="greataxe"   name="大斧" kana="バトルアクス" power="3" price="16" materials="metal stone" weight="2800" hands="2" style="Blade" attacks="greataxe" />
+  <Weapon id="cleaver"    name="鉈"   kana="マチェット" power="2" price="13" materials="metal stone" weight="960" hands="1" style="Blade" attacks="cleaver" />
+  <Weapon id="katana"     name="刀"   kana="カタナ"    power="2" price="15" materials="metal gem dragonScale" weight="1100" hands="1" style="Blade" attacks="katana" />
+  <Weapon id="scythe"     name="鎌"   kana="サイズ"    power="2" price="13" materials="metal gem stone" weight="1850" hands="2" style="Blade" attacks="scythe" />
+  <Weapon id="halberd"    name="矛"   kana="ハルバード" power="3" price="16" materials="metal stone" weight="2450" hands="2" style="Blade" attacks="halberd" />
+  <!-- Bow は両手を使う。attacks に射撃用の組を指定する。 -->
+  <Weapon id="bow" name="弓" kana="ボウ" power="2" price="15" materials="wood metal" weight="950" hands="2" style="Bow" range="10" attacks="arrows" />
 </Weapons>

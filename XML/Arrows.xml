@@ -7,7 +7,7 @@
   <Shaft material="obsidian" />
   <Shaft material="silver" />
   <Shaft material="dragonScale" />
-  <!-- 一瓶で一束に塗布。powerPercent は薬効の何%を追加攻撃の威力にするか。 -->
+  <!-- 一瓶で矢一束または近接武器一本に塗布。powerPercent は薬効の何%を追加攻撃の威力にするか。 -->
   <Coat effect="治癒" attack="神聖" powerPercent="75" />
   <Coat effect="魔力" attack="魔力吸収" powerPercent="60" />
   <Coat effect="解毒" attack="氷結" powerPercent="65" />

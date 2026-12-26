@@ -1,0 +1,43 @@
+<Language>
+  <Text key="ListUI.Compare">[X]比較</Text>
+  <Text key="ListUI.Collapse">[X]解説</Text>
+  <Text key="ListUI.Fold">[Esc]閉じる</Text>
+  <Text key="ListUI.Sort">[Shift+S]並べ替え</Text>
+  <Text key="ListUI.SortTitle">並べ替え</Text>
+  <Text key="ListUI.SortName">名前</Text>
+  <Text key="ListUI.SortWeight">重量</Text>
+  <Text key="ListUI.SortPrice">価格</Text>
+  <Text key="ListUI.SortRarity">レアリティ</Text>
+  <Text key="ListUI.SortAcquired">入手順</Text>
+  <Text key="ListUI.SortOriginal">標準</Text>
+  <Text key="ListUI.Descending">↓ 降順</Text>
+  <Text key="ListUI.Ascending">↑ 昇順</Text>
+  <Text key="ListUI.Current">選択中</Text>
+  <Text key="ListUI.SortGuide">[↑↓]選択  [←→]昇順・降順  [A-F/Enter]決定  [Esc]取消</Text>
+  <Text key="ListUI.AfterRemove">外した後の情報</Text>
+  <Text key="ListUI.AfterEquip">装備後の情報</Text>
+  <Text key="ListUI.Comparison">装備比較</Text>
+  <Text key="ListUI.EquippedNow">現在  {0}</Text>
+  <Text key="ListUI.EquippedNext">変更  {0}</Text>
+  <Text key="ListUI.Vacant">装備なし</Text>
+  <Text key="ListUI.None">なし</Text>
+  <Text key="ListUI.Unchanged">変化なし</Text>
+  <Text key="ListUI.SameResist">耐性に変化なし</Text>
+  <Text key="ListUI.Power">攻撃力</Text>
+  <Text key="ListUI.Guard">防御力</Text>
+  <Text key="ListUI.Combat">戦闘力</Text>
+  <Text key="ListUI.Stats">能力・技能</Text>
+  <Text key="ListUI.Resist">耐性</Text>
+  <Text key="ListUI.Full">全身</Text>
+  <Text key="ListUI.Part">部位</Text>
+  <Text key="ListUI.Global">全身耐性</Text>
+  <Text key="ListUI.Local">部位耐性</Text>
+  <Text key="ListUI.Powers">特殊能力</Text>
+  <Text key="ListUI.Added">[+]</Text>
+  <Text key="ListUI.Removed">[-]</Text>
+  <Text key="ListUI.Kept">[=]</Text>
+  <Text key="ListUI.MoreCount">ほか{0}件</Text>
+  <Text key="ListUI.Before">現在</Text>
+  <Text key="ListUI.After">変更後</Text>
+  <Text key="ListUI.Diff">増減</Text>
+</Language>

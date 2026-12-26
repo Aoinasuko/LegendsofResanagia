@@ -8,8 +8,7 @@
   <Text key="Prompt.Retire">本当に引退しますか？(y/n)</Text>
   <Text key="Prompt.Signature">確認のため、＠を押してください。</Text>
   <Text key="Prompt.Retired">あなたは引退した…(Enterで続ける)</Text>
-  <Text key="Drink.Hint">手持ちのポーションや水を選ぶ。水辺では直接飲める。</Text>
   <Text key="Drink.Source">{0}を飲む  {1}</Text>
   <Text key="Drink.Skin">水袋の水を飲んだ。</Text>
-  <Text key="Drink.SkinInfo">水を飲み、暑さの蓄積を最大{0}減らす。水袋を1つ使う。</Text>
+  <Text key="Drink.SkinInfo">暑さの蓄積を最大{0}減らす。</Text>
 </Language>

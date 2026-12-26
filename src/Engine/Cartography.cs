@@ -13,6 +13,13 @@ public partial class Game
     // Rumours, charts and quest markers never confer a destination.
     public HashSet<int> VisitedSites = [];
 
+    internal IEnumerable<Site> KnownSites()
+    {
+        var confirmed = Rumors.Where(r => r.Level >= 3 && r.SiteId != 0).Select(r => r.SiteId).ToHashSet();
+        confirmed.UnionWith(Errands.Where(q => q.State == ErrandState.Accepted && q.DestinationId != 0).Select(q => q.DestinationId));
+        return Sites.Where(s => s.Discovered || VisitedSites.Contains(s.Id) || confirmed.Contains(s.Id) || s.IsTown && ChartedAt(s.X, s.Y));
+    }
+
     internal bool ChartedAt(int x, int y)
     {
         if (!Inside(x, y) || !ChartRows.TryGetValue(y / ChartScale, out var row)) return false;

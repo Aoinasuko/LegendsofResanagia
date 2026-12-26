@@ -14,7 +14,8 @@ internal sealed partial class Adventure
             string degree = new[] { Loc.T("UI.Records.Journal.03"), Loc.T("UI.Records.Journal.04"), Loc.T("UI.Records.Journal.05"), Loc.T("UI.Records.Journal.06") }[r.Level];
             return new Row($"[{degree}]  {(r.Level > 0 ? r.DisplayName(g) : Perception.Hidden(g, r.ActorId) ? Loc.T("UI.Records.Journal.07") : r.Subject)}", Society.RumorText(g, r) +
                 Loc.T("UI.Records.Journal.08") + string.Join("\n", people) + (r.Level == 3 ? Loc.T("UI.Records.Journal.09") :
-                    r.IsDragon ? "\n\n" + Loc.T("Talk.Journal." + r.Level) : Loc.T("UI.Records.Journal.10")),
+                    r.IsDragon ? "\n\n" + Loc.T("Talk.Journal." + r.Level) :
+                    r.IsLocation ? "\n\n" + Loc.T("Rumor.Place.Follow", g.Site(r.LocationAnchorId)!.Name) : Loc.T("UI.Records.Journal.10")),
                 r.Level == 3 ? () => { if (r.Z != 0 && g.Site(r.SiteId) is { } home) Atlas(home.X, home.Y); else Atlas(r.X, r.Y); }
             : null, old ? Dim : r.Level == 3 ? Aqua : r.Level == 2 ? Gold : Paper);
         }).ToList();
@@ -65,7 +66,7 @@ internal sealed partial class Adventure
                 (s.Origin.Length == 0 ? Loc.T("UI.Records.History.17", s.Founded) : "") + Loc.T("UI.Records.History.08"), () => Atlas(s.X, s.Y)))
         };
         int selected = tab == 0 && itemId != 0 ? g.History.Count - 1 - g.History.FindIndex(e => e.ItemId == itemId) : 0;
-        Open(Loc.T("UI.Records.History.18", g.Name, names[tab]), records, cancel, selected,
+        Open(Loc.T("UI.Records.History.18", g.Name, names[tab]), records.Select(r => r with { Section = names[tab] }), cancel, selected,
             Loc.T("UI.Records.History.19"), () => History(Cycle(tab + TabStep, names.Length), itemId, cancel));
     }
     string ResearchDetails(Discovery d)
@@ -165,8 +166,8 @@ internal sealed partial class Adventure
         {
             var settlers = g.Actors.Where(a => a.Alive && a.Companion && !Perception.Hidden(P, a) && !a.Detained && !Family.Child(a) && a.Z == 0 && a.Role != Role.Animal);
             if (!settlers.Any()) { g.Log(Loc.T("Log.Records.Civic.01")); return; }
-            Open(Loc.T("UI.Records.Civic.01"), settlers.Select(a => new Row(a.Name, Profile(a) + Loc.T("UI.Records.Civic.02"),
-                () => Confirm(Loc.T("UI.Records.Civic.03"), a.Name + Loc.T("UI.Records.Civic.04"), () => Act(() => WorldGen.Found(g, a))))));
+            Open(Loc.T("UI.Records.Civic.01"), settlers.Select(a => new Row(TargetName(a), Profile(a) + Loc.T("UI.Records.Civic.02"),
+                () => Confirm(Loc.T("UI.Records.Civic.03"), TargetName(a) + Loc.T("UI.Records.Civic.04"), () => Act(() => WorldGen.Found(g, a))))));
             return;
         }
         if (facility == Facility.None) facility = Here.Facility;
@@ -201,7 +202,7 @@ internal sealed partial class Adventure
                 Open(Loc.T("UI.Records.Civic.16"), g.Sites.Where(s => s.IsTown && s.NationId != town.NationId).Select(s => new Row(s.Name,
                     SiteInfo(s), () => Confirm(Loc.T("UI.Records.Civic.17"), s.Name + Loc.T("UI.Records.Civic.18"), () => Act(() => WorldGen.War(g, town, s)))))), Coral));
         }
-        foreach (var a in Visible(1).Where(a => !a.Hostile)) opts.Add(new(a.Name + Loc.T("UI.Records.Civic.19"), Profile(a), () => Meet(a)));
+        foreach (var a in Visible(1).Where(a => !a.Hostile)) opts.Add(new(TargetName(a) + Loc.T("UI.Records.Civic.19"), Profile(a), () => Meet(a)));
         opts.Add(new(Loc.T("UI.Records.Civic.20"), SiteInfo(town), Guide));
         Open(town.Name + "    /    " + Facilities[(int)facility], opts);
     }
@@ -216,8 +217,7 @@ internal sealed partial class Adventure
         }
         var lines = new List<string>
         {
-            Loc.T("UI.Records.ControlGuide.01"),
-            Loc.T("UI.Records.ControlGuide.02")
+            Loc.T("UI.Records.ControlGuide.01")
         };
         int half = (Shortcuts.Actions.Length + 1) / 2;
         for (int i = 0; i < half; i++)
@@ -254,6 +254,7 @@ internal sealed partial class Adventure
                 Loc.T("UI.Records.Help.32") +
                 Loc.T("UI.Records.Help.33", DisplayRules.Symbols[Kind.Weapon], DisplayRules.Symbols[Kind.Armor], DisplayRules.Symbols[Kind.Potion], DisplayRules.Symbols[Kind.Book], DisplayRules.Symbols[Kind.Wand], DisplayRules.Symbols[Kind.Scroll], DisplayRules.Symbols[Kind.Food], DisplayRules.Symbols[Kind.Torch], DisplayRules.Symbols[Kind.Material], DisplayRules.Symbols[Kind.Arrow]) +
                 Loc.T("UI.Records.Help.34", DisplayRules.Symbols[Kind.Corpse], DisplayRules.Symbols[Kind.Ingredient], DisplayRules.Symbols[Kind.Resource], DisplayRules.Symbols[Kind.Seed], DisplayRules.Symbols[Kind.Tool], DisplayRules.Symbols[Kind.Container], DisplayRules.Symbols[Kind.Sign], DisplayRules.Symbols[Kind.Cage]) +
+                Loc.T("Manual.Legend", DisplayRules.Symbols[Kind.Manual]) +
                 Loc.T("Gold.Legend", DisplayRules.Symbols[Kind.Gold], DisplayRules.Symbols[Kind.Journal]) +
                 Loc.T("UI.Records.Help.35") +
                 Loc.T("UI.Records.Help.36")),

@@ -1,0 +1,9 @@
+<Language>
+  <Text key="GearCurse.Label">[呪] {0}</Text>
+  <Text key="GearCurse.Hint">それは呪われている。解呪するまで外せない。</Text>
+  <Text key="GearCurse.Blocked">{0}は呪われていて外せない。</Text>
+  <Text key="GearCurse.Applied">{0}が呪われた！</Text>
+  <Text key="GearCurse.OtherApplied">{0}の装備が呪われた！</Text>
+  <Text key="GearCurse.Removed">装備の呪いが解けた。</Text>
+  <Text key="GearCurse.OtherRemoved">{0}の装備の呪いが解けた。</Text>
+</Language>

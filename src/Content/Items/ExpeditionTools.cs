@@ -50,6 +50,7 @@ public sealed class Item_Expedition : Item_Usable
     internal static bool HasBedroll(Game g, Actor a) => a == g.Player &&
         Dry(g.At(a.X, a.Y, a.Z)) && a.Bag.Any(i => Owned(i, Action.Bedroll) && i.Durability > 0);
 
+    internal static bool LampOil(Item item) => Owned(item, Action.LampOil) && item.Durability > 0;
     internal static bool Waterskin(Item item) => Owned(item, Action.Waterskin) && item.Durability > 0;
 
     internal static bool DrinkWater(Game game, Item item)
@@ -74,9 +75,9 @@ public sealed class Item_Expedition : Item_Usable
             game.Log(Loc.T(key));
             return UseResult.Cancel;
         }
-        UseResult Used()
+        UseResult Used(string key)
         {
-            game.Log(Loc.T("Daily.Used", item.Label));
+            game.Log(Loc.T(key, item.Label));
             return UseResult.Consume;
         }
 
@@ -110,7 +111,8 @@ public sealed class Item_Expedition : Item_Usable
                     AnatomyRules.Sight(user) <= 1 || !Dry(tile)) return Cannot("Daily.NoView");
                 int before = game.ChartedCount;
                 game.ChartSurroundings(power);
-                game.Log(Loc.T("Daily.Chart", game.ChartedCount - before));
+                int added = game.ChartedCount - before;
+                game.Log(added == 0 ? Loc.T("Daily.ChartKnown") : Loc.T("Daily.Chart", added));
                 break;
             case Action.TrailChalk:
                 if (user.Z != 0 || !Dry(tile)) return Cannot("Daily.Surface");
@@ -147,25 +149,25 @@ public sealed class Item_Expedition : Item_Usable
                     game.Log(Loc.T("Drink.Skin"));
                     return UseResult.Consume;
                 }
-                return Used();
+                return Used("Daily.Splash");
             case Action.HandWarmer:
                 if (user.Exposure <= 0 || Sim.ThermalStress(game, user).Cold <= 0) return Cannot();
                 user.Exposure = Math.Max(0, user.Exposure - power);
-                return Used();
+                return Used("Daily.Warm");
             case Action.CharcoalTablets:
                 if (user.Poison + user.NervePoison + user.HiddenPoison <= 0) return Cannot();
                 Sim.Detox(user, power);
-                return Used();
+                return Used("Daily.Charcoal");
             case Action.SmellingSalts:
                 if (user.Drowsy + user.Dizziness <= 0) return Cannot();
                 user.Drowsy = Math.Max(0, user.Drowsy - power);
                 user.Dizziness = Math.Max(0, user.Dizziness - power);
-                return Used();
+                return Used("Daily.Salts");
             case Action.AirBladder:
                 int breath = Talents.Breath(user);
                 if (!tile.Aquatic || user.Air >= breath) return Cannot();
                 user.Air = Math.Min(breath, user.Air + power);
-                return Used();
+                return Used("Daily.Air");
             case Action.Bedroll:
                 if (!Dry(tile)) return Cannot("Daily.Wet");
                 Sim.Sleep(game, power);
@@ -182,7 +184,7 @@ public sealed class Item_Expedition : Item_Usable
                 if (!Society.CanCarry(user, [bait.Create(0, bait.Materials.Single())],
                     item.Enhancement == 0 && item.Durability <= Wear ? [item] : null)) return Cannot("Daily.Full");
                 int caught = power;
-                for (int i = 0; i < caught; i++) user.Bag.Add(ItemDefinitions.Supply(game, bait.Id));
+                for (int i = 0; i < caught; i++) user.ReceiveItem(ItemDefinitions.Supply(game, bait.Id));
                 game.Log(Loc.T("Daily.Bait", caught));
                 break;
             default: return UseResult.Cancel;
@@ -207,7 +209,7 @@ public static partial class Sim
         Treat(a, injury.Slot, amount, natural: true, injury);
         int restored = a.Hp[injury.Slot] - old;
         if (restored <= 0) return false;
-        g.Log(Loc.T("Daily.Treat", Loc.Label(BodyPart(a, injury.Slot)), restored));
+        g.Log(Loc.T(splint ? "Daily.Splint" : "Daily.Treat", Loc.Label(BodyPart(a, injury.Slot))));
         return true;
     }
 }

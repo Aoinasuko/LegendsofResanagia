@@ -8,12 +8,7 @@ internal sealed partial class Adventure
     (int X, int Y, string Name)? atlasGuide;
     readonly Queue<(int X, int Y)> route = new();
     public bool Walking => route.Count > 0;
-    IEnumerable<Site> Known()
-    {
-        var confirmed = g.Rumors.Where(r => r.Level >= 3 && r.SiteId != 0).Select(r => r.SiteId).ToHashSet();
-        confirmed.UnionWith(g.Errands.Where(q => q.State == ErrandState.Accepted && q.DestinationId != 0).Select(q => q.DestinationId));
-        return g.Sites.Where(s => s.Discovered || g.VisitedSites.Contains(s.Id) || confirmed.Contains(s.Id) || s.IsTown && g.ChartedAt(s.X, s.Y));
-    }
+    IEnumerable<Site> Known() => g.KnownSites();
     // A guide gives a single destination, never the neighbouring terrain.
     string? GuideAt(int x, int y) =>
         (page == Page.Atlas && atlasGuide is { } point && point.X == x && point.Y == y ? point.Name : null) ??
@@ -70,12 +65,12 @@ internal sealed partial class Adventure
     string InspectCreature(Actor a)
     {
         if (Illusion(a) is { } image) return image.Hint + "\n";
+        if (Perception.Hidden(g, a)) return Loc.T("UI.CreatureProfiles.CreatureProfile.01");
         string name = a.DisplayName(g), species = a.SpeciesLabel;
-        string label = a.IsBoss ? Loc.T("Creature.BossName", name) : name;
         string knowledge = CreatureLore.Label(g, a);
-        return name == species
-            ? Loc.T("Creature.Inspect", label, knowledge)
-            : Loc.T("UI.Travel.InspectText.18", label, species, knowledge);
+        return name == species || ItemLevels.IsElite(a)
+            ? Loc.T("Creature.Inspect", name, knowledge)
+            : Loc.T("UI.Travel.InspectText.18", name, species, knowledge);
     }
     string InspectText()
     {
@@ -90,8 +85,19 @@ internal sealed partial class Adventure
         if (t.Flood != null && t.BridgeMaterial == null)
             feature = (t.Terrain == Terrain.Lava ? Loc.T("UI.Travel.InspectText.07") : Loc.T("UI.Travel.InspectText.08")) + (t.Up ? Loc.T("UI.Travel.InspectText.09") : "");
         if (t.Rope != null) feature += "\n" + Loc.T("UI.Rope.Warning");
+        if (t.Terrain == Terrain.Door && P.Distance(lookX, lookY) == 1)
+            feature = DoorDetails(DoorAction(t)) + (feature.Length == 0 ? "" : "\n" + feature);
+        if (P.Distance(lookX, lookY) <= 1 && Fishing.Spot(g, lookX, lookY) is { } water)
+        {
+            var gear = Fishing.Select(P);
+            if (Fishing.Problem(P, gear) == null)
+            {
+                int chance = Fishing.Skill.Chance(g, P, Fishing.Chance(P, water, gear));
+                feature += "\n" + Loc.T("Fishing.Spot", Loc.T("Fishing." + water), Bearing(lookX, lookY), chance);
+            }
+        }
         if (t.FaithAltar is { } altar)
-            feature = $"{Altars.Glyph} {Altars.Name(g, altar)}\n" + Loc.T("Altars.Hint") + "\n" + feature;
+            feature = $"{Altars.Glyph} {Altars.Name(g, altar)}\n" + feature;
         if (Sim.FlowHint(g, lookX, lookY, P.Z) is { Length: > 0 } flow) feature += "\n" + flow;
         string altitude = P.Z == 0 ? Loc.T("UI.Travel.InspectText.10", t.Height) : TravelLayer(t, P.Z);
         string warnings = t.Trap is { Found: true } trap ? Loc.T("UI.Travel.InspectText.11", trap.Name) : "";
@@ -133,7 +139,7 @@ internal sealed partial class Adventure
         {
             List<Row> detail = [new(Loc.T("UI.Travel.LookKey.02") + TileName(g.At(lookX, lookY, P.Z)), InspectText())];
             if (g.At(lookX, lookY, P.Z).FaithAltar is { } id)
-                detail.Insert(0, new($"{Altars.Glyph}  {Altars.Name(g, id)}", Loc.T("Altars.Hint") + "\n\n" +
+                detail.Insert(0, new($"{Altars.Glyph}  {Altars.Name(g, id)}",
                     FaithDetails(Faiths.ById[id], P.FaithId == id ? P.Devotion : 0), null, Gold));
             if (g.At(lookX, lookY, P.Z).Trap is { Found: true } trap)
                 detail.Insert(0, new("^  " + trap.Name, TrapInfo(trap), null, Coral));
@@ -173,7 +179,8 @@ internal sealed partial class Adventure
             if (P.X == lookX && P.Y == lookY) detail.Add(new("@  " + P.Name, Profile(P), null, Sun));
             var items = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z).ToList();
             detail.InsertRange(0, items.Select(i => Illusion(i)?.InspectRow() ?? new Row($"{Symbol(i)}  {i.Label}",
-                i.Kind == Kind.Sign ? (i.Inscription == "" ? Loc.T("UI.Travel.LookKey.16") : i.Inscription) : ItemText(i), null, Hue(i))));
+                i.Kind == Kind.Sign ? (i.Inscription == "" ? Loc.T("UI.Travel.LookKey.16") : i.Inscription) : ItemText(i), null, Hue(i),
+                ItemOnly: i.Kind != Kind.Sign, SortItem: i, CompareGear: true)));
             // A survey is read-only. Do not forward the original construction or harvesting callbacks.
             inspectingDetails = true;
             void ListTargets(int index)

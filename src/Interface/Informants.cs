@@ -70,6 +70,33 @@ internal sealed partial class Adventure
         Open(Loc.T("UI.Informants.CreatureOffers.08", limit, P.Gold), offers, () => Meet(broker), selected);
     }
 
+    Row FlasiaOffer(Actor broker)
+    {
+        int fee = SocialServices.Flasia;
+        var sites = Society.FlasiaLeads(g, broker).ToList();
+        string name = Loc.T("FlasiaLead.Offer", fee);
+        if (sites.Count == 0)
+            return new(name, Loc.T("FlasiaLead.None", Society.FlasiaRange), null, Dim);
+        string details = Loc.T("FlasiaLead.Stock", Society.FlasiaRange, sites.Count, P.Gold) + "\n" + Society.FlasiaDeadline(g);
+        void Choose()
+        {
+            var choices = sites.Select(site =>
+            {
+                string label = Loc.T("FlasiaLead.Candidate", Loc.T("FlasiaLead." + site.FlasiaType), site.MinLevel,
+                    broker.Distance(site.X, site.Y));
+                void Buy()
+                {
+                    bool bought = false;
+                    Act(() => bought = Society.BuyFlasiaLead(g, broker, site));
+                    if (bought && page == Page.Play && g.Site(site.Id) == site) Atlas(site.X, site.Y);
+                }
+                return new Row(label, details, Buy, Aqua);
+            });
+            Open(name, choices, () => Meet(broker));
+        }
+        return new(name, details, P.Gold >= fee ? Choose : null, P.Gold >= fee ? Gold : Dim);
+    }
+
     void InformantActions(Actor a, List<Row> menu)
     {
         if (!a.Informant || a.Facility != Facility.Tavern) return;
@@ -91,6 +118,7 @@ internal sealed partial class Adventure
             balance, () => CreatureOffers(a), Aqua));
         menu.Add(new(Loc.T("Services.Appraise", SocialServices.Appraisal), Loc.T("UI.Informants.InformantActions.12", P.Gold), () =>
             Open(Loc.T("Services.Appraisal", SocialServices.Appraisal), Appraisable().Select(i =>
-                new Row((P.Bag.Contains(i) ? "" : Loc.T("UI.Informants.InformantActions.14")) + i.Label, ItemText(i), () => Act(() => Society.Appraise(g, a, i)))), () => Meet(a)), Gold));
+                CarriedItem(i, () => Act(() => Society.Appraise(g, a, i)))), () => Meet(a)), Gold));
+        menu.Add(FlasiaOffer(a));
     }
 }

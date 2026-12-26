@@ -4,8 +4,7 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    const int FaithField = 10;
-    string DivineName(God god) => god.Title + " " + (succession ? g.GodNames[god.Id] : god.Name(int.Parse(Value(8))));
+    string DivineName(God god) => god.Title + " " + (succession ? g.GodNames[god.Id] : god.Name(int.Parse(Value(SeedField))));
 
     static string FaithDetails(God god, int points = 0)
     {
@@ -65,12 +64,13 @@ internal sealed partial class Adventure
                 int points = Faiths.Value(g, P, i);
                 if (points <= 0) continue;
                 string stack = count > 1 ? $" ×{count}" : "";
-                rows.Add(new($"{i.Label}{stack}   +{points}", notes, () => Offer(i, () => Offerings(cancel)), Gold, Section: location));
+                rows.Add(new($"{i.Label}{stack}   +{points}", notes, () => Offer(i, () => Offerings(cancel)), Gold,
+                    Section: location, SortItem: i, SortCount: count));
             }
         }
         Add(P.Bag, Loc.T("Faith.Bag"));
         Add(g.Ground.Where(AtFeet), Loc.T("Faith.Ground"));
         if (rows.Count == 0) rows.Add(new(Loc.T("Faith.Empty"), notes, null, Dim));
-        Open(name + "    " + Loc.T("Faith.Level", P.Devotion), rows, cancel, 0, Loc.T("Faith.Guide"));
+        Open(name + "    " + Loc.T("Faith.Level", P.Devotion), rows, cancel);
     }
 }

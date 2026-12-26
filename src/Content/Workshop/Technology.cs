@@ -64,7 +64,7 @@ internal static class Technology
             g.History.Add(new(year, HistoryStories.Compose(g, year, "Learn", next.Name, source.Name, d.Product.Label), next.Id));
         }
 
-        if (year % (year <= 500 ? 6 : 2) != 0) return;
+        if (year % (year <= g.HistoryYears ? 6 : 2) != 0) return;
         var towns = g.Sites.Where(s => Active(s, year)).ToArray();
         if (towns.Length == 0) return;
         // The first research season after founding lets a new village develop a local specialty.

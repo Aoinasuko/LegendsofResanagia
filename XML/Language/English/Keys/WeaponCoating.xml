@@ -1,0 +1,15 @@
+<Language>
+  <Text key="UI.FieldTools.Quiver.01">Ready arrows</Text>
+  <Text key="Coat.Weapon">Coat weapon</Text>
+  <Text key="Coat.Nerve">Paralytic poison</Text>
+  <Text key="Coat.Targets">Coat weapon or arrows</Text>
+  <Text key="Coat.NoTarget">You need an uncoated melee weapon or bundle of arrows.</Text>
+  <Text key="Coat.NoVial">You have no potion to apply.</Text>
+  <Text key="Coat.Uses">Weapon skill Lv{0}  Lasts for {1} hits.</Text>
+  <Text key="Coat.Invalid">This potion cannot coat weapons or arrows.</Text>
+  <Text key="Coat.NoContact">No ingredients take effect on impact.</Text>
+  <Text key="Coat.Done">You coat {0} with {1}. {2} hits left.</Text>
+  <Text key="Coat.WornOff">The coating on {0} wore off.</Text>
+  <Text key="Coat.ArrowHit">{0} from the arrow</Text>
+  <Text key="Coat.WeaponHit">{0} from the weapon coating</Text>
+</Language>

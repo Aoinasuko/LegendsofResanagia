@@ -17,7 +17,7 @@ public partial class Game
 
 internal static class Detention
 {
-    public static bool Eligible(Actor a) => a.Alive && Family.Adult(a) && a.DeliveryDay == 0 &&
+    public static bool Eligible(Actor a) => a.Alive && Family.OfAge(a) && a.DeliveryDay == 0 &&
         (a.BandId != 0 || a.Role is Role.Resident or Role.Recruit or Role.Captive or Role.Merchant or Role.Guard) &&
         a.Glyph is '@' or 'f';
 

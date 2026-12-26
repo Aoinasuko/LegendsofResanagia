@@ -4,7 +4,8 @@
   <Def id="InstantDeath" itemName="Instant Death" />
   <Def id="DeathClock" itemName="Doom" />
   <Def id="EraseSpecies" itemName="Eradication" />
-  <Def id="BreakCurse" itemName="Curse Removal" />
+  <Def id="BreakCurse" name="Remove Curse" itemName="Curse Removal" description="Lift curses from equipped items and possessions, including items inside containers." />
+  <Def id="Purify" name="Purification" itemName="Purification" description="Cleanse doom, wasting, fever and suppressed regeneration." />
   <Def id="Staunch" itemName="Clotting" />
   <Def id="PurgeStone" itemName="Stonebreaking" />
   <Def id="DeepScar" itemName="Frozen Wounds" />

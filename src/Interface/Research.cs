@@ -16,8 +16,17 @@ internal sealed partial class Adventure
 
     void GatherLiquids()
     {
+        string label = Loc.T("UI.Crafting.CraftMenu.11");
+        ChooseSquare(label, (x, y) => ResolveSquare(label,
+            Discipline.Nearby(g).Where(spot => spot.X == x && spot.Y == y).Select(spot =>
+                new Row(spot.Liquid.Name, Flora.Amount(spot.Liquid.Effect, spot.Liquid.Power),
+                    () => Act(() => Discipline.Collect(g, spot)), Aqua)), GatherLiquids), CraftMenu);
+    }
+
+    void LiquidNotes()
+    {
         var near = Discipline.Nearby(g).ToArray();
-        Open(Loc.T("UI.Research.GatherLiquids.01"), g.Liquids.OrderByDescending(l => near.Any(s => s.Liquid == l)).Select(l =>
+        Open(Loc.T("Local.Liquids"), g.Liquids.OrderByDescending(l => near.Any(s => s.Liquid == l)).Select(l =>
         {
             var spot = near.FirstOrDefault(s => s.Liquid == l);
             int count = P.Bag.Count(i => !Markets.Unpaid(i) && Discipline.Contents(g, i) == l);
@@ -27,7 +36,7 @@ internal sealed partial class Adventure
                 (l.Id == "water" ? Loc.T("UI.Research.GatherLiquids.05") :
                 Loc.T("UI.Research.GatherLiquids.06", SourceName(l))) +
                 (spot == null ? "" : Loc.T("UI.Research.GatherLiquids.07", Bearing(spot.X, spot.Y)));
-            return new Row(label, details, spot == null ? null : () => Act(() => Discipline.Collect(g, spot)), spot == null ? Paper : Aqua);
+            return new Row(label, details, spot == null ? null : GatherLiquids, spot == null ? Paper : Aqua);
         }), CraftMenu);
     }
 
@@ -52,11 +61,10 @@ internal sealed partial class Adventure
             int type = Array.IndexOf(types, p.Type);
             string label = Column(Loc.Label(p.Name), 26) + Column(type < 0 ? Loc.Label(p.Type) : names[type + 1], 10) + (p.Fixed ? Loc.T("UI.Research.Herbarium.05") : Loc.T("UI.Research.Herbarium.07"));
             bool known = PlantKnowledge.KnowsEffect(P, p);
-            string detail = Flora.Describe(p, P) + Loc.T("UI.Research.Herbarium.08", count, inventory.Count(i => i.Kind == Kind.Food)) +
-                Loc.T("UI.Research.Herbarium.09", research[p.Id].Count(f => !f.Spell), research[p.Id].Count(f => f.Spell)) +
-                (known && research.Contains(p.Id) ? Loc.T("UI.Research.Herbarium.10") : "");
-            return new Row(label, detail, !known || !research.Contains(p.Id) ? null : () => PlantResearch(p, tab, n),
-                known && (p.Touch > 0 || p.Airborne) ? Coral : p.Type == "キノコ" ? Sun : Moss);
+            string extra = ArcLines(Loc.T("UI.Research.Herbarium.08", count, inventory.Count(i => i.Kind == Kind.Food)),
+                known ? Loc.T("UI.Research.Herbarium.09", research[p.Id].Count(f => !f.Spell), research[p.Id].Count(f => f.Spell)) : "");
+            return new Row(label, PlantPages(p, extra), !known || !research.Contains(p.Id) ? null : () => PlantResearch(p, tab, n),
+                known && (p.Touch > 0 || p.Airborne) ? Coral : p.Type == "キノコ" ? Sun : Moss, PageNames: PlantPageNames(), DetailName: Loc.Label(p.Name));
         }), CraftMenu, selected, Loc.T("UI.Research.Herbarium.11"), () => Herbarium(Cycle(tab + TabStep, names.Length)));
     }
 
@@ -64,7 +72,16 @@ internal sealed partial class Adventure
         Open(plant.Name + Loc.T("UI.Research.PlantResearch.01"), g.Formulas.Where(f => f.PlantId == plant.Id).Select(f =>
             ResearchRecord(f, () => PlantResearch(plant, tab, n))), () => Herbarium(tab, n));
 
+    static string[] ResearchPageNames() => [Ui("Overview"), Ui("Effects"), Ui("Origin")];
+
     string ResearchNotes(Formula f)
+    {
+        if (!f.Spell) return PotionResearch(f) + "\f" + ResearchHistory(f);
+        var view = FormulaView(f, 0);
+        return string.Join('\f', view.Overview(ArcText("BaseCost", f.Cost)), view.Effects, ResearchHistory(f));
+    }
+
+    string ResearchHistory(Formula f)
     {
         var parent = g.Formulas.Find(r => r.Id == f.Parent);
         string town = g.Site(f.SiteId)?.Name ?? Loc.T("UI.Research.ResearchNotes.01");
@@ -73,15 +90,14 @@ internal sealed partial class Adventure
             P.Blueprints.Contains(f.Id) || Discipline.Spells(g).Any(s => s.PlantId == f.PlantId &&
                 s.LiquidId == f.LiquidId && KnowsSpell(s.Name)) ? Loc.T("UI.Research.ResearchNotes.05") : Loc.T("UI.Research.ResearchNotes.06");
         string plant = g.Plants.Exists(p => p.Id == f.PlantId) ? Discipline.Materials(g, f) : "";
-        return Loc.T("UI.Research.ResearchNotes.07", f.Year, town, known, plant) +
-            (parent == null ? "" : Loc.T("UI.Research.ResearchNotes.08", parent.Year, parent.Name)) +
-            Discipline.Describe(f) + "\n\n" + (f.Spell ? Loc.T("UI.Research.ResearchNotes.09") :
-            Loc.T("UI.Research.ResearchNotes.10"));
+        return ArcLines(ArcText("Origin"), Loc.T("UI.Research.ResearchNotes.07", f.Year, town, known, plant),
+            parent == null ? "" : ArcText("Parent", parent.Year, parent.Name),
+            f.Spell ? Loc.T("UI.Research.ResearchNotes.09") : Loc.T("UI.Research.ResearchNotes.10"));
     }
 
     Row ResearchRecord(Formula f, Action cancel) =>
-        new(Loc.T("UI.Research.ResearchRecord.03", f.Year, (f.Spell ? Loc.T("UI.Research.ResearchRecord.01") : Loc.T("UI.Research.ResearchRecord.02")), f.Name), ResearchNotes(f) + Loc.T("UI.Research.ResearchRecord.04"),
-            () => ResearchLine(f, cancel), f.Spell ? Aqua : Moss);
+        new(Loc.T("UI.Research.ResearchRecord.03", f.Year, Loc.T(f.Spell ? "UI.Research.ResearchRecord.01" : "UI.Research.ResearchRecord.02"), f.Name),
+            ResearchNotes(f), () => ResearchLine(f, cancel), f.Spell ? Aqua : Moss, PageNames: ResearchPageNames(), DetailName: f.Name);
 
     void ResearchLine(Formula selected, Action cancel)
     {
@@ -89,10 +105,10 @@ internal sealed partial class Adventure
         var seen = new HashSet<string>();
         for (Formula? f = selected; f != null && seen.Add(f.Id); f = g.Formulas.Find(x => x.Id == f.Parent))
         {
-            line.Add(new(Loc.T("UI.Research.ResearchLine.01", f.Year, f.Name), ResearchNotes(f), null, f.Spell ? Aqua : Moss));
+            line.Add(new(Loc.T("UI.Research.ResearchLine.01", f.Year, f.Name), ResearchNotes(f), null, f.Spell ? Aqua : Moss, PageNames: ResearchPageNames(), DetailName: f.Name));
         }
         if (g.Plants.Find(p => p.Id == selected.PlantId) is { } plant)
-            line.Add(new(Loc.T("UI.Research.ResearchLine.02") + plant.Name, Flora.Describe(plant, P), null, Gold));
+            line.Add(new(Loc.T("UI.Research.ResearchLine.02") + plant.Name, PlantPages(plant), null, Gold, PageNames: PlantPageNames(), DetailName: Loc.Label(plant.Name)));
         if (g.Liquids.Find(l => l.Id == selected.LiquidId) is { } liquid)
             line.Add(new(Loc.T("UI.Research.ResearchLine.03") + liquid.Name, SourceName(liquid) + "\n" + Flora.Amount(liquid.Effect, liquid.Power), null, Sky));
         Open(Loc.T("UI.Research.ResearchLine.04") + selected.Name, line, cancel);

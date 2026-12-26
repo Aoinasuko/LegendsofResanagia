@@ -301,7 +301,7 @@ public static partial class WorldGen
             && !g.Ways.Any(w => w.Connects(a.Id, s.Id))).OrderBy(s => Distance(a, s)).Take(2).ToArray();
         if (b.Length == 0) return;
         Road(g, a, b[rng.Next(b.Length)]);
-        if (g.Year > 500) g.CommitTerrain();
+        if (g.Year > g.HistoryYears) g.CommitTerrain();
     }
 
     // Every settlement has a link within its own landmass. Only short river

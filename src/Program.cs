@@ -5,7 +5,7 @@ namespace Resanagia;
 
 internal static class Program
 {
-    internal const string Release = "v0.07";
+    internal const string Release = "v0.08";
 
     [STAThread]
     internal static int Main(string[] args) => Start(args, new Store());
@@ -52,7 +52,7 @@ internal static class Program
 internal sealed class Store
 {
     // In development, bump both the file name and signature instead of migrating older saves.
-    public const string Version = "31";
+    public const string Version = "41";
     static readonly byte[] Signature = System.Text.Encoding.ASCII.GetBytes("LOR" + Version);
     public readonly string FilePath, PreferencesPath;
     static readonly JsonSerializerOptions Options = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };

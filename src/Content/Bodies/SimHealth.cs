@@ -7,7 +7,8 @@ public sealed class Wound
     public string Name = "", Source = "";
     public long Turn;
     public bool Permanent => Name == "凍傷";
-    public bool Bleeding => Name == "切傷" && Loss >= 6;
+    public bool OpenCut;
+    public bool Bleeding => Name == "切傷" && (Loss >= 6 || OpenCut && Loss > 0);
 }
 
 public readonly record struct PoisonDose(int? Source, int Amount);
@@ -42,14 +43,14 @@ public static partial class Sim
     static Actor? Originator(Game g, int? id) => id == null ? null :
         id == g.Player.Id ? g.Player : g.Actors.Find(a => a.Id == id);
 
-    static void Injury(Game g, Actor a, int slot, int dealt, string name, string source, Wound? continuing, Actor? attacker)
+    static void Injury(Game g, Actor a, int slot, int dealt, string name, string source, Wound? continuing, Actor? attacker, bool openCut = false)
     {
         if (continuing != null) { continuing.Loss += dealt; return; }
-        var wound = new Wound { Slot = slot, Loss = dealt, Name = name, Source = source, Turn = g.Turn, InflictedBy = attacker?.Id };
+        var wound = new Wound { Slot = slot, Loss = dealt, OpenCut = openCut, Name = name, Source = source, Turn = g.Turn, InflictedBy = attacker?.Id };
         a.Wounds.Add(wound);
         if (!Ally(a)) return;
-        if (wound.Bleeding) g.Log(Loc.T("Log.SimHealth.Injury.01", Who(g, a), BodyPart(a, slot)));
-        if (wound.Permanent) g.Log(Loc.T("Log.SimHealth.Injury.02", Who(g, a), BodyPart(a, slot)));
+        if (wound.Bleeding) g.Log(Loc.T("Log.SimHealth.Injury.01", Who(g, a), Loc.Label(BodyPart(a, slot))), LogTone.Danger);
+        if (wound.Permanent) g.Log(Loc.T("Log.SimHealth.Injury.02", Who(g, a), Loc.Label(BodyPart(a, slot))), LogTone.Danger);
     }
 
     static void Treat(Actor a, int slot, int amount, bool natural, Wound? selected = null)
@@ -217,9 +218,10 @@ public static partial class Sim
         {
             if (a.HasVitality)
             {
+                // The alternative path uses Harm, which applies this itself.
+                loss = g.IncomingDamage(a, loss);
                 a.VitalLoss += loss;
                 if (OrganDeath(g, a)) return;
-                if (a == g.Player) g.Log(Loc.T("Log.SimHealth.Ailments.01", loss, a.VitalHp));
             }
             else Harm(g, Originator(g, a.OrganSource), a, 1, loss, "臓器不全", impact: false);
             if (!a.Alive) return;
@@ -271,12 +273,15 @@ public static partial class Sim
         if (g.Clouds.Count > 0) BreatheClouds(g, a);
     }
 
-    public static string Statuses(Actor a, bool includeVitals = true)
+    public static string Statuses(Actor a, bool includeVitals = true) => Statuses(null, a, includeVitals);
+
+    internal static string Statuses(Game? g, Actor a, bool includeVitals = true)
     {
         List<string> text = [];
+        if (MartialArts.Guarding(a)) text.Add(Loc.T("ArtsUI.Guarding", a.GuardTurns));
         if (a.DivineWrath > 0) text.Add(Loc.T("Faith.Wrath", a.DivineWrath));
         if (a.Hallucination > 0) text.Add(Loc.T("Hallucination.Status", a.Hallucination));
-        if (includeVitals && AnatomyRules.Failing(a)) text.Add(Loc.T("Text.SimHealth.Statuses.01", AnatomyRules.LossPerTurn(a)));
+        if (includeVitals && AnatomyRules.Failing(a)) text.Add(Loc.T("Text.SimHealth.Statuses.01", AnatomyRules.LossPerTurn(g, a)));
         if (a.MindLimb > 0) text.Add(Loc.T("Text.SimHealth.Statuses.02", a.MindLimb));
         if (AnatomyRules.Sight(a) == 1) text.Add(Loc.T("Text.SimHealth.Statuses.03"));
         Perception.Status(a, text);

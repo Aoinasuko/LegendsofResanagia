@@ -42,7 +42,7 @@ public static partial class Society
 internal static class BodyEffects
 {
     // XML/BodyEffects.xml: ShatterGear, InstantHeal, InstantDeath, DeathClock, EraseSpecies,
-    // BreakCurse, Staunch, PurgeStone, DeepScar, LifeDrain, ShareWounds, VitalSurge, LastBreath,
+    // BreakCurse, Purify, Staunch, PurgeStone, DeepScar, LifeDrain, ShareWounds, VitalSurge, LastBreath,
     // ManaBurn, ManaSiphon, BloodPrice, Dispel, ToxicBloom, Petrify, Vertigo, Lacerate,
     // Knockout, SnuffLight, Disarm, MendGear, InvertAffix, StripRune, Appraise, BlankPage,
     // Dilute, SealBag, ScatterPack, RechargeWand, DrainWand, Fletching, SpoilFood, HoneBlade,
@@ -55,7 +55,7 @@ internal static class BodyEffects
 
     public static string Species(int seed)
     {
-        var species = CreatureDefinitions.Playable.Select(p => p.Type.Name)
+        var species = CreatureDefinitions.TownRaces.Select(p => p.Type.Name)
             .Concat(CreatureDefinitions.Monsters.Select(c => c.Name))
             .Concat(CreatureDefinitions.Special.Values.Select(c => c.Name))
             .Concat(CreatureDefinitions.Wildlife.SelectMany(b => b).Select(c => c.Name))
@@ -111,7 +111,7 @@ internal static class BodyEffects
         {
             if (--b.Doom == 0)
             {
-                Sim.BodyHit(g, Sim.BodySource(g, b.DoomSource), a, 1, a.Hp[1], "死の宣告");
+                Sim.FatalHit(g, Sim.BodySource(g, b.DoomSource), a, "死の宣告");
                 return;
             }
             if (a == g.Player && b.Doom <= 3) g.Log(Loc.T("Log.BodyEffects.Tick.01", b.Doom));
@@ -162,7 +162,7 @@ internal static class BodyEffects
                 if (source == g.Player && source != a && !a.Hostile && !a.Companion) Sim.Provoke(g, a);
             }
             a.Erased = true;
-            Sim.BodyHit(g, source, a, 1, a.Hp[1], $"種族消滅（{race}）");
+            Sim.FatalHit(g, source, a, $"種族消滅（{race}）");
         }
     }
 
@@ -210,7 +210,7 @@ internal static class BodyEffects
                 Sim.SyncVitality(a);
                 break;
             case Essence.InstantDeath:
-                Hit(1, a.Hp[1]);
+                Sim.FatalHit(g, source, a, name);
                 return;
             case Essence.DeathClock:
                 if (!Cooking.HasFlesh(a)) return;
@@ -225,6 +225,9 @@ internal static class BodyEffects
                 Erase(g, a, source, magic, seed);
                 return;
             case Essence.BreakCurse:
+                EquipmentCurse.Remove(g, a);
+                break;
+            case Essence.Purify:
                 ClearCurses(a);
                 break;
             case Essence.Staunch:
@@ -241,7 +244,7 @@ internal static class BodyEffects
                 break;
             case Essence.LifeDrain:
                 if (!a.HasVitality) return;
-                int stolen = Math.Min(Math.Max(0, a.VitalHp), n * 2);
+                int stolen = Math.Min(Math.Max(0, a.VitalHp), g.IncomingDamage(a, n * 2));
                 ChangeVitality(a, -stolen);
                 if (source != null && source != a) ChangeVitality(source, stolen);
                 break;
@@ -264,7 +267,7 @@ internal static class BodyEffects
                 string spell = a.SpellStocks.MinBy(p => p.Value).Key;
                 int stock = Math.Min(n, 10);
                 a.SpellStocks[spell] += stock;
-                ChangeVitality(a, -3 * stock);
+                ChangeVitality(a, -g.IncomingDamage(a, 3 * stock));
                 break;
             case Essence.Dispel:
                 a.Protection = 0;
@@ -398,7 +401,7 @@ internal static class BodyEffects
                 if (a == g.Player || a.Companion) g.Log(Loc.T("Log.BodyEffects.InventoryEffect.01", broken.Label));
                 break;
             case Essence.Disarm:
-                if (Pick(worn.Where(i => i.Kind == Kind.Weapon)) is not { } weapon) return false;
+                if (Pick(worn.Where(i => i.Kind == Kind.Weapon && !i.Cursed)) is not { } weapon) return false;
                 var slot = Gear.WornAt(a, weapon);
                 Gear.Set(a, slot, null);
                 Society.DropAt(g, a, weapon);
@@ -433,7 +436,7 @@ internal static class BodyEffects
                 break;
             case Essence.Dilute:
                 bool diluted = false;
-                foreach (var vial in Inventory.Exposed(a, true).Where(i => Ordinary(i) && i.Kind == Kind.Potion && i.Power > 1))
+                foreach (var vial in Inventory.Exposed(a, true, g).Where(i => Ordinary(i) && i.Kind == Kind.Potion && i.Power > 1))
                 {
                     diluted = true;
                     if (!ItemGuard.Blocks(g, a, vial)) vial.Power /= 2;
@@ -495,6 +498,7 @@ internal static class BodyEffects
                 if (ItemGuard.Blocks(g, a, scrap)) break;
                 var part = Workshop.Parts[scrap.MaterialId].Create(g);
                 part.Stolen = scrap.Stolen;
+                if (a == g.Player) a.RecordAcquisition(part);
                 a.Bag[a.Bag.IndexOf(scrap)] = part;
                 break;
             case Essence.Reforge:

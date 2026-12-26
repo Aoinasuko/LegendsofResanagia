@@ -2,7 +2,8 @@
 <Skills points="6">
   <!-- start は初期 Lv、rate は獲得経験の百分率、points は Lv +1 に必要な点数。
        個別指定がない技能は Lv 1、100%、このファイル先頭の points を使う。 -->
-  <Action id="格闘" />
+  <!-- 素手、爪、牙など武器を使わない近接攻撃はすべて格闘で判定する。 -->
+  <Action id="格闘" start="1" points="6" stat="筋力" reward="5" />
   <Action id="回避" />
   <Action id="交渉" />
   <Action id="調教" />
@@ -51,6 +52,8 @@
   <Spell id="鑑定" />
   <Spell id="灯明" />
   <Spell id="帰還" />
+  <Spell id="解呪" />
+  <Spell id="浄化" />
   <Spell id="灼熱の息" />
   <Spell id="腐炎" />
   <Spell id="氷結" />

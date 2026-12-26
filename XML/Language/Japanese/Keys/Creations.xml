@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Text key="Creation.New">家具を創作</Text>
-  <Text key="Creation.Hint">知っている品を加工する。作業台は習得済みの工法と材料で作れる。</Text>
   <Text key="Creation.Base">家具の素材・作業台の工法</Text>
   <Text key="Creation.Unknown">使える品をまだ知らない</Text>
   <Text key="Creation.Missing">{0}が必要。名前の分かる品を手荷物に入れよう。未払い・盗品・ユニーク品や中身のある容器は使えない。</Text>

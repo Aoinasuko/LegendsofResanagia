@@ -1,5 +1,5 @@
 <Language>
   <Text key="Temper.Success">{0} に強化した。</Text>
-  <Text key="Temper.Guard">強化保護　残り{0}回。損傷・破壊を受けるたびに強化値を1消費。</Text>
+  <Text key="Temper.Guard">強化保護　残り{0}回</Text>
   <Text key="Temper.Unbreakable">破壊不能。損傷を受けても強化値を失わない。</Text>
 </Language>

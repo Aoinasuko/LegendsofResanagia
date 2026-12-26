@@ -130,7 +130,7 @@ public static partial class Society
         RelicRoll(g, source, site.Id, site.Founded, () =>
         {
             var nation = g.Nations.Single(n => n.Id == site.NationId);
-            int chance = site.Founded <= 500 ? rule.Chance : rule.LaterChance;
+            int chance = site.Founded <= g.HistoryYears ? rule.Chance : rule.LaterChance;
             Item item;
             string origin;
             if (g.Roll(100) < chance)

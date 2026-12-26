@@ -1,0 +1,10 @@
+<Language>
+  <Text key="MartialHistory.Name">{0} {1}</Text>
+  <Text key="MartialHistory.War">During the war with {0}, the defenders of {1} devised {2}.</Text>
+  <Text key="MartialHistory.School">A school opened in {0} and taught {1} for the first time.</Text>
+  <Text key="MartialHistory.Contest">An unknown traveler unveiled {1} at the tournament in {0}.</Text>
+  <Text key="MartialHistory.Escort">Caravan guards in {0} wrote the first manual on {1}.</Text>
+  <Text key="MartialHistory.Patrol">The night watch of {0} developed {1} during drills.</Text>
+  <Text key="MartialHistory.Ancient">An ancient manual hidden in {0}. Its tradition has died out.</Text>
+  <Text key="MartialHistory.Number">{0}, Form {1}</Text>
+</Language>

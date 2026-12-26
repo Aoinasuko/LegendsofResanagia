@@ -14,6 +14,7 @@ public static class Loc
     static readonly Dictionary<string, string> words = new(StringComparer.Ordinal);
     internal static IReadOnlyDictionary<string, string> Keys => texts;
     public static string DisplayName(string id) => languages.GetValueOrDefault(id ?? "") ?? id ?? Language;
+    internal static string[] Languages => languages.Keys.OrderBy(id => id, StringComparer.Ordinal).ToArray();
     internal static string Next(string current)
     {
         var options = languages.Keys.Order(StringComparer.Ordinal).ToArray();

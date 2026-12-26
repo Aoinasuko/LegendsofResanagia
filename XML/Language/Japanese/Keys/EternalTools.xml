@@ -3,8 +3,8 @@
   <Text key="Eternal.DouseAction">消す</Text>
   <Text key="Eternal.Off">{0}の灯を消した。</Text>
   <Text key="Eternal.On">{0}を灯した。</Text>
-  <Text key="Eternal.Lit">点灯中。使うと消灯。手荷物から外すと灯りは届かない。</Text>
-  <Text key="Eternal.Unlit">消灯中。使うと点灯。手荷物に入れて持ち歩く。</Text>
+  <Text key="Eternal.Lit">点灯中</Text>
+  <Text key="Eternal.Unlit">消灯中</Text>
   <Text key="Eternal.Sun">燃え尽きず、周囲 {0} マスを照らす。防寒 +5。</Text>
   <Text key="Eternal.Moon">燃料不要。周囲 {0} マスを照らす。</Text>
   <Text key="Eternal.Glow">常夜灯</Text>
@@ -14,8 +14,6 @@
 軸    {2}    触媒    {3}
 {4}
 </Text>
-  <Text key="Eternal.Wand">魔法杖を振る    回数無限</Text>
-  <Text key="Eternal.Aim">照準を決め [Enter] で発動。MP・充填不要。</Text>
   <Text key="Eternal.Charges">   無限</Text>
   <Text key="Eternal.Aiming">魔法杖  無限</Text>
 </Language>

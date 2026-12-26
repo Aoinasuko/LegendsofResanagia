@@ -115,46 +115,6 @@ internal sealed partial class Adventure
 
     bool KnowsSpell(string name) => P.Skills.Contains(name) && !SpellKnowledge.Unknown(P, name);
 
-    string SpellSummary(string name, int? scroll = null)
-    {
-        if (scroll == null && SpellKnowledge.Unknown(P, name))
-            return $"{SpellKnowledge.Label(P, name)}    Lv {Talents.SpellLevel(P, name)}\n" +
-                Loc.T("UI.Progression.SpellSummary.01");
-        int rank = scroll ?? P.SpellRanks.GetValueOrDefault(name, 1);
-        int rate = scroll == null && name is not ("鑑定" or Recall.Spell) ? SpellAmplification.Rate(P) : 0;
-        string amplification = rate == 0 ? "" : $"   {Loc.T("Gear.CastAmplification")} {Signed(rate)}%";
-        if (Discipline.Spell(g, name) is { } spell)
-        {
-            var study = Arcana.Skill(spell);
-            if (scroll == null) spell = spell with { Cost = Faiths.Cost(P, spell.Cost) };
-            int modifier = Talents.SpellBonus(P, study);
-            int strength = Math.Max(1, rank + modifier);
-            if (rate != 0) spell = SpellAmplification.ForCast(P, spell, strength, null);
-            string outcome = Arcana.Aimed(spell) ? Loc.T("UI.Progression.SpellSummary.02", Talents.SpellChance(P, study)) : "";
-            string cost = scroll == null ? "" : Loc.T("UI.Progression.SpellSummary.03");
-            return $"{name}  Lv {study.Level(P)}    {study.Progress(P)}\n{study.Describe(P)}\n" +
-                Loc.T("UI.Progression.SpellSummary.04", rank, Signed(modifier), strength) +
-                amplification + cost + outcome + Arcana.Summary(g, spell, strength);
-        }
-        int power = Talents.Power(P, name, rank);
-        int amount = SpellAmplification.Strength(P, name, power, scroll != null);
-        int level = Talents.SpellLevel(P, name);
-        var skill = SkillDefinitions.Spell(name);
-        string practice = $"{Loc.Label(skill.Name)}  Lv {level}    {skill.Progress(P)}\n{skill.Describe(P)}";
-        string result = name switch
-        {
-            "鑑定" => scroll == null ? Loc.T("UI.Progression.SpellSummary.06", Talents.Cost(P, name)) : Loc.T("UI.Progression.SpellSummary.07"),
-            "灯明" or "守護" => Loc.T("UI.Progression.SpellSummary.08", amount),
-            Wands.ChargeSpell => Loc.T("UI.Progression.SpellSummary.09", amount),
-            Recall.Spell => Loc.T("Recall.Description"),
-            "治癒" => Loc.T("UI.Progression.SpellSummary.10", amount, amount * 2, amount * 3),
-            _ => Loc.T("UI.Progression.SpellSummary.11", Talents.SpellChance(P, name), amount)
-        };
-        string formula = name is "鑑定" or Recall.Spell ? "" :
-            Loc.T("UI.Progression.SpellSummary.12", rank, Signed(Talents.SpellBonus(P, name)), power);
-        return $"{practice}{formula}{amplification}\n\n{result}";
-    }
-
     void Abilities(int tab = 0, Action? cancel = null)
     {
         string[] pages = [Loc.T("UI.Progression.Abilities.01"), Loc.T("UI.Progression.Abilities.02"), Loc.T("UI.Progression.Abilities.03"), Loc.T("UI.Progression.Abilities.04")];
@@ -173,8 +133,8 @@ internal sealed partial class Adventure
             2 => P.Skills.Concat(spells.Where(s => s.Practiced(P)).Select(s => s.Id)).Distinct().Select(name =>
                 new Row($"{(SpellKnowledge.Unknown(P, name) ? SpellKnowledge.Label(P, name) : SkillDefinitions.Spell(P, name).Name)}    Lv {Talents.SpellLevel(P, name)}" +
                     (P.Skills.Contains(name) ? "    " + StockLabel(name) : Loc.T("UI.Progression.Abilities.05")),
-                    (P.Skills.Contains(name) ? StockNotes(name) : "") + SpellSummary(name), null,
-                    SpellStock.Remaining(P, name) == 0 ? Dim : Sky)),
+                    SpellSummary(name), null, SpellStock.Remaining(P, name) == 0 ? Dim : Sky,
+                    PageNames: SpellPageNames(), DetailName: SpellKnowledge.Label(P, name))),
             _ => allSkills.Where(s => s.Kind != SkillKind.Spell || Guilds.Spells.Contains(s.Id) ||
                     P.Skills.Contains(s.Id) || s.Practiced(P) || s.For(P) != new Aptitude(1, 100))
                 .OrderBy(s => s.For(P).Rate switch { > 100 => 0, < 100 => 1, _ => 2 })

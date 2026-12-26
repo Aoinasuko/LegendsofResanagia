@@ -13,7 +13,7 @@ internal enum Intelligence { Hearsay, Investigation, Lesson }
 public static partial class Society
 {
     // The innkeeper, recruit and broker must all be reachable from the door.
-    // In narrow bars, carve an alcove out of the facade beside the threshold.
+    // A crowded entrance may require a seat farther inside the room.
     internal static void SeatInformant(Game g, Site town)
     {
         var host = g.Actors.Find(a => a.SiteId == town.Id && a.Facility == Facility.Tavern && a.Role == Role.Merchant);
@@ -21,19 +21,11 @@ public static partial class Society
         var door = g.Cells(town, 0).First(c => c.Tile.Terrain == Terrain.Door &&
             Math.Abs(c.X - host.HomeX) + Math.Abs(c.Y - host.HomeY) == 1);
         int dx = host.HomeX - door.X, dy = host.HomeY - door.Y;
-        var seats = from inside in new[] { 1, 0 }
-                    from side in new[] { 1, -1 }
-                    let fx = door.X + dy * side
-                    let fy = door.Y - dx * side
-                    where g.At(fx + dx, fy + dy).Facility == Facility.Tavern
-                    let x = fx + dx * inside
-                    let y = fy + dy * inside
-                    where g.At(x, y).ShelfId == 0 && g.Occupant(x, y, 0) == null && g.Player.Distance(x, y, 0) > 0
-                    select (x, y);
-        var spot = seats.First();
-        var seat = g.Pin(spot.x, spot.y);
-        seat.Terrain = Terrain.Floor;
-        seat.Facility = Facility.Tavern;
+        var spot = g.Cells(town, 0).Where(c => c.Tile is { Facility: Facility.Tavern, Terrain: Terrain.Floor, ShelfId: 0 })
+            .Select(c => (x: c.X, y: c.Y))
+            .OrderBy(c => (Math.Max(Math.Abs(c.x - door.X), Math.Abs(c.y - door.Y)),
+                Math.Abs(c.x - host.HomeX - dy) + Math.Abs(c.y - host.HomeY + dx)))
+            .First(c => g.Occupant(c.x, c.y) == null && g.Player.Distance(c.x, c.y, 0) > 0);
         uint state = g.State;
         try
         {

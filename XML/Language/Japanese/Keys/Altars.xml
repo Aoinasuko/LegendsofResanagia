@@ -2,5 +2,4 @@
 <Language>
   <Text key="Altars.Name">{0}の祭壇</Text>
   <Text key="Altars.Legend">祭壇</Text>
-  <Text key="Altars.Hint">祭壇の上で [p] を押すと、同じ神なら奉納、他の神なら改宗を選べる。</Text>
 </Language>

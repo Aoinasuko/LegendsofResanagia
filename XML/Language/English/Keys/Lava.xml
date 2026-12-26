@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Lava.Items">{0} / Lava scorched items in the pack ({1}).</Text>
+  <Text key="Lava.Destroyed">{0} / Lava scorched items in the pack ({1}), destroying {2}.</Text>
+</Language>

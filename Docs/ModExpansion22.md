@@ -8,13 +8,13 @@
 
 | 作例 | 構成 | ゲームで試せること |
 |---|---|---|
-| [山守の道具](../SampleMods/RangerTools) | XML | 鍛冶屋で木材向けの斧を購入し、D で伐採する |
+| [山守の道具](../SampleMods/RangerTools) | XML | 鍛冶屋で木材向けの斧を購入し、Shift+D で伐採する |
 | [川開きの祭り](../SampleMods/RiverFair) | XML | 漁師組合、会話、納品依頼、行商、祭りに由来する奉納剣が加わる |
 | [日だまりのお守り](../SampleMods/SunCharm) | XML と DLL | 旅立ちの贈り物と独自の行動、NPC が使える品を追加する |
 | [潮読みの旅](ModJourney.md) | XML と DLL | 物語を選び、専用の支度で出発する。住民に学び、釣りを Lv 6 にすれば＊勝利＊ |
 | [石の森の祭壇](ModWorld.md) | XML と DLL | 樹霊の祭壇、素材による製薬補正、離島や迷宮の生成などを変更する |
 
-作例は本体と分けて配布する。使うフォルダを `Mods` に入れ、タイトルの **D** で構成を確認する。DLL は内容を信頼できる場合に許可し、**R → Y** で再起動する。v0.07 の保存先は `world-31.lor`。旧版のファイルはそのまま残る。
+作例は本体と分けて配布する。使うフォルダを `Mods` に入れ、タイトルの **D** で構成を確認する。DLL は内容を信頼できる場合に許可し、**R → Y** で再起動する。v0.08 の保存先は `world-41.lor`。旧版のファイルはそのまま残る。
 
 ## 32 項目と拡張範囲
 
@@ -33,7 +33,7 @@
 | [11 NPC の判断](ModCombat.md) | [NpcActions](../XML/NpcActions.xml) | 戦闘時・通常時の候補、性格、対象選び、優先度と独自行動 | `NpcAction_Behavior` |
 | [12 敵の技](ModCombat.md) | [EnemySkills](../XML/EnemySkills.xml) | 射程、消費、準備、中断、再使用、発動時の処理 | `EnemySkill_Behavior` |
 | [13 命中・装備・先天能力](ModCombat.md) | [CombatRules](../XML/CombatRules.xml)、[Passives](../XML/Passives.xml) | 命中や威力、耐性の補正、攻撃結果の通知 | `Combat_Behavior`、`Passive_Behavior` |
-| [14 固定薬・書物・矢](ModCombat.md) | [Items](../XML/Items.xml)、[FixedFormulas](../XML/FixedFormulas.xml)、[Arrows](../XML/Arrows.xml) | 共通効能から作る薬、複合処方、魔法書と巻物、矢への塗布・命中通知 | `Formula_Behavior` |
+| [14 固定薬・書物・矢](ModCombat.md) | [Items](../XML/Items.xml)、[FixedFormulas](../XML/FixedFormulas.xml)、[Arrows](../XML/Arrows.xml) | 共通効能から作る薬、複合処方、魔法書と巻物、武器と矢への塗布・命中通知 | `Formula_Behavior` |
 | [15 呪文の形と発動条件](ModCombat.md) | [SpellShapes](../XML/SpellShapes.xml)、[FixedFormulas](../XML/FixedFormulas.xml) | 射程、半径、範囲内のマス、処方ごとの発動条件 | `Shape_Behavior` |
 | [16 新しい属性](ModCombat.md) | [Elements](../XML/Elements.xml) | 属性の追加、耐性、命中後の処理 | `Element_Behavior` |
 | [17 材質・採取資源](ModWorld.md) | [Materials](../XML/Materials.xml)、[Geology](../XML/Geology.xml) | 系統・タグ、産出量と記号、採取・精錬・鍛造後の処理 | `Material_Behavior` |

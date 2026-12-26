@@ -19,18 +19,19 @@ public static partial class Sim
     internal static CreatureDefinition[][] Wildlife => CreatureDefinitions.Wildlife;
     internal static CreatureDefinition[] Enemies => CreatureDefinitions.Enemies;
     public static string BodyPart(Actor a, int slot) =>
-        (a.Anatomy ?? CreatureDefinitions.Playable[0].Type.Body.Names)[slot];
+        (a.Anatomy ?? CreatureDefinitions.TownRaces[0].Type.Body.Names)[slot];
 
     public static bool CanFly(Actor a) => (a.Flies || a.WingFlight) && AnatomyRules.Wings(a);
 
     internal static Actor Create(Game g, CreatureDefinition s, int x, int y, int site = 0, int z = 0,
-        BossBirth? boss = null)
+        BossBirth? boss = null, int packBaseLevel = 0, Actor? kindred = null, Parentage? parents = null, int born = -1)
     {
         int vital = s.Hp == s.MaxHp ? s.Hp : g.Roll(s.Hp, s.MaxHp + 1);
         Actor a = new()
         {
             Id = g.Id(),
             Role = s.Role,
+            Parents = parents, BornOn = born, AgedOn = Math.Max(0, born), Age = parents == null ? "" : "0",
             Name = s.Title,
             Description = s.Description,
             Color = s.Color,
@@ -41,18 +42,20 @@ public static partial class Sim
             Z = z,
             HomeZ = z,
             SiteId = site,
+            IsPackLeader = packBaseLevel > 0,
             Hostile = s.Role != Role.Animal,
             Hunger = g.Roll(64, 101)
         };
         s.Apply(a, vital);
-        if (s.Named && boss == null)
+        if ((s.Named || a.IsPackLeader) && boss == null)
             a.Name = UniqueName(ModApi.RandomFor(g, "Core.Named", a.Id, site),
-                g.Actors.Select(t => t.Name).Concat(g.BossBirths.Select(b => b.Name)).ToHashSet());
+                name => g.Actors.Any(t => t.Name == name) || g.BossBirths.Any(b => b.Name == name));
         Speeds.Assign(g, a);
         Family.Wild(g, a, s);
         if (s.Role == Role.Animal)
             a.Description = (s.Diet == Diet.Carnivore ? "肉食" : "草食") + (s.Territorial ? "・縄張りを守る" : "");
-        if (s.Role is Role.Beast or Role.Giant or Role.Demon)
+        if (kindred != null) InheritBeastType(a, kindred);
+        else if (s.Role is Role.Beast or Role.Giant or Role.Demon)
         {
             var front = g.Pick(CreatureDefinitions.Front);
             var rear = g.Pick(CreatureDefinitions.Rear);
@@ -68,8 +71,9 @@ public static partial class Sim
             a.WingFlight = front.Wings;
             if (front.Wings) { a.Parts![2] = BodySlot.LeftWing; a.Parts[3] = BodySlot.RightWing; }
             for (int i = 0; i < anatomy.Length; i++)
-                a.Hp[i] = a.MaxHp[i] = Math.Max(1, a.MaxHp[i] * (i < 6 ? g.Roll(mutation.MinPercent, mutation.MaxPercent + 1) :
+                a.Hp[i] = a.MaxHp[i] = Math.Max(1, (a.MaxHp[i] - (a.HpAdjustments?[i] ?? 0)) * (i < 6 ? g.Roll(mutation.MinPercent, mutation.MaxPercent + 1) :
                     mutation.MinPercent + (int)(WorldGen.Sample(g.Seed, a.Id, i) % (uint)(mutation.MaxPercent - mutation.MinPercent + 1))) / 100);
+            a.HpAdjustments = null;
             a.Resist = g.Pick(mutation.Wards);
             // Vary resistance strengths without perturbing the procedural anatomy sequence.
             var random = new Random(unchecked(g.Seed * 65537 + a.Id));
@@ -94,7 +98,7 @@ public static partial class Sim
                 if (!a.Skills.Contains(skill)) a.Skills.Add(skill);
             }
             // Keep the 2–3 move limit and leave the anatomy RNG untouched.
-            if (random.Next(100) < 55 && SharedEffects.Draw(random, SharedEffects.Pool) is { } effect &&
+            if (a.Skills.Count > s.Abilities.Length && random.Next(100) < 55 && SharedEffects.Draw(random, SharedEffects.Pool, EffectSource.Skill) is { } effect &&
                 !a.Skills.Contains($"効能・{SharedEffects.Key(effect)}"))
             {
                 a.Skills[^1] = $"効能・{SharedEffects.Key(effect)}";
@@ -109,23 +113,22 @@ public static partial class Sim
                 a.Territorial = g.Roll(2) == 0;
                 a.Diet = g.Roll(2) == 0 ? Diet.Herbivore : Diet.Carnivore;
                 a.Hostile = false;
-                a.Description += Loc.T("Rest." + a.Cycle) + (a.Diet == Diet.Carnivore ? "・肉食" : "・草食")
-                    + (a.Territorial ? "・縄張りを守る" : "");
             }
+            AttackMethods.Generate(g, a, front.Method, rear.Method, mutation.FormMethods.ElementAtOrDefault(form));
         }
         foreach (string skill in a.Skills)
             if (SharedEffects.Skill(skill, out var trait))
                 Sim.Payload(g, trait, SharedEffects.Seed(g, skill, a.Id));
         if (s.InitialStats.Length == 0) Stats.Wild(a);
-        Passives.Roll(g, a);
+        if (kindred == null) Passives.Roll(g, a);
         boss?.Apply(a);
-        ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && s.Body.Armed, s);
+        ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && s.Body.Armed, s, packBaseLevel);
         if (g.WildWorld) Tactics.Supply(g, a);
         g.AddInhabitant(a);
         return a;
     }
 
-    internal static string UniqueName(Random rng, HashSet<string> names)
+    internal static string UniqueName(Random rng, Func<string, bool> taken)
     {
         const string syllables = "アウエオカキクケコサシスセソタチツテトナニヌネノフミムメモヤユヨラリルレロワガギグゼゾダデドバビブ";
         string name;
@@ -135,7 +138,7 @@ public static partial class Sim
             name = "";
             for (int i = 0; i < n; i++) name += syllables[rng.Next(syllables.Length)];
         }
-        while (!names.Add(name));
+        while (taken(name));
         return name;
     }
 
@@ -144,10 +147,11 @@ public static partial class Sim
         (t.Biome == Biome.Ocean ? t.Terrain == Terrain.Sea && t.Aquatic :
             t.Terrain is not (Terrain.Road or Terrain.Bridge or Terrain.Water or Terrain.Lava or Terrain.Stairs));
 
-    static void WildCreature(Game g, int x, int y, int i, int species)
+    static Actor WildCreature(Game g, int x, int y, int i, int species)
     {
         var a = Create(g, species < 0 ? CreatureDefinitions.Special[Role.Beast] : Wildlife[i][species], x, y);
         a.Marine = i == (int)Biome.Ocean;
+        return a;
     }
 
     public static void Spawn(Game g)
@@ -173,8 +177,9 @@ public static partial class Sim
                 if (count[i] > Wildlife[i].Length) { finished++; break; }
             }
         }
-        Populate(g, g.Sites.Where(s => !s.IsTown));
+        SpawnLandmarks(g, g.Sites.Where(s => !s.IsTown));
         BossBirth.PlaceAll(g);
+        EstablishBeasts(g);
         if (!g.WildWorld)
             foreach (var actor in g.Actors) Tactics.Supply(g, actor);
         g.WildWorld = true;
@@ -193,6 +198,7 @@ public static partial class Sim
                 if (!g.Inside(sx, sy) || !g.WildlifeRegions.Add(Game.Index(sx, sy, 0))) continue;
                 g.State = unchecked((uint)g.Seed ^ (uint)col * 73856093u ^ (uint)row * 19349663u) | 1u;
                 int remaining = g.Roll(3, 7);
+                bool paired = false;
                 for (int j = 0; j < 32 && remaining > 0; j++)
                 {
                     int x = sx + g.Roll(size), y = sy + g.Roll(size);
@@ -200,16 +206,31 @@ public static partial class Sim
                     var t = g.At(x, y);
                     if (!Habitat(t) || g.Occupant(x, y) != null) continue;
                     int i = (int)t.Biome;
-                    WildCreature(g, x, y, i, g.Roll(Wildlife[i].Length));
+                    int species = g.Roll(Wildlife[i].Length);
+                    var first = WildCreature(g, x, y, i, species);
                     remaining--;
+                    // Include one pair in a newly explored region, within its existing head count.
+                    if (paired || remaining == 0 || Wildlife[i][species] is not { FixedSex: null, Ecology.SeedPairs: true }) continue;
+                    foreach (var (dx, dy) in new[] { (1,0), (0,1), (-1,0), (0,-1) })
+                    {
+                        int nx = x + dx, ny = y + dy;
+                        if (nx < sx || nx >= sx + size || ny < sy || ny >= sy + size || p.Distance(nx, ny) <= 10) continue;
+                        var cell = g.At(nx, ny);
+                        if (cell.Biome != t.Biome || !Habitat(cell) || g.Occupant(nx, ny) != null) continue;
+                        var mate = WildCreature(g, nx, ny, i, species);
+                        mate.Sex = first.Sex == Sex.Male ? Sex.Female : Sex.Male;
+                        paired = true;
+                        remaining--;
+                        break;
+                    }
                 }
             }
         g.State = original;
     }
 
-    public static void SpawnLandmark(Game g, Site site) => Populate(g, [site]);
+    public static void SpawnLandmark(Game g, Site site) => SpawnLandmarks(g, [site]);
 
-    static void Populate(Game g, IEnumerable<Site> sites)
+    internal static void SpawnLandmarks(Game g, IEnumerable<Site> sites)
     {
         var occupied = g.Actors.Where(a => a.Alive).Select(a => (a.X, a.Y, a.Z)).ToHashSet();
         occupied.Add((g.Player.X, g.Player.Y, g.Player.Z));
@@ -221,7 +242,7 @@ public static partial class Sim
             if (site.IsTown || site.Kind == SiteKind.Tower && site.Wizard) continue;
             bool lair = site.Kind == SiteKind.Lair;
             bool small = site.Kind is SiteKind.Dungeon or SiteKind.Tower && StructureCatalog.Definition(site.Type).Small;
-            bool unique = site.ClanId == "" && site.Mountainside == MountainDen.None && site.Kind == SiteKind.Dungeon &&
+            bool unique = !site.IsFlasia && site.ClanId == "" && site.Mountainside == MountainDen.None && site.Kind == SiteKind.Dungeon &&
                 StructureCatalog.Definition(site.Type).Layout == Layout.Cave && cave < SpawnRules.CaveGuardians;
             for (int z = site.MinZ; z <= site.MaxZ; z++)
             {
@@ -261,14 +282,24 @@ public static partial class Sim
                         .ThenBy(c => Math.Max(Math.Abs(c.X - center.X), Math.Abs(c.Y - center.Y))))
                     {
                         if (!occupied.Add((cell.X, cell.Y, z))) continue;
-                        Create(g, group[index++], cell.X, cell.Y, site.Id, z);
-                        if (index == group.Length) break;
+                        // A stronghold has one chief on its last floor, even if
+                        // the pack spans many floors or includes stronger species.
+                        int pack = index == 0 && z == site.EndZ ? group.Max(s => s.BaseLevel) : 0;
+                        Create(g, group[index], cell.X, cell.Y, site.Id, z, packBaseLevel: pack);
+                        if (++index == group.Length) break;
                     }
                     continue;
                 }
                 var (x, y, _) = safe.Length == 0 ? choices.MaxBy(Clearance) : g.Pick(safe);
                 occupied.Add((x, y, z));
-                if (lair) Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
+                if (site.IsFlasia && site.EndZ == z)
+                {
+                    var pool = CreatureDefinitions.Tiers[tier - 1];
+                    var free = pool.Where(c => !SpawnRules.Managed.Contains(c)).ToArray();
+                    var guardian = Create(g, g.Pick(free.Length == 0 ? pool : free), x, y, site.Id, z);
+                    site.FlasiaGuardianId = guardian.Id;
+                }
+                else if (lair) Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
                 else if (unique && z == site.EndZ)
                 {
                     bool giant = cave++ % 2 == 1;
@@ -281,21 +312,20 @@ public static partial class Sim
                     var (rule, context, count) = SpawnRules.Pick(g, site, x, y, z, tier);
                     if (rule != null)
                     {
-                        var group = new List<Actor>();
-                        void Add(int gx, int gy)
-                        {
-                            group.Add(Create(g, rule.Type, gx, gy, site.Id, z));
-                        }
-                        Add(x, y);
+                        // A rule can request several monsters but only have room
+                        // for one. Assign the leader after reserving real cells.
+                        List<(int X, int Y)> positions = [(x, y)];
                         if (count > 1)
                         {
                             foreach (var cell in safe.OrderBy(c => Math.Max(Math.Abs(c.X - x), Math.Abs(c.Y - y))))
                             {
-                                if (group.Count >= count) break;
+                                if (positions.Count >= count) break;
                                 if (!Clear(g, x, y, cell.X, cell.Y, z) || !occupied.Add((cell.X, cell.Y, z))) continue;
-                                Add(cell.X, cell.Y);
+                                positions.Add((cell.X, cell.Y));
                             }
                         }
+                        var group = positions.Select((cell, index) => Create(g, rule.Type, cell.X, cell.Y, site.Id, z,
+                            packBaseLevel: positions.Count > 1 && index == 0 ? rule.Type.BaseLevel : 0)).ToList();
                         if (rule.Handler is { } handler && ModHooks.Enabled(handler))
                         {
                             try { handler.Placed(g, context, group.AsReadOnly()); }

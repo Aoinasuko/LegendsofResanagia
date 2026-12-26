@@ -31,6 +31,8 @@ public static partial class Society
             : carrier != p && carrier.Alive && carrier.Distance(p) <= 1 && Sim.CanSee(g, carrier) && g.Actors.Contains(carrier)
                 && (carrier.Bag.Contains(item) || Gear.Equipped(carrier).Contains(item) || Purse(carrier, item));
         if (!reachable) return Loc.T("Theft.Gone");
+        if (item.Cursed && carrier != null && Gear.Equipped(carrier).Contains(item))
+            return EquipmentCurse.Blocked(item);
         if (Detention.Locked(g, item)) return Loc.T("Log.SocietyEquipment.Pickup.01");
         if (Inventory.Mass(item) > TheftLimit(p)) return Loc.T("Theft.Heavy", Inventory.Kg(TheftLimit(p)));
         if (item.Kind == Kind.Gold && item.Coins > int.MaxValue - p.Gold) return Loc.T("Gold.TooMany");
@@ -102,7 +104,7 @@ public static partial class Society
             }
             foreach (var inside in item.Contents) inside.Stolen = true;
             ItemKnowledge.Track(g, item);
-            p.Bag.Add(item);
+            p.ReceiveItem(item);
             if (Smithing.IsBench(item)) BaseKnowledge.Learn(p, item);
             if (item.Rarity == Rarity.Unique) Archive(g, item);
         }

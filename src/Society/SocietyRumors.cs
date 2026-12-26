@@ -14,7 +14,10 @@ public partial class Rumor
     public string Subject = "";
     public int EventYear;
     public bool IsDragon;
-    public string DisplayName(Game g) => Perception.Hidden(g, ActorId) ? Loc.T("Text.SocietyRumors.DisplayName.01") : Name;
+    public int LocationAnchorId;
+    internal bool IsLocation => LocationAnchorId != 0;
+    public string DisplayName(Game g) => IsLocation ? Society.LocationTitle(g, this) :
+        Perception.Hidden(g, ActorId) ? Loc.T("Text.SocietyRumors.DisplayName.01") : Name;
 }
 
 public static partial class Society
@@ -25,12 +28,12 @@ public static partial class Society
             && (a.IsBoss || a.Role is Role.Boss or Role.Giant or Role.Demon or Role.Beast))
             .OrderByDescending(a => a.Role == Role.Boss))
         {
-            if (g.Rumors.Any(r => r.ActorId == a.Id)) continue;
+            if (g.Site(a.SiteId)?.IsFlasia == true || g.Rumors.Any(r => r.ActorId == a.Id)) continue;
             bool dragon = a.Role == Role.Boss;
             string subject = dragon ? "不老不死の竜" : a.Species;
             g.Rumors.Add(new()
             {
-                Name = subject == a.Name ? a.SpeciesLabel : $"{subject}・{a.Name}",
+                Name = a.IdentityLabel(),
                 Subject = subject,
                 IsDragon = dragon,
                 EventYear = a.BossYear,
@@ -47,7 +50,7 @@ public static partial class Society
         foreach (var i in g.Ground.Where(i => i.Rarity == Rarity.Unique && i.Kind != Kind.Blood))
         {
             int source = g.At(i.X, i.Y, i.Z).SiteId;
-            if ((site != null && site.Id != source) || g.Rumors.Any(r => r.ItemId == i.Id)) continue;
+            if ((site != null && site.Id != source) || g.Site(source)?.IsFlasia == true || g.Rumors.Any(r => r.ItemId == i.Id)) continue;
             g.Rumors.Add(new()
             {
                 Name = i.Name,
@@ -73,9 +76,10 @@ public static partial class Society
 
     static void PlaceReport(Game g, Site site)
     {
+        if (site.IsFlasia) return;
         bool lost = site.Kind == SiteKind.Ruin;
         int year = lost ? site.Ruined : site.Founded;
-        if (g.Rumors.Any(r => r.SiteId == site.Id && r.EventYear == year && r.ItemId == 0 && r.ActorId == 0)) return;
+        if (g.Rumors.Any(r => !r.IsLocation && r.SiteId == site.Id && r.EventYear == year && r.ItemId == 0 && r.ActorId == 0)) return;
         var entry = g.History.FirstOrDefault(e => e.SiteId == site.Id && e.Year == year &&
             (!lost || e.IsRuin));
         g.Rumors.Add(new()
@@ -102,6 +106,7 @@ public static partial class Society
     // New places are integrated without recalculating old reports or their witnesses.
     public static void NewReports(Game g, Site site)
     {
+        if (site.IsFlasia) return;
         int start = g.Rumors.Count;
         if (start == 0) return;
         RecordLegends(g, site);
@@ -151,6 +156,13 @@ public static partial class Society
     public static string RumorText(Game g, Rumor r)
     {
         if (r.Level < 1) return Loc.T("Text.SocietyRumors.RumorText.01");
+        if (r.IsLocation)
+        {
+            string place = LocationText(g, r);
+            return r.Level == 3 && g.Site(r.SiteId) is { IsFlasia: true } flasia
+                ? place + "\n" + Loc.T("FlasiaLead.Details", flasia.MinLevel, FlasiaDeadline(g))
+                : place;
+        }
         bool hidden = Perception.Hidden(g, r.ActorId);
         string subject = hidden ? Loc.T("Text.SocietyRumors.RumorText.02") : r.Subject;
         string compass = Direction(r.X - Game.W / 2, r.Y - Game.H / 2);
@@ -224,7 +236,8 @@ public static partial class Society
     public static bool Talk(Game g, Actor npc)
     {
         if (!CanSpeak(g, npc)) return false;
-        if (npc.Role is Role.Animal or Role.Beast) return Fail(g, Loc.T("Log.SocietyRumors.Talk.01"));
+        if (npc.Role is Role.Animal or Role.Beast || npc.Role == Role.Monster && Family.Child(npc))
+            return Fail(g, Loc.T("Log.SocietyRumors.Talk.01"));
         if (npc.Role == Role.Captive) return Fail(g, Loc.T("Log.SocietyRumors.Talk.02"));
         if (npc.Affinity < -10) return Fail(g, Loc.T("Log.SocietyRumors.Talk.03"));
         int previous = npc.Affinity;
@@ -244,16 +257,37 @@ public static partial class Society
             return true;
         }
 
+        // Roll only for fresh, ordinary conversations. Neither a repeat nor a
+        // dragon milestone can displace the speaker's cached story.
         var topic = dragon;
-        if (topic == null)
-        {
-            var pool = g.Rumors.Where(r => !r.IsDragon && !r.Obsolete && r.Level < 3 &&
-                r.Witnesses.Contains(npc.Id) && !r.Sources.Contains(npc.Id)).ToArray();
-            if (pool.Length > 0) topic = g.Pick(pool);
-        }
-        string key = last?.Topic ?? "";
+        string key = "";
         string text = "";
-        if (topic != null)
+        if (dragon == null)
+        {
+            int roll = g.Roll(5);
+            if (roll == 0)
+            {
+                text = Loc.T("Rumor.Speech", npc.DisplayName(g), SmallTalk.Line(g, npc));
+                g.LastStories[npc.Id] = new(g.Turn, $"smalltalk/{g.Turn}", text);
+                g.Log(text);
+                return true;
+            }
+            topic = LocationLead(g, npc, introduce: roll == 1);
+            if (topic == null)
+            {
+                var pool = g.Rumors.Where(r => !r.IsDragon && !r.IsLocation && !r.Obsolete && r.Level < 3 &&
+                    r.Witnesses.Contains(npc.Id) && !r.Sources.Contains(npc.Id)).ToArray();
+                if (pool.Length > 0) topic = g.Pick(pool);
+            }
+        }
+        if (topic is { IsLocation: true })
+        {
+            topic.Sources.Add(npc.Id);
+            topic.Level++;
+            key = $"location/{topic.SiteId}";
+            text = Loc.T("Rumor.Speech", npc.DisplayName(g), RumorText(g, topic));
+        }
+        else if (topic != null)
         {
             if (!topic.Sources.Contains(npc.Id)) topic.Sources.Add(npc.Id);
             int weight = topic.IsDragon ? 1 : npc.Knowledge == 3 ? 3 :
@@ -264,9 +298,9 @@ public static partial class Society
             text += Loc.T("Log.SocietyRumors.Talk.04", npc.DisplayName(g), certainty, topic.DisplayName(g)) + "\n" +
                 RumorText(g, topic);
         }
-        if (dragon == null)
+        if (dragon == null && topic?.IsLocation != true)
         {
-            var lesson = TownGossip.Learn(g, npc, key);
+            var lesson = TownGossip.Learn(g, npc, last?.Topic ?? "");
             if (lesson.Key != "")
             {
                 key = lesson.Key;
@@ -293,6 +327,11 @@ public static partial class Society
         foreach (var r in g.Rumors)
         {
             if (r.Obsolete) continue;
+            if (r.IsLocation && g.VisitedSites.Contains(r.SiteId))
+            {
+                r.Level = 3;
+                r.Obsolete = true;
+            }
             if (r.ActorId != 0 && g.Actors.Find(a => a.Id == r.ActorId) is { Alive: false }) r.Obsolete = true;
             if (r.ItemId != 0 && (Equipped(g.Player).Any(i => i.Id == r.ItemId) ||
                 g.Player.Bag.Exists(i => i.Id == r.ItemId && !Markets.Unpaid(i)))) r.Obsolete = true;

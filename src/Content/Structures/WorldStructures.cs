@@ -35,7 +35,7 @@ public static partial class WorldGen
         int rx = compact ? VillageX : town ? TownX : KeepX, ry = compact ? VillageY : town ? TownY : KeepY;
         if (Construction.Occupies(g, x, y, rx + 1, ry + 1)) return false;
         if (g.BuiltHeight.Keys.Any(k => Math.Abs(k % Game.W - x) <= rx + 1 && Math.Abs(k / Game.W - y) <= ry + 1)) return false;
-        if (g.Year > 500 && Mining.Protected(g, x, y, rx + 1, ry + 1)) return false;
+        if (g.Year > g.HistoryYears && Mining.Protected(g, x, y, rx + 1, ry + 1)) return false;
         if (!g.Inside(x - rx - 2, y - ry - 2) || !g.Inside(x + rx + 2, y + ry + 2)) return false;
         foreach (var r in g.Ravines)
             if (Math.Abs(r.X - x) <= rx + 6 && Math.Abs(r.Y - y) <= ry + 5) return false;
@@ -71,7 +71,7 @@ public static partial class WorldGen
             int x, y;
             if (near != null && !remote && i < 180)
             {
-                int distance = i < 120 ? (near == g.Sites[0] || g.Year > 500 ? 285 : 1250) : 3900;
+                int distance = i < 120 ? (near == g.Sites[0] || g.Year > g.HistoryYears ? 285 : 1250) : 3900;
                 x = near.X + g.Roll(-distance, distance + 1);
                 y = near.Y + g.Roll(-distance, distance + 1);
                 if (Landmass(g, x, y) != origin) continue;
@@ -82,7 +82,7 @@ public static partial class WorldGen
                 y = g.Roll(20, Game.H - 20);
                 if (remote && (!IsMainland(g, x, y) || Math.Max(Math.Abs(x - Cx), Math.Abs(y - Cy)) < 16000)) continue;
             }
-            if (g.Year > 500)
+            if (g.Year > g.HistoryYears)
             {
                 if (g.Player.Distance(x, y) <= TownX) continue;
                 if (!town && (g.Actors.Any(a => a.Alive && a.Z == 0 && a.Distance(x, y) <= KeepX + 1)
@@ -176,9 +176,8 @@ public static partial class WorldGen
                     bool wall = i == 0 || i == p.Width - 1 || j == 0 || j == p.Height - 1;
                     bool corner = (i == 0 || i == p.Width - 1) && (j == 0 || j == p.Height - 1);
                     bool notch = (rough || corner) && plan.Next(rough ? 5 : 9) == 0;
-                    // Keep both sides of the entrance free of bystanders until
-                    // the tavern's sign and the broker's seat have been placed.
-                    if (use == Facility.Tavern && Math.Abs(x - p.DoorX) + Math.Abs(y - p.DoorY) == 1) notch = false;
+                    // Keep the same plan draw, but seal even the corners of lockable shops.
+                    if (use is Facility.Tavern or Facility.Market or Facility.Magic or Facility.Smith) notch = false;
                     tile.Terrain = x == p.DoorX && y == p.DoorY ? Terrain.Door :
                         wall ? (notch ? Terrain.Ground : Terrain.Wall) : Terrain.Floor;
                     if (!wall) tile.Facility = use;
@@ -346,34 +345,45 @@ public static partial class WorldGen
     // Projects are commissioned inside the yearly simulation. Their patrons,
     // motives, positions and histories survive later changes of sovereignty.
     static int LandmarkCount(Game g) => g.Sites.Count(s => !s.IsTown && s.Kind != SiteKind.Ruin && s.StrongholdId == "" && s.Project != Project.Survey);
+    static readonly (int Year, Project Work)[] Milestones = [
+        (1, Project.Refuge),
+        (6, Project.Prospect), (12, Project.Prospect), (18, Project.Prospect),
+        (24, Project.Prospect), (30, Project.Prospect), (36, Project.Prospect),
+        (42, Project.Tower), (48, Project.Labyrinth), (54, Project.Observatory)
+    ];
+    static int LandmarkQuota(Game g) => Math.Max(Milestones.Length, g.StructureCount(StructureCatalog.Quota));
 
     static void PublicWorks(Game g)
     {
-        Project work;
-        if (g.Year == 1) work = Project.Refuge;
-        else if (g.Year <= 36 && g.Year % 6 == 0) work = Project.Prospect;
-        else if (g.Year == 42) work = Project.Tower;
-        else if (g.Year == 48) work = Project.Labyrinth;
-        else if (g.Year == 54) work = Project.Observatory;
-        else
+        Project work = Milestones.FirstOrDefault(m => m.Year == g.Year).Work;
+        int count = 1;
+        if (work == Project.None)
         {
             // Military and memorial works use the same historical budget as
             // civil engineering. After embarkation there is no fixed quota.
-            if (g.Year <= 500 ? LandmarkCount(g) >= g.Year * StructureCatalog.Quota / 500 : g.Roll(8) != 0) return;
+            if (g.Year <= g.HistoryYears)
+            {
+                count = g.Year * LandmarkQuota(g) / g.HistoryYears - LandmarkCount(g);
+                if (count <= 0) return;
+            }
+            else if (g.Roll(8) != 0) return;
             work = Project.Charter;
         }
         var settled = g.Sites.Where(s => s.IsTown).ToList();
-        Site patron = work is Project.Refuge or Project.Tower || g.Year == 6 ? g.Sites[0] : g.Pick(settled);
-        Commission(g, patron, work);
+        for (int i = 0; i < count; i++)
+        {
+            Site patron = work is Project.Refuge or Project.Tower || g.Year == 6 ? g.Sites[0] : g.Pick(settled);
+            Commission(g, patron, work);
+        }
     }
 
     static void Commission(Game g, Site seat, Project project, string cause = "", bool playerAction = false, string pack = "")
     {
-        if (pack == "" && g.Year <= 500 && LandmarkCount(g) >= StructureCatalog.Quota) return;
+        if (g.Year <= g.HistoryYears && project is Project.Charter or Project.Frontier or Project.Memorial &&
+            LandmarkCount(g) >= LandmarkQuota(g) - Milestones.Count(m => m.Year >= g.Year)) return;
         bool lair = project == Project.Refuge;
         if (FindSpace(g, false, seat, lair) is not (int x, int y)) return;
         var state = Owner(g, seat);
-        HashSet<int> used = g.Sites.Where(s => !s.IsTown && s.Kind != SiteKind.Ruin).Select(s => s.Type).ToHashSet();
         int family = 0;
         string origin;
 
@@ -428,7 +438,7 @@ public static partial class WorldGen
                 family = purpose;
                 break;
         }
-        int type = StructureCatalog.Pick(g, project, family, used, ref x, ref y, d => FindSpace(g, false, seat, lair, d), pack);
+        int type = StructureCatalog.Pick(g, project, family, ref x, ref y, d => FindSpace(g, false, seat, lair, d), pack);
         if (type >= 0) BuildLandmark(g, seat, project, type, x, y, origin, playerAction);
     }
 
@@ -439,7 +449,9 @@ public static partial class WorldGen
         var design = StructureCatalog.Definition(type);
         var plan = StructureCatalog.At(type);
         var kind = lair ? SiteKind.Lair : design.Kind;
-        string name = lair ? "不老不死の竜の住処" : (kind == SiteKind.Fort ? state.Name : Name(g)) + "の" + plan.Title;
+        string title = lair ? "不老不死の竜の住処" : (kind == SiteKind.Fort ? state.Name : Name(g)) + "の" + plan.Title;
+        string name = title;
+        for (int n = 2; g.Sites.Any(s => s.Name == name); n++) name = $"{title}〈{n}〉";
 
         var site = new Site
         {
@@ -470,8 +482,8 @@ public static partial class WorldGen
         Record(g, "", HistoryStories.Compose(g, g.Year, entry, name, origin), site.Id);
         if (project == Project.Survey) return;
         Heritage.Commission(g, seat, site);
-        if (g.Year <= 500 || g.Catalog.Count > 0) Society.CommissionRelic(g, site);
-        if (g.Year > 500)
+        if (g.Year <= g.HistoryYears || g.Catalog.Count > 0) Society.CommissionRelic(g, site);
+        if (g.Year > g.HistoryYears)
         {
             g.CommitTerrain();
             if (playerAction) g.Log(Loc.T("Log.WorldStructures.Commission.01", site.Name));
@@ -479,6 +491,7 @@ public static partial class WorldGen
             {
                 Society.PopulateLandmark(g, site);
                 Sim.SpawnLandmark(g, site);
+                DungeonDoors(g, site);
                 Society.NewReports(g, site);
             }
         }

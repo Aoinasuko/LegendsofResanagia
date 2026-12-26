@@ -48,6 +48,7 @@ internal static partial class ModHooks
         Register(typeof(Faith_Harvest));
         Register(typeof(Request_Courier));
         Register(typeof(Request_Expedition));
+        Register(typeof(Request_Flasia));
         Register(typeof(Item_Expedition));
         Register(typeof(Effect_Regrow));
         Register(typeof(Effect_Enhance));

@@ -378,4 +378,64 @@
   <Def id="悪魔" name="Demon" />
   <Def id="巨人" name="Giant" />
   <Def id="幻獣" name="Mythical Beast" />
+  <Def id="ファイアドラゴン" name="Fire Dragon" />
+  <Def id="グレイシャルワイバーン" name="Glacial Wyvern" />
+  <Def id="サンダードレイク" name="Thunder Drake" />
+  <Def id="ラストドラゴン" name="Rust Dragon" />
+  <Def id="アストラルドラゴン" name="Astral Dragon" />
+  <Def id="人間の見習い術師" name="Human Apprentice" />
+  <Def id="人間の祈祷師" name="Human Oracle" />
+  <Def id="エルフの氷術師" name="Elven Cryomancer" />
+  <Def id="ノームの花火師" name="Gnome Fireworker" />
+  <Def id="妖精の夢占い師" name="Fairy Dreamreader" />
+  <Def id="人間の剣闘士" name="Human Gladiator" />
+  <Def id="人間の衛生兵" name="Human Field Medic" />
+  <Def id="エルフの決闘者" name="Elven Duelist" />
+  <Def id="ドワーフの破城兵" name="Dwarven Sapper" />
+  <Def id="ホビットの巡視員" name="Hobbit Ranger" />
+  <Def id="人間の追い剥ぎ" name="Human Footpad" />
+  <Def id="人間の密猟者" name="Human Poacher" />
+  <Def id="ドワーフの脱走兵" name="Dwarven Deserter" />
+  <Def id="ケンタウロスの略奪者" name="Centaur Marauder" />
+  <Def id="オーガの用心棒" name="Ogre Bodyguard" />
+  <Def id="ゴブリンの荷運び" name="Goblin Porter" />
+  <Def id="ゴブリンの夜番" name="Goblin Lookout" />
+  <Def id="ゴブリンの煙術師" name="Goblin Smokecaller" />
+  <Def id="オークの鉤槍兵" name="Orc Halberdier" />
+  <Def id="オークの戦巫師" name="Orc War Shaman" />
+  <Def id="ハイエナ" name="Hyena" />
+  <Def id="スモークジャッカル" name="Smoke Jackal" />
+  <Def id="ミラージュリンクス" name="Mirage Lynx" />
+  <Def id="アルビノパンサー" name="Albino Panther" />
+  <Def id="アイアンバイソン" name="Iron Bison" />
+  <Def id="バブルスライム" name="Bubble Slime" />
+  <Def id="タールブロブ" name="Tar Blob" />
+  <Def id="カッターアント" name="Cutter Ant" />
+  <Def id="スリープビー" name="Drowse Bee" />
+  <Def id="オパールマンティス" name="Opal Mantis" />
+  <Def id="ランタンマッシュ" name="Lantern Cap" />
+  <Def id="スノーモールド" name="Snow Mold" />
+  <Def id="スランバーベル" name="Slumber Bell" />
+  <Def id="マイコニドの長老" name="Myconid Elder" />
+  <Def id="ブライアハート" name="Briarheart" />
+  <Def id="灰のスピリット" name="Ash Spirit" />
+  <Def id="霧のスピリット" name="Mist Spirit" />
+  <Def id="鏡のスピリット" name="Mirror Spirit" />
+  <Def id="ブリザードエレメンタル" name="Blizzard Elemental" />
+  <Def id="プラズマエレメンタル" name="Plasma Elemental" />
+  <Def id="さまよう屍" name="Restless Corpse" />
+  <Def id="スケルトンの歩哨" name="Skeleton Sentry" />
+  <Def id="スケルトンの戦僧" name="Skeleton War Priest" />
+  <Def id="葬列の亡霊" name="Funeral Wraith" />
+  <Def id="ヴァンパイアの剣豪" name="Vampire Swordmaster" />
+  <Def id="クレイドール" name="Clay Doll" />
+  <Def id="ブラスゴーレム" name="Brass Golem" />
+  <Def id="ルーンゴーレム" name="Rune Golem" />
+  <Def id="ブックミミック" name="Book Mimic" />
+  <Def id="クラウンミミック" name="Crown Mimic" />
+  <Def id="コカトリスの女王" name="Cockatrice Queen" />
+  <Def id="暁の天使" name="Dawn Angel" />
+  <Def id="誓いの大天使" name="Archangel of Oaths" />
+  <Def id="巨人の雷槌使い" name="Giant Thunderwielder" />
+  <Def id="契約の悪魔" name="Pact Demon" />
 </Language>

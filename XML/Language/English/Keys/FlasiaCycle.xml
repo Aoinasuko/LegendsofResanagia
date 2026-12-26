@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Flasia.Origin">Every fifteen days this relic shakes the earth and calls forth the Flasias.</Text>
+  <Text key="Flasia.Rubble">Fallen tower</Text>
+  <Text key="Flasia.Quake">The earth rumbles. New Flasias rise as the old ones fall.</Text>
+  <Text key="Flasia.Day">one day</Text>
+  <Text key="Flasia.Hours">{0} h</Text>
+  <Text key="Flasia.Minutes">{0} min</Text>
+  <Text key="Flasia.Warning">A deep rumble! This Flasia collapses in {0}. Get out!</Text>
+  <Text key="Flasia.Collapse">The earth splits open. The Flasia collapses!</Text>
+</Language>

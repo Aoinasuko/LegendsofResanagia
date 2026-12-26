@@ -17,7 +17,7 @@ internal static class SocialServices
 {
     sealed record Lot(int Compact, int Slum, int Town, Facility_Behavior? Handler);
     static readonly Dictionary<Facility, Lot> plots = [];
-    internal static int Hearsay, Investigation, Lesson, Appraisal, PerLevel, ExtraLevels, Certainty;
+    internal static int Hearsay, Investigation, Lesson, Appraisal, PerLevel, ExtraLevels, Certainty, Flasia;
     internal static readonly List<Offer> Offers = [];
 
     internal sealed record Offer(string Id, string Name, string Info, string? Guild, Role? Role,
@@ -77,7 +77,7 @@ internal static class SocialServices
     internal static void Load()
     {
         var root = XmlData.Root("Services.xml", "Services");
-        root.Only("hearsay", "investigation", "lesson", "appraisal", "perLevel", "extraLevels", "certainty");
+        root.Only("hearsay", "investigation", "lesson", "appraisal", "perLevel", "extraLevels", "certainty", "flasia");
         Hearsay = root.Number("hearsay", 0, 10000);
         Investigation = root.Number("investigation", 0, 10000);
         Lesson = root.Number("lesson", 0, 10000);
@@ -85,6 +85,7 @@ internal static class SocialServices
         PerLevel = root.Number("perLevel", 0, 10000);
         ExtraLevels = root.Number("extraLevels", 0, 200);
         Certainty = root.Number("certainty", 0, 100);
+        Flasia = root.Number("flasia", 1, 10000);
         Offers.Clear();
         plots.Clear();
         foreach (var e in root.Elements())

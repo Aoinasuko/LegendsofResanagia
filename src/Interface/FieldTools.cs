@@ -5,7 +5,7 @@ internal sealed partial class Adventure
 {
     Item? signEditor;
     bool CanWriteSign(Item i) => i.Kind == Kind.Sign && !Markets.Unpaid(i) &&
-        (P.Bag.Contains(i) || P.Distance(i.X, i.Y, i.Z) == 0 && g.Ground.Contains(i));
+        (P.Bag.Contains(i) || Society.CanReachGround(g, i.X, i.Y, i.Z) && g.Ground.Contains(i));
 
     void SignActions(Item sign, List<Row> menu, string suffix = "")
     {
@@ -70,40 +70,13 @@ internal sealed partial class Adventure
     {
         if (!Shafts().Any()) { g.Log(Loc.T("Log.FieldTools.Quiver.01")); return; }
         Open(Loc.T("UI.FieldTools.Quiver.01"), Shafts().Select(i => new Row(
-            (i.Id == P.QuiverId ? "◆ " : "   ") + i.Label, ItemText(i), () =>
-            {
-                List<Row> options = [];
-                AddArrowOptions(i, options);
-                Open(i.Label, options, Quiver);
-            }, i.Id == P.QuiverId ? Aqua : Paper)));
+            Symbol(i) + " " + i.Label, ItemText(i), () => ReadyArrows(i), i.Id == P.QuiverId ? Aqua : Paper, ItemOnly: true, Marker: i.Id == P.QuiverId ? "◆" : "", SortItem: i)));
     }
 
-    void AddArrowOptions(Item bundle, List<Row> menu)
+    void ReadyArrows(Item bundle)
     {
-        menu.Add(new(Loc.T("UI.FieldTools.AddArrowOptions.01"), ItemText(bundle), () =>
-        {
-            P.QuiverId = bundle.Id;
-            CloseMenu();
-            g.Log(bundle.Label + Loc.T("Log.FieldTools.AddArrowOptions.01"));
-        }, Aqua));
-        if (bundle.Coating == "")
-            menu.Add(new(Loc.T("UI.FieldTools.AddArrowOptions.02"), Loc.T("UI.FieldTools.AddArrowOptions.03"), () =>
-            {
-                var vials = P.Bag.Where(CoatingCandidate).ToList();
-                if (vials.Count == 0) { notice = Loc.T("UI.FieldTools.AddArrowOptions.04"); return; }
-                Open(Loc.T("UI.FieldTools.AddArrowOptions.05"), vials.Select(v => new Row(v.Label, CoatingNotes(v) + "\n\n" + ItemText(v),
-                    () => TryItem(v, () => Arrows.Coat(g, bundle, v)))), ResumeItemMenu());
-            }, Gold));
-    }
-
-    string CoatingNotes(Item vial) => vial.Identified ? Arrows.Preview(vial, P)
-        : Loc.T("UI.FieldTools.CoatingNotes.01");
-
-    void PickShaft(Item vial)
-    {
-        var bundles = Shafts().Where(i => i.Coating == "").ToList();
-        if (bundles.Count == 0) { notice = Loc.T("UI.FieldTools.PickShaft.01"); return; }
-        Open(vial.Label + Loc.T("UI.FieldTools.PickShaft.02"), bundles.Select(i => new Row(i.Label,
-            CoatingNotes(vial) + "\n\n" + ItemText(i), () => TryItem(vial, () => Arrows.Coat(g, i, vial)))), ResumeItemMenu());
+        P.QuiverId = bundle.Id;
+        CloseMenu();
+        g.Log(bundle.Label + Loc.T("Log.FieldTools.AddArrowOptions.01"));
     }
 }

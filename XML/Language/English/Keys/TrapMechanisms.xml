@@ -1,0 +1,13 @@
+<Language>
+  <Text key="Traps.Pit">A latch clicks under the floor!</Text>
+  <Text key="Traps.PitJammed">The mechanism jams. The floor holds.</Text>
+  <Text key="Traps.PitOpen">The floor gives way!</Text>
+  <Text key="Traps.PitFall">{0} fell to {1}!</Text>
+  <Text key="Traps.EquipmentCurse">Black threads curl around {0}!</Text>
+  <Text key="Traps.Teleport">A blue glow envelops {0}!</Text>
+  <Text key="Traps.Inscribed">{0} “{1}”</Text>
+  <Text key="Traps.SpellBurst">A spell erupts beneath {0}!</Text>
+  <Text key="Traps.Quicksand">Sand swirls under {0}!</Text>
+  <Text key="Traps.BlackWind">An icy gust strikes {0}!</Text>
+  <Text key="Traps.Silence">All sound fades around {0}!</Text>
+</Language>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Race.Kind">  Race {0}</Text>
+  <Text key="Race.Mixed">  Ancestry {0}</Text>
+  <Text key="Race.Maturity">{0} matured at age {1}.</Text>
+  <Text key="Race.Infant">{0} is now a toddler.</Text>
+  <Text key="Race.Courtship">{0} and {1} fell for each other and spent a night together.</Text>
+  <Text key="Race.NymphBirth">{0} and {1} had a child of the {2} lineage.</Text>
+  <Text key="EggOrder.Meal">We need fresh eggs for tomorrow's breakfast.</Text>
+  <Text key="EggOrder.Dragon">I need a dragon egg for a feast.</Text>
+</Language>

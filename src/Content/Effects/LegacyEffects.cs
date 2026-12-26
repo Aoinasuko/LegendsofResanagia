@@ -19,7 +19,7 @@ public static partial class Sim
             case Essence.Frostbite: Hit(1, "凍傷"); return;
             case Essence.HolyBurn: Hit(1, "火傷"); return;
             case Essence.Cut: Hit(1, "切傷"); return;
-            case Essence.DragonBreath: Hit(HitLocation(g, a), "打撲"); return;
+            case Essence.SoulBurn: Hit(HitLocation(g, a), "魂消耗"); return;
             case Essence.Quake:
                 ExposeGear(g, a, Hazard.Impact, power * 3);
                 Hit(4, "打撲"); Hit(5, "打撲");

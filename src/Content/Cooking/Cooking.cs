@@ -5,7 +5,7 @@ internal static partial class Cooking
     public const int BurnTime = 72;
     public static Portion? Food(Item i) => i.Kind == Kind.Food ? i.Serving ?? foods.GetValueOrDefault(i.BaseId) : null;
     static bool People(Actor a) => a.Role is Role.Player or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive
-        || a.Species == "妖精" || CreatureDefinitions.Playable.Any(p => p.Type.Name == CreatureDefinitions.RaceOf(a.Species));
+        || a.Species == "妖精" || CreatureDefinitions.TownRaces.Any(p => p.Type.Name == CreatureDefinitions.RaceOf(a.Species));
 
     public static string Warning(Portion? f)
     {
@@ -29,7 +29,7 @@ internal static partial class Cooking
         }
         if (dose == 0) return;
         Sim.AddPoison(eater, dose, source);
-        if (eater == g.Player) g.Log(Loc.T("Log.Cooking.Penalty.01", dose));
+        if (eater == g.Player) g.Log(Loc.T("Log.Cooking.Penalty.01"), LogTone.Danger);
     }
 
     static bool Owned(Item item) => !item.Spoiled && item.Identified && !Markets.Unpaid(item) && item.Rarity != Rarity.Unique;
@@ -56,8 +56,6 @@ internal static partial class Cooking
         string source = serving?.Source ?? victim.Species;
         string species = victim.Species.Length == 0 ? source : victim.SpeciesLabel;
         string title = victim.Name.Length == 0 ? species : victim.DisplayName(g);
-        if (victim.IsBoss && title != species && !Perception.Hidden(g, victim))
-            title = Loc.T("Corpse.Named", species, title);
         string name = Loc.T(flesh ? "Corpse.Body" : "Corpse.Remains", title);
         return new()
         {
@@ -108,7 +106,7 @@ internal static partial class Cooking
         if (!Society.CanCarry(g.Player, [cut], [body])) return Fail(g, Inventory.Full);
         g.Ground.Remove(body);
         g.Player.Bag.Remove(body);
-        g.Player.Bag.Add(cut);
+        g.Player.ReceiveItem(cut);
         g.Log(Loc.T("Log.Cooking.Butcher.02", body.Label, cut.Label, Warning(f)));
         return true;
     }
@@ -132,7 +130,7 @@ internal static partial class Cooking
         for (int y = p.Y - 1; y <= p.Y + 1; ++y)
             for (int x = p.X - 1; x <= p.X + 1; ++x)
             {
-                if (!g.Inside(x, y, p.Z) || g.Regrows.GetValueOrDefault(Game.Index(x, y, p.Z)) > g.Turn) continue;
+                if (!Society.CanReachGround(g, x, y, p.Z) || g.Regrows.GetValueOrDefault(Game.Index(x, y, p.Z)) > g.Turn) continue;
                 if (Farming.At(g, x, y, p.Z) != null) continue;
                 switch (g.At(x, y, p.Z).Terrain)
                 {
@@ -150,7 +148,7 @@ internal static partial class Cooking
         var item = Create(g, h.Id, h.Variety);
         if (!Society.CanCarry(g.Player, [item])) return Fail(g, Inventory.Full);
         if (!Faiths.Gather(g)) return true;
-        g.Player.Bag.Add(item);
+        g.Player.ReceiveItem(item);
         g.Regrows[Game.Index(h.X, h.Y, h.Z)] = g.Turn + Game.TurnsPerDay;
         Talents.Train(g, g.Player, Talent.採食);
         g.Log(Loc.T("Log.Cooking.Gather.02", item.Label, PlantKnowledge.Hidden(item) ? Loc.T("Flora.UnknownEffect") : Warning(item.Serving)));
@@ -241,10 +239,10 @@ internal static partial class Cooking
         if (!Society.CanCarry(p, meals, parts)) return Fail(g, Inventory.Full);
         foreach (var part in parts) p.Bag.Remove(part);
         foreach (var finished in meals) finished.Id = g.Id();
-        p.Bag.AddRange(meals);
+        foreach (var portion in meals) p.ReceiveItem(portion);
         if (dish?.Behavior is { } hook) WorldMod.Notify(g, hook, () => hook.OnProduced(g, p, parts, meals));
         if (chosen != null && p.KnownRecipes.Add(chosen.Id)) g.Log(Loc.T("Log.Cooking.Cook.06", meal.Label));
-        g.Log(Loc.T("Log.Cooking.Cook.07", meal.Label + (meals.Length > 1 ? $" × {meals.Length}" : ""), Bonus(p, chosen),
+        g.Log(Loc.T("Log.Cooking.Cook.07", meal.Label + (meals.Length > 1 ? $" × {meals.Length}" : ""),
             PlantKnowledge.Hidden(meal) ? Loc.T("Flora.UnknownEffect") : Warning(meal.Serving)));
         Talents.Train(g, p, Talent.料理);
         return true;

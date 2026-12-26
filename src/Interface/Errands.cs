@@ -16,9 +16,8 @@ internal sealed partial class Adventure
     Row BoardGuide(Site town)
     {
         bool near = Errands.Nearby(g) == town;
-        string help = (Errands.Period == 15 ? Loc.T("UI.Errands.BoardGuide.01") : Loc.T("Requests.Posting", Errands.Period) + "\n") +
-            (near ? Loc.T("UI.Errands.BoardGuide.02") : Loc.T("UI.Errands.BoardGuide.03")) +
-            Loc.T("UI.Errands.BoardGuide.04") + "\n\n" + ErrandRecord(town.Id);
+        string help = (Errands.Period == 15 ? Loc.T("UI.Errands.BoardGuide.01") : Loc.T("Requests.Posting", Errands.Period)) +
+            "\n" + ErrandRecord(town.Id);
         return new(Loc.T("UI.Errands.BoardGuide.05", Bearing(town.BoardX, town.BoardY)), help,
             near ? ErrandMenu : () => Travel(town.BoardX, town.BoardY), Gold);
     }
@@ -39,6 +38,7 @@ internal sealed partial class Adventure
         ErrandKind.Assignment => Loc.T("Requests.Type"),
         ErrandKind.Courier => Loc.T("Request.Travel.Courier"),
         ErrandKind.Expedition => Loc.T("Request.Travel.Expedition"),
+        ErrandKind.Flasia => Loc.T("Request.Flasia.Type"),
         _ => Loc.T("UI.Errands.ErrandType.03")
     };
 
@@ -47,6 +47,8 @@ internal sealed partial class Adventure
         ErrandKind.Courier => q.State == ErrandState.Posted ? "" :
             Loc.T(Errands.Goods(P, q).Any() ? "Request.Travel.Carrying" : "Request.Travel.Missing"),
         ErrandKind.Expedition => Loc.T(q.Progress == 0 ? "Request.Travel.Uncharted" : "Request.Travel.Checked"),
+        ErrandKind.Flasia => Loc.T(q.Progress == 0 ? "Request.Flasia.Unreached" : "Request.Flasia.Reached") +
+            "  " + Loc.T(q.Slain ? "Request.Flasia.Defeated" : "Request.Flasia.Guarding"),
         _ => q.Kind == ErrandKind.Assignment ? (Errands.Ready(g, q) ? "1 / 1" : "0 / 1") : q.IsHunt ? q.Slain ? Loc.T("UI.Errands.ErrandProgress.01") : Loc.T("UI.Errands.ErrandProgress.02") :
         Loc.T("UI.Errands.ErrandProgress.03", Errands.Goods(P, q).Count(), q.Count)
     };
@@ -59,7 +61,7 @@ internal sealed partial class Adventure
             Bearing(recipient.X, recipient.Y), recipient.Sleep > 0 ? Loc.T("UI.Errands.ErrandText.04") : "");
     }
 
-    string ErrandText(Errand q, bool showRecord = true)
+    string ErrandText(Errand q)
     {
         var client = Errands.Client(g, q);
         string name = client == null ? Loc.T("UI.Errands.ErrandText.01") : Loc.T("UI.Errands.ErrandText.02", client.DisplayName(g), client.Affinity);
@@ -75,19 +77,20 @@ internal sealed partial class Adventure
                 Loc.T("UI.Errands.ErrandText.08"),
             ErrandKind.Meat => Loc.T("UI.Errands.ErrandText.09", Bearing(q.X, q.Y)),
             ErrandKind.Fish => Loc.T("Fishing.OrderHint", Loc.T("Fishing." + Fishing.PreferredWater(g, q.Key))),
-            ErrandKind.Supply => Loc.T("UI.Errands.ErrandText.10"),
+            ErrandKind.Supply or ErrandKind.Assignment => "",
             ErrandKind.Courier => CourierClue(q),
             ErrandKind.Expedition => Loc.T("Request.Travel.SurveyClue", Game.LevelName(q.TargetZ), Bearing(q.X, q.Y)),
-            ErrandKind.Assignment => Loc.T("Requests.Goal"),
+            ErrandKind.Flasia => Loc.T("Request.Flasia.Clue", g.Site(q.DestinationId)?.MinLevel ?? 0,
+                Game.LevelName(q.TargetZ), Bearing(q.X, q.Y)),
             ErrandKind.BossHunt => Loc.T("Requests.Boss.Clue", q.Key, Bearing(q.X, q.Y)),
             _ => Loc.T("UI.Errands.ErrandText.11", q.Key, Bearing(q.X, q.Y))
         };
         string progress = q.State == ErrandState.Completed ? Loc.T("UI.Errands.ErrandText.12") : ErrandProgress(q);
         string brief = q.Kind == ErrandKind.Fish ? Loc.T(q.Brief) : q.Brief;
         return Loc.T("UI.Errands.ErrandText.13", brief, name, where, deadline, reward, q.Goodwill) +
-            $"{q.GoalText(g)}    {progress}\n{clue}" +
-            (q.IsHunt || q.Kind is ErrandKind.Assignment or ErrandKind.Courier or ErrandKind.Expedition ? "" : Loc.T("UI.Errands.ErrandText.14")) +
-            (showRecord ? "\n\n" + ErrandRecord(q.TownId) : "");
+            $"{q.GoalText(g)}    {progress}" + (clue.Length == 0 ? "" : "\n" + clue) +
+            (q.IsHunt || q.NeedsReport || q.Kind == ErrandKind.Courier ? "" : Loc.T("UI.Errands.ErrandText.14")) +
+            "\n\n" + ErrandRecord(q.TownId);
     }
 
     void ErrandList(Site? board, bool activeOnly, int selected = 0)
@@ -109,22 +112,29 @@ internal sealed partial class Adventure
                 string status = done ? Loc.T("UI.Errands.ErrandList.03") : !valid ? Loc.T("UI.Errands.ErrandList.04") : !accepted ? Loc.T("UI.Errands.ErrandList.05") :
                     Errands.Ready(g, q) ? Loc.T("UI.Errands.ErrandList.06") : Loc.T("UI.Errands.ErrandList.07");
                 string goal = q.GoalText(g) + (q.Count > 1 ? $" ×{q.Count}" : "");
-                string label = Grid.Cut(Column(status, 9) + Column(ErrandType(q.Kind), 10) + goal, 45);
+                string kind = ErrandType(q.Kind);
+                string prefix = Column(status, 9) + Column(kind, 10);
+                if (q.Kind == ErrandKind.BossHunt && Grid.Width(prefix + goal) > 45)
+                {
+                    // Preserve the individual's name and both quotes even for a long species name.
+                    prefix = status + " " + kind + " ";
+                    int quote = goal.IndexOf('『');
+                    if (quote > 0 && Grid.Width(prefix + goal) > 45)
+                        goal = Grid.Cut(goal[..quote], Math.Max(0, 45 - Grid.Width(prefix + goal[quote..]))) + goal[quote..];
+                }
+                string label = Grid.Cut(prefix + goal, 45);
                 string name = label + new string(' ', 48 - Grid.Width(label)) + $"{q.Gold,3} G";
-                string hint = done ? "" : accepted ? Loc.T("UI.Errands.ErrandList.08") : Loc.T("UI.Errands.ErrandList.09");
-                entries.Add(new(name, ErrandText(q, showRecord: activeOnly) + hint,
+                entries.Add(new(name, ErrandText(q),
                     done ? null : () => ErrandOptions(q, () => ErrandList(board, activeOnly, n)),
                     done || !valid ? Dim : !accepted ? Paper : Errands.Ready(g, q) ? Moss : Aqua));
             }
         }
         if (entries.Count == 0)
             entries.Add(new(activeOnly ? Loc.T("UI.Errands.ErrandList.10") : Loc.T("UI.Errands.ErrandList.11"),
-                Loc.T("UI.Errands.ErrandList.12"), null, Dim));
+                Loc.T("UI.Errands.ErrandList.12") + (board != null && !activeOnly ? "\n" + ErrandRecord(board.Id) : ""), null, Dim));
         if (board == null && Local is { IsTown: true } town) entries.Add(BoardGuide(town));
         string heading = activeOnly ? Loc.T("UI.Errands.ErrandList.13") : Loc.T("UI.Errands.ErrandList.14", board!.Name);
-        string footer = board == null ? Loc.T("UI.Errands.ErrandList.15") : Loc.T("UI.Errands.ErrandList.16");
-        if (!activeOnly && board != null) footer += "    /    " + ErrandRecord(board.Id);
-        Open(heading + Loc.T("UI.Errands.ErrandList.17", Errands.Period), entries, null, selected, footer,
+        Open(heading + Loc.T("UI.Errands.ErrandList.17", Errands.Period), entries, null, selected, tab:
             board == null ? null : () => ErrandList(board, !activeOnly));
     }
 
@@ -151,21 +161,20 @@ internal sealed partial class Adventure
         bool valid = Errands.Valid(g, q);
         var client = Errands.Client(g, q);
         if (q.State == ErrandState.Posted && valid)
-            options.Add(new(Loc.T("UI.Errands.ErrandOptions.01"), details + Loc.T("UI.Errands.ErrandOptions.02"), () => Act(() => Errands.Accept(g, q)), Moss));
+            options.Add(new(Loc.T("UI.Errands.ErrandOptions.01"), details, () => Act(() => Errands.Accept(g, q)), Moss));
         var recipient = Errands.ReportTo(g, q);
         if (valid && q.State == ErrandState.Accepted && Errands.Ready(g, q) && recipient != null && Errands.CanSpeak(g, recipient))
         {
             string report = q.Kind switch
             {
                 ErrandKind.Courier => Loc.T("Request.Travel.HandOverTo", recipient.DisplayName(g)),
-                ErrandKind.Assignment or ErrandKind.Expedition => Loc.T("Requests.Report"),
+                _ when q.NeedsReport => Loc.T("Requests.Report"),
                 _ => q.IsHunt ? Loc.T("UI.Errands.ErrandOptions.03") : Loc.T("UI.Errands.ErrandOptions.04", q.GoalText(g), q.Count)
             };
             options.Add(new(report, details, () => Act(() => Errands.Deliver(g, q)), Moss));
         }
         if (valid && client != null)
         {
-            string hint = Loc.T("UI.Errands.ErrandOptions.05");
             if (q.DestinationId != 0 && g.Site(q.DestinationId) is { } destination)
             {
                 options.Add(new(Loc.T("Request.Travel.Atlas", destination.Name), details,
@@ -188,7 +197,7 @@ internal sealed partial class Adventure
                 options.Add(new(label + Loc.T("UI.Errands.ErrandOptions.08"), details + Loc.T("UI.Errands.ErrandOptions.09"),
                     () => Mark(q.X, q.Y, label + Loc.T("UI.Errands.ErrandOptions.10") + q.GoalText(g)), Aqua));
             }
-            if (q.ReportToId == 0 && !Perception.Hidden(g, client)) options.Add(new(Loc.T("UI.Errands.ErrandOptions.11"), details + hint, () => Mark(client.X, client.Y, client.DisplayName(g)), Gold));
+            if (q.ReportToId == 0 && !Perception.Hidden(g, client)) options.Add(new(Loc.T("UI.Errands.ErrandOptions.11"), details, () => Mark(client.X, client.Y, client.DisplayName(g)), Gold));
         }
         if (q.State == ErrandState.Accepted)
         {

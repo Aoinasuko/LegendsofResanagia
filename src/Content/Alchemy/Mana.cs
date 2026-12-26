@@ -30,7 +30,8 @@ internal static class SpellStock
 internal static class Mana
 {
     const int HpPerMp = 5;
-    internal static int VitalCost(Actor caster, int cost) => Math.Max(0, cost - caster.Mp) * HpPerMp;
+    static int BaseVitalCost(Actor caster, int cost) => Math.Max(0, cost - caster.Mp) * HpPerMp;
+    internal static int VitalCost(Game g, Actor caster, int cost) => g.IncomingDamage(caster, BaseVitalCost(caster, cost));
     internal static bool CanPay(Game g, Actor caster, int cost) =>
         caster.Alive && caster.Silenced <= 0 && (caster.Mp >= cost || caster == g.Player && caster.HasVitality);
 
@@ -38,7 +39,7 @@ internal static class Mana
     // resolving any effects that might replenish the caster's mana.
     internal static int Reserve(Game g, Actor caster, string spell, int cost)
     {
-        int loss = VitalCost(caster, cost);
+        int loss = BaseVitalCost(caster, cost);
         caster.Mp = Math.Max(0, caster.Mp - cost);
         if (caster == g.Player)
         {
@@ -51,16 +52,17 @@ internal static class Mana
 
     // The spell has already taken effect (or missed). Its own healing cannot
     // erase this price, and passing out cannot cancel an accepted action.
-    internal static bool Complete(Game g, int loss)
+    internal static bool Complete(Game g, int baseLoss)
     {
-        if (loss == 0) return true;
+        if (baseLoss == 0) return true;
         var p = g.Player;
         bool awake = !p.Unconscious;
+        int loss = g.IncomingDamage(p, baseLoss);
         p.VitalLoss += loss;
         Sim.SyncVitality(p);
         if (Sim.OrganDeath(g, p)) return true;
-        g.Log(Loc.T("Log.Mana.Complete.01", loss / HpPerMp, loss));
-        if (awake && p.Unconscious) g.Log(Loc.T("Log.Mana.Complete.02") + Sim.VitalStatus(p));
+        g.Log(Loc.T("Log.Mana.Complete.01"));
+        if (awake && p.Unconscious) g.Log(Loc.T("Log.Mana.Complete.02"));
         return true;
     }
 

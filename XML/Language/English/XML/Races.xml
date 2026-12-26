@@ -1,8 +1,116 @@
 <Language>
-  <Def id="人間" name="Human" />
-  <Def id="エルフ" name="Elf" />
-  <Def id="ドワーフ" name="Dwarf" />
-  <Def id="ノーム" name="Gnome" />
-  <Def id="ホビット" name="Hobbit" />
-  <Def id="フェアリー" name="Fairy" />
+  <Def id="人間" name="Human" heritage="An adaptable mind" />
+  <Def id="エルフ" name="Elf" heritage="Long ears and cold-resistant skin" />
+  <Def id="ドワーフ" name="Dwarf" heritage="A sturdy torso" />
+  <Def id="ノーム" name="Gnome" heritage="Deep reserves of mana" />
+  <Def id="ホビット" name="Hobbit" heritage="Strong legs" />
+  <Def id="フェアリー" name="Fairy" heritage="Fine wings and heat-resistant skin" />
+  <Def id="ゴブリン" name="Goblin" heritage="Large eyes adapted to darkness" />
+  <Def id="オーク" name="Orc" heritage="Protruding tusks and broad shoulders" />
+  <Def id="ニンフ" name="Nymph" heritage="A clear singing voice" />
+  <Def id="ドラゴン" name="Dragon" heritage="Great lungs that store breath" />
+  <Def id="不死竜" name="Deathless dragon" heritage="A life-draining breath" />
+  <Def id="幻獣" name="Mythical Beast" heritage="A singular form" />
+  <Def id="巨人" name="Giant" heritage="Fists that can crush stone" />
+  <Def id="悪魔" name="Demon" heritage="Otherworldly blood" />
+  <Def id="天使" name="Angel" heritage="Luminous feathers" />
+  <Def id="スライム" name="Slime" heritage="An elastic body" />
+  <Def id="魔眼" name="Evil Eye" heritage="A piercing gaze" />
+  <Def id="コボルト" name="Kobold" heritage="A sensitive nose" />
+  <Def id="リザードマン" name="Lizardfolk" heritage="Overlapping scales" />
+  <Def id="トロール" name="Troll" heritage="Skin that heals quickly" />
+  <Def id="獣人" name="Beastfolk" heritage="Supple limbs" />
+  <Def id="人狼" name="Werewolf" heritage="A form that changes with the moon" />
+  <Def id="ミノタウロス" name="Minotaur" heritage="Sweeping horns" />
+  <Def id="ラミア" name="Lamia" heritage="A serpentine lower body" />
+  <Def id="オーガ" name="Ogre" heritage="Thick bones and huge hands" />
+  <Def id="ゴルゴン" name="Gorgon" heritage="Hair of living snakes" />
+  <Def id="精霊" name="Spirit" heritage="A soul attuned to nature" />
+  <Def id="レプラコーン" name="Leprechaun" heritage="Nimble fingers" />
+  <Def id="ミミック" name="Mimic" heritage="Skin that mimics its surroundings" />
+  <Def id="クロウラー" name="Crawler" heritage="Long feelers" />
+  <Def id="ケンタウロス" name="Centaur" heritage="Four galloping legs" />
+  <Def id="エレメンタル" name="Elemental" heritage="A body of elemental matter" />
+  <Def id="キノコ" name="Mushroom" heritage="Spore-bearing gills" />
+  <Def id="カビ" name="Mold" heritage="Spreading filaments" />
+  <Def id="マイコニド" name="Myconid" heritage="A language of spores" />
+  <Def id="魔草" name="Enchanted herb" heritage="Strongly scented roots" />
+  <Def id="大ワーム" name="Great worm" heritage="Burrowing jaws" />
+  <Def id="ナーガ" name="Naga" heritage="A long coiling tail" />
+  <Def id="亡霊" name="Wraith" heritage="A translucent outline" />
+  <Def id="吸血鬼" name="Vampire" heritage="Bloodthirsty fangs" />
+  <Def id="ゾンビ" name="Zombie" heritage="A body numb to pain" />
+  <Def id="グール" name="Ghoul" heritage="Claws that tear carrion" />
+  <Def id="骸骨" name="Skeleton" heritage="Bones bound by magic" />
+  <Def id="ミイラ" name="Mummy" heritage="A desiccated body" />
+  <Def id="リッチ" name="Lich" heritage="A soul apart from its body" />
+  <Def id="ゴーレム" name="Golem" heritage="An inscribed core" />
+  <Def id="樹人" name="Treant" heritage="Armored bark" />
+  <Def id="スフィンクス" name="Sphinx" heritage="A fondness for riddles" />
+  <Def id="地獄の番犬" name="Infernal hound" heritage="Ash-covered fur" />
+  <Def id="幻馬" name="Fey steed" heritage="Enchanted hooves" />
+  <Def id="ベヒーモス" name="Behemoth" heritage="Exceptionally thick skin" />
+  <Def id="ウサギ" name="Rabbit" heritage="Long ears and a strong leap" />
+  <Def id="リス" name="Squirrel" heritage="Claws for gripping branches" />
+  <Def id="ウマ" name="Horse" heritage="Long legs and a mane" />
+  <Def id="ラクダ" name="Camel" heritage="Long eyelashes against sand" />
+  <Def id="シカ" name="Deer" heritage="Keen ears" />
+  <Def id="ヒツジ" name="Sheep" heritage="Curled horns" />
+  <Def id="ガゼル" name="Gazelle" heritage="A bounding stride" />
+  <Def id="ウシ" name="Cattle" heritage="A powerful neck" />
+  <Def id="ゾウ" name="Elephant" heritage="A long trunk and tusks" />
+  <Def id="キリン" name="Giraffe" heritage="A neck that reaches high branches" />
+  <Def id="サイ" name="Rhinoceros" heritage="A horn on the snout" />
+  <Def id="カバ" name="Hippopotamus" heritage="Massive jaws" />
+  <Def id="ネズミ" name="Rodent" heritage="Ever-growing incisors" />
+  <Def id="ヤギ" name="Goat" heritage="Sure-footed hooves" />
+  <Def id="アナグマ" name="Badger" heritage="Digging claws" />
+  <Def id="サル" name="Monkey" heritage="Grasping hands" />
+  <Def id="ハイラックス" name="Hyrax" heritage="Gripping footpads" />
+  <Def id="イノシシ" name="Boar" heritage="Stout tusks" />
+  <Def id="バク" name="Tapir" heritage="A flexible snout" />
+  <Def id="ジュゴン" name="Dugong" heritage="A muzzle for grazing seagrass" />
+  <Def id="オオカミ" name="Wolf" heritage="A keen tracking nose" />
+  <Def id="イヌ" name="Dog" heritage="A far-carrying bark" />
+  <Def id="キツネ" name="Fox" heritage="A bushy tail" />
+  <Def id="ハイエナ" name="Hyena" heritage="Bone-crushing teeth" />
+  <Def id="ジャッカル" name="Jackal" heritage="Sharp pointed ears" />
+  <Def id="ネコ" name="Cat" heritage="Silent paws" />
+  <Def id="ヤマネコ" name="Lynx" heritage="Tufted ears" />
+  <Def id="ヒョウ" name="Leopard" heritage="A flexible spine" />
+  <Def id="ライオン" name="Lion" heritage="A deep resonant roar" />
+  <Def id="サーベルタイガー" name="Saber-Toothed Tiger" heritage="Elongated canines" />
+  <Def id="クマ" name="Bear" heritage="Powerful forelegs" />
+  <Def id="コウモリ" name="Bat" heritage="Thin wing membranes" />
+  <Def id="アザラシ" name="Seal" heritage="Whiskers that sense currents" />
+  <Def id="イルカ" name="Dolphin" heritage="Echolocation" />
+  <Def id="サメ" name="Shark" heritage="Rows of replaceable teeth" />
+  <Def id="サソリ" name="Scorpion" heritage="A stinging tail" />
+  <Def id="ニワトリ" name="Chicken" heritage="A hard beak" />
+  <Def id="ガチョウ" name="Goose" heritage="Waterproof feathers" />
+  <Def id="コカトリス" name="Cockatrice" heritage="Sharp spurs" />
+  <Def id="タカ" name="Hawk" heritage="Far-reaching sight" />
+  <Def id="フクロウ" name="Owl" heritage="Silent flight feathers" />
+  <Def id="ゴクラクチョウ" name="Bird of Paradise" heritage="Brilliant display feathers" />
+  <Def id="キジ" name="Pheasant" heritage="Camouflaged plumage" />
+  <Def id="火の鳥" name="Firebird" heritage="Heat-radiating plumage" />
+  <Def id="ヘビ" name="Snake" heritage="A supple body" />
+  <Def id="大蛇" name="Great serpent" heritage="Scales supporting a massive body" />
+  <Def id="トカゲ" name="Lizard" heritage="Gripping toes" />
+  <Def id="バジリスク" name="Basilisk" heritage="Gleaming eyes" />
+  <Def id="カメ" name="Turtle" heritage="A sturdy shell" />
+  <Def id="ワニ" name="Crocodile" heritage="Interlocking teeth" />
+  <Def id="カエル" name="Frog" heritage="Moist skin" />
+  <Def id="魚" name="Fish" heritage="Streamlined fins" />
+  <Def id="二枚貝" name="Bivalve" heritage="Two hard shells" />
+  <Def id="イカ" name="Squid" heritage="Long feeding tentacles" />
+  <Def id="タコ" name="Octopus" heritage="Sucker-lined arms" />
+  <Def id="カニ" name="Crab" heritage="Strong pincers" />
+  <Def id="アリ" name="Ant" heritage="Scent-tracking antennae" />
+  <Def id="甲虫" name="Beetle" heritage="A rigid carapace" />
+  <Def id="カマキリ" name="Mantis" heritage="Sickle-shaped forelegs" />
+  <Def id="ハチ" name="Bee" heritage="Compound eyes that find flowers" />
+  <Def id="トンボ" name="Dragonfly" heritage="Four agile wings" />
+  <Def id="ガ" name="Moth" heritage="Powdered wings" />
+  <Def id="クモ" name="Spider" heritage="Silk glands" />
 </Language>

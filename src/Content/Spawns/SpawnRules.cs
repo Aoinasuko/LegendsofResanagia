@@ -17,11 +17,20 @@ internal static class SpawnRules
     static readonly List<Rule> rules = [];
     internal static readonly HashSet<CreatureDefinition> Managed = [];
     internal static int FloorsPerTier, CaveGuardians;
+    internal static int FlasiaBeastChance, HerdMin, HerdMax;
+    internal static int[] BeastWeights = [];
     static int defaultWeight;
 
     public static void Load(XElement root)
     {
-        root.Only("floorsPerTier", "caveGuardians", "defaultWeight");
+        root.Only("floorsPerTier", "caveGuardians", "defaultWeight",
+            "flasiaBeastChance", "nestWeight", "raiderWeight", "herdWeight", "nomadWeight", "herdMin", "herdMax");
+        FlasiaBeastChance = root.IntOr("flasiaBeastChance", 6, 0, 100);
+        BeastWeights = [root.IntOr("nestWeight", 40, 0, 10000), root.IntOr("raiderWeight", 10, 0, 10000),
+            root.IntOr("herdWeight", 25, 0, 10000), root.IntOr("nomadWeight", 25, 0, 10000)];
+        if (BeastWeights.Sum() == 0) throw root.Error("幻獣の生態の重みを一つ以上指定してください。");
+        HerdMin = root.IntOr("herdMin", 3, 2, 12);
+        HerdMax = root.IntOr("herdMax", Math.Max(5, HerdMin), HerdMin, 12);
         FloorsPerTier = root.Number("floorsPerTier", 1, 100);
         CaveGuardians = root.Number("caveGuardians", 0, 100);
         defaultWeight = root.Number("defaultWeight", 0, 100000);

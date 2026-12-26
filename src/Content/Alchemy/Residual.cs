@@ -25,7 +25,7 @@ internal static partial class Discipline
         int radius = field.Armed ? 0 : field.Formula.Radius;
         return field.End >= g.Turn && field.Z == z && Math.Max(Math.Abs(x - field.X), Math.Abs(y - field.Y)) <= radius &&
             SpellShapes.Contains(g, field.Formula, x - field.X, y - field.Y) &&
-            g.At(x, y, z).Terrain is not (Terrain.Wall or Terrain.Rock) &&
+            !g.At(x, y, z).Opaque &&
             Sim.Clear(g, field.X, field.Y, x, y, z);
     }
 
@@ -115,7 +115,7 @@ internal static partial class Discipline
                 // The effect itself may just have recruited the target.
                 if (source == g.Player && target.Alive && target != source && Harmful(d.Effect) && !target.Hostile && !target.Companion)
                     Sim.Provoke(g, target);
-                if (target == g.Player) g.Log(Loc.T("Log.Residual.Visit.02", f.Name, d.When, Flora.Label(d.Effect)));
+                if (target == g.Player) g.Log(Loc.T("Log.Residual.Visit.02", f.Name, Loc.Label(Flora.Label(d.Effect))));
             }
         }
     }
@@ -187,7 +187,7 @@ internal static partial class Discipline
     {
         var p = g.Player;
         return !f.Spell && p.Distance(x, y) <= f.Range && g.Inside(x, y, p.Z) &&
-            g.At(x, y, p.Z) is { Walkable: true } or { Open: true } &&
+            g.At(x, y, p.Z) is { Passable: true } or { Open: true } &&
             Sim.CanSee(g, x, y, p.Z) && Sim.Clear(g, p.X, p.Y, x, y, p.Z);
     }
 

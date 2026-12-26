@@ -21,7 +21,7 @@ internal sealed partial class Adventure
             var rule = Guilds.Rules[b.Guild];
             string description = rule.Service switch
             {
-                GuildService.Custom => Loc.T("Services.Hall", rule.Name),
+                GuildService.Custom => "",
                 GuildService.Training => Loc.T("UI.GuildMenu.GuildMenu.01", rule.Fee, rule.Turns),
                 GuildService.Magic => Loc.T("UI.GuildMenu.GuildMenu.02", rule.Stock, b.Goods.Count, DeliveryText(b), rule.Fee),
                 _ => Loc.T("UI.GuildMenu.GuildMenu.03", rule.Fee)
@@ -91,18 +91,19 @@ internal sealed partial class Adventure
         {
             foreach (var item in b.Goods)
             {
-                string use = Loc.T(item.Kind == Kind.Book ? "UI.GuildMenu.SpellHall.07" : "UI.GuildMenu.SpellHall.08");
                 string notes = item.Identified
-                    ? Loc.T("UI.GuildMenu.SpellHall.09", timing, Learned(item.Effect), item.Power, use) : timing;
+                    ? Loc.T("UI.GuildMenu.SpellHall.09", timing, Learned(item.Effect), item.Power) : timing;
+                if (item.Identified && item.Kind == Kind.Scroll)
+                    notes += "\n" + Loc.T("UI.GuildMenu.SpellHall.08");
                 choices.Add(new($"{Column(item.Label + ItemSuffix(item), 32)}{item.Price,3} G", ItemText(item, extra: notes),
-                    () => Act(() => Guilds.Buy(g, b, item)), Hue(item), ItemOnly: true));
+                    () => Act(() => Guilds.Buy(g, b, item)), Hue(item), ItemOnly: true, SortItem: item, SortPrice: item.Price));
             }
             if (choices.Count == 0) choices.Add(new(Loc.T("UI.GuildMenu.SpellHall.11"), timing + Loc.T("UI.GuildMenu.SpellHall.12")));
         }
         else
         {
             Kind kind = tab == 1 ? Kind.Book : Kind.Scroll;
-            foreach (string spell in Guilds.Catalogue(g))
+            foreach (string spell in Guilds.Catalogue(g).Where(s => Discipline.CanInscribe(g, s, kind)))
             {
                 string terms = b.Order == "" ?
                     Loc.T("UI.GuildMenu.SpellHall.13", rule.Fee) :
@@ -127,16 +128,18 @@ internal sealed partial class Adventure
                          .OrderByDescending(i => i.Stolen))
             {
                 int value = Guilds.Value(item);
-                string details = Loc.T("UI.GuildMenu.ThievesHall.01", value) + ItemText(item, true);
+                string details = ItemText(item, true);
                 choices.Add(new($"{Markets.Tag(item)}{item.Label}{ItemSuffix(item)}   {value} G", details, () =>
-                    Confirm(item.Label + Loc.T("UI.GuildMenu.ThievesHall.02"), details, () => Act(() => Guilds.Fence(g, b, item)), Back), Hue(item)));
+                    Confirm(item.Label + Loc.T("UI.GuildMenu.ThievesHall.02"), Loc.T("UI.GuildMenu.ThievesHall.01", value) + details,
+                        () => Act(() => Guilds.Fence(g, b, item)), Back),
+                    Hue(item), SortItem: item, SortPrice: value, CompareGear: true));
             }
             if (choices.Count == 0)
                 choices.Add(new(Loc.T("UI.GuildMenu.ThievesHall.03"), Loc.T("UI.GuildMenu.ThievesHall.04")));
         }
         else
         {
-            foreach (var person in b.People.Where(Family.Adult))
+            foreach (var person in b.People.Where(Family.OfAge))
             {
                 int basePrice = Guilds.Price(person);
                 int total = basePrice + rule.Fee;

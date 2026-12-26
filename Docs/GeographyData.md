@@ -93,6 +93,10 @@
 
 `Form` に `small="true"` を付けると、幅と奥行きが各 7 または 9 マスの小型の建物になる。標準では物見やぐら `watchtower`、小さな遺跡 `relicRuin`、丘の祠 `hillShrine` に使う。階数は別に `depth="small"` で指定し、`<Depth id="small" bands="1:2-3" />` を参照する。地表から塔は上に、遺跡と祠は下に各 2～3 層を作る。
 
+### 地殻変動で生まれるフラシア
+
+`Structures` の `flasiaRolls` と `flasiaChance` で抽選回数と当選率を指定する。`Form` に `flasia="Cave"`、`"Ruin"`、`"Tower"`、`"Fort"` のいずれかを付けると、15日周期の専用候補になる。[XML記述例と型ごとの条件](FlasiaStructures.md)を参照。
+
 ### 歴史に残る構造物と廃墟
 
 `Aspect` の `names` には空白区切りの修飾語、`hint` には手がかり、`hazard` には `Rubble`、`Flood`、`Roots`、`Rift`、`Fire` のいずれかを指定する。修飾語は左から順に危険度が上がり、5 段階で頭打ちになる。基礎形と修飾語を合わせた題名の重複は避ける。

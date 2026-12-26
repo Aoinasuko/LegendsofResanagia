@@ -96,7 +96,7 @@ public static partial class Sim
                     if (g.Inside(u, v, z) && Clear(g, x, y, u, v, z)) yield return (u, v);
         }
         bool Floor(int u, int v) => g.Inside(u, v, z) && g.At(u, v, z) is
-        { Walkable: true, Aquatic: false, Terrain: not (Terrain.Lava or Terrain.Water or Terrain.Fall) };
+        { Passable: true, Aquatic: false, Terrain: not (Terrain.Lava or Terrain.Water or Terrain.Fall) };
         bool Free(int u, int v) => Floor(u, v) && g.Player.Distance(u, v, z) != 0 && g.Occupant(u, v, z) == null;
         void MoveTo(Actor t, int u, int v)
         {

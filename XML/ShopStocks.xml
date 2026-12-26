@@ -7,6 +7,8 @@
   <Stock id="rod" shops="Market" item="fishingRod" count="1" chance="100"/>
   <Stock id="bait" shops="Market" item="fishingBait" count="8" chance="100"/>
   <Stock id="baitTavern" shops="Tavern" item="fishingBait" count="4" chance="100"/>
+  <Stock id="removeCurseScroll" shops="Magic" item="removeCurseScroll" count="1" chance="100"/>
+  <Stock id="purifyScroll" shops="Magic" item="purifyScroll" count="1" chance="100"/>
   <Stock id="blankScroll" shops="Market Magic" item="blankScroll" count="2" chance="100"/>
   <Stock id="journal" shops="Market" item="journal" count="1" chance="100"/>
   <Stock id="leatherJournal" shops="Market Magic" item="journal" rarity="Uncommon" count="1" chance="40"/>

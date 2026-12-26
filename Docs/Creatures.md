@@ -11,7 +11,15 @@
 `Creatures.xml` の `Wildlife biome="Grass"` にグラスウルフがいる。
 
 ```xml
-<Animal wits="無し" name="グラスウルフ" glyph="d" body="quadruped" hp="9" attack="5" defense="1" diet="Carnivore" affinity="精神:1" sex="ランダム" stats="10 10 11 6 3 8" passives="Pack" />
+<Animal wits="無し" name="グラスウルフ" lineage="オオカミ" spawnHalf="イヌ:0.1"
+        cycle="Nocturnal" glyph="d" body="quadruped"
+        hp="9" attack="5" defense="1" diet="Carnivore" affinity="精神:1" sex="ランダム"
+        passives="Pack" baseLevel="3" statOffsets="-1 0 0 0 0 0"
+        proficiencies="格闘:4 回避:2" historySpells="0" historyArts="0">
+  <Attack method="bite" part="Head" power="6" weight="54" />
+  <Attack method="claw" part="Front" power="5" weight="28" />
+  <Attack method="rend" part="Head" power="6" weight="18" />
+</Animal>
 ```
 
 グラスウルフの胴だけを頑丈にするには、`Bodies.xml` の `<Body id="quadruped" optionalWings="true">` から対応する `</Body>` までを丸ごと複製する。複製した体型の `id` を `wolf` に変え、胴の行だけを次のように書き換える。目、内臓、尾などはそのまま残す。
@@ -24,7 +32,7 @@
 
 ## 体型を定義する
 
-[不死の骸](Passives.md)を付けると、頭を失ったときだけ死亡する。スケルトンの弓兵・騎士には、武装できて内臓を持たない `armedUndead` を使っている。
+[不死の骸](Passives.md)を付けると、頭を失ったときだけ死亡する。スケルトンの弓兵・騎士・歩哨・戦僧には、武装できて内臓を持たない `armedUndead` を使っている。
 
 標準の 33 体型は、感覚器や内臓も含めて構成が異なる。たとえば人間は 25 部位、フェアリーは左右の翼を含む 27 部位を持つ。`Part` ごとに機能を表す `slot`、表示する `name`、基礎 HP の割合 `percent`（1～500）を指定する。同じ体型で `slot` を重複させることはできない。記述順は自由。
 
@@ -71,25 +79,27 @@
 
 | 要素 | 初期数 | 使用する場面 |
 | --- | ---: | --- |
-| `People` | 6 | 旅人、住民、仲間の候補。記述順がキャラクター作成画面の選択順になる |
+| `People` | 6 | 住民、仲間の候補。旅人が選べる種族と順序は [Races.xml](../XML/Races.xml) の `playable` と記載順で決まる |
 | `Job` | 5 | 住民、商人、衛兵、酒場の仲間、捕虜の攻防と表示色 |
 | `Wildlife` 内の `Animal` | 120 | 10 のバイオームに各 12 種。地表の初期配置と未訪問地域の生成 |
-| `Monster` | 250 | ダンジョンなどの[通常敵](Bestiary.md)。`tier` で出現する危険度 1～5 を指定する |
-| `Unique` | 3 | `Demon`、`Giant`、`Beast`。悪魔と巨人は洞窟の最深部、幻獣は各生息域に現れる |
-| `Boss` | 1 | リザナギア。`name` は種族名、`title` は個体名 |
+| `Monster` | 310 | ダンジョンなどの[通常敵](Bestiary.md)。`tier` で出現する危険度 1～5 を指定する |
+| `Unique` | 3 | `Demon`、`Giant`、`Beast`。悪魔と巨人は洞窟の最深部、[幻獣](BeastSpecies.md)は各生息域とフラシアに現れる |
+| `Boss` | 1 | リザナギア。生物名はドラゴン、種族は不死竜、`title` は個体名 |
 
 ### 共通項目
 
 - [生物目録](Bestiary.md)で記号、速度、六大能力、生得能力を確認できる。`passives` に [Passives.xml](../XML/Passives.xml) の能力 ID を空白区切りで指定できる。`coldBlooded="true"` の冷血種は通常時、赤外線では看破できない。
 - `sex` は「ランダム」「男性」「女性」「不明」から選ぶ。固定指定は、新しく生成される住民や子にも適用される。
-- `stats` は筋力・耐久・器用・知力・魔力・魅力の初期値（各 1～99）。`People` だけは [Races.xml](../XML/Races.xml) で設定する。
+- `lineage` は [Races.xml](../XML/Races.xml) の種族名。`statOffsets` は種族の筋力・耐久・器用・知力・魔力・魅力に足す差分。グラスウルフの筋力はオオカミの 11 から 1 を引いて 10 になる。住民はさらに `Job` の `stats` を 10 基準の職業補正として加える。
+- `spawnHalf` は生成時のハーフ候補と確率（%）。上の例では 0.1% でイヌとのハーフになる。交配時の確率は `halfChance`、ハーフを禁止する場合は `pureOnly="true"`。詳しくは[種族一覧と血統の設定](RaceCatalog.md)を参照。
+- `baseLevel`、`proficiencies`、`historySpells`、`historyArts` と、子要素 `Attack`、`Ability` は [基礎レベル・技能・攻撃の設定](CreatureRoster.md) を参照。
 
-- `name` は種族名、`body` は体型 ID、`glyph` は画面上の半角英数記号 1 文字。悪魔の `&` は XML 内で `&amp;` と書く。表示色は `75E5FF` のように赤・緑・青の順で 6 桁の 16 進数にする。
-- `hp` は部位 HP の基準値。`attack` と `defense` は装備を除いた攻撃力と防御力。`mp` は最大 MP と初期 MP で、省略時は 20。
-- `minTemp` と `maxTemp` は適温の下限と上限。省略時は −100℃ と 150℃。`maxTemp` が 100 以上の生物は溶岩と外気温による負傷を受けない。
+- `name` は生物名、`body` は体型 ID、`glyph` は画面上の半角英数記号 1 文字。悪魔の `&` は XML 内で `&amp;` と書く。表示色は `75E5FF` のように赤・緑・青の順で 6 桁の 16 進数にする。
+- `hp` は部位 HP の基準値。`attack` と `defense` は装備を除いた攻撃力と防御力。`mp` は能力補正前の MP で、省略時は 20。
+- `minTemp` と `maxTemp` は適温の下限と上限。省略時は −100℃ と 150℃。`maxTemp` が 100 以上の生物は外気温による負傷を受けない。[溶岩](Lava.md)による火傷には火炎耐性が働く。
 - `flies="true"` の生物は飛行中に水面を渡れ、段差や吹き抜けで落下ダメージを受けない。翼で飛ぶ種族は両翼が必要。翼の部位がない精霊などは翼の欠損による制限を受けない。
 - `affinity` は生まれつきの属性耐性。例として骸骨の `affinity="毒:20 神聖:-12"` は毒を無効化し、神聖の被害を 60% 増やす。同じ属性の重複は不可。通常敵とボスの `resist` は指定した属性に +13 段階を与える。「氷雪」は氷結を指す。
-- 通常敵とボスの `skill` は [Elements.xml](../XML/Elements.xml) にある `Attack` の名前、[共通の効能](SharedEffects.md)を表す `効能・ID`、または「不死のブレス」「吸血」「治癒の歌」「地響き」のいずれかを指定する。
+- 通常敵とボスの `skill` は [Elements.xml](../XML/Elements.xml) にある `Attack` の名前、[共通の効能](SharedEffects.md)を表す `効能・ID`、[EnemySkills.xml](../XML/EnemySkills.xml) に定義した「生滅のブレス」などの技、または「吸血」「治癒の歌」「地響き」のいずれかを指定する。
 
 ### 種名、固有名、歴史に残るボス
 
@@ -100,15 +110,17 @@
 | 対象 | 属性 | 使い方 |
 |---|---|---|
 | `Animal`・`Monster`・`Unique` | `title` | 通常個体の固定名。省略すると種名のまま |
-| `Unique` | `named="true"` | 個体ごとに名を生成する。標準では悪魔と巨人が対象。`title` との同時指定は不可 |
+| `Unique` | `named="true"` | 個体ごとに名を生成する。標準では悪魔、巨人、幻獣が対象。`title` との同時指定は不可 |
 | `Animal`・`Monster` | `boss="true"` | その種の通常個体に加えて、歴史に固有のボスが 1 体生まれる。省略時は無効 |
 | `Animal`・`Monster` | `bossName` | ボスだけに使う固定名。省略すると世界ごとに命名する |
 
 例えばダイアウルフの定義に `boss="true" bossName="月喰らい"` を指定すると、野生のダイアウルフとは別に、月喰らいが現れる。標準では動物 2 種、モンスター 7 種にボスがいる。ダイアウルフとゴブリンの王には固定名がある。
 
-1～500 年の間に、すでに建った砦・塔・ダンジョンから棲みかを選ぶ。年代記には名前と出現年、棲みかが残り、人々の噂にもなる。原則として最奥の階に現れる。リザナギアの住処、群れが占拠した構造物、魔術師が暮らす塔は候補から外す。
+世界の歴史が進む間に、すでに建った砦・塔・ダンジョンから棲みかを選ぶ。年代記には名前と出現年、棲みかが残り、人々の噂にもなる。原則として最奥の階に現れる。リザナギアの住処、群れが占拠した構造物、魔術師が暮らす塔は候補から外す。
 
-ボスは各部位の HP が通常の 2 倍。最大 MP と攻撃・防御を約 1.5 倍にし、レベルを 10 上げてから棲みかのレベル区間に収める。[討伐依頼](Errands.md) は名指しされた 1 体が対象。討伐後は[死体や遺骸](Butchery.md#ボスの死体と遺骸)を売却できる。討伐依頼のボスを倒しても、リザナギアから不老不死の血を得るという目的は変わらない。
+歴史に残るボス、[群れの長](Strongholds.md)、悪魔、巨人、幻獣、リザナギアは、ダイアウルフ『月喰らい』のように種名の後に固有名を添える。各部位の最大 HP は耐久などの補正後に 1.5 倍して端数を切り上げる。全体 HP を持つ生物は補正後の頭と胴の最大 HP を足して全体 HP を求める。
+
+歴史に残るボスは通常の攻撃・防御に約 50% を加え、[生成レベル](ItemLevels.md)を 8 上げてから棲みかのレベル区間に収める。[討伐依頼](Errands.md) は名指しされた 1 体が対象。討伐後は[死体や遺骸](Butchery.md#ボスの死体と遺骸)を売却できる。討伐依頼のボスを倒しても、リザナギアから不老不死の血を得るという目的は変わらない。
 
 ### 旅人と住民
 
@@ -121,7 +133,7 @@
 - 野生動物は生息域の `color` を使う。`diet` が `Herbivore` なら草食、`Carnivore` なら肉食。`territorial` で縄張りを守る。海に配置される生物は水中で呼吸できる。
 - 固有個体は `hp` ～ `maxHp` を抽選してから体型を適用する。さらに `Mutation` の `minPercent` ～ `maxPercent` の割合を部位ごとに抽選して掛ける。体型の前肢と後肢の表示名は `Bodies.xml` の `Front` と `Rear` から左右一組ずつ抽選する。
 - `Front` の `attack` は攻撃力の抽選値に加算し、`Rear` の `defense` は防御力に加算する。`wings="true"` の前肢は左右とも 1 HP 以上あるときに飛行できる。
-- `Mutation` の `forms` と `hides` から外見を、`wards` から耐性（+4 ～ +14 段階）を選び、別の属性から弱点（−2 ～ −10 段階）も選ぶ。`skills` から `minSkills` ～ `maxSkills` 個の技を重複なしで抽選する。候補は半角スペース区切り。幻獣には個体ごとに食性、縄張り意識も抽選する。
-- [活動リズムと疲れ](Rest.md)は `cycle` に `Diurnal`（昼行性）、`Nocturnal`（夜行性）、`Tireless`（疲れない）のいずれかを指定する。省略した幻獣と巨人は個体ごとに3種類から等確率で抽選し、悪魔は `Tireless` 固定。ほかの生物で省略すると `Diurnal` になる。
+- `Mutation` の `forms` と `hides` から外見を、`wards` から耐性（+4 ～ +14 段階）を選び、別の属性から弱点（−2 ～ −10 段階）も選ぶ。`skills` から `minSkills` ～ `maxSkills` 個の技を重複なしで抽選する。候補は半角スペース区切り。幻獣は[種族ごとに生態](BeastSpecies.md)、食性、縄張り意識を抽選する。
+- [活動リズムと疲れ](Rest.md)は `cycle` に `Diurnal`（昼行性）、`Nocturnal`（夜行性）、`Tireless`（疲れない）のいずれかを指定する。省略時は幻獣は種族ごと、巨人は個体ごとに3種類から等確率で抽選し、悪魔は `Tireless` 固定。ほかの生物で省略すると `Diurnal` になる。
 
 [戦闘・生存と生態](Simulation.md) に被弾、回復、行動の仕組みをまとめている。生まれた後に変異薬や混沌によって生じる変異は [傷と属性、突然変異](Elements.md) を参照。

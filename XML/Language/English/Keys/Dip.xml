@@ -1,0 +1,22 @@
+<Language>
+  <Text key="Dip.Command">Mix or coat</Text>
+  <Text key="Dip.Help">Mix potions or liquids, coat weapons and arrows, or oil gear and bags.</Text>
+  <Text key="Dip.First">Choose a potion or liquid</Text>
+  <Text key="Dip.Second">Mix or coat with {0}</Text>
+  <Text key="Dip.Oil">Apply {0} to</Text>
+  <Text key="Dip.Oiled">It is coated in oil.</Text>
+  <Text key="Dip.Waterproof">It is waterproof.</Text>
+  <Text key="Dip.OilDone">You oil {0}.</Text>
+  <Text key="Dip.Rate">Failure chance {0}%</Text>
+  <Text key="Dip.Mix">Mix  </Text>
+  <Text key="Dip.Coat">Coat  </Text>
+  <Text key="Dip.Enhance">Enhance  </Text>
+  <Text key="Dip.Empty">You have no suitable potions or liquids.</Text>
+  <Text key="Dip.NoTarget">Nothing to mix or coat.</Text>
+  <Text key="Dip.NoGear">No bag or gear needs oil.</Text>
+  <Text key="Zap.Help">Select a wand and aim.</Text>
+  <Text key="Zap.Empty">You have no wand to zap.</Text>
+  <Text key="UI.UseItems.UseVerb.04">Zap a wand</Text>
+  <Text key="UI.UseItems.Include.03">   {0}/{1} charges</Text>
+  <Text key="UI.FieldTools.CoatingNotes.01">Unknown coating.</Text>
+</Language>

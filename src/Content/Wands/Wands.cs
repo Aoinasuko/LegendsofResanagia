@@ -42,11 +42,13 @@ internal static class Wands
         designs = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Wand).ToArray();
     }
 
+    static IEnumerable<Formula> Candidates(Game g) => Discipline.Spells(g).Where(f => SharedEffects.Allows(f, EffectSource.Wand));
+
     // Only use research already published in this world. The item retains the
     // formula it received, including its delivery, trigger and duration.
     public static Item Make(Game g, Random rng, int level = 1, ItemDef? design = null)
     {
-        var pool = Discipline.Spells(g).ToArray();
+        var pool = Candidates(g).ToArray();
         if (pool.Length == 0) throw new InvalidOperationException("この時代には杖に封じる呪文がまだありません。");
         var spell = pool[rng.Next(pool.Length)];
         var def = design ?? designs[rng.Next(designs.Length)];
@@ -55,6 +57,7 @@ internal static class Wands
         var wand = def.Create(g, shaft);
         Mount(wand, gem);
         wand.Charges = wand.MaxCharges = rng.Next(minimum, maximum + 1) + gem.Charges;
+        spell = Discipline.Inscription(g, spell, EffectSource.Wand, wand.Id);
         wand.Formula = spell;
         wand.Effect = spell.Name;
         wand.Year = g.Year;
@@ -89,8 +92,8 @@ internal static class Wands
         var gem = catalysts[rng.Next(catalysts.Length)];
         Mount(wand, gem);
         wand.Power += 8 + gem.Power;
-        var main = SharedEffects.Pick(rng, [Essence.Fire, Essence.Frost, Essence.Shock, Essence.HolyBurn, Essence.Vampire]);
-        var secondary = SharedEffects.Pick(rng, [Essence.Pain, Essence.Stun, Essence.Poison, Essence.Paralysis, Essence.Drain]);
+        var main = SharedEffects.Pick(rng, [Essence.Fire, Essence.Frost, Essence.Shock, Essence.HolyBurn, Essence.Vampire], EffectSource.Wand);
+        var secondary = SharedEffects.Pick(rng, [Essence.Pain, Essence.Stun, Essence.Poison, Essence.Paralysis, Essence.Drain], EffectSource.Wand);
         var shape = rng.Next(2) == 0 ? Shape.光線 : Shape.発射物;
         var method = shape == Shape.光線 ? Delivery.光線 : Delivery.魔力波;
         var id = $"ancient-wand-{wand.Id}";
@@ -104,13 +107,13 @@ internal static class Wands
 
     public static void Stock(Game g, Actor mage, Random rng)
     {
-        if (!Discipline.Spells(g).Any()) return;
+        if (!Candidates(g).Any()) return;
         for (int j = 0; j < stock; j++) mage.Bag.Add(Make(g, rng, mage.Level));
     }
 
     public static void Treasure(Game g, Item chest)
     {
-        if (chest.Contents.Count >= chest.Power || !Discipline.Spells(g).Any()) return;
+        if (chest.Contents.Count >= chest.Power || !Candidates(g).Any()) return;
         var rng = new Random(unchecked(g.Seed * 1201 + chest.Id * 653));
         if (rng.Next(100) >= chestChance) return;
         var wand = Make(g, rng);
@@ -148,7 +151,7 @@ internal static class Wands
         {
             if (!player || scroll != null || !mage.Alive || mage.Role != Role.Merchant || mage.Facility != Facility.Magic ||
                 mage.Distance(actor) > 1 || mage.Hostile || mage.Detained || mage.Sleep > 0 || Justice.Refuses(g, mage) ||
-                Sim.Immobilized(mage)) return Fail(Loc.T("Log.Wands.Recharge.02"));
+                Doors.ShopClosed(g, mage) || Sim.Immobilized(mage)) return Fail(Loc.T("Log.Wands.Recharge.02"));
             int price = Price(wand);
             if (actor.Gold < price) return Fail(Loc.T("Log.Wands.Recharge.03", price));
             actor.Gold -= price;

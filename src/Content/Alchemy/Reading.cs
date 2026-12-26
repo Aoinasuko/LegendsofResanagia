@@ -152,7 +152,7 @@ internal static class Reading
         for (int attempt = 0; attempt < 12; attempt++)
         {
             int x = p.X + g.Roll(-2, 3), y = p.Y + g.Roll(-2, 3);
-            if (g.Inside(x, y, p.Z) && g.At(x, y, p.Z).Walkable && Sim.Clear(g, p.X, p.Y, x, y, p.Z) &&
+            if (g.Inside(x, y, p.Z) && g.At(x, y, p.Z).Passable && Sim.Clear(g, p.X, p.Y, x, y, p.Z) &&
                 !g.Fields.Any(field => field.X == x && field.Y == y && field.Z == p.Z)) return (x, y);
         }
         return (p.X, p.Y);

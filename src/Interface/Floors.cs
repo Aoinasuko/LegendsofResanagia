@@ -150,7 +150,7 @@ internal sealed partial class Adventure
                 any = true;
                 Tile t = g.At(x, y, z);
                 var (glyph, fg) = TileStyle(t, 1);
-                if (Construction.At(g, x, y, z) is { } work) (glyph, fg) = (work.Glyph, work.Color);
+                if (t.Terrain != Terrain.Door && Construction.At(g, x, y, z) is { } work) (glyph, fg) = (work.Glyph, work.Color);
                 if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
                 if (t.Trap is { Found: true }) (glyph, fg) = ('^', Coral);
                 if (main && t.Rope == null && (t.Up || t.Down))
@@ -186,9 +186,9 @@ internal sealed partial class Adventure
             c.Print(41, 31 + row, Loc.T("UI.Floors.DrawFloors.15", MenuLetters.Label(row), target,
                 Game.LevelName(diagramZ + s.Dz), position), usesRope ? RopeColor : i == stair ? Aqua : Paper);
         }
-        c.Center(0, 38, Grid.W, Loc.T("UI.Floors.DrawFloors.16"), Paper);
-        if (steps.Count > 0)
-            c.Center(0, 40, Grid.W, Loc.T(diagramZ == P.Z ? "UI.Floors.DrawFloors.17" : "UI.Floors.FloorKey.01"), Aqua);
+        string keys = Ui("Floor");
+        if (steps.Count > 0) keys += "  " + Ui("Stairs") + (diagramZ == P.Z ? "  " + Ui("Ascend") : "");
+        c.Print(2, 43, keys + "  " + Ui("Back"), Aqua);
     }
 }
 

@@ -31,7 +31,7 @@ internal static partial class Discipline
             }
         }
         foreach (var binding in Workshop.Plans.Values.Where(p => p.Binding && (filter == null || p.Kind == filter)).DistinctBy(p => p.Kind))
-            foreach (var f in Spells(g))
+            foreach (var f in Spells(g).Where(f => binding.Kind != Kind.Scroll || SharedEffects.Allows(f, EffectSource.Scroll)))
                 yield return binding with
                 {
                     Id = binding.Kind + "-" + f.Name,
@@ -67,9 +67,12 @@ internal static partial class Discipline
     {
         if (item.Formula != null || item.Kind is not (Kind.Potion or Kind.Book or Kind.Scroll) ||
             !g.Catalog.Any(i => i.BaseId == item.BaseId)) return;
-        var available = g.Formulas.Where(f => f.Year <= item.Year && f.Spell == (item.Kind != Kind.Potion));
+        var source = item.Kind switch { Kind.Scroll => EffectSource.Scroll, Kind.Book => EffectSource.Spell, _ => EffectSource.Potion };
+        var available = g.Formulas.Where(f => f.Year <= item.Year && f.Spell == (item.Kind != Kind.Potion) &&
+            SharedEffects.Allows(f, source));
         var formula = available.LastOrDefault(f => g.Site(f.SiteId)?.Name == school) ?? available.LastOrDefault();
         if (formula == null) return;
+        if (item.Kind == Kind.Scroll) formula = Inscription(g, formula, source, item.Id);
         item.Formula = formula;
         item.Effect = formula.Name;
         item.Name = ItemNames.Named(g, item, Loc.T("Items.Formula." + item.Kind));
@@ -129,11 +132,10 @@ internal static partial class Discipline
     public static IEnumerable<SourceSpot> Nearby(Game g)
     {
         var p = g.Player;
-        var seen = new HashSet<string>();
         for (int y = p.Y - 1; y <= p.Y + 1; ++y)
             for (int x = p.X - 1; x <= p.X + 1; ++x)
             {
-                if (!g.Inside(x, y, p.Z) || g.Regrows.GetValueOrDefault(Game.Index(x, y, p.Z)) > g.Turn) continue;
+                if (!Society.CanReachGround(g, x, y, p.Z) || g.Regrows.GetValueOrDefault(Game.Index(x, y, p.Z)) > g.Turn) continue;
                 var tile = g.At(x, y, p.Z);
                 string place = tile.Terrain switch
                 {
@@ -146,7 +148,7 @@ internal static partial class Discipline
                     Terrain.Rock or Terrain.Ground when tile.Biome == Biome.Volcano => "火山",
                     _ => ""
                 };
-                foreach (var liquid in g.Liquids.Where(l => l.Source == place && seen.Add(l.Id)))
+                foreach (var liquid in g.Liquids.Where(l => l.Source == place))
                     yield return new(liquid, x, y, p.Z);
             }
     }
@@ -173,7 +175,7 @@ internal static partial class Discipline
         {
             g.Log(Inventory.Full); return false;
         }
-        p.Bag.Add(Bottle(g, spot.Liquid));
+        p.ReceiveItem(Bottle(g, spot.Liquid));
         TakeSample(g, spot);
         g.Log(Loc.T("Log.Apothecary.Collect.01", spot.Liquid.Name));
         return true;

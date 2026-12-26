@@ -43,7 +43,8 @@ internal static partial class Discipline
             var effects = e.Required("effects").Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Select(s => SharedEffects.TryResolve(s, out var op)
                     ? op : throw e.Error($"未知の効能「{s}」です。")).Distinct().ToArray();
-            if (effects.Length == 0) throw e.Error("液体の効能を指定してください。");
+            if (!effects.Any(id => SharedEffects.Allows(id, EffectSource.Other)))
+                throw e.Error("液体の効能を一つ以上指定してください。sources で制限した効能は原液には使えません。");
             sources.Add(new(id, e.Required("name"), place, effects, min, e.Number("max", min, 15)));
         }
         foreach (var list in new[] { spellForms, potionForms })
@@ -88,6 +89,7 @@ internal static partial class Discipline
         var effects = new List<Dose>();
         void Add(Essence effect, int power, int chance)
         {
+            if (!SharedEffects.Allows(effect, EffectSource.Potion)) return;
             int i = effects.FindIndex(d => d.Effect == effect);
             if (i < 0) effects.Add(new(effect, power, chance));
             else effects[i] = effects[i] with { Power = Math.Min(25, effects[i].Power + power) };
@@ -104,6 +106,11 @@ internal static partial class Discipline
             var inherited = Pick(rng, previous.Effects);
             Add(inherited.Effect, Math.Max(1, inherited.Power / 2), rng.Next(3, 9) * 10);
         }
+        // A restricted catalyst can be discovered during distillation even when
+        // neither the raw plant nor the solvent can carry that effect.
+        if (effects.Count < 3 && SharedEffects.Refined.Length != 0 &&
+            SharedEffects.Draw(rng, SharedEffects.Refined, EffectSource.Potion) is { } traceEffect)
+            Add(traceEffect, Math.Max(1, herb.Power / 2), 60);
         return effects.ToArray();
     }
 
@@ -115,7 +122,7 @@ internal static partial class Discipline
     static Dose[] ResearchSpell(Random rng, Formula parent, bool offensive)
     {
         int count = SpellEffectCount(rng.Next(100));
-        var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive)
+        var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive && SharedEffects.Allows(d.Effect, EffectSource.Spell))
             .Select(d => d.Effect).Distinct().ToList();
         // A newly discovered regeneration or enhancement remedy must still
         // produce its corresponding spell even on a single-effect roll.
@@ -123,8 +130,10 @@ internal static partial class Discipline
         if (rare >= count) (related[count - 1], related[rare]) = (related[rare], related[count - 1]);
         while (related.Count < count)
         {
-            var candidates = SharedEffects.Pool.Where(e => Harmful(e) == offensive && !related.Contains(e)).ToArray();
-            related.Add(SharedEffects.Pick(rng, candidates));
+            var candidates = SharedEffects.Pool.Where(e => SharedEffects.Allows(e, EffectSource.Spell) &&
+                Harmful(e) == offensive && !related.Contains(e)).ToArray();
+            if (candidates.Length == 0) break;
+            related.Add(SharedEffects.Pick(rng, candidates, EffectSource.Spell));
         }
         return related.Take(count).Select((op, index) => new Dose(op,
             Math.Clamp((parent.Effects.FirstOrDefault(d => d.Effect == op)?.Power ?? rng.Next(3, 8)) + rng.Next(-1, 4), 2, 18),
@@ -137,8 +146,8 @@ internal static partial class Discipline
     {
         if (g.Plants.Count == 0 || g.Liquids.Count == 0) return;
         int y = g.Year;
-        bool write = y > 500 ? y % 2 == 0 : y is 2 or 4 || y % interval == 2;
-        if (!write && y <= 500 && y is not (1 or 3) && y % interval != 0) return;
+        bool write = y > g.HistoryYears ? y % 2 == 0 : y is 2 or 4 || y % interval == 2;
+        if (!write && y <= g.HistoryYears && y is not (1 or 3) && y % interval != 0) return;
         var towns = g.Sites.Where(s => s.IsTown && s.Founded <= y).ToArray();
         if (towns.Length == 0) return;
         var rng = new Random(unchecked(g.Seed * 7307 + y * 31469));
@@ -154,6 +163,7 @@ internal static partial class Discipline
             if (!baseDrug.Offensive && baseDrug.Effects.Any(d => d.Effect is Essence.Regrow or Essence.Enhance)) parent = baseDrug;
             bool offensive = Harmful(parent.Effects[0].Effect);
             var doses = ResearchSpell(rng, parent, offensive);
+            if (doses.Length == 0) return;
             var signature = doses.Any(d => d.Effect == Essence.Enhance) ? Essence.Enhance : doses[0].Effect;
             string title = Title(g, Pick(rng, Omens) + "・" + Flora.Label(signature) +
                 Pick(rng, offensive ? Curses : Blessings));
@@ -174,7 +184,7 @@ internal static partial class Discipline
                 Pick(rng, liquids.Length > 0 ? liquids : g.Liquids.ToArray());
             // The first generation of alchemists discovers a coating. Its
             // spell inherits the actual two ingredients in the next cycle.
-            bool coating = y >= 10 && y < 50 && !older.Any(Effect_Enhance.Targeted) &&
+            bool coating = SharedEffects.Allows(Essence.Enhance, EffectSource.Potion) && y >= 10 && y < 50 && !older.Any(Effect_Enhance.Targeted) &&
                 (y + interval >= 50 || SharedEffects.Admitted(Essence.Enhance, (int)(WorldGen.Sample(g.Seed, y, 6182) % 100)));
             if (coating)
             {
@@ -184,8 +194,8 @@ internal static partial class Discipline
             }
             // Reserve the last research cycle of the founding history for a
             // remedy if no laboratory has discovered one by then.
-            bool needsRemedy = y >= 50 && y <= 498 && !older.Any(o => !o.Offensive && o.Effects.Any(d => d.Effect == Essence.Regrow));
-            bool finalCycle = needsRemedy && y + interval > 498;
+            bool needsRemedy = SharedEffects.Allows(Essence.Regrow, EffectSource.Potion) && y >= 50 && y <= g.HistoryYears - 2 && !older.Any(o => !o.Offensive && o.Effects.Any(d => d.Effect == Essence.Regrow));
+            bool finalCycle = needsRemedy && y + interval > g.HistoryYears - 2;
             if (finalCycle)
             {
                 herb = g.Plants.First(p => !Harmful(p.Effect));
@@ -201,6 +211,7 @@ internal static partial class Discipline
             if (needsRemedy && !Harmful(herb.Effect) && !Harmful(liquid.Effect) &&
                 (finalCycle || SharedEffects.Admitted(Essence.Regrow, (int)(WorldGen.Sample(g.Seed, y, 6181) % 100))))
                 doses = doses.Take(2).Where(d => !Harmful(d.Effect)).Append(new Dose(Essence.Regrow, 1, 100)).DistinctBy(d => d.Effect).ToArray();
+            if (doses.Length == 0) return;
             string title = Title(g, Pick(rng, Colours) + "・" + herb.Name + "の" +
                 (coating ? Flora.Label(Essence.Enhance) : "") + Pick(rng, Forms));
             f = new($"potion-{y}", title, y, site.Id, herb.Id, liquid.Id, doses, prior?.Id ?? "",

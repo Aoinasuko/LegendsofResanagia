@@ -8,6 +8,9 @@ public static partial class Society
     static string[] Skin => Vocabulary.Get("SocietyTown.Skin");
     static string[] Traits => Vocabulary.Get("SocietyTown.Traits");
     static string[] Bio => Vocabulary.Get("SocietyTown.Bio");
+    internal static string AppearanceOf(Func<string[], string> pick) =>
+        Loc.T("Gen.Person", pick(Pigments), pick(Skin), pick(Pigments), pick(Traits));
+
     static readonly string[] PrimitiveStories =
     [
         "Primitive.Bio.Hunt", "Primitive.Bio.Gather", "Primitive.Bio.Fish", "Primitive.Bio.Sew",
@@ -41,7 +44,7 @@ public static partial class Society
             Facility = facility,
             Name = name,
             Age = Family.Age(g, race.Name),
-            Description = Loc.T("Gen.Person", g.Pick(Pigments), g.Pick(Skin), g.Pick(Pigments), g.Pick(Traits)),
+            Description = AppearanceOf(g.Pick),
             Background = s.Primitive && s.IsTown ? Loc.T(g.Pick(PrimitiveStories)) : Loc.T("Gen.Bio", g.Pick(Bio)),
             Gold = g.Roll(3, 18),
             Affinity = g.Roll(-5, 16),
@@ -55,7 +58,7 @@ public static partial class Society
         a.Attack = job.Attack == job.MaxAttack ? job.Attack : g.Roll(job.Attack, job.MaxAttack + 1);
         a.Defense = job.Defense;
         a.Color = job.Colors.Length == 1 ? job.Colors[0] : g.Pick(job.Colors);
-        ItemLevels.Spawn(g, a, true);
+        ItemLevels.Spawn(g, a, true, race);
         if (role == Role.Merchant) Restock(g, a);
         if (g.WildWorld) Tactics.Supply(g, a);
         g.AddInhabitant(a);
@@ -112,7 +115,7 @@ public static partial class Society
                 foreach (string spell in ItemDefinitions.Spells)
                 {
                     if (FixedFormulas.Stock(spell, Kind.Book)) stock.Add(Copy(g, Kind.Book, effect: spell));
-                    if (FixedFormulas.Stock(spell, Kind.Scroll)) stock.Add(Copy(g, Kind.Scroll, g.Roll(1, 4), effect: spell));
+                    if (FixedFormulas.Stock(spell, Kind.Scroll) && Discipline.CanInscribe(g, spell, Kind.Scroll)) stock.Add(Copy(g, Kind.Scroll, g.Roll(1, 4), effect: spell));
                 }
                 stock.Add(Copy(g, Kind.Book, g.Roll(2, 4)));
                 stock.Add(Copy(g, Kind.Potion, effect: "魔力"));
@@ -252,7 +255,7 @@ public static partial class Society
         int thanks = Math.Clamp(12 + Personality.Change(a, TraitEffect.Gift), 1, 30);
         a.Affinity = Math.Min(100, a.Affinity + thanks + Talents.Rapport(g.Player));
         PractiseTrade(g);
-        g.Log(Loc.T("Log.SocietyTown.Gift.02", a.DisplayName(g), food.Label, a.Affinity));
+        g.Log(Loc.T("Log.SocietyTown.Gift.02", a.DisplayName(g), food.Label));
         return true;
     }
 
@@ -268,6 +271,7 @@ public static partial class Society
         return Math.Max(1, (int)((long)price * (100 - Faiths.Discount(g, a, i)) / 100));
     }
     static int Units(Item i) => 1 + i.Price / 50;
+    internal static int QuotedPrice(Game g, Actor npc, Item item) => Tribute(g, npc).Length > 0 ? Units(item) : Price(g, npc, item);
     public static string Cost(Game g, Actor npc, Item i) => Tribute(g, npc) is { Length: > 0 } t
         ? $"{t}×{Units(i)}" : $"{Price(g, npc, i)}G" + (Faiths.Discount(g, npc, i) is > 0 and var rate ? Loc.T("Faith.Discount", rate) : "");
     public static int Sale(Item i) => i.Identified ? Math.Max(1, i.Price / 2) : 3;
@@ -297,7 +301,7 @@ public static partial class Society
         }
         npc.Bag.Remove(item);
         PractiseTrade(g);
-        p.Bag.Add(item);
+        p.ReceiveItem(item);
         if (item.Rarity == Rarity.Unique) Archive(g, item);
         if (ModHooks.Active) ModHooks.Traded(g, p, npc, item, TradeEvent.Purchase);
         g.Log(Loc.T("Log.SocietyTown.Buy.04", cost, item.Label));
@@ -306,6 +310,7 @@ public static partial class Society
 
     public static bool Sell(Game g, Actor npc, Item item)
     {
+        if (Doors.ShopClosed(g, npc)) return Fail(g, Loc.T("ShopHours.Closed"));
         if (item.Kind == Kind.Gold) return false;
         if (Justice.Refuses(g, npc)) return Fail(g, Loc.T("Log.SocietyTown.Sell.01"));
         if (npc.Role != Role.Merchant || !g.Player.Bag.Contains(item) || !CanSpeak(g, npc)) return false;

@@ -2,7 +2,6 @@
   <Text key="Daily.Lantern">You light the lantern. {0} turns of light remain.</Text>
   <Text key="Daily.Uses">{0} uses left</Text>
   <Text key="Daily.Unneeded">You have no need for it now.</Text>
-  <Text key="Daily.Used">You use {0}.</Text>
   <Text key="Daily.Wet">You need dry ground.</Text>
   <Text key="Daily.NoLamp">No identified lantern needs oil.</Text>
   <Text key="Daily.Refuel">You refill your lantern.</Text>
@@ -20,7 +19,14 @@
   <Text key="Daily.NoFish">Find a fishing spot first.</Text>
   <Text key="Daily.Full">No room for bait.</Text>
   <Text key="Daily.Bait">You catch {0} pieces of bait.</Text>
-  <Text key="Daily.Treat">You dress your {0}, healing {1} HP.</Text>
+  <Text key="Daily.Treat">You bandage your {0}.</Text>
+  <Text key="Daily.Splint">You splint your {0}.</Text>
+  <Text key="Daily.Splash">You pour water from {0} over yourself.</Text>
+  <Text key="Daily.Warm">You warm yourself with {0}.</Text>
+  <Text key="Daily.Charcoal">You take {0} and feel a little better.</Text>
+  <Text key="Daily.Salts">A whiff of {0} clears your head.</Text>
+  <Text key="Daily.Air">You draw a breath from {0}.</Text>
+  <Text key="Daily.ChartKnown">Everything in sight is on your map.</Text>
   <Text key="Daily.Anchor">You need solid footing and a working hand.</Text>
   <Text key="Daily.NoHole">No adjacent pit or cliff.</Text>
   <Text key="Daily.ChooseHole">Choose a descent.</Text>

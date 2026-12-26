@@ -1,0 +1,43 @@
+<Language>
+  <Text key="ListUI.Compare">[X]Compare</Text>
+  <Text key="ListUI.Collapse">[X]Details</Text>
+  <Text key="ListUI.Fold">[Esc]Close</Text>
+  <Text key="ListUI.Sort">[Shift+S]Sort</Text>
+  <Text key="ListUI.SortTitle">Sort items</Text>
+  <Text key="ListUI.SortName">Name</Text>
+  <Text key="ListUI.SortWeight">Weight</Text>
+  <Text key="ListUI.SortPrice">Price</Text>
+  <Text key="ListUI.SortRarity">Rarity</Text>
+  <Text key="ListUI.SortAcquired">Acquisition</Text>
+  <Text key="ListUI.SortOriginal">Original</Text>
+  <Text key="ListUI.Descending">↓ Descending</Text>
+  <Text key="ListUI.Ascending">↑ Ascending</Text>
+  <Text key="ListUI.Current">Active</Text>
+  <Text key="ListUI.SortGuide">[Up/Down]Select  [Left/Right]Reverse  [A-F/Enter]Apply  [Esc]Cancel</Text>
+  <Text key="ListUI.AfterRemove">After removal</Text>
+  <Text key="ListUI.AfterEquip">After equipping</Text>
+  <Text key="ListUI.Comparison">Equipment comparison</Text>
+  <Text key="ListUI.EquippedNow">Current  {0}</Text>
+  <Text key="ListUI.EquippedNext">New      {0}</Text>
+  <Text key="ListUI.Vacant">Empty</Text>
+  <Text key="ListUI.None">None</Text>
+  <Text key="ListUI.Unchanged">No change</Text>
+  <Text key="ListUI.SameResist">No resistance changes</Text>
+  <Text key="ListUI.Power">Attack</Text>
+  <Text key="ListUI.Guard">Defense</Text>
+  <Text key="ListUI.Combat">Combat</Text>
+  <Text key="ListUI.Stats">Stats / skills</Text>
+  <Text key="ListUI.Resist">Resist</Text>
+  <Text key="ListUI.Full">All</Text>
+  <Text key="ListUI.Part">Local</Text>
+  <Text key="ListUI.Global">Global resistances</Text>
+  <Text key="ListUI.Local">Local resistances</Text>
+  <Text key="ListUI.Powers">Special abilities</Text>
+  <Text key="ListUI.Added">[+]</Text>
+  <Text key="ListUI.Removed">[-]</Text>
+  <Text key="ListUI.Kept">[=]</Text>
+  <Text key="ListUI.MoreCount">{0} more</Text>
+  <Text key="ListUI.Before">Before</Text>
+  <Text key="ListUI.After">After</Text>
+  <Text key="ListUI.Diff">Change</Text>
+</Language>

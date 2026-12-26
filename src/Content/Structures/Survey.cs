@@ -7,7 +7,8 @@ public static partial class WorldGen
     // Clans later choose from all ruins, including the older towns.
     static void FrontierHistory(Game g, int n, List<(Site Village, int Year)> frontier)
     {
-        const int span = 435, first = 2;
+        const int first = 2;
+        int span = g.HistoryYears - 65; // keep 63 years for the final colony's downfall
         if (n == 0) return;
         int By(int year) => Math.Clamp(year - first + 1, 0, span) * n / span;
         for (int i = By(g.Year - 1); i < By(g.Year); i++)
@@ -29,16 +30,18 @@ public static partial class WorldGen
 
     // Spread discoveries over the history. Each milestone counts public works
     // of the same form, so the last one only fills the remaining shortfall.
-    static ILookup<int, (int Form, int Ordinal)> SurveySchedule(int seed)
+    static ILookup<int, (int Form, int Ordinal)> SurveySchedule(Game g)
     {
-        var random = new Random(seed ^ 0x416ca7);
+        var random = new Random(g.Seed ^ 0x416ca7);
         var plans = new List<(int Year, int Form, int Ordinal)>();
+        int start = Milestones[^1].Year;
         for (int i = 0; i < StructureCatalog.Forms.Count; i++)
         {
             var d = StructureCatalog.Forms[i];
-            int count = random.Next(d.MinCount, d.MaxCount + 1);
+            if (d.Flasia != FlasiaKind.None) continue;
+            int count = g.StructureCount(random.Next(d.MinCount, d.MaxCount + 1));
             for (int n = 1; n <= count; n++)
-                plans.Add((54 + 446 * n / count, i, n));
+                plans.Add((start + (g.HistoryYears - start) * n / count, i, n));
         }
         return plans.ToLookup(p => p.Year, p => (p.Form, p.Ordinal));
     }
@@ -48,8 +51,8 @@ public static partial class WorldGen
         var design = StructureCatalog.Forms[form];
         if (g.Sites.Count(s => s.Kind == design.Kind && s.DesignId == design.Id) >= ordinal) return;
 
-        var used = g.Sites.Where(s => s.DesignId == design.Id).Select(s => s.Type).ToHashSet();
-        var variants = StructureCatalog.Variants(form).Where(k => !used.Contains(k)).ToList();
+        var existing = g.Sites.Where(s => s.DesignId == design.Id).Select(s => s.Type);
+        var variants = StructureCatalog.Available(g, StructureCatalog.Variants(form), existing).ToList();
         var seat = g.Pick(g.Sites.Where(s => s.IsTown).ToList());
         // Expeditions can discover remote sites away from settled valleys.
         var near = ordinal % 4 == 0 ? null : seat;

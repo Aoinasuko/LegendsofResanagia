@@ -97,7 +97,7 @@ public static partial class Society
                 .Replace("{name}", GivenName(g)).Replace("{enemy}", enemy?.Name)
                 .Replace("{product}", research?.Product.Label).Replace("{stage}", research?.Stage.ToString());
             PlaceRelic(g, vault, item, source, sourceId);
-            if (year > 500) ReportEventRelic(g, vault);
+            if (year > g.HistoryYears) ReportEventRelic(g, vault);
         });
     }
 

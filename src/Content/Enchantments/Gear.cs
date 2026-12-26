@@ -3,7 +3,7 @@ using System.Xml.Linq;
 namespace Resanagia;
 
 public enum WearSlot { MainHand, OffHand, Shield, Head, Body, Arms, Legs, Feet, Ring, LeftRing, Neck, Pet }
-public enum AffixKind { Bonus, Resist, Slayer, Burst, Stat, Sense }
+public enum AffixKind { Bonus, Resist, Slayer, Burst, Stat, Sense, Skill }
 public sealed record GearEffect(AffixKind Kind, string Target, int Value, bool Special = false, bool Whole = false, int Chance = 0);
 
 public partial class Actor
@@ -107,15 +107,17 @@ internal static class Gear
                 throw e.Error("Sense は赤外線かテレパシーを指定し、看破距離を 1～20 歩にしてください。");
             if (kind == AffixKind.Bonus && !bonuses.Contains(target) ||
                 kind == AffixKind.Stat && !Enum.IsDefined(typeof(Stat), target) ||
+                kind == AffixKind.Skill && !SkillDefinitions.Has(target) ||
                 kind is AffixKind.Resist or AffixKind.Burst && shared == null && !ElementData.Names.Contains(target) ||
                 kind == AffixKind.Slayer && !CreatureDefinitions.Enemies.Any(c => c.Name == target) &&
-                    !CreatureDefinitions.Playable.Any(c => c.Type.Name == target) &&
+                    !Family.HasRace(target) &&
                     !CreatureDefinitions.Wildlife.SelectMany(row => row).Any(c => c.Name == target))
                 throw e.Error($"未定義の対象「{target}」です。");
             if ((kind != AffixKind.Resist && e.Attribute("whole") != null) ||
                 (kind != AffixKind.Burst && e.Attribute("chance") != null) ||
                 (kind == AffixKind.Resist && (min < -20 || max > 20)))
                 throw e.Error("whole は耐性のみ、chance は追加発動のみです。耐性は −20 ～ 20 です。");
+            if (shared is { } effect && !SharedEffects.Allows(effect, EffectSource.Other)) continue;
             result.Add(new(kind, target, min, max, e.Number("weight", 1, 1000), e.Flag("whole"),
                 kind == AffixKind.Burst ? e.Number("chance", 1, 100) : 0, shared, itemName));
         }
@@ -140,7 +142,7 @@ internal static class Gear
         if (match?.ItemName is { } name) return name;
         if (effect.Kind == AffixKind.Burst && SharedEffects.Skill(effect.Target, out var id))
             return ItemPrefixes.Effect(id);
-        string target = Loc.Label(effect.Target);
+        string target = effect.Kind == AffixKind.Skill ? SkillLabel(effect.Target) : Loc.Label(effect.Target);
         return effect.Kind switch
         {
             AffixKind.Resist => Loc.T(effect.Value > 0 ? "Gear.Resistance" : "Gear.Weakness", target),
@@ -249,6 +251,8 @@ internal static class Gear
 
     public static void Set(Actor a, WearSlot slot, Item? item)
     {
+        if (slot == WearSlot.Shield && a.GuardTurns > 0 && item?.Id != a.GuardShieldId)
+            a.GuardTurns = 0;
         if (slot == WearSlot.MainHand) a.Weapon = item;
         else if (slot == WearSlot.Body) a.Armor = item;
         else if (item == null) a.OtherGear.Remove(slot);
@@ -327,7 +331,26 @@ internal static class Gear
         return Loc.T("ItemPage.Burst", Loc.T("ItemPage.Power", effect.Value, Loc.Label(name)), effect.Chance);
     }
 
-    static string BonusLabel(string target) => target switch
+    internal static string SkillLabel(string key)
+    {
+        string label = SkillDefinitions.Label(key);
+        string suffix = Loc.T("ItemPage.SkillSuffix");
+        return label.EndsWith(suffix, StringComparison.Ordinal) ? label : label + suffix;
+    }
+
+    internal static int SkillBonus(Actor actor, string key)
+    {
+        // Skill checks are frequent even for wildlife with no equipment.
+        if (actor.Weapon == null && actor.Armor == null && actor.OtherGear.Count == 0) return 0;
+        int bonus = 0;
+        foreach (var item in Equipped(actor))
+            if (item.Durability > 0)
+                foreach (var effect in item.Affixes)
+                    if (effect.Kind == AffixKind.Skill && effect.Target == key) bonus += effect.Value;
+        return bonus;
+    }
+
+    internal static string BonusLabel(string target) => target switch
     {
         "攻撃" => Loc.T("Text.Gear.Details.09"),
         "防御" => Loc.T("Text.Gear.Details.10"),

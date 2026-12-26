@@ -81,7 +81,7 @@ internal static class SocialHistory
                 e.Wonder != null && Wonders.Made(g, e.Wonder)) continue;
             var random = ModApi.RandomFor(g, "HistoryEvent." + e.Id, 0, g.Year);
             if (random.Next(100) >= e.Chance) continue;
-            var sites = g.Sites.Where(t => (e.Site == null ? t.IsTown : t.Kind == e.Site) &&
+            var sites = g.Sites.Where(t => !t.IsFlasia && (e.Site == null ? t.IsTown : t.Kind == e.Site) &&
                 t.Founded <= g.Year && (e.Polity == null || e.Polity == SocietyExtensions.Polity(g, t)) &&
                 (e.Handler == null || SocietyExtensions.Call(g, e.Handler, () => e.Handler.Eligible(g, t, initial), false))).ToArray();
             if (sites.Length == 0) continue;

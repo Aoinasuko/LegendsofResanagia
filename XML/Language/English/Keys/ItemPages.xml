@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Text key="UI.GuildMenu.SpellHall.07">Read with [I] and cast with [m].</Text>
-  <Text key="UI.GuildMenu.SpellHall.08">Use once with [I]. Costs no MP.</Text>
-  <Text key="UI.GuildMenu.SpellHall.09">{0}&#10;&#10;{1}    Power {2}&#10;{3}</Text>
+  <Text key="UI.GuildMenu.SpellHall.08">Single use. No MP cost.</Text>
+  <Text key="UI.GuildMenu.SpellHall.09">{0}&#10;{1}    Power {2}</Text>
   <Text key="ItemPage.Reads">({0} reads left)</Text>
-  <Text key="ItemPage.Rank">Rarity: {0}  Level: {1}</Text>
-  <Text key="ItemPage.Price">$ {0} G   Weight: {1}</Text>
-  <Text key="ItemPage.Condition">Durability: {0}/100</Text>
-  <Text key="ItemPage.Attack">Attack: {0}</Text>
-  <Text key="ItemPage.Defense">Defence: {0}</Text>
-  <Text key="ItemPage.Hunger">Hunger restored: {0}</Text>
+  <Text key="ItemPage.Rank">{0}  Lv {1}</Text>
+  <Text key="ItemPage.Price">{0} G  Weight {1}</Text>
+  <Text key="ItemPage.Condition">Durability {0}/100</Text>
+  <Text key="ItemPage.Attack">Attack {0}</Text>
+  <Text key="ItemPage.Defense">Defence {0}</Text>
+  <Text key="ItemPage.Hunger">Hunger restored {0}</Text>
   <Text key="ItemPage.Type">Type: {0}.</Text>
-  <Text key="ItemPage.OneHand">It is a one-handed weapon.</Text>
-  <Text key="ItemPage.TwoHands">It is a two-handed weapon.</Text>
+  <Text key="ItemPage.OneHand">one hand</Text>
+  <Text key="ItemPage.TwoHands">both hands</Text>
   <Text key="ItemPage.Armor">It is worn on: {0}.</Text>
   <Text key="ItemPage.Coin">These are gold coins.</Text>
   <Text key="ItemPage.Furniture">It is a piece of storage furniture.</Text>
-  <Text key="ItemPage.Material">Material: {0}</Text>
+  <Text key="ItemPage.Material">It is made of {0}.</Text>
   <Text key="ItemPage.Burns">It can burn.</Text>
   <Text key="ItemPage.Fireproof">Fire cannot destroy it.</Text>
   <Text key="ItemPage.ColdWeak">Frost can alter its contents.</Text>
@@ -28,13 +28,13 @@
   <Text key="ItemPage.Conducts">It conducts electricity.</Text>
   <Text key="ItemPage.Insulator">It does not conduct electricity.</Text>
   <Text key="ItemPage.Unknown">You have yet to uncover all of its properties.</Text>
-  <Text key="ItemPage.Strike">[Attack]</Text>
+  <Text key="ItemPage.Strike">[On attack]</Text>
   <Text key="ItemPage.Equipped">[While equipped]</Text>
   <Text key="ItemPage.Read">[When read]</Text>
   <Text key="ItemPage.Use">[When used]</Text>
   <Text key="ItemPage.Linger">[On lingering]</Text>
   <Text key="ItemPage.Eat">[When eaten]</Text>
-  <Text key="ItemPage.Storage">[Storage]</Text>
+  <Text key="ItemPage.Storage">[When stored]</Text>
   <Text key="ItemPage.Plant">[Plant knowledge]</Text>
   <Text key="ItemPage.Power">{1} (strength {0})</Text>
   <Text key="ItemPage.Shoot">Ranged strike of strength {0}.</Text>
@@ -52,4 +52,35 @@
   <Text key="ItemPage.Research">Original formula: {0}, {1} ({2})</Text>
   <Text key="ItemPage.Recipe">Recipe: {0}</Text>
   <Text key="ItemPage.History">History:</Text>
+  <Text key="ItemPage.Basic">[Basic information]</Text>
+  <Text key="ItemPage.Worn">It is a {1} equipped on {0}.</Text>
+  <Text key="ItemPage.ShieldArm">one arm</Text>
+  <Text key="ItemPage.Bench">It is a crafting station.</Text>
+  <Text key="ItemPage.Rope">It is a rope for cliffs and shafts.</Text>
+  <Text key="ItemPage.Torch">It lights your surroundings.</Text>
+  <Text key="ItemPage.BothProof">Fire and cold cannot destroy it.</Text>
+  <Text key="ItemPage.Resistance">{0} resistance</Text>
+  <Text key="ItemPage.SkillSuffix"> skill</Text>
+  <Text key="ItemPage.Cold">Cold</Text>
+  <Text key="ItemPage.Intellect">Intellect</Text>
+  <Text key="ItemPage.Local">[While equipped: local resistances]</Text>
+  <Text key="ItemPage.Nutrition">= Nutrition =</Text>
+  <Text key="ItemPage.Raw">Eating it raw may cause food poisoning.</Text>
+  <Text key="ItemPage.Human">Even cooked human flesh may cause food poisoning.</Text>
+  <Text key="ItemPage.Toxic">Poison  Strength {0}</Text>
+  <Text key="ItemPage.CookSafe">Cooking removes the toxin.</Text>
+  <Text key="ItemPage.Light">Light +{0} turns</Text>
+  <Text key="ItemPage.Descend">Descend up to {0} levels at an adjacent shaft or cliff.&#10;You can climb the rope in either direction.</Text>
+  <Text key="ItemPage.Burn">[When burned]</Text>
+  <Text key="ItemPage.RopeBurns">The rope burns away. Any creature on it falls.</Text>
+  <Text key="ItemPage.Potion">[Properties]</Text>
+  <Text key="ItemPage.Thrown">Also affects you and allies if thrown.</Text>
+  <Text key="ItemPage.Healing">Overall HP +{0}
+Each part +{1}, one part +{0}, or one wound +{2}</Text>
+  <Text key="ItemPage.Cleanse">Removes up to {0} poison. Any excess remains.</Text>
+  <Text key="ItemPage.AntidoteHeal">Healing  Strength {0}&#10;Restores {1} overall HP and treats wounds.</Text>
+  <Text key="ItemPage.Mana">Restores {0} MP.</Text>
+  <Text key="ItemPage.Poison">Adds {0} poison unless resisted.</Text>
+  <Text key="ItemPage.Impact">Adds a {0} attack against the struck target.</Text>
+  <Text key="ItemPage.CoatHits">Coating  {0} hits left</Text>
 </Language>

@@ -14,7 +14,8 @@ internal sealed partial class Adventure
         {
             string text = Loc.T("UI.Mining.MiningMenu.03", ore.Name, Workshop.Parts[ore.MaterialId].Name) +
                 (near ? Loc.T("UI.Mining.MiningMenu.04") : Loc.T("UI.Mining.MiningMenu.05"));
-            choices.Add(new(Loc.T("UI.Mining.MiningMenu.06", Markets.Tag(ore), ore.Name, count), text, near ? () => Act(() => Mining.Refine(g, ore)) : null, near ? Sky : Dim));
+            choices.Add(new(Loc.T("UI.Mining.MiningMenu.06", Markets.Tag(ore), ore.Name, count), text,
+                near ? () => Act(() => Mining.Refine(g, ore)) : null, near ? Sky : Dim, SortItem: ore, SortCount: count));
         }
         string tools = string.Join("\n", new[] { Mining.Axe, Mining.Shovel, Mining.Pick }
             .Select(id => Column(ItemDefinitions.All[id].Name, 16) + (Mining.AvailableTool(P, id) == null ? Loc.T("UI.Mining.MiningMenu.07") : Loc.T("UI.Mining.MiningMenu.08"))));

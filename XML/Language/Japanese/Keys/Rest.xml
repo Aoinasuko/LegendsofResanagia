@@ -6,7 +6,7 @@
   <Text key="Rest.Gauge">疲れゲージ {0}%</Text>
   <Text key="Rest.AtZero">0%でその場に眠り込む。[{0}] 休息</Text>
   <Text key="Rest.Preview">疲れゲージ　{0}% → {1}%（見込み）</Text>
-  <Text key="Rest.Bedding">寝具で疲れが早く取れ、自然治癒の回数も倍になる。</Text>
+  <Text key="Rest.Bedding">寝具で眠ると疲れが早く取れ、傷も倍の速さで癒える。</Text>
   <Text key="Rest.Help">疲れゲージは起きている間に減り、0%でその場に眠り込む。ベッドや寝袋で眠ると回復が早い。
 
 昼行性の生物は夜に、夜行性の生物は昼に休む。悪魔は疲れない。</Text>

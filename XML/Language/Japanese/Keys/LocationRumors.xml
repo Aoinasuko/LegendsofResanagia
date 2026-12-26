@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Rumor.Speech">{0}「{1}」</Text>
+  <Text key="Rumor.Place.Unknown">{0}の{1}・{2}</Text>
+  <Text key="Rumor.Place.Named">所在地・{0}</Text>
+  <Text key="Rumor.Place.Vague">{0}の{1}に、{2}があるらしい。</Text>
+  <Text key="Rumor.Place.Clear">{3}なら、{0}から{1}へおよそ{2}歩だ。</Text>
+  <Text key="Rumor.Place.Certain">{0}から{1}へ{2}歩。{3}の場所を地図に記したよ。</Text>
+  <Text key="Rumor.Place.Offset">{0}から{1}へ{2}歩、{3}へ{4}歩。{5}の場所を地図に記したよ。</Text>
+  <Text key="Rumor.Place.Follow">{0}の別の住民にも聞いてみよう。</Text>
+</Language>

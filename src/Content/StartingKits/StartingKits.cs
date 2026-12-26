@@ -28,7 +28,7 @@ internal static class StartingKits
             SiteKind? site = e.Attribute("home") == null ? null : e.Choice<SiteKind>("home");
             if (e.Name != "Kit" || kits.Any(k => k.Id == id) || site is > SiteKind.Tribe ||
                 story != null && !Scenarios.All.Any(s => s.Id == story) ||
-                species != null && !CreatureDefinitions.Playable.Any(t => t.Type.Name == species))
+                species != null && !Family.HasRace(species))
                 throw e.Error($"旅支度 {id} の物語・種族・開始地点または重複を確認してください。");
             var kit = new Kit(id, e.Number("gold", 0, 1000000), story, species, (string?)e.Attribute("background"), site,
                 e.IntOr("priority", 0, -10000, 10000), [], [], ModHooks.Bind<Kit_Behavior>(e));
@@ -137,9 +137,10 @@ public static partial class Society
                 if (line.Slot is { } slot && Gear.At(p, slot) == null && Hands.Conflict(p, slot, item) == null)
                 {
                     Gear.Set(p, slot, item);
+                    p.RecordAcquisition(item);
                     worn.Add((item, slot));
                 }
-                else if (CanCarry(p, [item])) p.Bag.Add(item);
+                else if (CanCarry(p, [item])) p.ReceiveItem(item);
                 else DropAt(g, p, item);
             }
         p.ReceiveGold(g, kit.Gold);

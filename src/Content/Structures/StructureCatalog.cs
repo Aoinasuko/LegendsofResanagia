@@ -3,6 +3,7 @@ using System.Xml.Linq;
 namespace Resanagia;
 
 public enum MountainDen { None, Cave, Goblin, Bandit }
+public enum FlasiaKind { None, Cave, Ruin, Tower, Fort }
 internal enum Layout { Keep, Tower, Hall, Cave, Maze, Mine, Court, Palace }
 internal enum Feature { Rubble, Flood, Roots, Rift, Fire }
 
@@ -28,6 +29,7 @@ internal sealed record Design(string Id, string Name, Layout Layout, int Motif, 
 {
     internal string[] Guards { get; init; } = [];
     internal MountainDen Mountainside { get; init; }
+    internal FlasiaKind Flasia { get; init; }
     internal bool Small { get; init; }
     internal int MinCount { get; init; }
     internal int MaxCount { get; init; }
@@ -38,6 +40,9 @@ public readonly record struct StructurePlan(string Title, int Layout, int Motif,
 
 public partial class Site
 {
+    public FlasiaKind FlasiaType => DesignId.Length == 0 ? FlasiaKind.None : StructureCatalog.Definition(Type).Flasia;
+    public bool IsFlasia => FlasiaType != FlasiaKind.None;
+    public int FlasiaGuardianId;
     public MountainDen Mountainside => Kind == SiteKind.Dungeon && DesignId.Length > 0
         ? StructureCatalog.Definition(Type).Mountainside : MountainDen.None;
     public string DesignId = "", Generator = "";
@@ -58,6 +63,9 @@ public static class StructureCatalog
     static int[] memorials = [];
     internal static string[] PackForms { get; private set; } = [];
     internal static int Quota, RuinMin, RuinMax, RuinDanger, WallSurvival;
+    internal static int DungeonDoorChance, LockedDoorChance;
+    internal static int FlasiaRolls, FlasiaChance;
+    internal static int[] FlasiaForms { get; private set; } = [];
     internal static int MinRemnants, MaxRemnants;
     internal static IEnumerable<string> SaveKeys => forms.Select(f => "form/" + f.Id)
         .Concat(aspects.Select(a => "aspect/" + a.Name));
@@ -130,7 +138,11 @@ public static class StructureCatalog
     public static void Load() => Read(XmlData.Root("Structures.xml", "Structures"));
     internal static void Read(XElement root)
     {
-        root.Only("quota", "dungeonMin", "dungeonMax");
+        root.Only("quota", "dungeonMin", "dungeonMax", "dungeonDoorChance", "lockedDoorChance", "flasiaRolls", "flasiaChance");
+        FlasiaRolls = root.IntOr("flasiaRolls", 100, 0, 100);
+        FlasiaChance = root.IntOr("flasiaChance", 60, 0, 100);
+        DungeonDoorChance = root.IntOr("dungeonDoorChance", 60, 0, 100);
+        LockedDoorChance = root.IntOr("lockedDoorChance", 25, 0, 100);
         int dungeonMin = root.IntOr("dungeonMin", 10, 0, 1000);
         int dungeonMax = root.IntOr("dungeonMax", 20, dungeonMin, 1000);
         Quota = root.Number("quota", 10, 1000);
@@ -182,8 +194,9 @@ public static class StructureCatalog
             foreach (var f in e.Elements())
             {
                 if (f.Name != "Form" || f.HasElements) throw f.Error("Form が必要です。");
-                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards");
-                bool dungeon = kind == SiteKind.Dungeon && f.Attribute("pack") == null;
+                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards", "flasia");
+                var flasia = f.Attribute("flasia") == null ? FlasiaKind.None : f.Choice<FlasiaKind>("flasia");
+                bool dungeon = kind == SiteKind.Dungeon && f.Attribute("pack") == null && flasia == FlasiaKind.None;
                 if ((f.Attribute("minCount") == null) != (f.Attribute("maxCount") == null) ||
                     f.Attribute("pack") != null && f.Attribute("minCount") != null)
                     throw f.Error("生成数は群れ以外の形に minCount と maxCount を組にして指定してください。");
@@ -194,10 +207,18 @@ public static class StructureCatalog
                     f.Attribute("biomes") == null ? biomes : Habitats(f), f.Flag("wizard"), f.Flag("memorial"))
                     {
                         Guards = ((string?)f.Attribute("guards") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries),
+                        Flasia = flasia,
                         Mountainside = f.Attribute("mountainside") == null ? MountainDen.None : f.Choice<MountainDen>("mountainside"),
                         Pack = f.Attribute("pack") == null ? "" : f.Required("pack"),
                         Small = f.Flag("small"), MinCount = min, MaxCount = f.IntOr("maxCount", dungeon ? dungeonMax : 0, min, 1000)
                     };
+                if (flasia != FlasiaKind.None && (d.Small || d.Memorial || d.Wizard || d.Mountainside != MountainDen.None ||
+                    d.Pack != "" || f.Attribute("minCount") != null || flasia != (layout switch
+                    {
+                        Layout.Cave => FlasiaKind.Cave, Layout.Tower => FlasiaKind.Tower,
+                        Layout.Keep => FlasiaKind.Fort, _ => FlasiaKind.Ruin
+                    })))
+                    throw f.Error("フラシア専用の形と構造、生成条件が一致しません。", "flasia");
                 if ((d.Guards.Length > 0) != (d.Mountainside is MountainDen.Goblin or MountainDen.Bandit))
                     throw f.Error("ゴブリンと盗賊の横穴には guards で住人を指定してください。");
                 if (d.Mountainside != MountainDen.None && (layout != Layout.Cave || d.Pack != "" || d.Small || d.Memorial ||
@@ -218,7 +239,8 @@ public static class StructureCatalog
                 aspects.Add((name, e.Choice<Feature>("hazard"), Math.Min(4, rank++), e.Required("hint")));
         }
         PackForms = forms.Where(d => d.Pack != "").Select(d => d.Pack).ToArray();
-        if (Count - PackForms.Length * AspectCount < Quota || Enumerable.Range(0, Count).Select(i => At(i).Title).Distinct().Count() != Count)
+        FlasiaForms = Enumerable.Range(0, forms.Count).Where(i => forms[i].Flasia != FlasiaKind.None).ToArray();
+        if (Count - (PackForms.Length + FlasiaForms.Length) * AspectCount < Quota || Enumerable.Range(0, Count).Select(i => At(i).Title).Distinct().Count() != Count)
             throw root.Error("構造物の候補が不足または重複しています。");
         foreach (var e in root.Elements("Landmark"))
         {
@@ -245,13 +267,15 @@ public static class StructureCatalog
                 Project.Labyrinth => d.Kind == SiteKind.Dungeon,
                 _ => false
             };
-            if (!valid || d.Pack != "" || d.Mountainside != MountainDen.None || !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
+            if (!valid || d.Pack != "" || d.Mountainside != MountainDen.None || d.Flasia != FlasiaKind.None ||
+                !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
                 throw e.Error("特殊な建造物の種類または重複を確認してください。");
         }
         for (int i = 0; i < forms.Count; i++)
             if (forms[i].MaxCount > Variants(i).Count())
                 throw root.Error($"生成数に対して形容の種類が不足しています。「{forms[i].Id}」");
-        int[] Pool(Func<Design, bool> test) => Enumerable.Range(0, Count).Where(i => test(forms[i % forms.Count])).ToArray();
+        int[] Pool(Func<Design, bool> test) => Enumerable.Range(0, Count)
+            .Where(i => forms[i % forms.Count].Flasia == FlasiaKind.None && test(forms[i % forms.Count])).ToArray();
         families = Enum.GetValues<Layout>().Select(layout => Pool(d => d.Layout == layout && d.Pack == "" && !d.Small && d.Mountainside == MountainDen.None)).ToArray();
         memorials = Pool(d => d.Memorial);
         if (reserved.Count != 4 || families.Any(p => p.Length == 0) || memorials.Length == 0 ||
@@ -265,7 +289,17 @@ public static class StructureCatalog
         MaxRemnants = ruin.IntOr("maxRemnants", Math.Max(MinRemnants, 3), MinRemnants, 32);
     }
 
-    internal static int Pick(Game g, Project project, int family, HashSet<int> used, ref int x, ref int y,
+    // At double density the target can exceed the number of XML aspects. Use
+    // every distinct plan first, then allow a second independently carved site.
+    internal static IEnumerable<int> Available(Game g, IEnumerable<int> pool, IEnumerable<int> existing)
+    {
+        if (g.StructurePercent <= 100) return pool.Except(existing);
+        var uses = existing.CountBy(type => type).ToDictionary();
+        var unused = pool.Where(k => !uses.ContainsKey(k)).ToArray();
+        return unused.Length > 0 ? unused : pool.Where(k => uses.GetValueOrDefault(k) == 1);
+    }
+
+    internal static int Pick(Game g, Project project, int family, ref int x, ref int y,
         Func<Design, (int X, int Y)?> relocate, string pack = "")
     {
         var biome = g.At(x, y).Biome;
@@ -281,13 +315,13 @@ public static class StructureCatalog
         int[] pool = pack != "" ? Enumerable.Range(0, Count).Where(i => Definition(i).Pack == pack).ToArray() :
             project == Project.Memorial ? memorials : families[family];
         int start = g.Roll(pool.Length);
-        for (int i = 0; i < pool.Length; i++)
+        var candidates = pool.Skip(start).Concat(pool.Take(start)).Where(k => !specials.ContainsKey(k));
+        var existing = g.Sites.Where(s => !s.IsTown && s.Kind != SiteKind.Ruin).Select(s => s.Type);
+        foreach (int key in Available(g, candidates, existing))
         {
-            int key = pool[(start + i) % pool.Length];
-            if (specials.ContainsKey(key) || used.Contains(key)) continue;
             var d = Definition(key);
-            if (g.Year <= 500 && d.MaxCount > 0 &&
-                g.Sites.Count(s => s.DesignId == d.Id && s.Kind == d.Kind) >= d.MaxCount) continue;
+            if (g.Year <= g.HistoryYears && d.MaxCount > 0 &&
+                g.Sites.Count(s => s.DesignId == d.Id && s.Kind == d.Kind) >= g.StructureCount(d.MaxCount)) continue;
             if (!d.Allows(biome))
             {
                 if (relocate(d) is not { } place) continue;

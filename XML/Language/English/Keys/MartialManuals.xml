@@ -1,0 +1,9 @@
+<Language>
+  <Text key="Items.Kind.Manual">Technique manual</Text>
+  <Text key="Manual.Title">{0} “{1}”</Text>
+  <Text key="Manual.Legend">{0} Technique manual  </Text>
+  <Text key="Manual.Hint">Not learned. Reusable.</Text>
+  <Text key="Manual.Known">You already know this technique.</Text>
+  <Text key="Manual.Learned">You learned “{0}”!</Text>
+  <Text key="Manual.Unreadable">The instructions are illegible.</Text>
+</Language>

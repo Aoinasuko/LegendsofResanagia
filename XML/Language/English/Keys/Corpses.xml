@@ -1,5 +1,4 @@
 <Language>
-  <Text key="Corpse.Named">{1} ({0})</Text>
   <Text key="Corpse.Body">Corpse of {0}</Text>
   <Text key="Corpse.Remains">Remains of {0}</Text>
   <Text key="Corpse.NoMeat">These remains yield no meat. Merchants will buy them.</Text>

@@ -34,11 +34,12 @@ internal static partial class Roads
         string name = title + "・" + first[rng.Next(first.Length)] + last[rng.Next(last.Length)];
         a.Name = name;
         for (int n = 2; g.Actors.Any(t => t.Name == a.Name); n++) a.Name = name + n;
+        CreatureDefinition type;
         if (role == Role.Animal)
         {
             var animals = CreatureDefinitions.Wildlife.SelectMany(row => row);
-            var animal = animals.FirstOrDefault(s => s.Name == "マスタング") ?? animals.First(s => s.Diet == Diet.Herbivore);
-            animal.Apply(a);
+            type = animals.FirstOrDefault(s => s.Name == "マスタング") ?? animals.First(s => s.Diet == Diet.Herbivore);
+            type.Apply(a);
             a.Description = "交易品の革袋を背負っている。";
             a.Color = Ink.Dim;
             Family.Wild(g, a);
@@ -48,7 +49,8 @@ internal static partial class Roads
             var races = CreatureDefinitions.Residents;
             var race = band == 0 ? races[rng.Next(races.Length)] :
                 races.FirstOrDefault(r => r.Type.Name == "人間") ?? races[0];
-            race.Type.Apply(a);
+            type = race.Type;
+            type.Apply(a);
             a.Description = rng.Next(3) switch { 0 => "眉に古傷のある旅人。", 1 => "琥珀の目、手縫いの外套。", _ => "日焼けした顔、長い三つ編み。" };
             a.Hostile = band != 0;
             a.Attack = band != 0 ? 5 : role == Role.Merchant ? 6 : 10;
@@ -58,7 +60,7 @@ internal static partial class Roads
             a.Knowledge = role == Role.Merchant ? 2 : 1;
             Family.Person(g, a);
         }
-        ItemLevels.Spawn(g, a, role != Role.Animal);
+        ItemLevels.Spawn(g, a, role != Role.Animal, type);
         Speeds.Assign(g, a);
         if (g.WildWorld) Tactics.Supply(g, a);
         g.AddInhabitant(a);

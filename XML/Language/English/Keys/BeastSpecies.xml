@@ -1,0 +1,15 @@
+<Language>
+  <Text key="Beast.Species">{0} beast</Text>
+  <Text key="Beast.Origin">First sighting    Year {0}    {1}</Text>
+  <Text key="Beast.Defensive">Attacks if approached</Text>
+  <Text key="Beast.Nest">Nesting</Text>
+  <Text key="Beast.Raider">Settlement raider</Text>
+  <Text key="Beast.Herd">Herd migrant</Text>
+  <Text key="Beast.Nomad">Solitary wanderer</Text>
+  <Text key="Beast.First">The first {1} was seen in the {0}. </Text>
+  <Text key="Beast.Quake">A new species, the {1}, emerged with {0}. </Text>
+  <Text key="Beast.History.Nest">It nested there.</Text>
+  <Text key="Beast.History.Raider">It is said to prey on settlements.</Text>
+  <Text key="Beast.History.Herd">A herd of {0} set out together.</Text>
+  <Text key="Beast.History.Nomad">It wandered away alone.</Text>
+</Language>

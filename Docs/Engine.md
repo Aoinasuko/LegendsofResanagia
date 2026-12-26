@@ -35,6 +35,8 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 | [Travel.cs](../src/Interface/Travel.cs) と [Walking.cs](../src/Interface/Walking.cs) | 調査、経路探索、連続歩行と停止条件の再検査 |
 | [UseItems.cs](../src/Interface/UseItems.cs) と [Containers.cs](../src/Interface/Containers.cs) | 所持品と足元の使用候補、拾得の絞り込みと負荷予告 |
 | [Danger.cs](../src/Interface/Danger.cs) と [Fieldwork.cs](../src/Interface/Fieldwork.cs) | 周囲に及ぶ効果、破壊や掘削の危険を行動前に確認 |
+| [AttackMethods.cs](../src/Content/AttackMethods/AttackMethods.cs) | 武器と生物の技、部位による絞り込み、重み付き抽選 |
+| [CombatLog.cs](../src/Simulation/CombatLog.cs) | 攻撃した側と受けた側の動詞、見える名前、通知の色 |
 | [Log.cs](../src/Interface/Log.cs) | 9行のログと全画面ログの折り返し・色分け・スクロール |
 | [src/Interface/Pause.cs](../src/Interface/Pause.cs) | [一時停止とオプション](Options.md)の画面と入力、設定の変更、通知音を鳴らす条件 |
 | [src/Engine/Preferences.cs](../src/Engine/Preferences.cs) と [src/Engine/Shortcuts.cs](../src/Engine/Shortcuts.cs) | 設定の保存、フィールドの追加キー、競合検査と早見表の元データ |
@@ -129,7 +131,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 - Enter はその場の対象を列挙する。Tab は全行動を開き、行動名・キー・説明を検索する。検索語を正規化し、空白で分けた全単語で絞り込む。お気に入りは `Preferences.Favorites` に操作の識別子だけを保存する。持ち物・相手・座標は毎回選び直す。
 - 調査はマスの可視判定を通過した対象だけを表示する。設備や植物の行を表示するときも実行用の処理を引き継がない。詳細画面から調査キーで直接終了できる。
-- 通常のフィールドでは直近9行、全画面ログでは直近1,000件のうち40行ずつを表示する。折り返した後の行を単位として、上下・ページ送りと先頭・末尾の移動を処理する。
+- 通常のフィールドでは直近9行、全画面ログでは直近1,000件のうち40行ずつを表示する。[戦闘と旅の記録](BattleLog.md)では同じメッセージが連続したときに表示だけをまとめる。折り返した後の行を単位として、上下・ページ送りと先頭・末尾の移動を処理する。
 - 連続歩行は指示時の既知範囲内を最長20歩進む。目印への移動と同じ一歩ごとの判定を使い、分岐や未探索の場所でも止まる。被弾検出用のカウンターと移動予定は保存しない。フォーカスを失うと移動予定を取り消す。
 - [操作確認と旅の終了](../src/Interface/Prompts.cs)はログ欄に表示する。フィールド以外では元の画面下部を使う。`y` は実行、`n` または `Esc` は取消。`PgUp / PgDn` で警告を送る。死亡後の2秒間は入力を受け付けず、次の `Enter` で墓碑へ進む。引退は `Shift+Q → y → @` で確定し、`Enter` で次の世代へ進む。引退した旅人は家族と装備を保ったまま住民になる。
 - 攻撃の予告では爆発・通電・煙などの影響範囲を調べるが、命中などの乱数を振らず、視界外の相手の名前を出さない。
@@ -160,7 +162,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 [部位別の身体](Anatomy.md)は個体ごとに部位の種類・名前・HP と最大 HP、外層と内層の対応・損傷確率、脳と首の位置、義肢の位置、臓器不全の原因となった攻撃者を保存する。欠損は部位 HP が 0 かどうかで判定する。
 
-v0.07 の保存形式 31 は識別子 `LOR31` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-31.lor` を置き換える。直前の保存は `world-31.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-31.lor` という名前で戻す。v0.06 の `world-30.lor` など旧版の記録はそのまま残す。
+v0.08 の保存形式 41 は[種族と血統](RaceCatalog.md)、[生態・妊娠・成長](Ecology.md)、[集団襲撃](SpeciesActions.md)、[産卵・孵化の予定と親](Eggs.md)、[フラシア](Flasias.md)の出現周期・警告段階・守り手・古代の遺物・塔の崩落跡に加え、[入水状態と油の保護](WaterExposure.md)、[混ぜた薬](PotionMixing.md)の処方、[罠](Traps.md)に封じた呪文と落とし穴、[装備の呪い](CursedGear.md)、[溶岩](Lava.md)に触れたターン、[武技](MartialArts.md)の来歴・習得状況・再使用時刻、[扉](Traps.md)の開閉・施錠と店主、[幻獣の種族・生態・群れ](BeastSpecies.md)、[生物の初期技能・成長と強敵の体力補正](CreatureGrowth.md)、生物の攻撃手段、傷ごとの出血、場所の証言、ログの色、旅人ごとの入手順、[世界設定](Registration.md)と近接武器の塗布処方・残り命中回数を含む。識別子 `LOR41` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-41.lor` を置き換える。直前の保存は `world-41.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-41.lor` という名前で戻す。v0.07 の `world-31.lor` など旧版の記録はそのまま残す。
 
 [博物館](Museum.md) は別ファイルの `museum.json` を用いる。登録時に現物のデータと表示文を保存する。新しい世界を生成するときに発行する `Game.WorldId` と品物の ID で展示を区別し、種が同じ世界も別に扱う。
 
@@ -200,7 +202,10 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | [PauseChecks](../Test/PauseChecks.cs)・[ShortcutChecks](../Test/ShortcutChecks.cs) | 自動移動の停止、時間と乱数、ヘルプの復帰、3タブ、キー競合・解除・再読込、地形色の維持、通知、保存失敗と再開 |
 | [ItemKnowledgeChecks](../Test/ItemKnowledgeChecks.cs) | 初使用、名称の共有と個別鑑定、不明な魔法の操作と初回発動、保存・世代継承 |
 | [ReadingChecks](../Test/ReadingChecks.cs)・[SpellStockChecks](../Test/SpellStockChecks.cs) | 読書回数と失敗、混乱・暴走、成長、再読と残数 0 の操作、保存と復元 |
-| [BestiaryChecks](../Test/BestiaryChecks.cs) | 固定種 250 種と動物 120 種の実際の生成、性別、速度と六大能力、危険度別の候補、食用判定 |
+| CreatureGrowthChecks・NpcSpawnChecks | 生成補正・格闘の実戦成長・ボスの体力・衛兵と隊商・保存と再開 |
+| MonsterArtsChecks・MonsterArtsWorldChecks | 固有技の範囲と属性、歴史上の魔法と武技の抽選・使用・成長 |
+| BeastBirthChecks・BeastMigrationChecks・BeastRaidChecks | 幻獣の種族と生態、フラシアの発生と崩壊、旅・食事・睡眠・集落の襲撃と迎撃 |
+| [BestiaryChecks](../Test/BestiaryChecks.cs) | 固定種 310 種と動物 120 種の生成、性別、速度と六大能力、技能・部位別攻撃の定義、危険度別の候補、食用判定 |
 | [PassiveChecks](../Test/PassiveChecks.cs) | 能力の割り当て、抽選の境界、反射・治癒の反転、反撃、死亡時の発動、救命状態の保存 |
 | [PerceptionChecks](../Test/PerceptionChecks.cs) | 姿・名前の秘匿、調査・図鑑・射撃・AI・装備と再開 |
 | [ExtraEffectChecks](../Test/ExtraEffectChecks.cs) | 新規効能 60 種、時間経過、アイテムや栽培への作用 |
@@ -286,7 +291,7 @@ Get-Content -Encoding utf8 artifacts/report.txt
 
 世界生成の検証では、廃墟も含めた各拠点の外接矩形の面積合計を、拠点に属する保存タイル数の上限にする。渓谷・出入口など野外の保存は 5,000 マス未満、地表全体は 200,000 マス未満であることも検査する。この検査は生成直後が対象で、冒険中の建設面積を制限しない。
 
-冒険の検証では初回、旅立ちから10日経過、同じ集落で依頼を3件報告した状態を用意し、住民との会話で竜の情報が一段階ずつ進むことを確認する。経過時間と依頼件数の境界は TownLifeChecks、実際の報告と継承は ErrandChecks で検証する。治癒の魔法書を買い、初期装備を売ってアンコモン装備に替える。地表では情報から住処を地図で確認し、未訪問の住処へ帰還できず、長距離の自動歩行も始まらないことを検査する。遠征区間は検証用に入口へ配置し、地下では通常の視界で明らかになった地形から次の一歩を決める。マップや戦闘用の乱数消費順を変更した場合は経路を再検証する。テスト用の座標や操作列は製品の自動移動には使わない。
+冒険の検証では初回、旅立ちから10日経過、同じ集落で依頼を3件報告した状態を用意し、住民との会話で竜の情報が一段階ずつ進むことを確認する。経過時間と依頼件数の境界は TownLifeChecks、実際の報告と継承は ErrandChecks で検証する。治癒の魔法書を買い、初期装備を売ってアンコモン装備に替える。地表では情報から住処を地図で確認し、未訪問の住処へ帰還できず、長距離の自動歩行も始まらないことを検査する。遠征区間は検証用に武器と回避の訓練各300回分、筋力・器用・耐久の経験と装備の強化各5回を反映して入口へ配置し、地下では通常の視界で明らかになった地形から次の一歩を決める。マップや戦闘用の乱数消費順を変更した場合は経路を再検証する。テスト用の座標や操作列は製品の自動移動には使わない。
 
 ### Windows x64 版の再作成
 
@@ -299,7 +304,7 @@ dotnet publish src -c Release -p:IncludeChecks=false -r win-x64 --self-contained
 ## 現在の設計範囲
 
 - 上下階の空間は建造物、渓谷、海、川、[自分で掘る坑道](Mining.md)に作る。街や村の民家や商店は平屋。野外や開拓村の空き地、坑道に[壁や家具](Construction.md)を設置できる。
-- [標準 XML](GeographyData.md) では基礎形 54 種と地勢 30 種を組み合わせて建造物を作る。[横穴](MountainSettlements.md)を含む通常のダンジョン 38 種、砦 5 種、塔 6 種は各 10～20 か所。竜の住処 1 か所、群れの洞窟、滅亡した集落の廃墟は別に数える。501 年以降も歴史に応じて建物を追加する。[種類別の設定と生成例](StructureCounts.md)を参照。
+- [標準 XML](GeographyData.md) では恒久建造物 54 種と[フラシア専用の形](FlasiaStructures.md) 4 種に地勢 30 種を組み合わせる。[横穴](MountainSettlements.md)を含む通常のダンジョン 38 種、砦 5 種、塔 6 種は各 10～20 か所。竜の住処 1 か所、群れの洞窟、滅亡した集落の廃墟は別に数える。501 年以降も歴史に応じて建物を追加する。[種類別の設定と生成例](StructureCounts.md)を参照。
 - 生成済みの全生物をターンごとに処理し、野生動物は初めて訪れる地域で追加する。戦争は年単位の領土と外交で扱う。
 - [家族](Family.md)、[商店](Markets.md)、[ギルド](Guilds.md)、[街道](Roads.md)、[矢](Arrows.md)、[拘束](Detention.md) の設計書には、それぞれの操作と各実装へのリンクを掲載している。
 - [体型](Creatures.md)ごとに内臓、感覚器、翼などの構成を持ち、固有種の前肢や後肢の種類、耐久、技、耐性を抽選する。薬品や装備の来歴は歴史と鑑定で読める。住民に製法を教わり、Shift+F で食材を調理したり、作業台と材料を使って武器・防具・薬・道具・魔法書・巻物を作ったりできる。

@@ -9,8 +9,14 @@ internal sealed partial class Adventure
     Action ResumeItemMenu()
     {
         if (page != Page.List) return CloseMenu;
-        var (heading, entries, cancel, selected, footer, tab) = (title, rows, back, cursor, hint, toggle);
-        return () => Open(heading, entries, cancel, selected, footer, tab);
+        var (heading, entries, cancel, selected, footer, tab) = (title, originalRows, back, originalRows.FindIndex(row => ReferenceEquals(row, rows[cursor])), returnLabel, toggle);
+        var previous = (detailPage, listVisits, comparisonOpen, comparisonPage);
+        return () =>
+        {
+            Open(heading, entries, cancel, selected, footer, tab);
+            FocusOriginal(selected);
+            (detailPage, listVisits, comparisonOpen, comparisonPage) = previous;
+        };
     }
 
     void ItemSubmenu(Action open)
@@ -27,10 +33,9 @@ internal sealed partial class Adventure
     // never on a hidden spell, poison, blessing or application method.
     static string? UseVerb(Kind kind) => kind switch
     {
-        Kind.Book or Kind.Scroll => Loc.T("UI.UseItems.UseVerb.01"),
+        Kind.Book or Kind.Scroll or Kind.Manual => Loc.T("UI.UseItems.UseVerb.01"),
         Kind.Food => Loc.T("UI.UseItems.UseVerb.02"),
         Kind.Potion => Loc.T("UI.UseItems.UseVerb.03"),
-        Kind.Wand => Loc.T("UI.UseItems.UseVerb.04"),
         Kind.Torch => Loc.T("UI.UseItems.UseVerb.05"),
         _ => null
     };
@@ -41,8 +46,7 @@ internal sealed partial class Adventure
         string risk = item.Kind == Kind.Book ?
             Loc.T("UI.UseItems.ConfirmUnidentified.01", item.ReadsLeft) :
             Loc.T("UI.UseItems.ConfirmUnidentified.02");
-        Confirm(Loc.T("UI.UseItems.ConfirmUnidentified.03"), item.Label + risk +
-            Loc.T("UI.UseItems.ConfirmUnidentified.04"), perform, cancel);
+        Confirm(Loc.T("UI.UseItems.ConfirmUnidentified.03"), item.Label + risk, perform, cancel);
     }
 
     void TryItem(Item item, Func<bool> perform) =>
@@ -65,7 +69,7 @@ internal sealed partial class Adventure
 
     bool UsableItem(Item item, bool carried)
     {
-        if (Markets.Unpaid(item)) return false;
+        if (Markets.Unpaid(item) || item.Kind == Kind.Wand) return false;
         if (Wonders.IsArtifact(item)) return carried;
         if (Journals.IsPage(item)) return carried;
         if (ItemDefinitions.Behavior(item) is Item_Usable) return carried && item.Durability > 0;
@@ -80,7 +84,7 @@ internal sealed partial class Adventure
         {
             Kind.Resource => item.Rarity != Rarity.Unique && Discipline.Contents(g, item) != null,
             Kind.Tool => !Mining.IsTool(item) || item.Durability > 0 && item.Rarity != Rarity.Unique,
-            Kind.Potion when Arrows.Oil(item.Effect) => CanApplyToArrow(item),
+            Kind.Potion when Arrows.Oil(item.Effect) => false,
             Kind.Arrow => item.ArrowCount > 0,
             Kind.Seed => Farming.FromSeed(g, item) != null,
             Kind.Ingredient => !item.Spoiled,
@@ -88,15 +92,11 @@ internal sealed partial class Adventure
         };
     }
 
-    static bool CoatingCandidate(Item item) => item.Kind == Kind.Potion && !Markets.Unpaid(item) &&
-        (!item.Identified || Arrows.CanCoat(item));
-
-    bool CanApplyToArrow(Item item) => CoatingCandidate(item) && Shafts().Any(a => a.Coating == "");
-
     bool HasUsableItem() => P.Bag.Any(i => UsableItem(i, true)) ||
         g.Ground.Any(i => AtFeet(i) && UsableItem(i, false));
 
     IEnumerable<Item> CarriedFood() => P.Bag.Where(item => item.Kind == Kind.Food && UsableItem(item, true));
+    bool CanForage() => P.Hunger < 100 && Sim.Edible(g, P.X, P.Y, P.Z);
 
     bool Drinkable(Item item)
     {
@@ -120,7 +120,7 @@ internal sealed partial class Adventure
         var entries = new List<Row>();
         foreach (var (item, count) in Inventory.Stacks(P.Bag.Where(Drinkable)))
         {
-            string label = $"{Symbol(item)}  {item.Label}" + (count > 1 ? $"  ×{count}" : "");
+            string label = $"{Symbol(item)} {item.Label}" + (count > 1 ? $"  ×{count}" : "");
             bool skin = Item_Expedition.Waterskin(item);
             void Drink()
             {
@@ -130,15 +130,27 @@ internal sealed partial class Adventure
                 else UseWithRisk(item, ResumeItemMenu());
             }
             string details = skin ? Loc.T("Drink.SkinInfo", item.EffectivePower) : ItemText(item, true);
-            entries.Add(new(label, details, Drink, Hue(item), ItemOnly: true));
+            entries.Add(new(label, details, Drink, Hue(item), ItemOnly: true, SortItem: item, SortCount: count));
         }
-        foreach (var spot in WaterSources())
+        if (WaterSources().Any())
         {
-            var water = spot.Liquid;
-            entries.Add(new(Loc.T("Drink.Source", water.Name, Bearing(spot.X, spot.Y)),
-                Flora.Amount(water.Effect, water.Power), () => Act(() => Discipline.Drink(g, spot)), Aqua));
+            string title = Loc.T("Ground.Drink");
+            Action back = entries.Count == 0 ? CloseMenu : DrinkMenu;
+            Row Water(Discipline.SourceSpot spot)
+            {
+                string name = Loc.T("Drink.Source", spot.Liquid.Name, Bearing(spot.X, spot.Y));
+                string details = Flora.Amount(spot.Liquid.Effect, spot.Liquid.Power);
+                void Drink() => Act(() => Discipline.Drink(g, spot));
+                return Discipline.Harmful(spot.Liquid.Effect)
+                    ? new(name, details, () => Confirm(name, details, Drink, back), Coral)
+                    : new(name, details, Drink, Aqua);
+            }
+            void Source() => ChooseSquare(title, (x, y) => ResolveSquare(title,
+                WaterSources().Where(s => s.X == x && s.Y == y).Select(Water), back), back);
+            if (entries.Count == 0) { Source(); return; }
+            entries.Add(new(title, "", Source, Aqua));
         }
-        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Drink.Empty"), Loc.T("Drink.Hint"), null, Dim));
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Drink.Empty"), "", null, Dim, Placeholder: true));
         Open(Loc.T("UI.Shortcuts.Drink"), entries);
     }
 
@@ -147,12 +159,14 @@ internal sealed partial class Adventure
         var entries = new List<Row>();
         foreach (var (item, count) in Inventory.Stacks(CarriedFood()))
         {
-            string label = $"{Symbol(item)}  {item.Label}" + (count > 1 ? $"  ×{count}" : "");
+            string label = $"{Symbol(item)} {item.Label}" + (count > 1 ? $"  ×{count}" : "");
             entries.Add(new(label, ItemText(item, true), () => TryItem(item, () => Society.Use(g, item)),
-                Hue(item), ItemOnly: true));
+                Hue(item), ItemOnly: true, SortItem: item, SortCount: count));
         }
+        if (CanForage()) entries.Add(new(Loc.T("UI.Actions.NearbyChoices.23"), Loc.T("UI.Actions.NearbyChoices.24"),
+            () => Act(() => Sim.Forage(g)), Moss));
         if (entries.Count == 0)
-            entries.Add(new(Loc.T("UI.Eat.Empty"), Loc.T("UI.Eat.Hint"), null, Dim));
+            entries.Add(new(Loc.T("UI.Eat.Empty"), "", null, Dim, Placeholder: true));
         Open(Loc.T("UI.Eat.Title", P.Hunger), entries);
     }
 
@@ -173,36 +187,21 @@ internal sealed partial class Adventure
                 if (item == selected) focus = entries.Count;
                 string label = (carried ? Loc.T("UI.UseItems.Include.01") : Loc.T("UI.UseItems.Include.02")) + item.Label;
                 if (count > 1) label += $" ×{count}";
-                if (item.Identified && item.Kind == Kind.Wand)
-                    label += Wonders.InfiniteWand(item) ? Loc.T("Eternal.Charges") : Loc.T("UI.UseItems.Include.03", item.Charges, item.MaxCharges);
                 label += ItemSuffix(item);
                 string details = ItemText(item, carried);
                 entries.Add(new(label, details, carried ? () => ItemMenu(item, FromUseList) :
-                    () => GroundItem(item, () => UseItems(item), useOnly: true), Hue(item), ItemOnly: true));
+                    () => GroundItem(item, () => UseItems(item), useOnly: true), Hue(item), ItemOnly: true,
+                    SortItem: item, SortCount: count, CompareGear: true));
             }
         }
         Include(P.Bag, true);
         Include(g.Ground.Where(AtFeet), false);
         if (entries.Count == 0)
-            entries.Add(new(Loc.T("UI.UseItems.UseItems.01"), Loc.T("UI.UseItems.UseItems.02"), null, Dim));
-        Open(Loc.T("UI.UseItems.UseItems.03"), entries, selected: focus, footer: Loc.T("UI.UseItems.UseItems.04"));
-    }
-
-    static string UseNotes(Item item)
-    {
-        if (!item.Identified || item.Effect == "白紙") return "";
-        return item.Kind switch
-        {
-            Kind.Book => Loc.T("UI.UseItems.UseNotes.01"),
-            Kind.Scroll when item.WonderId != "" => Loc.T("UI.UseItems.UseNotes.02"),
-            Kind.Scroll => Loc.T("UI.UseItems.UseNotes.03"),
-            Kind.Potion when item.WonderId != "" => Loc.T("UI.UseItems.UseNotes.04"),
-            Kind.Potion when !Arrows.Oil(item.Effect) => Loc.T("UI.UseItems.UseNotes.05"),
-            _ => ""
-        };
+            entries.Add(new(Loc.T("UI.UseItems.UseItems.01"), "", null, Dim, Placeholder: true));
+        Open(Loc.T("UI.UseItems.UseItems.03"), entries, selected: focus);
     }
 
     void ButcherAction(Item body, List<Row> actions) =>
-        actions.Add(new(Loc.T("UI.UseItems.ButcherAction.01"), Loc.T("UI.UseItems.ButcherAction.02") + ItemText(body),
+        actions.Add(new(Loc.T("UI.UseItems.ButcherAction.01"), ItemText(body),
             () => Act(() => Cooking.Butcher(g, body)), Gold));
 }

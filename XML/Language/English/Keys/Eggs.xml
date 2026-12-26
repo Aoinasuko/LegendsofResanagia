@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Egg.Infertile">{0} (unfertilized)</Text>
+  <Text key="Egg.Fertile">{0} ({1}, fertile)</Text>
+  <Text key="Egg.UnknownParent">Unknown</Text>
+  <Text key="Egg.Imprint">{0} hatched and thinks you are its parent.</Text>
+</Language>

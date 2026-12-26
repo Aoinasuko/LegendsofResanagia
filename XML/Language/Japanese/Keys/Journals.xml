@@ -2,7 +2,7 @@
 <Language>
   <Text key="Journal.Count">（{0}/{1}件）</Text>
   <Text key="Journal.Unlimited">無制限</Text>
-  <Text key="Journal.Hint">知識やメモを書き残す。後の旅人が読めば知識を学べる。</Text>
+  <Text key="Journal.Hint">知識やメモを後世に残せる。</Text>
   <Text key="Journal.Reference">同じ品の記録（参考）&#10;{0}</Text>
   <Text key="Journal.Material">家具の素材に使える品を覚える。</Text>
   <Text key="Journal.Binding">{0}の製本・筆写</Text>
@@ -13,15 +13,13 @@
   <Text key="Journal.Deleted">記録を消した。</Text>
   <Text key="Journal.Read">読んだ。新たな知識 {0} 件。</Text>
   <Text key="Journal.MemoPrompt">メモを書く（{0}文字まで）</Text>
-  <Text key="Journal.CopyHint">決定でこの知識を1件書き込む。</Text>
   <Text key="Journal.Write">知識を書き込む</Text>
-  <Text key="Journal.Known">自分の知識から、まだ記録していないものを選ぶ。</Text>
   <Text key="Journal.Edit">メモを書き直す</Text>
   <Text key="Journal.Learn">読んで覚える</Text>
   <Text key="Journal.Delete">記録を消す</Text>
   <Text key="Journal.Confirm">この記録を消す？</Text>
   <Text key="Journal.BrowseHint">本文は右側。決定で習得・編集・削除。</Text>
-  <Text key="Journal.Full">空きがない。記録を消すと書き込める。</Text>
+  <Text key="Journal.Full">空きがない。</Text>
   <Text key="Journal.Browse">記録を見る</Text>
   <Text key="Journal.Empty">まだ記録がない。</Text>
   <Text key="Journal.LearnAll">すべて読んで覚える</Text>

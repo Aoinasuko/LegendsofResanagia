@@ -1,0 +1,78 @@
+<Language>
+  <Def id="exhale" name="Breath" active="breathed on" passive="were blasted by" />
+  <Def id="shieldBash" name="Shield bash" active="bashed" passive="were bashed by" />
+  <Def id="slash" name="Slash" active="slashed" passive="were slashed by" />
+  <Def id="thrust" name="Thrust" active="stabbed" passive="were stabbed by" />
+  <Def id="pommel" name="Pommel strike" active="clubbed" passive="were struck with a pommel by" />
+  <Def id="cleave" name="Cleave" active="cleaved" passive="were cleaved by" />
+  <Def id="draw" name="Draw cut" active="sliced" passive="were sliced by" />
+  <Def id="hook" name="Reap" active="reaped" passive="were reaped by" />
+  <Def id="shaft" name="Haft sweep" active="swept aside" passive="were swept aside by" />
+  <Def id="butt" name="Butt strike" active="jabbed" passive="were jabbed by" />
+  <Def id="flat" name="Back of the blade" active="battered" passive="were struck with the back of a blade by" />
+  <Def id="bash" name="Bash" active="bashed" passive="were bashed by" />
+  <Def id="smash" name="Smash" active="smashed" passive="were smashed by" />
+  <Def id="sweep" name="Sweep" active="swept aside" passive="were swept aside by" />
+  <Def id="shoot" name="Shot" active="shot" passive="were shot by" />
+  <Def id="skewer" name="Piercing shot" active="skewered" passive="were skewered by" />
+  <Def id="struggle" name="Struggle" active="shoved" passive="were shoved by" />
+  <Def id="punch" name="Punch" active="punched" passive="were punched by" />
+  <Def id="kick" name="Kick" active="kicked" passive="were kicked by" />
+  <Def id="headbutt" name="Headbutt" active="headbutted" passive="were headbutted by" />
+  <Def id="slam" name="Body slam" active="rammed" passive="were rammed by" />
+  <Def id="crush" name="Crush" active="crushed" passive="were crushed by" />
+  <Def id="stomp" name="Stomp" active="trampled" passive="were trampled by" />
+  <Def id="bite" name="Bite" active="bit" passive="were bitten by" />
+  <Def id="gnaw" name="Gnaw" active="gnawed on" passive="were gnawed on by" />
+  <Def id="rend" name="Rend" active="mauled" passive="were mauled by" />
+  <Def id="claw" name="Claw" active="scratched" passive="were scratched by" />
+  <Def id="swipe" name="Paw strike" active="swatted" passive="were swatted by" />
+  <Def id="talon" name="Talon rake" active="raked" passive="were raked by" />
+  <Def id="gore" name="Gore" active="gored" passive="were gored by" />
+  <Def id="tusk" name="Tusk strike" active="impaled" passive="were impaled by" />
+  <Def id="hoof" name="Hoof kick" active="kicked" passive="were kicked by" />
+  <Def id="wing" name="Wing buffet" active="buffeted" passive="were buffeted by" />
+  <Def id="peck" name="Peck" active="pecked" passive="were pecked by" />
+  <Def id="tail" name="Tail sweep" active="lashed" passive="were lashed by" />
+  <Def id="barb" name="Tail barb" active="stung" passive="were stung by" />
+  <Def id="snakeBite" name="Venom fangs" active="bit" passive="were bitten by" />
+  <Def id="fangs" name="Fang bite" active="bit" passive="were bitten by" />
+  <Def id="coil" name="Constrict" active="constricted" passive="were constricted by" />
+  <Def id="tailTip" name="Tail lash" active="whipped" passive="were whipped by" />
+  <Def id="twinTail" name="Twin tail lash" active="whipped" passive="were whipped by" />
+  <Def id="fin" name="Fin slap" active="slapped" passive="were slapped by" />
+  <Def id="shell" name="Shell bash" active="battered" passive="were battered by" />
+  <Def id="clam" name="Shell clamp" active="pinched" passive="were pinched by" />
+  <Def id="whip" name="Tentacle lash" active="lashed" passive="were lashed by" />
+  <Def id="grip" name="Entangle" active="entangled" passive="were entangled by" />
+  <Def id="mandible" name="Mandibles" active="pinched" passive="were pinched by" />
+  <Def id="sickle" name="Scything claw" active="slashed" passive="were slashed by" />
+  <Def id="pincer" name="Pincers" active="pinched" passive="were pinched by" />
+  <Def id="sting" name="Sting" active="stung" passive="were stung by" />
+  <Def id="venom" name="Venom bite" active="bit" passive="were bitten by" />
+  <Def id="blob" name="Pseudopod" active="slapped" passive="were slapped by" />
+  <Def id="acid" name="Acid splash" active="scalded" passive="were scalded by" />
+  <Def id="engulf" name="Engulf" active="engulfed" passive="were engulfed by" />
+  <Def id="jaw" name="Crunch" active="chomped" passive="were chomped by" />
+  <Def id="branch" name="Branch lash" active="lashed" passive="were lashed by" />
+  <Def id="root" name="Grasping roots" active="ensnared" passive="were ensnared by" />
+  <Def id="spore" name="Spore cap" active="battered" passive="were battered by" />
+  <Def id="hypha" name="Hyphae" active="entangled" passive="were entangled by" />
+  <Def id="gaze" name="Glare" active="glared at" passive="were glared at by" />
+  <Def id="glare" name="Evil eye" active="stared down" passive="were stared down by" />
+  <Def id="haunt" name="Haunting aura" active="haunted" passive="were haunted by" />
+  <Def id="touch" name="Spirit hand" active="struck" passive="were struck by" />
+  <Def id="doubleBite" name="Twin bite" active="mauled" passive="were mauled by" />
+  <Def id="rock" name="Boulder charge" active="bowled over" passive="were bowled over by" />
+  <Def id="fire" name="Burning fist" active="scorched" passive="were scorched by" />
+  <Def id="frost" name="Frozen fist" active="chilled" passive="were chilled by" />
+  <Def id="thunder" name="Storm fist" active="shocked" passive="were shocked by" />
+  <Def id="holy" name="Holy fist" active="smote" passive="were smitten by" />
+  <Def id="wind" name="Wind shear" active="sliced" passive="were sliced by" />
+  <Def id="flameBite" name="Burning bite" active="bit" passive="were bitten by" />
+  <Def id="iceBite" name="Frozen bite" active="bit" passive="were bitten by" />
+  <Def id="boltBite" name="Storm bite" active="bit" passive="were bitten by" />
+  <Def id="holyBite" name="Sacred bite" active="bit" passive="were bitten by" />
+  <Def id="fireClaw" name="Burning claw" active="clawed" passive="were clawed by" />
+  <Def id="iceClaw" name="Frozen claw" active="clawed" passive="were clawed by" />
+</Language>

@@ -68,27 +68,49 @@ internal static class ItemLevels
             Apply(item, trader.Level + (int)item.Rarity * 4);
     }
 
+    // A tamed giant may later become a resident. Keep its original distinction.
+    internal static bool IsElite(Actor a) => a.EliteHealth || a.IsBoss || a.IsPackLeader ||
+        a.Role is Role.Boss or Role.Beast or Role.Giant or Role.Demon;
+
+    // Escorts follow the caravan as residents. Giving them the Guard role would
+    // also make them patrol towns and respond to local crimes.
+    internal static CreatureDefinitions.Job? JobOf(Actor a) => CreatureDefinitions.Jobs.GetValueOrDefault(
+        a.Role == Role.Resident && a.CaravanId != 0 ? Role.Guard :
+        a.Role == Role.Monster && a.BandId != 0 && a.SiteId == 0 ? Role.Recruit : a.Role);
+
+    internal static int BaseLevel(Actor a, CreatureDefinition species) =>
+        Math.Max(species.BaseLevel, JobOf(a)?.BaseLevel ?? 1);
+
+    static int GuardBonus(Site? site) => site == null ? 0 :
+        Math.Clamp((site.RadiusX + site.RadiusY - 28) / 2, 0, 7);
+
     // A local draw prevents equipment choices from advancing the simulation RNG.
-    public static void Spawn(Game g, Actor a, bool armed, CreatureDefinition? species = null)
+    public static void Spawn(Game g, Actor a, bool armed, CreatureDefinition species, int packBaseLevel = 0)
     {
         var random = new Random(unchecked(g.Seed * 1999 + a.Id * 8191));
         var site = g.Site(a.SiteId);
         int floor = Floor((site?.Difficulty ?? 1) + Math.Max(0, Math.Abs(a.Z) - 1));
-        a.Level = a.Role switch
+        int basis = Math.Max(BaseLevel(a, species), packBaseLevel);
+        int level = a.Role switch
         {
             Role.Boss => DragonLevel,
-            Role.Giant or Role.Demon => floor + 12,
-            Role.Monster when a.BandId == 0 => floor + random.Next(5),
-            Role.Monster => random.Next(5, 11),
-            Role.Beast or Role.Animal => Math.Max(1, a.Attack * 2 - 4),
-            Role.Guard => floor + random.Next(12, 19),
-            Role.Recruit => floor + random.Next(6, 13),
-            Role.Merchant => floor + random.Next(5, 12),
-            _ => floor + random.Next(1, 8)
+            Role.Giant or Role.Demon => Math.Max(basis, floor) + 8,
+            Role.Monster when a.BandId == 0 => Math.Max(basis, floor) + random.Next(5),
+            Role.Monster => Math.Max(basis, 5) + random.Next(6),
+            Role.Beast or Role.Animal => basis + random.Next(3),
+            Role.Resident when a.CaravanId != 0 => Math.Max(basis, 19) + random.Next(5),
+            Role.Guard => Math.Max(basis, floor + 11) + GuardBonus(site) + random.Next(4),
+            Role.Recruit => Math.Max(basis, floor + 6) + random.Next(7),
+            Role.Merchant => Math.Max(basis, floor + 5) + random.Next(7),
+            _ => Math.Max(basis, floor) + random.Next(1, 8)
         };
-        if (a.IsBoss) a.Level += 10;
-        if (site is { IsTown: false } && a.Role != Role.Boss) a.Level = site.BoundLevel(a.Level);
-        if (!armed || g.Catalog.Count == 0) return;
+        if (a.IsBoss || a.IsPackLeader)
+            level = Math.Max(level, Math.Max(floor, site?.MinLevel ?? 1)) + (a.IsBoss ? 8 : 5);
+        // In low-ceiling ruins every member could otherwise hit the cap.
+        // Reserve two levels for the chief without breaking a site's range.
+        if (site is { ClanId.Length: > 0 } && a.Role == Role.Monster && !a.IsPackLeader && a.Z == site.EndZ)
+            level = Math.Min(level, site.MaxLevel - 2);
+        a.Level = site is { IsTown: false } && a.Role != Role.Boss ? site.BoundLevel(level) : level;
 
         Item? Make(Kind kind)
         {
@@ -113,16 +135,17 @@ internal static class ItemLevels
             return item;
         }
 
-        bool newWeapon = a.Weapon == null, newArmor = a.Armor == null;
-        a.Weapon ??= Make(Kind.Weapon);
+        bool equip = armed && g.Catalog.Count != 0;
+        bool newWeapon = equip && a.Weapon == null, newArmor = equip && a.Armor == null;
+        if (newWeapon) a.Weapon = Make(Kind.Weapon);
         if (newWeapon && a.Weapon != null && Gear.Bow(a.Weapon))
         {
-            var arrows = Arrows.Make(g, random.Next(), species?.ArrowAttack ?? "");
+            var arrows = Arrows.Make(g, random.Next(), species.ArrowAttack);
             a.Bag.Add(arrows);
             a.QuiverId = arrows.Id;
         }
-        a.Armor ??= Make(Kind.Armor);
-        Stats.Refresh(a, true);
+        if (newArmor) a.Armor = Make(Kind.Armor);
+        CreatureGrowth.Initialize(g, a, species);
         if (newWeapon && a.Weapon != null) ModHooks.Equipment(g, a, a.Weapon, WearSlot.MainHand, true);
         if (newArmor && a.Armor != null) ModHooks.Equipment(g, a, a.Armor, WearSlot.Body, true);
     }

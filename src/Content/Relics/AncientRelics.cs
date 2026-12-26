@@ -157,6 +157,16 @@ public static partial class Society
             var sites = g.Sites.Where(s => relicEvents.ContainsKey(s.Project))
                 .OrderBy(s => occupied.Contains(s.Id)).ThenBy(_ => g.Roll(int.MaxValue)).ToList();
             if (sites.Count == 0) throw new InvalidOperationException("古代の唯一品を配置できる建造物がありません。");
+            // Bind the legend to one real, recoverable relic without changing the world RNG.
+            if (ancient.Count > 0 && StructureCatalog.FlasiaForms.Length != 0 &&
+                StructureCatalog.FlasiaRolls > 0 && StructureCatalog.FlasiaChance > 0)
+            {
+                var sources = ancient.Where(Wonders.IsArtifact).ToList();
+                if (sources.Count == 0) sources = ancient;
+                var relic = sources[(int)(WorldGen.Sample(g.Seed, 17, 41) % sources.Count)];
+                g.FlasiaRelicId = relic.Id;
+                relic.Origin += "\n" + Loc.T("Flasia.Origin");
+            }
             for (int i = 0; i < ancient.Count; i++)
             {
                 var item = ancient[i];

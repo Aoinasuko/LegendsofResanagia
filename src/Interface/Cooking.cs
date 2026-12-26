@@ -31,12 +31,11 @@ internal sealed partial class Adventure
         var heat = Cooking.Heat(g);
         int level = Talents.Level(P, Talent.料理);
         string hearth = heat == "" ? Loc.T("UI.Cooking.CookingMenu.01") : heat;
-        string guide = Loc.T("UI.Cooking.CookingMenu.02");
         string safety = Loc.T("UI.Cooking.CookingMenu.03");
         List<Row> options =
         [
-            new(Loc.T("UI.Cooking.CookingMenu.04"), Loc.T("UI.Cooking.CookingMenu.05", Cooking.Bonus(P, null)) + guide + safety, () => PickFood(true), Sun),
-            new(Loc.T("UI.Cooking.CookingMenu.06"), Loc.T("UI.Cooking.CookingMenu.07") + guide, () => PickFood(false), Gold),
+            new(Loc.T("UI.Cooking.CookingMenu.04"), Loc.T("UI.Cooking.CookingMenu.05", Cooking.Bonus(P, null)) + safety, () => PickFood(true), Sun),
+            new(Loc.T("UI.Cooking.CookingMenu.06"), Loc.T("UI.Cooking.CookingMenu.07"), () => PickFood(false), Gold),
             new(Loc.T("UI.Cooking.CookingMenu.08"), Loc.T("UI.Cooking.CookingMenu.09", Cooking.BurnTime), () => Act(() => Cooking.Light(g)), Coral),
             new(Loc.T("UI.Cooking.CookingMenu.10", Cooking.Bodies(g).Count()), Loc.T("UI.Cooking.CookingMenu.11"), ButcherMenu),
             new(Loc.T("UI.Cooking.CookingMenu.12"), Loc.T("UI.Cooking.CookingMenu.13"), GatherMenu, Moss),
@@ -59,18 +58,15 @@ internal sealed partial class Adventure
             () => Act(() => Cooking.Gather(g, h)), risk == "" ? Moss : Coral);
     }
 
-    void GatherMenu()
-    {
-        var options = Cooking.Nearby(g).Select(GatherFoodRow).ToList();
-        if (options.Count == 0) options.Add(new(Loc.T("UI.Cooking.GatherMenu.05"), Loc.T("UI.Cooking.GatherMenu.06"), CookingMenu, Dim));
-        Open(Loc.T("UI.Cooking.GatherMenu.07"), options, CookingMenu);
-    }
+    void GatherMenu() => ChooseSquare(Loc.T("UI.Cooking.GatherMenu.07"), (x, y) =>
+        ResolveSquare(Loc.T("UI.Cooking.GatherMenu.07"), Cooking.Nearby(g)
+            .Where(h => h.X == x && h.Y == y && Sim.CanSee(g, x, y)).Select(GatherFoodRow), CookingMenu), CookingMenu);
 
     void ButcherMenu()
     {
         var options = Cooking.Bodies(g).Select(body =>
             new Row((P.Bag.Contains(body) ? Loc.T("UI.Cooking.ButcherMenu.01") : Loc.T("UI.Cooking.ButcherMenu.02")) + body.Name, Society.Describe(body),
-                () => Act(() => Cooking.Butcher(g, body)))).ToList();
+                () => Act(() => Cooking.Butcher(g, body)), SortItem: body)).ToList();
         if (options.Count == 0) options.Add(new(Loc.T("UI.Cooking.ButcherMenu.03"), Loc.T("UI.Cooking.ButcherMenu.04"), CookingMenu, Dim));
         var knife = P.Bag.Find(Cooking.ReadyKnife);
         options.Add(new(Loc.T("UI.Cooking.ButcherMenu.05"), Loc.T("UI.Cooking.ButcherMenu.06"),
@@ -78,10 +74,13 @@ internal sealed partial class Adventure
         Open(Loc.T("UI.Cooking.ButcherMenu.07"), options, CookingMenu);
     }
 
-    void KnifeMenu(Item knife, Action cancel)
+    void KnifeMenu(Item knife, Action cancel) =>
+        ChooseSquare(Loc.T("UI.Cooking.KnifeMenu.08"), (x, y) => KnifeAt(knife, cancel, x, y), cancel);
+
+    void KnifeAt(Item knife, Action cancel, int x, int y)
     {
         List<Row> choices = [];
-        foreach (var target in Cooking.UnconsciousPrey(g))
+        foreach (var target in Cooking.UnconsciousPrey(g).Where(a => a.X == x && a.Y == y))
         {
             string name = target.DisplayName(g);
             string risk = Loc.T("UI.Cooking.KnifeMenu.01", name);
@@ -90,11 +89,9 @@ internal sealed partial class Adventure
                 risk += Loc.T("UI.Cooking.KnifeMenu.03");
             risk += Loc.T("UI.Cooking.KnifeMenu.04", Cooking.KnifeYield(g, target));
             choices.Add(new($"{name}    {Bearing(target.X, target.Y)}", risk,
-                () => Confirm(Loc.T("UI.Cooking.KnifeMenu.05") + name, risk, () => Act(() => Cooking.Slaughter(g, target, knife)), ResumeItemMenu()), Coral));
+                () => Confirm(Loc.T("UI.Cooking.KnifeMenu.05") + name, risk, () => Act(() => Cooking.Slaughter(g, target, knife)), () => KnifeMenu(knife, cancel)), Coral));
         }
-        if (choices.Count == 0)
-            choices.Add(new(Loc.T("UI.Cooking.KnifeMenu.06"), Loc.T("UI.Cooking.KnifeMenu.07"), null, Dim));
-        Open(Loc.T("UI.Cooking.KnifeMenu.08"), choices, cancel);
+        ResolveSquare(Loc.T("UI.Cooking.KnifeMenu.08"), choices, () => KnifeMenu(knife, cancel));
     }
 
     void PickFood(bool roast, RegionalRecipe? recipe = null, Item? first = null, Item? second = null)
@@ -103,7 +100,7 @@ internal sealed partial class Adventure
         string title = d?.Name ?? (roast ? Loc.T("UI.Cooking.PickFood.01") : Loc.T("UI.Cooking.PickFood.02"));
         bool seasoning = second != null;
         string need = seasoning ? Loc.T("UI.Cooking.PickFood.03") : d?.Types[first == null ? 0 : 1] ?? Loc.T("UI.Cooking.PickFood.04");
-        string chosen = first == null ? "" : first.Name + (second == null ? "" : " ＋ " + second.Name) + "\n\n";
+        string chosen = first == null ? "" : first.Label + (second == null ? "" : " ＋ " + second.Label) + "\n\n";
         void Back()
         {
             if (second != null) PickFood(roast, recipe, first);
@@ -132,7 +129,7 @@ internal sealed partial class Adventure
                 details += Cooking.Heat(g) == "" ? Loc.T("UI.Cooking.PickFood.06") : Loc.T("UI.Cooking.PickFood.07");
             var dish = meal ?? item;
             bool danger = dish.Serving is { Human: true } || !PlantKnowledge.Hidden(dish) && dish.Serving is { Poison: > 0 };
-            return new Row(label, details, Pick, danger ? Coral : Paper);
+            return new Row(label, details, Pick, danger ? Coral : Paper, SortItem: item, SortCount: stack.Count);
         }).ToList();
         if (options.Count == 0)
             options.Add(new(need + Loc.T("UI.Cooking.PickFood.08"), chosen + (d == null ? "" : Cooking.Ingredients(d) + "\n\n") +

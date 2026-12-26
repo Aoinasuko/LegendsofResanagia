@@ -49,32 +49,38 @@ public static partial class Society
         return result; // Clamp once, after innate weaknesses and spell wards have also been added.
     }
 
-    static bool PetInReach(Game g, Actor pet) => pet.Alive && pet.Companion && pet.Role == Role.Animal &&
+    internal static bool PetInReach(Game g, Actor pet) => pet.Alive && pet.Companion && pet.Role == Role.Animal &&
         g.Actors.Contains(pet) && pet.Distance(g.Player) <= 1;
+
+    // Fit can also be checked before picking up or purchasing the item.
+    internal static string? EquipRestriction(Game g, Item item, WearSlot slot, Actor? pet)
+    {
+        if (item.Durability <= 0) return Loc.T("Log.GearLoadout.Equip.02");
+        WearSlot original = Gear.Slot(item);
+        if (slot != original && !(original == WearSlot.Ring && slot == WearSlot.LeftRing) &&
+            !(original == WearSlot.MainHand && slot == WearSlot.OffHand && !Gear.TwoHands(item)))
+            return Loc.T("Log.GearLoadout.Equip.03");
+        if (slot == WearSlot.Pet)
+        {
+            if (pet == null || !PetInReach(g, pet)) return Loc.T("Log.GearLoadout.Equip.04");
+        }
+        else if (pet != null) return Loc.T("Log.GearLoadout.Equip.05");
+        return Hands.Conflict(pet ?? g.Player, slot, item);
+    }
 
     public static bool Equip(Game g, Item item, WearSlot? requested = null, Actor? pet = null)
     {
         Actor p = g.Player, wearer = pet ?? p;
         if (Markets.Unpaid(item)) return Fail(g, Loc.T("Log.GearLoadout.Equip.01"));
         if (!p.Bag.Contains(item) || item.Kind is not (Kind.Weapon or Kind.Armor)) return false;
-        if (item.Durability <= 0) return Fail(g, Loc.T("Log.GearLoadout.Equip.02"));
-        WearSlot original = Gear.Slot(item);
         WearSlot slot = requested ?? Gear.PreferredSlot(wearer, item);
-        if (slot != original && !(original == WearSlot.Ring && slot == WearSlot.LeftRing) &&
-            !(original == WearSlot.MainHand && slot == WearSlot.OffHand && !Gear.TwoHands(item)))
-            return Fail(g, Loc.T("Log.GearLoadout.Equip.03"));
-        if (slot == WearSlot.Pet)
-        {
-            if (pet == null || !PetInReach(g, pet)) return Fail(g, Loc.T("Log.GearLoadout.Equip.04"));
-        }
-        else if (pet != null) return Fail(g, Loc.T("Log.GearLoadout.Equip.05"));
-        if (Hands.Conflict(wearer, slot, item) is { } reason) return Fail(g, reason);
-
+        if (EquipRestriction(g, item, slot, pet) is { } reason) return Fail(g, reason);
         Item? old = Gear.At(wearer, slot);
         if (old != null && !CanCarry(p, [old], [item])) return Fail(g, Inventory.Full);
         p.Bag.Remove(item);
-        if (old != null) p.Bag.Add(old);
+        if (old != null) p.ReceiveItem(old);
         Gear.Set(wearer, slot, item);
+        p.RecordAcquisition(item);
         ItemKnowledge.Learn(g, item);
         Stats.Refresh(wearer);
         if (old != null) ModHooks.Equipment(g, wearer, old, slot, false);
@@ -90,10 +96,11 @@ public static partial class Society
         if (pet != null && !PetInReach(g, pet)) return Fail(g, Loc.T("Log.GearLoadout.Unequip.01"));
         WearSlot slot = Gear.WornAt(wearer, item);
         if (Gear.At(wearer, slot) != item) return false;
+        if (item.Cursed) return Fail(g, EquipmentCurse.Blocked(item));
         if (!CanCarry(p, [item])) return Fail(g, Inventory.Full);
         Gear.Set(wearer, slot, null);
         Stats.Refresh(wearer);
-        p.Bag.Add(item);
+        p.ReceiveItem(item);
         ModHooks.Equipment(g, wearer, item, slot, false);
         g.Log(Loc.T("Log.GearLoadout.Unequip.02", item.Label));
         return true;
@@ -135,6 +142,7 @@ public static partial class Society
     {
         int bonus = Stats.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
             Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
+        if (MartialArts.Guarding(a)) bonus += Math.Max(1, (Math.Max(0, a.Defense + bonus) * a.GuardPercent + 50) / 100);
         // Combat and character profiles add the innate value to this modifier.
         return a.DivineWrath <= 0 ? bonus : bonus - (Math.Max(0, a.Defense + bonus) + 1) / 2;
     }

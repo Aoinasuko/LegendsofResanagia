@@ -103,7 +103,7 @@ public static partial class Sim
             if (horse != null && a.Distance(horse) > 4 || guard != null && a.Distance(guard) > 4) return;
             if (destination.IsTown && a.Distance(destination.X, destination.Y, 0) <= 5)
             {
-                if (horse != null && a.Distance(horse) > 2) return;
+                if (Doors.AfterHours(g) || horse != null && a.Distance(horse) > 2) return;
                 Roads.Exchange(g, party, a, horse, destination);
                 party.Direction = -party.Direction;
                 party.Next = party.Direction > 0 ? 1 : way.Points.Count - 2;

@@ -2,5 +2,4 @@
 <Language>
   <Text key="Altars.Name">Altar of {0}</Text>
   <Text key="Altars.Legend">Altar</Text>
-  <Text key="Altars.Hint">Press [p] on the altar to offer a gift to your god or convert to a different god.</Text>
 </Language>

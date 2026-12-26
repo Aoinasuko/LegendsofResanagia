@@ -84,34 +84,44 @@ internal static class Freshness
         item.Power = Math.Max(1, item.Power / 2);
     }
 
+    // Return true when the whole decay period has passed and the item should disappear.
+    internal static bool ExpiredAfter(Item item, int hours)
+    {
+        int elapsed = item.ExposedHours + hours;
+        if (!item.Spoiled)
+        {
+            int limit = Limit(item);
+            if (limit == 0) return false;
+            if (elapsed < limit) { item.ExposedHours = elapsed; return false; }
+            Spoil(item, 6);
+            elapsed -= limit;
+        }
+        if (elapsed >= decay) return true;
+        item.ExposedHours = elapsed;
+        return false;
+    }
+
     // Only physical goods age. Catalog, museum and technology samples are
-    // templates. Sweep hourly, also handling the two-year skip in one pass.
+    // templates. During succession, eggs still in the world age in Eggs.Day
+    // so they get a chance to hatch before the end of the two-year skip.
     internal static void Advance(Game g, int hours)
     {
         if (hours <= 0) return;
         int rotten = 0, lost = 0;
-        void Age(List<Item> items, bool carried = false)
+        void Age(List<Item> items, bool carried = false, bool skipEggs = false)
         {
             for (int n = items.Count - 1; n >= 0; --n)
             {
                 var item = items[n];
-                if (item.Contents.Count > 0 && !Cooled(item)) Age(item.Contents, carried);
-                int elapsed = item.ExposedHours + hours;
-                if (!item.Spoiled)
-                {
-                    int limit = Limit(item);
-                    if (limit == 0) continue;
-                    if (elapsed < limit) { item.ExposedHours = elapsed; continue; }
-                    Spoil(item, 6);
-                    elapsed -= limit;
-                    if (carried && elapsed < decay) rotten++;
-                }
-                if (elapsed < decay) item.ExposedHours = elapsed;
-                else
+                if (item.Contents.Count > 0 && !Cooled(item)) Age(item.Contents, carried, skipEggs);
+                if (skipEggs && item.Egg != null) continue;
+                bool spoiled = item.Spoiled;
+                if (ExpiredAfter(item, hours))
                 {
                     items.RemoveAt(n);
                     if (carried) lost++;
                 }
+                else if (carried && !spoiled && item.Spoiled) rotten++;
             }
         }
         void Pack(Actor a)
@@ -120,7 +130,7 @@ internal static class Freshness
             Age(a.Bag, a == g.Player);
         }
         Pack(g.Player);
-        Age(g.Ground);
+        Age(g.Ground, skipEggs: g.AwaitingHeir);
         foreach (var a in g.Actors) Pack(a);
         foreach (var branch in g.Branches)
         {

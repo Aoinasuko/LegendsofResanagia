@@ -63,6 +63,8 @@ public static partial class ModApi
     public static IEnumerable<string> Items => ItemDefinitions.All.Keys;
     public static IEnumerable<string> Passives => Resanagia.Passives.All.Select(p => p.Id);
     public static IEnumerable<string> Effects => SharedEffects.Pool.Select(SharedEffects.Key);
+    public static bool AllowsEffect(string id, EffectSource source) => source != 0 &&
+        SharedEffects.TryResolve(id, out var effect) && SharedEffects.Allows(effect, source);
 
     public static string ItemName(string id) => ItemDefinitions.All[id].Name;
     public static string PassiveName(string id) => Resanagia.Passives.Of(id).Name;

@@ -5,7 +5,7 @@ internal static partial class Workstations
     internal static IEnumerable<WorkshopPart> ForShop(Facility use) =>
         Workshop.Benches.Values.Where(b => b.Shops!.Contains(use));
 
-    // During the first 500 years buildings can receive new furnishings before
+    // During world generation buildings can receive new furnishings before
     // shops open. Keep the three entrance squares and a place for each bench.
     internal static bool RoomForDecor(Game g, Site town, Facility use)
     {

@@ -9,7 +9,9 @@ internal static class ItemPrefixes
     internal static string KindName(Kind kind) => kind is Kind.Book or Kind.Scroll or Kind.Potion
         ? Loc.T("Items.Formula." + kind) : Loc.T("Items.Kind." + kind);
 
-    internal static string Label(Item item)
+    internal static string Label(Item item) => item.Cursed ? Loc.T("GearCurse.Label", Name(item)) : Name(item);
+
+    static string Name(Item item)
     {
         if (item.Kind == Kind.Gold) return Loc.T("Gold.Amount", item.Coins);
         if (item.Spoiled) return Loc.T("Freshness.RottenName", item.Identified ? IdentifiedName(item) : KindName(item.Kind));
@@ -27,10 +29,18 @@ internal static class ItemPrefixes
 
     static string IdentifiedName(Item item)
     {
+        if (PotionMixing.Failed(item)) return Loc.T("Mix.Spoiled");
         var def = ItemDefinitions.All.GetValueOrDefault(item.BaseId);
         string Original() => def != null && item.Name == def.Name ? def.Label : Loc.Label(item.Name);
 
-        if (item.Rarity >= Rarity.Legendary || item.Effect is "白紙" or "水" or "毒液") return Original();
+        if (item.Egg is { } egg)
+            return Loc.T("Egg.Fertile", Original(), Loc.Label(egg.Species));
+        if (item.Kind == Kind.Food && Cooking.Food(item)?.Type == "卵") return Loc.T("Egg.Infertile", Original());
+        if (item.Kind == Kind.Manual && item.ArtId != 0)
+            return Loc.T("Manual.Title", def?.Label ?? KindName(item.Kind), item.Name);
+        if (item.Kind == Kind.Potion && item.Effect is "水" or "毒液")
+            return Loc.T(item.Effect == "水" ? "Water.Plain" : "Water.Tainted");
+        if (item.Rarity >= Rarity.Legendary || item.Effect == "白紙") return Original();
         switch (item.Kind)
         {
             case Kind.Weapon or Kind.Armor:

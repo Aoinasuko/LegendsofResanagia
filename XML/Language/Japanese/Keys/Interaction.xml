@@ -1,7 +1,6 @@
 <Language>
   <Text key="Interaction.Action">相手に干渉</Text>
   <Text key="Interaction.Help">方向を選んで会話、売買、攻撃、手なずけ、ペットの命名。</Text>
-  <Text key="Interaction.Direction">干渉する方向  [矢印・テンキー] 相手を選ぶ   [5・.] 足元   [Esc] 戻る</Text>
   <Text key="Interaction.Empty">そこに相手は見えない。</Text>
   <Text key="Interaction.NamePet">ペットに名前をつける</Text>
   <Text key="Interaction.PetHint">16文字まで。何度でも変更できる。</Text>

@@ -8,8 +8,7 @@
   <Text key="Prompt.Retire">Do you really want to retire? (y/n)</Text>
   <Text key="Prompt.Signature">Press @ to confirm.</Text>
   <Text key="Prompt.Retired">You retired… (Enter to continue)</Text>
-  <Text key="Drink.Hint">Choose a potion or water. You can also drink directly from nearby water.</Text>
   <Text key="Drink.Source">Drink {0}  {1}</Text>
   <Text key="Drink.Skin">You drank from your waterskin.</Text>
-  <Text key="Drink.SkinInfo">Drink to reduce heat stress by up to {0}. Uses one waterskin.</Text>
+  <Text key="Drink.SkinInfo">Reduces heat stress by up to {0}.</Text>
 </Language>

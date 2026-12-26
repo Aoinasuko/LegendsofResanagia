@@ -1,13 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Races marriage="90" gestation="45" infancy="15" youth="60">
   <Dynasty id="default" heirChance="100" heirAge="0" maxResidents="22" maxChildren="2" birthOneIn="6"/>
-  <!-- name は Creatures.xml の People。minAge〜maxAge は初期住民。寿命は life ± spread。
-       heritage は体に受け継がれる特徴。能力は各種族の身体と抵抗値を血統比で混合する。 -->
-  <Race name="人間" 筋力="10" 耐久="10" 器用="10" 知力="10" 魔力="10" 魅力="10" minAge="18" maxAge="69" life="82" spread="12" heritage="柔軟な心" />
-  <Race name="エルフ" 筋力="8" 耐久="8" 器用="12" 知力="11" 魔力="12" 魅力="9" minAge="22" maxAge="365" life="460" spread="76" heritage="長い耳と寒さに強い肌" />
-  <Race name="ドワーフ" 筋力="13" 耐久="13" 器用="10" 知力="9" 魔力="7" 魅力="8" minAge="18" maxAge="127" life="165" spread="27" heritage="頑強な胴" />
-  <Race name="ノーム" 筋力="7" 耐久="9" 器用="11" 知力="14" 魔力="11" 魅力="8" minAge="18" maxAge="107" life="143" spread="24" heritage="豊かな魔力" />
-  <Race name="ホビット" 筋力="9" 耐久="11" 器用="13" 知力="9" 魔力="6" 魅力="12" minAge="18" maxAge="90" life="110" spread="18" heritage="丈夫な脚" />
-  <Race name="フェアリー" 筋力="5" 耐久="7" 器用="11" 知力="10" 魔力="14" 魅力="13" minAge="18" maxAge="510" life="640" spread="112" heritage="薄い翅と熱に強い肌" />
-  <!-- 自動生成される性別は Creatures.xml の sex で指定する。 -->
+  <!-- playable が true の種族を記載順に旅人登録に表示する。住民の出現比率は Creatures.xml の People で指定する。 -->
+  <!-- adultDays 日で adultAge 歳相当に成長する。minAge と maxAge は通常の生成年齢、寿命は life ± spread。 -->
+  <!-- halfChance は異種交配で両方の血統を継ぐ確率（%）、dominance は片親の血統だけを継ぐ場合の優先度。 -->
+
+  <!-- ecology = people -->
+  <Race name="人間" playable="true" ecology="people" 筋力="10" 耐久="10" 器用="10" 知力="10" 魔力="10" 魅力="10" minAge="18" maxAge="69" life="82" spread="12" adultDays="60" adultAge="13" halfChance="100" dominance="50" heritage="柔軟な心" />
+  <Race name="エルフ" playable="true" ecology="people" 筋力="8" 耐久="8" 器用="12" 知力="11" 魔力="12" 魅力="9" minAge="22" maxAge="365" life="460" spread="76" adultDays="60" adultAge="13" halfChance="100" dominance="52" heritage="長い耳と寒さに強い肌" />
+  <Race name="ドワーフ" playable="true" ecology="people" 筋力="13" 耐久="13" 器用="10" 知力="9" 魔力="7" 魅力="8" minAge="18" maxAge="127" life="165" spread="27" adultDays="60" adultAge="13" halfChance="100" dominance="59" heritage="頑強な胴" />
+  <Race name="ノーム" playable="true" ecology="people" 筋力="7" 耐久="9" 器用="11" 知力="14" 魔力="11" 魅力="8" minAge="18" maxAge="107" life="143" spread="24" adultDays="60" adultAge="13" halfChance="100" dominance="54" heritage="豊かな魔力" />
+  <Race name="ホビット" playable="true" ecology="people" 筋力="9" 耐久="11" 器用="13" 知力="9" 魔力="6" 魅力="12" minAge="18" maxAge="90" life="110" spread="18" adultDays="60" adultAge="13" halfChance="100" dominance="48" heritage="丈夫な脚" />
+  <Race name="フェアリー" playable="true" ecology="people" 筋力="5" 耐久="7" 器用="11" 知力="10" 魔力="14" 魅力="13" minAge="18" maxAge="510" life="640" spread="112" adultDays="60" adultAge="13" halfChance="100" dominance="46" heritage="薄い翅と熱に強い肌" />
+
+  <!-- ecology = goblin -->
+  <Race name="ゴブリン" playable="false" ecology="goblin" 筋力="10" 耐久="10" 器用="13" 知力="6" 魔力="8" 魅力="6" minAge="5" maxAge="26" life="34" spread="7" adultDays="5" adultAge="5" halfChance="0" dominance="78" heritage="夜目の利く大きな瞳" />
+
+  <!-- ecology = orc -->
+  <Race name="オーク" playable="false" ecology="orc" 筋力="13" 耐久="11" 器用="11" 知力="10" 魔力="9" 魅力="7" minAge="7" maxAge="34" life="48" spread="10" adultDays="5" adultAge="7" halfChance="0" dominance="82" heritage="突き出た牙と厚い肩" />
+
+  <!-- ecology = nymph -->
+  <Race name="ニンフ" playable="false" ecology="nymph" 筋力="9" 耐久="10" 器用="10" 知力="11" 魔力="15" 魅力="14" minAge="18" maxAge="190" life="235" spread="30" adultDays="24" adultAge="18" halfChance="100" dominance="72" heritage="澄んだ歌声" />
+
+  <!-- ecology = dragon -->
+  <Race name="ドラゴン" playable="false" ecology="dragon" 筋力="17" 耐久="14" 器用="12" 知力="13" 魔力="11" 魅力="10" minAge="20" maxAge="720" life="890" spread="120" adultDays="35" adultAge="20" halfChance="0" dominance="95" heritage="息を蓄える大きな肺" />
+
+  <!-- ecology = none -->
+  <Race name="不死竜" playable="false" ecology="none" 筋力="25" 耐久="25" 器用="20" 知力="22" 魔力="24" 魅力="20" minAge="500" maxAge="999" life="9999" spread="0" adultDays="60" adultAge="50" halfChance="0" dominance="100" heritage="命を奪う吐息" />
+  <Race name="幻獣" playable="false" ecology="none" 筋力="14" 耐久="14" 器用="13" 知力="12" 魔力="13" 魅力="11" minAge="8" maxAge="240" life="300" spread="45" adultDays="20" adultAge="8" halfChance="0" dominance="94" heritage="二つとない姿" />
+  <Race name="巨人" playable="false" ecology="none" 筋力="17" 耐久="14" 器用="11" 知力="10" 魔力="11" 魅力="8" minAge="18" maxAge="135" life="175" spread="36" adultDays="32" adultAge="18" halfChance="25" dominance="81" heritage="岩をも砕く拳" />
+  <Race name="悪魔" playable="false" ecology="none" 筋力="11" 耐久="11" 器用="14" 知力="15" 魔力="16" 魅力="9" minAge="18" maxAge="730" life="980" spread="200" adultDays="22" adultAge="18" halfChance="20" dominance="84" heritage="異界の血" />
+  <Race name="天使" playable="false" ecology="none" 筋力="11" 耐久="11" 器用="14" 知力="16" 魔力="16" 魅力="16" minAge="18" maxAge="780" life="1000" spread="190" adultDays="28" adultAge="18" halfChance="20" dominance="88" heritage="光を帯びた羽" />
+  <Race name="スライム" playable="false" ecology="none" 筋力="11" 耐久="13" 器用="9" 知力="1" 魔力="6" 魅力="3" minAge="1" maxAge="15" life="20" spread="4" adultDays="3" adultAge="1" halfChance="0" dominance="30" heritage="伸び縮みする粘体" />
+  <Race name="魔眼" playable="false" ecology="none" 筋力="9" 耐久="11" 器用="10" 知力="12" 魔力="15" 魅力="7" minAge="3" maxAge="70" life="90" spread="15" adultDays="10" adultAge="3" halfChance="0" dominance="44" heritage="鋭い凝視" />
+  <Race name="コボルト" playable="false" ecology="none" 筋力="10" 耐久="10" 器用="10" 知力="9" 魔力="8" 魅力="7" minAge="6" maxAge="29" life="40" spread="8" adultDays="9" adultAge="6" halfChance="20" dominance="65" heritage="敏感な鼻" />
+  <Race name="リザードマン" playable="false" ecology="none" 筋力="11" 耐久="10" 器用="11" 知力="10" 魔力="9" 魅力="8" minAge="9" maxAge="48" life="62" spread="10" adultDays="12" adultAge="9" halfChance="0" dominance="70" heritage="重なる鱗" />
+  <Race name="トロール" playable="false" ecology="none" 筋力="16" 耐久="14" 器用="10" 知力="10" 魔力="10" 魅力="9" minAge="8" maxAge="89" life="125" spread="25" adultDays="14" adultAge="8" halfChance="15" dominance="79" heritage="傷が塞がりやすい皮膚" />
+  <Race name="獣人" playable="false" ecology="none" 筋力="14" 耐久="10" 器用="15" 知力="9" 魔力="9" 魅力="9" minAge="18" maxAge="48" life="72" spread="16" adultDays="18" adultAge="13" halfChance="60" dominance="57" heritage="しなやかな手足" />
+  <Race name="人狼" playable="false" ecology="none" 筋力="13" 耐久="10" 器用="15" 知力="10" 魔力="11" 魅力="6" minAge="18" maxAge="55" life="75" spread="15" adultDays="17" adultAge="13" halfChance="50" dominance="69" heritage="月に応じて変わる姿" />
+  <Race name="ミノタウロス" playable="false" ecology="none" 筋力="16" 耐久="13" 器用="11" 知力="10" 魔力="11" 魅力="9" minAge="18" maxAge="64" life="90" spread="14" adultDays="20" adultAge="15" halfChance="15" dominance="73" heritage="弧を描く角" />
+  <Race name="ラミア" playable="false" ecology="none" 筋力="13" 耐久="11" 器用="11" 知力="10" 魔力="10" 魅力="8" minAge="18" maxAge="98" life="143" spread="30" adultDays="16" adultAge="14" halfChance="40" dominance="64" heritage="蛇の下半身" />
+  <Race name="オーガ" playable="false" ecology="none" 筋力="18" 耐久="16" 器用="9" 知力="9" 魔力="7" 魅力="7" minAge="10" maxAge="40" life="66" spread="16" adultDays="10" adultAge="10" halfChance="20" dominance="80" heritage="太い骨と大きな手" />
+  <Race name="ゴルゴン" playable="false" ecology="none" 筋力="14" 耐久="12" 器用="11" 知力="9" 魔力="11" 魅力="7" minAge="18" maxAge="180" life="240" spread="45" adultDays="22" adultAge="18" halfChance="35" dominance="71" heritage="蛇の髪" />
+  <Race name="精霊" playable="false" ecology="none" 筋力="8" 耐久="11" 器用="13" 知力="12" 魔力="16" 魅力="8" minAge="2" maxAge="480" life="650" spread="100" adultDays="8" adultAge="2" halfChance="0" dominance="62" heritage="自然と響き合う魂" />
+  <Race name="レプラコーン" playable="false" ecology="none" 筋力="8" 耐久="9" 器用="15" 知力="12" 魔力="15" 魅力="7" minAge="18" maxAge="220" life="280" spread="50" adultDays="25" adultAge="15" halfChance="40" dominance="58" heritage="器用な指先" />
+  <Race name="ミミック" playable="false" ecology="none" 筋力="11" 耐久="12" 器用="10" 知力="5" 魔力="7" 魅力="6" minAge="3" maxAge="60" life="80" spread="16" adultDays="12" adultAge="3" halfChance="0" dominance="45" heritage="周囲に似せて変わる表皮" />
+  <Race name="クロウラー" playable="false" ecology="none" 筋力="12" 耐久="13" 器用="11" 知力="6" 魔力="6" 魅力="5" minAge="1" maxAge="13" life="17" spread="3" adultDays="6" adultAge="1" halfChance="0" dominance="34" heritage="長い触腕" />
+  <Race name="ケンタウロス" playable="false" ecology="none" 筋力="12" 耐久="11" 器用="15" 知力="10" 魔力="10" 魅力="8" minAge="18" maxAge="64" life="85" spread="15" adultDays="18" adultAge="14" halfChance="25" dominance="68" heritage="駆ける四本の脚" />
+  <Race name="エレメンタル" playable="false" ecology="none" 筋力="10" 耐久="11" 器用="12" 知力="12" 魔力="17" 魅力="9" minAge="1" maxAge="530" life="740" spread="125" adultDays="6" adultAge="1" halfChance="0" dominance="75" heritage="元素で組まれた体" />
+  <Race name="キノコ" playable="false" ecology="none" 筋力="10" 耐久="12" 器用="8" 知力="2" 魔力="6" 魅力="4" minAge="1" maxAge="7" life="10" spread="2" adultDays="3" adultAge="1" halfChance="0" dominance="28" heritage="胞子のひだ" />
+  <Race name="カビ" playable="false" ecology="none" 筋力="10" 耐久="12" 器用="7" 知力="1" 魔力="5" 魅力="4" minAge="1" maxAge="4" life="6" spread="1" adultDays="2" adultAge="1" halfChance="0" dominance="24" heritage="広がる菌糸" />
+  <Race name="マイコニド" playable="false" ecology="none" 筋力="11" 耐久="14" 器用="10" 知力="15" 魔力="17" 魅力="9" minAge="4" maxAge="66" life="95" spread="20" adultDays="9" adultAge="4" halfChance="0" dominance="47" heritage="胞子で交わす言葉" />
+  <Race name="魔草" playable="false" ecology="none" 筋力="11" 耐久="12" 器用="9" 知力="3" 魔力="10" 魅力="6" minAge="1" maxAge="19" life="25" spread="4" adultDays="4" adultAge="1" halfChance="0" dominance="32" heritage="香りの強い根" />
+  <Race name="大ワーム" playable="false" ecology="none" 筋力="13" 耐久="11" 器用="10" 知力="5" 魔力="11" 魅力="6" minAge="4" maxAge="110" life="140" spread="24" adultDays="14" adultAge="4" halfChance="0" dominance="66" heritage="土を掘り進む口" />
+  <Race name="ナーガ" playable="false" ecology="none" 筋力="13" 耐久="12" 器用="12" 知力="6" 魔力="10" 魅力="5" minAge="18" maxAge="142" life="188" spread="34" adultDays="21" adultAge="16" halfChance="20" dominance="67" heritage="長く巻く尾" />
+  <Race name="亡霊" playable="false" ecology="none" 筋力="9" 耐久="11" 器用="13" 知力="12" 魔力="17" 魅力="9" minAge="1" maxAge="630" life="990" spread="200" adultDays="4" adultAge="1" halfChance="0" dominance="54" heritage="透き通る輪郭" />
+  <Race name="吸血鬼" playable="false" ecology="none" 筋力="12" 耐久="10" 器用="15" 知力="14" 魔力="10" 魅力="9" minAge="18" maxAge="560" life="740" spread="142" adultDays="24" adultAge="18" halfChance="15" dominance="76" heritage="血を求める牙" />
+  <Race name="ゾンビ" playable="false" ecology="none" 筋力="10" 耐久="12" 器用="9" 知力="2" 魔力="5" 魅力="4" minAge="1" maxAge="48" life="70" spread="15" adultDays="2" adultAge="1" halfChance="0" dominance="20" heritage="痛みを感じない肉体" />
+  <Race name="グール" playable="false" ecology="none" 筋力="12" 耐久="13" 器用="10" 知力="1" 魔力="6" 魅力="2" minAge="5" maxAge="70" life="93" spread="17" adultDays="7" adultAge="5" halfChance="0" dominance="22" heritage="屍肉を裂く爪" />
+  <Race name="骸骨" playable="false" ecology="none" 筋力="11" 耐久="13" 器用="11" 知力="2" 魔力="7" 魅力="5" minAge="1" maxAge="210" life="284" spread="56" adultDays="3" adultAge="1" halfChance="0" dominance="25" heritage="魔力でつながる骨" />
+  <Race name="ミイラ" playable="false" ecology="none" 筋力="11" 耐久="12" 器用="9" 知力="2" 魔力="7" 魅力="3" minAge="1" maxAge="820" life="1120" spread="230" adultDays="4" adultAge="1" halfChance="0" dominance="26" heritage="乾ききった肉体" />
+  <Race name="リッチ" playable="false" ecology="none" 筋力="11" 耐久="13" 器用="11" 知力="16" 魔力="18" 魅力="10" minAge="5" maxAge="1200" life="1500" spread="250" adultDays="10" adultAge="5" halfChance="0" dominance="77" heritage="肉体を離れた魂" />
+  <Race name="ゴーレム" playable="false" ecology="none" 筋力="17" 耐久="13" 器用="9" 知力="1" 魔力="10" 魅力="5" minAge="1" maxAge="365" life="500" spread="90" adultDays="3" adultAge="1" halfChance="0" dominance="92" heritage="刻印された核" />
+  <Race name="樹人" playable="false" ecology="none" 筋力="13" 耐久="14" 器用="9" 知力="2" 魔力="7" 魅力="5" minAge="20" maxAge="650" life="850" spread="140" adultDays="35" adultAge="20" halfChance="0" dominance="72" heritage="樹皮の鎧" />
+  <Race name="スフィンクス" playable="false" ecology="none" 筋力="10" 耐久="11" 器用="13" 知力="16" 魔力="18" 魅力="11" minAge="18" maxAge="310" life="410" spread="70" adultDays="30" adultAge="18" halfChance="0" dominance="73" heritage="謎を好む心" />
+  <Race name="地獄の番犬" playable="false" ecology="none" 筋力="13" 耐久="10" 器用="15" 知力="6" 魔力="11" 魅力="7" minAge="4" maxAge="148" life="195" spread="37" adultDays="13" adultAge="4" halfChance="0" dominance="75" heritage="灰に覆われた毛皮" />
+  <Race name="幻馬" playable="false" ecology="none" 筋力="12" 耐久="10" 器用="17" 知力="5" 魔力="11" 魅力="6" minAge="7" maxAge="170" life="220" spread="42" adultDays="18" adultAge="7" halfChance="0" dominance="77" heritage="魔力を帯びた蹄" />
+  <Race name="ベヒーモス" playable="false" ecology="none" 筋力="18" 耐久="14" 器用="10" 知力="6" 魔力="11" 魅力="4" minAge="15" maxAge="140" life="190" spread="42" adultDays="27" adultAge="15" halfChance="0" dominance="90" heritage="分厚い皮膚" />
+
+  <!-- ecology = grazer -->
+  <Race name="ウサギ" playable="false" ecology="grazer" 筋力="6" 耐久="9" 器用="11" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="5" life="8" spread="2" adultDays="5" adultAge="1" halfChance="0" dominance="38" heritage="長い耳と跳躍力" />
+  <Race name="リス" playable="false" ecology="grazer" 筋力="6" 耐久="9" 器用="12" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="5" life="8" spread="2" adultDays="4" adultAge="1" halfChance="0" dominance="35" heritage="枝をつかむ爪" />
+  <Race name="ウマ" playable="false" ecology="grazer" 筋力="10" 耐久="10" 器用="11" 知力="3" 魔力="3" 魅力="8" minAge="4" maxAge="20" life="28" spread="6" adultDays="12" adultAge="4" halfChance="0" dominance="56" heritage="長い脚とたてがみ" />
+  <Race name="ラクダ" playable="false" ecology="grazer" 筋力="10" 耐久="10" 器用="9" 知力="4" 魔力="6" 魅力="6" minAge="5" maxAge="29" life="40" spread="8" adultDays="14" adultAge="5" halfChance="0" dominance="57" heritage="砂をよける長いまつ毛" />
+  <Race name="シカ" playable="false" ecology="grazer" 筋力="9" 耐久="10" 器用="11" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="13" life="19" spread="4" adultDays="9" adultAge="2" halfChance="0" dominance="44" heritage="物音を拾う耳" />
+  <Race name="ヒツジ" playable="false" ecology="grazer" 筋力="10" 耐久="10" 器用="9" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="9" life="13" spread="3" adultDays="8" adultAge="2" halfChance="0" dominance="47" heritage="巻いた角" />
+  <Race name="ガゼル" playable="false" ecology="grazer" 筋力="8" 耐久="10" 器用="13" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="8" life="13" spread="3" adultDays="7" adultAge="2" halfChance="0" dominance="42" heritage="弾むような足取り" />
+  <Race name="ウシ" playable="false" ecology="grazer" 筋力="13" 耐久="12" 器用="8" 知力="3" 魔力="3" 魅力="8" minAge="3" maxAge="13" life="20" spread="5" adultDays="10" adultAge="3" halfChance="0" dominance="53" heritage="強い首筋" />
+  <Race name="ゾウ" playable="false" ecology="grazer" 筋力="16" 耐久="12" 器用="10" 知力="5" 魔力="10" 魅力="7" minAge="12" maxAge="48" life="63" spread="10" adultDays="18" adultAge="12" halfChance="0" dominance="76" heritage="長い鼻と象牙" />
+  <Race name="キリン" playable="false" ecology="grazer" 筋力="14" 耐久="13" 器用="11" 知力="5" 魔力="9" 魅力="6" minAge="5" maxAge="19" life="27" spread="6" adultDays="13" adultAge="5" halfChance="0" dominance="54" heritage="高い枝に届く首" />
+  <Race name="サイ" playable="false" ecology="grazer" 筋力="16" 耐久="12" 器用="10" 知力="5" 魔力="10" 魅力="6" minAge="5" maxAge="26" life="38" spread="8" adultDays="16" adultAge="5" halfChance="0" dominance="71" heritage="鼻先の角" />
+  <Race name="カバ" playable="false" ecology="grazer" 筋力="15" 耐久="12" 器用="10" 知力="5" 魔力="10" 魅力="5" minAge="6" maxAge="30" life="42" spread="9" adultDays="15" adultAge="6" halfChance="0" dominance="70" heritage="頑丈な大あご" />
+  <Race name="ネズミ" playable="false" ecology="grazer" 筋力="6" 耐久="9" 器用="11" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="2" life="4" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="33" heritage="伸び続ける前歯" />
+  <Race name="ヤギ" playable="false" ecology="grazer" 筋力="10" 耐久="10" 器用="9" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="10" life="15" spread="3" adultDays="8" adultAge="2" halfChance="0" dominance="48" heritage="崖を登る蹄" />
+  <Race name="アナグマ" playable="false" ecology="grazer" 筋力="10" 耐久="10" 器用="7" 知力="6" 魔力="3" 魅力="8" minAge="2" maxAge="9" life="14" spread="3" adultDays="7" adultAge="2" halfChance="0" dominance="43" heritage="土をかく爪" />
+  <Race name="サル" playable="false" ecology="grazer" 筋力="8" 耐久="10" 器用="9" 知力="6" 魔力="3" 魅力="8" minAge="4" maxAge="19" life="28" spread="6" adultDays="10" adultAge="4" halfChance="0" dominance="46" heritage="枝をつかむ手" />
+  <Race name="ハイラックス" playable="false" ecology="grazer" 筋力="8" 耐久="10" 器用="8" 知力="6" 魔力="3" 魅力="8" minAge="1" maxAge="8" life="12" spread="3" adultDays="6" adultAge="1" halfChance="0" dominance="40" heritage="岩に吸いつく足裏" />
+  <Race name="イノシシ" playable="false" ecology="grazer" 筋力="11" 耐久="11" 器用="10" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="10" life="16" spread="4" adultDays="8" adultAge="2" halfChance="0" dominance="56" heritage="太い牙" />
+  <Race name="バク" playable="false" ecology="grazer" 筋力="10" 耐久="10" 器用="8" 知力="3" 魔力="3" 魅力="8" minAge="3" maxAge="19" life="28" spread="6" adultDays="10" adultAge="3" halfChance="0" dominance="53" heritage="よく動く鼻先" />
+  <Race name="ジュゴン" playable="false" ecology="grazer" 筋力="11" 耐久="12" 器用="7" 知力="3" 魔力="3" 魅力="6" minAge="8" maxAge="48" life="65" spread="15" adultDays="15" adultAge="8" halfChance="0" dominance="61" heritage="海草をすくう口" />
+
+  <!-- ecology = predator -->
+  <Race name="オオカミ" playable="false" ecology="predator" 筋力="11" 耐久="10" 器用="11" 知力="6" 魔力="3" 魅力="8" minAge="2" maxAge="9" life="14" spread="3" adultDays="9" adultAge="2" halfChance="25" dominance="56" heritage="獲物を追う嗅覚" />
+  <Race name="イヌ" playable="false" ecology="predator" 筋力="11" 耐久="9" 器用="14" 知力="6" 魔力="9" 魅力="6" minAge="2" maxAge="9" life="15" spread="4" adultDays="8" adultAge="2" halfChance="25" dominance="53" heritage="遠くまで届く吠え声" />
+  <Race name="キツネ" playable="false" ecology="predator" 筋力="10" 耐久="10" 器用="14" 知力="6" 魔力="5" 魅力="7" minAge="1" maxAge="8" life="12" spread="3" adultDays="7" adultAge="1" halfChance="0" dominance="47" heritage="房のような尾" />
+  <Race name="ハイエナ" playable="false" ecology="predator" 筋力="11" 耐久="9" 器用="12" 知力="6" 魔力="4" 魅力="6" minAge="3" maxAge="14" life="21" spread="4" adultDays="9" adultAge="3" halfChance="0" dominance="54" heritage="骨を噛み砕く歯" />
+  <Race name="ジャッカル" playable="false" ecology="predator" 筋力="13" 耐久="11" 器用="15" 知力="7" 魔力="11" 魅力="8" minAge="2" maxAge="9" life="14" spread="3" adultDays="8" adultAge="2" halfChance="0" dominance="48" heritage="鋭く尖った耳" />
+  <Race name="ネコ" playable="false" ecology="predator" 筋力="10" 耐久="10" 器用="12" 知力="6" 魔力="6" 魅力="8" minAge="1" maxAge="11" life="16" spread="4" adultDays="6" adultAge="1" halfChance="0" dominance="44" heritage="足音を消す肉球" />
+  <Race name="ヤマネコ" playable="false" ecology="predator" 筋力="10" 耐久="10" 器用="12" 知力="6" 魔力="3" 魅力="8" minAge="2" maxAge="10" life="16" spread="4" adultDays="8" adultAge="2" halfChance="0" dominance="46" heritage="耳先の飾り毛" />
+  <Race name="ヒョウ" playable="false" ecology="predator" 筋力="12" 耐久="12" 器用="14" 知力="6" 魔力="5" 魅力="8" minAge="3" maxAge="12" life="18" spread="4" adultDays="10" adultAge="3" halfChance="0" dominance="58" heritage="しなやかな背骨" />
+  <Race name="ライオン" playable="false" ecology="predator" 筋力="11" 耐久="9" 器用="13" 知力="5" 魔力="10" 魅力="7" minAge="4" maxAge="13" life="19" spread="4" adultDays="11" adultAge="4" halfChance="0" dominance="66" heritage="低く響く咆哮" />
+  <Race name="サーベルタイガー" playable="false" ecology="predator" 筋力="13" 耐久="10" 器用="16" 知力="5" 魔力="10" 魅力="4" minAge="4" maxAge="15" life="21" spread="4" adultDays="11" adultAge="4" halfChance="0" dominance="67" heritage="長く伸びた犬歯" />
+  <Race name="クマ" playable="false" ecology="predator" 筋力="15" 耐久="12" 器用="8" 知力="6" 魔力="3" 魅力="8" minAge="4" maxAge="19" life="28" spread="6" adultDays="12" adultAge="4" halfChance="0" dominance="65" heritage="太い前脚" />
+  <Race name="コウモリ" playable="false" ecology="predator" 筋力="11" 耐久="10" 器用="15" 知力="2" 魔力="8" 魅力="5" minAge="1" maxAge="13" life="19" spread="4" adultDays="5" adultAge="1" halfChance="0" dominance="43" heritage="薄い飛膜" />
+  <Race name="アザラシ" playable="false" ecology="predator" 筋力="10" 耐久="10" 器用="7" 知力="6" 魔力="3" 魅力="8" minAge="4" maxAge="20" life="28" spread="6" adultDays="11" adultAge="4" halfChance="0" dominance="50" heritage="水流を読むひげ" />
+  <Race name="イルカ" playable="false" ecology="predator" 筋力="11" 耐久="12" 器用="13" 知力="6" 魔力="3" 魅力="6" minAge="6" maxAge="26" life="38" spread="8" adultDays="13" adultAge="6" halfChance="0" dominance="52" heritage="音で探る感覚" />
+  <Race name="サメ" playable="false" ecology="predator" 筋力="13" 耐久="12" 器用="12" 知力="3" 魔力="3" 魅力="6" minAge="5" maxAge="20" life="30" spread="7" adultDays="12" adultAge="5" halfChance="0" dominance="58" heritage="生え替わる牙" />
+  <Race name="サソリ" playable="false" ecology="predator" 筋力="11" 耐久="10" 器用="13" 知力="5" 魔力="9" 魅力="5" minAge="1" maxAge="5" life="9" spread="2" adultDays="6" adultAge="1" halfChance="0" dominance="39" heritage="毒針のある尾" />
+
+  <!-- ecology = bird -->
+  <Race name="ニワトリ" playable="false" ecology="bird" 筋力="10" 耐久="8" 器用="11" 知力="6" 魔力="7" 魅力="6" minAge="1" maxAge="5" life="8" spread="2" adultDays="5" adultAge="1" halfChance="0" dominance="42" heritage="硬いくちばし" />
+  <Race name="ガチョウ" playable="false" ecology="bird" 筋力="10" 耐久="10" 器用="13" 知力="5" 魔力="8" 魅力="7" minAge="2" maxAge="11" life="18" spread="5" adultDays="7" adultAge="2" halfChance="0" dominance="51" heritage="水を弾く羽毛" />
+  <Race name="コカトリス" playable="false" ecology="bird" 筋力="13" 耐久="11" 器用="14" 知力="6" 魔力="11" 魅力="6" minAge="3" maxAge="24" life="34" spread="7" adultDays="9" adultAge="3" halfChance="0" dominance="69" heritage="鋭い蹴爪" />
+  <Race name="タカ" playable="false" ecology="bird" 筋力="10" 耐久="10" 器用="14" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="15" life="24" spread="6" adultDays="8" adultAge="2" halfChance="0" dominance="55" heritage="遠くを見通す目" />
+  <Race name="フクロウ" playable="false" ecology="bird" 筋力="8" 耐久="10" 器用="12" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="12" life="20" spread="5" adultDays="7" adultAge="1" halfChance="0" dominance="47" heritage="音を立てない羽" />
+  <Race name="ゴクラクチョウ" playable="false" ecology="bird" 筋力="6" 耐久="9" 器用="12" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="8" life="13" spread="3" adultDays="6" adultAge="1" halfChance="0" dominance="46" heritage="鮮やかな飾り羽" />
+  <Race name="キジ" playable="false" ecology="bird" 筋力="6" 耐久="9" 器用="10" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="5" life="8" spread="2" adultDays="5" adultAge="1" halfChance="0" dominance="41" heritage="茂みに溶け込む羽" />
+  <Race name="火の鳥" playable="false" ecology="bird" 筋力="8" 耐久="10" 器用="12" 知力="3" 魔力="6" 魅力="8" minAge="4" maxAge="60" life="88" spread="20" adultDays="12" adultAge="4" halfChance="0" dominance="77" heritage="熱を帯びた羽" />
+
+  <!-- ecology = reptile -->
+  <Race name="ヘビ" playable="false" ecology="reptile" 筋力="10" 耐久="10" 器用="9" 知力="3" 魔力="3" 魅力="8" minAge="2" maxAge="10" life="16" spread="4" adultDays="7" adultAge="2" halfChance="0" dominance="51" heritage="自在に曲がる胴" />
+  <Race name="大蛇" playable="false" ecology="reptile" 筋力="13" 耐久="11" 器用="14" 知力="6" 魔力="11" 魅力="5" minAge="6" maxAge="107" life="153" spread="35" adultDays="17" adultAge="6" halfChance="0" dominance="74" heritage="巨体を支える鱗" />
+  <Race name="トカゲ" playable="false" ecology="reptile" 筋力="7" 耐久="10" 器用="11" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="7" life="11" spread="3" adultDays="6" adultAge="1" halfChance="0" dominance="37" heritage="地面を捉える指" />
+  <Race name="バジリスク" playable="false" ecology="reptile" 筋力="14" 耐久="11" 器用="13" 知力="5" 魔力="12" 魅力="6" minAge="5" maxAge="48" life="62" spread="10" adultDays="12" adultAge="5" halfChance="0" dominance="69" heritage="光る瞳" />
+  <Race name="カメ" playable="false" ecology="reptile" 筋力="11" 耐久="12" 器用="5" 知力="3" 魔力="3" 魅力="8" minAge="8" maxAge="51" life="75" spread="20" adultDays="16" adultAge="8" halfChance="0" dominance="63" heritage="頑丈な甲羅" />
+  <Race name="ワニ" playable="false" ecology="reptile" 筋力="13" 耐久="12" 器用="7" 知力="3" 魔力="3" 魅力="8" minAge="6" maxAge="47" life="68" spread="16" adultDays="14" adultAge="6" halfChance="0" dominance="59" heritage="並んだ鋭い歯" />
+
+  <!-- ecology = fish -->
+  <Race name="カエル" playable="false" ecology="fish" 筋力="6" 耐久="9" 器用="8" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="4" life="7" spread="2" adultDays="4" adultAge="1" halfChance="0" dominance="36" heritage="湿り気のある肌" />
+  <Race name="魚" playable="false" ecology="fish" 筋力="6" 耐久="9" 器用="11" 知力="3" 魔力="3" 魅力="6" minAge="1" maxAge="7" life="11" spread="3" adultDays="5" adultAge="1" halfChance="0" dominance="32" heritage="水を切る鰭" />
+  <Race name="二枚貝" playable="false" ecology="fish" 筋力="6" 耐久="9" 器用="4" 知力="3" 魔力="3" 魅力="6" minAge="1" maxAge="11" life="17" spread="4" adultDays="5" adultAge="1" halfChance="0" dominance="30" heritage="堅い二枚の殻" />
+  <Race name="イカ" playable="false" ecology="fish" 筋力="13" 耐久="12" 器用="10" 知力="3" 魔力="3" 魅力="6" minAge="1" maxAge="4" life="7" spread="2" adultDays="6" adultAge="1" halfChance="0" dominance="46" heritage="長い捕食腕" />
+  <Race name="タコ" playable="false" ecology="fish" 筋力="10" 耐久="10" 器用="8" 知力="3" 魔力="3" 魅力="6" minAge="1" maxAge="3" life="5" spread="1" adultDays="5" adultAge="1" halfChance="0" dominance="39" heritage="吸盤のある腕" />
+  <Race name="カニ" playable="false" ecology="fish" 筋力="8" 耐久="10" 器用="7" 知力="3" 魔力="3" 魅力="6" minAge="1" maxAge="7" life="12" spread="3" adultDays="5" adultAge="1" halfChance="0" dominance="37" heritage="硬い鋏" />
+
+  <!-- ecology = insect -->
+  <Race name="アリ" playable="false" ecology="insect" 筋力="10" 耐久="10" 器用="10" 知力="1" 魔力="5" 魅力="4" minAge="1" maxAge="2" life="4" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="31" heritage="匂いを辿る触角" />
+  <Race name="甲虫" playable="false" ecology="insect" 筋力="8" 耐久="10" 器用="7" 知力="3" 魔力="3" 魅力="8" minAge="1" maxAge="3" life="5" spread="1" adultDays="4" adultAge="1" halfChance="0" dominance="39" heritage="硬い外殻" />
+  <Race name="カマキリ" playable="false" ecology="insect" 筋力="14" 耐久="10" 器用="15" 知力="2" 魔力="10" 魅力="5" minAge="1" maxAge="1" life="3" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="38" heritage="鎌のような前脚" />
+  <Race name="ハチ" playable="false" ecology="insect" 筋力="9" 耐久="9" 器用="14" 知力="3" 魔力="10" 魅力="6" minAge="1" maxAge="2" life="4" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="36" heritage="花を探す複眼" />
+  <Race name="トンボ" playable="false" ecology="insect" 筋力="11" 耐久="10" 器用="15" 知力="1" 魔力="9" 魅力="2" minAge="1" maxAge="1" life="3" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="35" heritage="素早く動く四枚の翅" />
+  <Race name="ガ" playable="false" ecology="insect" 筋力="7" 耐久="10" 器用="8" 知力="3" 魔力="5" 魅力="8" minAge="1" maxAge="1" life="3" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="29" heritage="粉をまとった翅" />
+  <Race name="クモ" playable="false" ecology="insect" 筋力="11" 耐久="9" 器用="13" 知力="6" 魔力="9" 魅力="7" minAge="1" maxAge="4" life="7" spread="2" adultDays="4" adultAge="1" halfChance="0" dominance="34" heritage="糸を紡ぐ器官" />
 </Races>

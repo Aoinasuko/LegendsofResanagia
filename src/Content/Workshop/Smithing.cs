@@ -36,7 +36,7 @@ internal static class Smithing
                 !Markets.Unpaid(i) && i.Durability > 0);
     }
 
-    public static bool Teacher(Game g, Actor a) => Working(a) && !Justice.Refuses(g, a) && a.Distance(g.Player) <= 1 &&
+    public static bool Teacher(Game g, Actor a) => Working(a) && !Doors.ShopClosed(g, a) && !Justice.Refuses(g, a) && a.Distance(g.Player) <= 1 &&
         a.Facility is Facility.Smith or Facility.Magic or Facility.Market && g.Actors.Contains(a);
 
     public static IEnumerable<Item> Patterns(Game g, Kind kind) =>
@@ -123,7 +123,7 @@ internal static class Smithing
             products[n].WorkshopStory = Loc.T("ItemPage.Maker", p.Name, bench.Name);
         }
         foreach (var i in inputs) p.Bag.Remove(i);
-        p.Bag.AddRange(products);
+        foreach (var product in products) p.ReceiveItem(product);
         var output = products[0];
         if (recipe?.Behavior is { } hook) WorldMod.Notify(g, hook, () => hook.OnProduced(g, p, inputs, products));
         if (recipe == null && MaterialDefinitions.Of(output)?.Behavior is { } mat)
@@ -185,7 +185,7 @@ internal static class Smithing
         {
             var material = part.Create(g);
             material.Stolen = i.Stolen;
-            p.Bag.Add(material);
+            p.ReceiveItem(material);
         }
         g.Log(Loc.T("Log.Smithing.Salvage.02", i.Label, part.Name, Yield(i)));
         return true;

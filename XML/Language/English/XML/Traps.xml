@@ -1,0 +1,9 @@
+<Language>
+  <Def id="Pit" name="Pit trap" info="The floor gives way. You fall one level and the pit stays open."/>
+  <Def id="EquipmentCurse" name="Binding curse" info="Curses a piece of worn equipment, preventing its removal."/>
+  <Def id="Teleport" name="Teleport trap" info="Moves you to a nearby empty tile on the same level."/>
+  <Def id="SpellBurst" name="Spellburst" info="The inscribed spell erupts, catching creatures within two steps."/>
+  <Def id="Quicksand" name="Quicksand" info="The longer you stay here, the slower you become."/>
+  <Def id="BlackWind" name="Black wind" info="A cold gust puts out your light."/>
+  <Def id="Silence" name="Seal of silence" info="Steals your voice and prevents spellcasting for a while."/>
+</Language>

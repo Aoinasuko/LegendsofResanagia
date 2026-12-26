@@ -1,0 +1,7 @@
+<Language>
+  <Text key="Mix.Recipe">{0} ＋ {1}</Text>
+  <Text key="Mix.Spoiled">失敗したポーション</Text>
+  <Text key="Mix.Inert">飲んでも何も起こらない。</Text>
+  <Text key="Mix.Success">{0}ができた。</Text>
+  <Text key="Mix.Failure">薬が濁り、効き目を失った。</Text>
+</Language>

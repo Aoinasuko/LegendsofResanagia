@@ -69,7 +69,7 @@ internal sealed partial class Adventure
     {
         var effects = new List<string>();
         bool failing = AnatomyRules.Failing(P);
-        if (failing) effects.Add(Loc.T("UI.Sidebar.DrawConditions.03", (P.HasVitality ? Loc.T("UI.Sidebar.DrawConditions.01") : Loc.T("UI.Sidebar.DrawConditions.02")), AnatomyRules.LossPerTurn(P)));
+        if (failing) effects.Add(Loc.T("UI.Sidebar.DrawConditions.03", (P.HasVitality ? Loc.T("UI.Sidebar.DrawConditions.01") : Loc.T("UI.Sidebar.DrawConditions.02")), AnatomyRules.LossPerTurn(g, P)));
         else if (P.Unconscious) effects.Add(Loc.T("UI.Sidebar.DrawConditions.04", P.WakeHp));
         if (P.Poison > 0) effects.Add(Loc.T("UI.Sidebar.DrawConditions.05", P.Poison));
         if (P.Hunger <= 20) effects.Add(Loc.T("UI.Sidebar.DrawConditions.06"));

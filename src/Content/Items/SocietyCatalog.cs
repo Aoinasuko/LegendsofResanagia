@@ -31,7 +31,10 @@ public partial class Item
         copy.Contents = [];
         if (Entries != null) copy.Entries = [.. Entries];
         copy.Id = id;
+        copy.Acquirer = 0;
+        copy.Acquisition = 0;
         copy.ReadCount = 0;
+        copy.Egg = null;
         copy.Identified = known;
         return copy;
     }
@@ -247,7 +250,7 @@ public static partial class Society
             int arrival = Math.Max(site.Founded, g.Year - g.Roll(1, 10));
             g.History.Add(new(arrival, Loc.T("Gen.Dragon", wizard.Name, site.Name, Game.LevelName(end)), site.Id));
         }
-        else if (end < 0 && (!g.Actors.Any(a => a.Role == Role.Captive) || g.Roll(7) == 0))
+        else if (!site.IsFlasia && end < 0 && (!g.Actors.Any(a => a.Role == Role.Captive) || g.Roll(7) == 0))
             Inhabitant(g, site, g.Roll(end, 0), Role.Captive, Facility.None);
 
         if (end == 0)

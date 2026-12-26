@@ -1,11 +1,42 @@
+using System.Text.Json.Serialization;
+
 namespace Resanagia;
+
+public partial class Actor
+{
+    // This counter is independent of world item IDs (creation order) and turns
+    // (several things can be received during a single action).
+    [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    internal long LastAcquisition;
+
+    internal void RecordAcquisition(Item item)
+    {
+        if (item.Acquisition > 0 && item.Acquirer == Id) return;
+        item.Acquirer = Id;
+        item.Acquisition = ++LastAcquisition;
+    }
+
+    // Call only after checking payment, capacity and ownership as appropriate.
+    // Mods can use this in place of Bag.Add for items granted to the traveler.
+    public void ReceiveItem(Item item)
+    {
+        if (Role == Role.Player) RecordAcquisition(item);
+        Bag.Add(item);
+    }
+}
 
 public partial class Item
 {
+    [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    internal int Acquirer;
+    [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    internal long Acquisition;
     // In grams. A coin weighs 1 mg. Round a whole pile up only once.
     public int Weight { get => Kind == Kind.Gold ? (int)((Coins + 999L) / 1000) : field; set; }
     public int Coins;
     public bool Waterproof;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Oiled;
     public int BuilderId;
     public bool Shared;
     public List<Item> Contents = [];
@@ -15,6 +46,8 @@ public partial class Item
 
 internal static class Inventory
 {
+    public static long AcquisitionOrder(Item item, Actor? traveler = null) =>
+        traveler == null || item.Acquirer == traveler.Id ? item.Acquisition : 0;
     public static int Limit => Difficulty.Slots;
     public static string Full => Loc.T("Text.Inventory.Full.01", Limit);
 
@@ -27,6 +60,7 @@ internal static class Inventory
             i.Rarity == Rarity.Unique)
             return (i.Kind, "", "", i);
         if (i.Kind == Kind.Arrow) return (i.Kind, i.MaterialId, i.Coating + i.CoatPower, null);
+        if (i.Kind == Kind.Manual) return (i.Kind, i.BaseId, i.ArtId.ToString(), null);
         return (i.Kind, i.BaseId.Length == 0 ? i.Name : i.BaseId, i.Recipe, null);
     }
 
@@ -51,19 +85,18 @@ internal static class Inventory
 
     // No nested containers. A closed waterproof container specifically blocks
     // water damage. The material checks still apply to exposed contents.
-    public static IEnumerable<Item> Exposed(Actor actor, bool water)
+    public static IEnumerable<Item> Exposed(Actor actor, bool water, Game? contact = null)
     {
         foreach (var item in actor.Bag)
         {
-            if (Markets.Unpaid(item)) continue;
+            if (Markets.Unpaid(item) || water && ItemGuard.RepelsWater(contact, actor, item)) continue;
             if (item.Kind != Kind.Container)
             {
                 if (item.Rarity != Rarity.Unique) yield return item;
                 continue;
             }
-            if (water && item.Waterproof) continue;
             foreach (var inner in item.Contents)
-                if (inner.Rarity != Rarity.Unique) yield return inner;
+                if (inner.Rarity != Rarity.Unique && (!water || !ItemGuard.RepelsWater(contact, actor, inner))) yield return inner;
         }
     }
 
@@ -76,7 +109,7 @@ internal static class Inventory
 
     public static bool Accessible(Game g, Item box) =>
         box.Kind == Kind.Container && !Markets.Unpaid(box) &&
-        (g.Player.Bag.Contains(box) || g.Player.Distance(box.X, box.Y, box.Z) == 0 && g.Ground.Contains(box));
+        (g.Player.Bag.Contains(box) || Society.CanReachGround(g, box.X, box.Y, box.Z) && g.Ground.Contains(box));
 }
 
 public static partial class Society
@@ -131,7 +164,7 @@ public static partial class Society
         else
         {
             box.Contents.Remove(item);
-            g.Player.Bag.Add(item);
+            g.Player.ReceiveItem(item);
         }
         ItemKnowledge.Learn(g, box);
         ItemKnowledge.Track(g, item);

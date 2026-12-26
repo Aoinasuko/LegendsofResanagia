@@ -1,4 +1,5 @@
 <Language>
   <Def id="Courier" goal="Parcel delivery" brief="Hand this parcel to the addressee in person. They will pay you."/>
   <Def id="Expedition" goal="Survey the depths" brief="See whether the way to the deepest floor is open, then report back."/>
+  <Def id="Flasia" goal="Conquer a Flasia" brief="Reach the last floor and slay its guardian. Return before the next upheaval."/>
 </Language>

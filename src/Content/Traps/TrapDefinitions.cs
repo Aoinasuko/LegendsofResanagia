@@ -11,7 +11,7 @@ public abstract class Trap_Behavior : DefinitionBehavior
 internal static class TrapDefinitions
 {
     internal enum Placement { Both, Floor, Box }
-    internal enum Mechanism { Cut, Impact, Acid }
+    internal enum Mechanism { Cut, Impact, Acid, Pit, EquipmentCurse, SpellBurst }
     internal sealed record Rule(string Id, string Name, string Info, string Message, Placement Location, int Weight,
         int MinZ, int MaxZ, int Search, int Disarm, int Bonus, bool Magic, Mechanism? Action, string? Attack,
         Essence? Effect, Trap_Behavior? Handler);
@@ -61,14 +61,28 @@ internal static class TrapDefinitions
             if (!All.ContainsKey(id)) throw root.Error($"標準の罠 {id} が必要です。抽選から外す場合は weight=0 にします。");
     }
 
-    internal static Trap? Roll(uint sample, int z, Placement location)
+    internal static Trap? Roll(uint sample, int z, Placement location, Game? world = null, bool pit = false)
     {
-        bool Eligible(Rule r) => z >= r.MinZ && z <= r.MaxZ && (r.Location == location || r.Location == Placement.Both);
+        bool Eligible(Rule r) => z >= r.MinZ && z <= r.MaxZ && (r.Location == location || r.Location == Placement.Both) &&
+            (r.Action != Mechanism.Pit || pit && location == Placement.Floor) &&
+            (r.Action != Mechanism.SpellBurst || world != null);
         int total = All.Values.Where(Eligible).Sum(r => r.Weight);
         if (total == 0) return null;
         int roll = (int)(sample % (uint)total);
         var r = All.Values.First(rule => Eligible(rule) && (roll -= rule.Weight) < 0);
-        return new() { Id = r.Id, Power = Math.Max(1, 5 + (int)(sample >> 8) % 4 + Math.Min(5, Math.Abs(z) / 8) + r.Bonus) };
+        Formula? spell = null;
+        if (r.Action == Mechanism.SpellBurst)
+        {
+            // A burst has no lingering field. Only inscribe a spell whose
+            // harmful components can take effect on impact.
+            var choices = Discipline.Spells(world!).Where(f => f.Offensive &&
+                f.Effects.All(d => d.When != Trigger.滞在) &&
+                f.Effects.Any(d => d.When == Trigger.接触 && Discipline.Harmful(d.Effect))).ToArray();
+            if (choices.Length == 0) return Roll(sample, z, location, null, pit);
+            spell = choices[(sample >> 5) % choices.Length];
+        }
+        return new() { Id = r.Id, Power = Math.Max(1, 5 + (int)(sample >> 8) % 4 + Math.Min(5, Math.Abs(z) / 8) + r.Bonus),
+            Spell = spell };
     }
 
     internal static void Notify(Game game, Actor victim, Trap trap, bool triggered)

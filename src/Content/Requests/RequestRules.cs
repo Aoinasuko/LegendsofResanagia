@@ -70,7 +70,7 @@ internal static class RequestRules
                 e.Only("id", "minGold", "maxGold", "goodwill", "bonusOneIn", "chance");
                 var kind = e.Choice<ErrandKind>("id");
                 int min = e.Number("minGold", 0, 100000);
-                if (kind is ErrandKind.Assignment or ErrandKind.Fish or ErrandKind.Courier or ErrandKind.Expedition || !BuiltIn.TryAdd(kind, new(min,
+                if (kind is ErrandKind.Assignment or ErrandKind.Fish or ErrandKind.Courier or ErrandKind.Expedition or ErrandKind.Flasia || !BuiltIn.TryAdd(kind, new(min,
                     e.Number("maxGold", min, 100000), e.Number("goodwill", 0, 100),
                     e.Number("bonusOneIn", 0, 10000), e.IntOr("chance", 100, 0, 100))))
                     throw e.Error($"依頼種別 {kind} が無効または重複しています。");
@@ -95,7 +95,7 @@ internal static class RequestRules
         string? item = e.IfPresent("item"), skill = e.IfPresent("skill"), reward = e.IfPresent("reward");
         var behavior = ModHooks.Bind<Request_Behavior>(e);
         if (item == null && (e.Attribute("count") != null || skill == null && behavior == null) ||
-            item != null && (behavior is Request_Courier or Request_Expedition || !ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind is Kind.Blood or Kind.Container) ||
+            item != null && (behavior is Request_Courier or Request_Expedition or Request_Flasia || !ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind is Kind.Blood or Kind.Container) ||
             skill != null && !ModApi.ActionSkills.Contains(skill) || skill == null && e.Attribute("level") != null ||
             reward != null && (!ItemDefinitions.All.TryGetValue(reward, out var prize) || prize.Materials.Length != 1 ||
                 prize.Kind is Kind.Blood or Kind.Wand or Kind.Weapon or Kind.Armor))

@@ -38,7 +38,7 @@
   <Def id="Drain" itemName="Mana Drain" />
   <Def id="Quake" itemName="Tremors" />
   <Def id="Vampire" itemName="Blood Drinking" />
-  <Def id="DragonBreath" itemName="Dragon Breath" />
+  <Def id="SoulBurn" name="SoulBurn" itemName="SoulBurn" description="Damages the struck body part regardless of resistance" />
   <Def id="Identify" itemName="Identification" />
   <Def id="Charge" itemName="Recharging" />
   <Def id="Douse" itemName="Quenching" />

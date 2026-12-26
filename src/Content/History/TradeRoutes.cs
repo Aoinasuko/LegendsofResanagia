@@ -52,7 +52,7 @@ internal static partial class Roads
         {
             A = a.Id,
             B = b.Id,
-            Year = g.Catalog.Count == 0 ? Math.Min(g.Year, 500) : g.Year,
+            Year = g.Catalog.Count == 0 ? Math.Min(g.Year, g.HistoryYears) : g.Year,
             Name = $"{a.Name}・{b.Name}街道",
             Points = [new(a.X, a.Y)]
         };

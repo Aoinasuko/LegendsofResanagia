@@ -2,29 +2,18 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    void InteractDirection(Keys key)
-    {
-        if (key == Keys.Escape) { CloseMenu(); return; }
-        var (dx, dy) = Direction(key);
-        if (dx == 0 && dy == 0 && key is not (Keys.NumPad5 or Keys.Decimal or Keys.OemPeriod)) return;
-        var target = g.Occupant(P.X + dx, P.Y + dy, P.Z);
-        if (target == null || !Sim.CanSee(g, target))
-        {
-            notice = Loc.T("Interaction.Empty");
-            return;
-        }
-        Meet(target);
-    }
-
     void NamePet(Actor pet)
     {
-        string previous = pet.DisplayName(g);
-        Prompt(Loc.T("Interaction.PetPrompt", previous), previous, 16, name =>
+        string previous = TargetName(pet);
+        // Only the given name is editable. A species label and its quotation
+        // marks must never become part of the name on a second rename.
+        string initial = ItemLevels.IsElite(pet) && !Perception.Hidden(g, pet) && P.Hallucination <= 0 ? pet.Name : previous;
+        Prompt(Loc.T("Interaction.PetPrompt", previous), initial, 16, name =>
         {
-            if (name.Length > 0 && name != previous)
+            if (name.Length > 0 && name != initial && name != previous)
             {
                 pet.Name = name;
-                g.Log(Loc.T("Interaction.Named", previous, name));
+                g.Log(Loc.T("Interaction.Named", previous, TargetName(pet)));
             }
             Meet(pet);
         }, () => Meet(pet));

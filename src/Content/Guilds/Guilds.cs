@@ -105,7 +105,7 @@ internal static class Guilds
             b.Goods.Clear();
             if (b.Order != "") b.Goods.Add(Spellcraft.Make(g, b.Order, b.Requested, rng.Next(1, 7)));
             foreach (var spell in Selection(g, b, rng, rule.Stock - b.Goods.Count))
-                b.Goods.Add(Spellcraft.Make(g, spell, rng.Next(2) == 0 ? Kind.Book : Kind.Scroll, rng.Next(1, 7)));
+                b.Goods.Add(Spellcraft.Make(g, spell, rng.Next(2) == 0 || !Discipline.CanInscribe(g, spell, Kind.Scroll) ? Kind.Book : Kind.Scroll, rng.Next(1, 7)));
             if (b.Order != "") g.Log(Loc.T("Log.Guilds.Restock.01", g.Site(b.SiteId)!.Name, rule.Name, b.Order));
             b.Order = "";
         }
@@ -150,7 +150,7 @@ internal static class Guilds
     public static bool Order(Game g, Branch b, string spell, Kind kind)
     {
         if (!Available(g, b, GuildService.Magic) || !Catalogue(g).Contains(spell) || b.Order != "" ||
-            kind is not (Kind.Book or Kind.Scroll) || !Pay(g, Rules[b.Guild].Fee)) return false;
+            kind is not (Kind.Book or Kind.Scroll) || !Discipline.CanInscribe(g, spell, kind) || !Pay(g, Rules[b.Guild].Fee)) return false;
         b.Order = spell;
         b.Requested = kind;
         g.Log(Loc.T("Log.Guilds.Order.03", spell, (kind == Kind.Book ? Loc.T("Log.Guilds.Order.01") : Loc.T("Log.Guilds.Order.02")), b.Delivery - Markets.Date(g)));
@@ -163,7 +163,7 @@ internal static class Guilds
         if (!Society.CanCarry(g.Player, [i])) { g.Log(Inventory.Full); return false; }
         if (!Pay(g, i.Price)) return false;
         b.Goods.Remove(i);
-        g.Player.Bag.Add(i);
+        g.Player.ReceiveItem(i);
         g.Log(i.Label + Loc.T("Log.Guilds.Buy.01"));
         return true;
     }
@@ -185,7 +185,7 @@ internal static class Guilds
 
     public static bool Purchase(Game g, Branch b, Actor a)
     {
-        if (!Available(g, b, GuildService.Fence) || !b.People.Contains(a) || !Family.Adult(a)) return false;
+        if (!Available(g, b, GuildService.Fence) || !b.People.Contains(a) || !Family.OfAge(a)) return false;
         var p = g.Player;
         for (int y = p.Y - 1; y <= p.Y + 1; y++)
             for (int x = p.X - 1; x <= p.X + 1; x++)
@@ -226,7 +226,8 @@ public static partial class Society
         Family.Person(g, a);
         a.Attack = 5 + rank * 4 + rng.Next(3);
         a.Defense = 2 + rank * 2;
-        a.Level = 1 + rank * 10;
+        a.Level = ItemLevels.BaseLevel(a, race) + rank * 10;
+        CreatureGrowth.Initialize(g, a, race);
         Faiths.Assign(g, a);
         g.State = saved;
         return a;

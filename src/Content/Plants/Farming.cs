@@ -78,11 +78,11 @@ internal static partial class Farming
         yield return (p.X, p.Y);
         for (int y = p.Y - 1; y <= p.Y + 1; ++y)
             for (int x = p.X - 1; x <= p.X + 1; ++x)
-                if ((x != p.X || y != p.Y) && g.Inside(x, y)) yield return (x, y);
+                if ((x != p.X || y != p.Y) && Society.CanReachGround(g, x, y, 0)) yield return (x, y);
     }
 
     public static bool Clear(Game g, int x, int y) =>
-        g.Player.Distance(x, y, 0) <= 1 && g.Inside(x, y) && Soil(g.At(x, y)) &&
+        Society.CanReachGround(g, x, y, 0) && Soil(g.At(x, y)) &&
         !Cooking.Burning(g, x, y, 0) && !g.Plots.ContainsKey(Game.Index(x, y, 0)) &&
         At(g, x, y, 0) == null;
 
@@ -150,7 +150,7 @@ internal static partial class Farming
         return true;
     }
 
-    static bool Reach(Game g, Stand stand) => g.Player.Alive && g.Player.Distance(stand.X, stand.Y, 0) <= 1 &&
+    static bool Reach(Game g, Stand stand) => g.Player.Alive && Society.CanReachGround(g, stand.X, stand.Y, 0) &&
         At(g, stand.X, stand.Y, 0) == stand;
 
     public static bool LocalWater(Game g) => Nearby(g).Any(c =>
@@ -206,7 +206,7 @@ internal static partial class Farming
         {
             var item = i < count ? Flora.Harvest(g, plant) : Flora.Seed(g, plant);
             item.Stolen = owner != null || stand.Plot?.Stolen == true;
-            p.Bag.Add(item);
+            p.ReceiveItem(item);
         }
         Talents.Train(g, p, stand.Plot == null ? Talent.採食 : Talent.農業);
         g.Log(Loc.T("Log.Farming.Reap.02", plant.Name, count, seed.Name, seeds));

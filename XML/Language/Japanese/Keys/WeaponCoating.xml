@@ -1,0 +1,14 @@
+<Language>
+  <Text key="Coat.Weapon">武器に塗る</Text>
+  <Text key="Coat.Nerve">麻痺毒</Text>
+  <Text key="Coat.Targets">武器や矢に塗る</Text>
+  <Text key="Coat.NoTarget">薬を塗っていない近接武器か矢が必要だ。</Text>
+  <Text key="Coat.NoVial">塗る薬を持っていない。</Text>
+  <Text key="Coat.Uses">武器技能 Lv{0}  命中{1}回で剥がれる。</Text>
+  <Text key="Coat.Invalid">この薬は武器や矢に塗れない。</Text>
+  <Text key="Coat.NoContact">命中時に発動する成分がない。</Text>
+  <Text key="Coat.Done">{0}に{1}を塗った。残り{2}回。</Text>
+  <Text key="Coat.WornOff">{0}の薬が剥がれた。</Text>
+  <Text key="Coat.ArrowHit">矢の{0}</Text>
+  <Text key="Coat.WeaponHit">武器に塗った{0}</Text>
+</Language>

@@ -44,15 +44,14 @@ internal static class Journals
     {
         page.Entries = null;
         page.Formula = null;
+        page.ReadCount = 0;
         page.Effect = "白紙";
-        page.Name = page.Appearance = "白紙";
         page.Identified = true;
         page.Price = 1;
         page.Power = 0;
         page.Recipe = "";
         page.Rarity = Rarity.Common;
-        if (page.Kind != Kind.Scroll) return;
-        page.BaseId = "blankScroll";
+        page.BaseId = page.Kind == Kind.Book ? "blankBook" : "blankScroll";
         page.Name = page.Appearance = ItemDefinitions.All[page.BaseId].Name;
     }
 

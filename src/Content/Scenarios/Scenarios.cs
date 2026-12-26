@@ -18,7 +18,7 @@ internal static class Scenarios
 {
     internal enum Goal { Boss, Hunt, Item, Gold, Towns, Skill, Custom }
     internal sealed record Story(string Id, string Name, char Glyph, Goal Objective, string? Target, int Count, string? Reward,
-        string Background, string Welcome, string Title, string Speech, string Ending, string Log, string History, string Event,
+        string Background, string? Welcome, string Title, string Speech, string Ending, string Log, string History, string Event,
         Scenario_Behavior? Handler);
     internal static string Default { get; private set; } = "resanagia";
     internal static readonly List<Story> All = [];
@@ -55,7 +55,7 @@ internal static class Scenarios
             }
             All.Add(new(id, Loc.Xml("Scenarios", id, "name", e.Required("name")),
                 e.Attribute("glyph") == null ? '@' : e.Glyph(), goal, target,
-                e.IntOr("count", 1, 1, goal == Goal.Skill ? 99 : 100000000), reward, Key("background"), Key("welcome"),
+                e.IntOr("count", 1, 1, goal == Goal.Skill ? 99 : 100000000), reward, Key("background"), e.Attribute("welcome") == null ? null : Key("welcome"),
                 Key("title"), Key("speech"), Key("ending"), Key("log"), Key("history"), Key("event"),
                 ModHooks.Bind<Scenario_Behavior>(e)));
         }
@@ -90,7 +90,7 @@ internal static class Scenarios
         if (s.Reward != null)
         {
             var gift = ModApi.CreateItem(game, s.Reward);
-            if (Society.CanCarry(game.Player, [gift])) game.Player.Bag.Add(gift);
+            if (Society.CanCarry(game.Player, [gift])) game.Player.ReceiveItem(gift);
             else Society.DropAt(game, game.Player, gift);
         }
         game.Log(Loc.T(s.Log));

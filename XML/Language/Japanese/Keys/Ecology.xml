@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Race.Kind">　種族 {0}</Text>
+  <Text key="Race.Mixed">　血統 {0}</Text>
+  <Text key="Race.Maturity">{0}は成長し、{1}歳になった。</Text>
+  <Text key="Race.Infant">{0}は幼児期を迎えた。</Text>
+  <Text key="Race.Courtship">{0}と{1}は互いに惹かれ、熱い一夜を過ごした。</Text>
+  <Text key="Race.NymphBirth">{0}と{1}の間に、{2}の子が生まれた。</Text>
+  <Text key="EggOrder.Meal">明日の朝食に卵が足りません。新しい卵を届けてください。</Text>
+  <Text key="EggOrder.Dragon">祝いの席にドラゴンの卵を使いたいのです。</Text>
+</Language>

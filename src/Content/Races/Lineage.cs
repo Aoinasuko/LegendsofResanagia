@@ -110,14 +110,17 @@ internal static partial class Family
             int wedding = rng.Next(first, Math.Min(first + 5, g.Year));
             SetBond(g, a, b, friendship);
             Wedding(g, a, b, wedding);
-            var child = people.FirstOrDefault(c => c != a && c != b && c.Role == Role.Resident &&
-                c.Facility == Facility.Home && g.Year - Years(c) + 12 > wedding);
-            if (child == null) return;
-            int birth = g.Year - Years(child) + 12;
             var mother = a.Sex == Sex.Female ? a : b;
             var father = mother == a ? b : a;
-            Inherit(g, child, Combine(mother, father, rng));
-            child.BornOn = birth * 120;
+            var line = Combine(mother, father, rng);
+            var stages = Races[line.Primary].Timing;
+            int BirthDate(Actor c) => (g.Year - Years(c) + stages.AdultAge) * 120 - stages.Youth;
+            var child = people.FirstOrDefault(c => c != a && c != b && c.Role == Role.Resident &&
+                c.Facility == Facility.Home && Years(c) >= stages.AdultAge && BirthDate(c) / 120 > wedding);
+            if (child == null) return;
+            Inherit(g, child, line);
+            child.BornOn = BirthDate(child);
+            int birth = child.BornOn / 120;
             a.ChildCount++; b.ChildCount++;
             SetBond(g, a, child, 100); SetBond(g, b, child, 100);
             g.History.Add(new(birth, HistoryStories.Compose(g, birth, "Birth", town.Name, a.Name, b.Name, child.Name), town.Id));

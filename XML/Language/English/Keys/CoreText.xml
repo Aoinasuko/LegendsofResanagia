@@ -3,6 +3,7 @@
   <Text key="Relics.Ancient">Antiquity</Text>
   <Text key="Relics.Year">Year {0}</Text>
   <Text key="Text.Museum.Register.01">{0}   {1}</Text>
+  <Text key="Text.Preferences.Load.01">Some shortcuts are invalid. Check your key bindings.</Text>
   <Text key="Text.Gear.Label.01">Right hand</Text>
   <Text key="Text.Gear.Label.02">Left hand</Text>
   <Text key="Text.Gear.Label.03">Shield</Text>
@@ -18,7 +19,7 @@
   <Text key="Text.Gear.SlotLabel.01">Two-handed</Text>
   <Text key="Text.Gear.Details.01">Two-handed</Text>
   <Text key="Text.Gear.Details.02">One-handed</Text>
-  <Text key="Text.Gear.Details.03">  [f] Range {0}</Text>
+  <Text key="Text.Gear.Details.03">  Range {0}</Text>
   <Text key="Text.Gear.Details.04">  Slashing</Text>
   <Text key="Text.Gear.Details.05">  Blunt</Text>
   <Text key="Text.Gear.Details.06">Either ring finger</Text>

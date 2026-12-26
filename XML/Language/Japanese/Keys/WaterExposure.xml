@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Water.OilLost">{0}の油が落ちた。</Text>
+  <Text key="Water.Wear">{0}の武具が{1}点、水で傷んだ。</Text>
+  <Text key="Water.Plain">水</Text>
+  <Text key="Water.Tainted">毒液</Text>
+</Language>

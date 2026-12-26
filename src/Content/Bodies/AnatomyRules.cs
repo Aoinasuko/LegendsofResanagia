@@ -55,6 +55,7 @@ internal static class AnatomyRules
 
     public static bool Failing(Actor a) => Failures(a) > 0;
     public static int LossPerTurn(Actor a) => Failures(a) * (((a.HasVitality ? a.MaxVitalHp : a.MaxHp[1]) + 4) / 5);
+    public static int LossPerTurn(Game? g, Actor a) => g?.IncomingDamage(a, LossPerTurn(a)) ?? LossPerTurn(a);
 
     public static IEnumerable<int> Harvest(Actor a) => Enumerable.Range(0, a.Hp.Length)
         .Where(i => a.Hp[i] > 0 && PartRules.Of(a, i).Harvest);

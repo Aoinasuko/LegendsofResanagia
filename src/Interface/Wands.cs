@@ -4,18 +4,34 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    void WandActions(Item wand, int index, string details, List<Row> actions)
+    static bool ZapSource(Item item) => item.Kind == Kind.Wand && !Markets.Unpaid(item) &&
+        item.Formula is { Spell: true };
+
+    void ZapMenu()
+    {
+        var choices = P.Bag.Where(ZapSource).Select(wand =>
+        {
+            bool infinite = Wonders.InfiniteWand(wand);
+            bool ready = infinite || wand.Charges > 0;
+            string charges = !wand.Identified ? "" : infinite ? Loc.T("Eternal.Charges") :
+                Loc.T("UI.UseItems.Include.03", wand.Charges, wand.MaxCharges);
+            void Zap()
+            {
+                if (wand.Identified) AimSpell(wand.Formula!, wand, ResumeItemMenu());
+                else TryItem(wand, () => Society.Use(g, wand));
+            }
+            bool enabled = ready || !wand.Identified;
+            return new Row(Symbol(wand) + " " + wand.Label + charges, ItemText(wand, true),
+                enabled ? Zap : null, enabled ? Hue(wand) : Dim, ItemOnly: true, SortItem: wand);
+        }).ToList();
+        if (choices.Count == 0) { g.Log(Loc.T("Zap.Empty")); return; }
+        Open(Loc.T("UI.UseItems.UseVerb.04"), choices);
+    }
+
+    void WandChargeAction(Item wand, int index, List<Row> actions)
     {
         void Back() => ItemMenu(wand, index);
-        bool infinite = Wonders.InfiniteWand(wand);
-        bool ready = infinite || wand.Charges > 0;
-        string action = infinite ? Loc.T("Eternal.Wand") : Loc.T("UI.Wands.WandActions.01", wand.Charges, wand.MaxCharges);
-        string hint = infinite ? "Eternal.Aim" : ready ? "UI.Wands.WandActions.02" : "UI.Wands.WandActions.03";
-        string notes = ready && wand.Formula is { } spell && Effect_Enhance.Targeted(spell)
-            ? details : Loc.T(hint) + "\n\n" + details;
-        actions.Add(new(action, notes,
-            ready ? () => AimSpell(wand.Formula!, wand, Back) : null, ready ? Aqua : Dim));
-        if (Wands.NeedsCharge(wand) && KnowsSpell(Wands.ChargeSpell))
+        if (wand.Identified && Wands.NeedsCharge(wand) && KnowsSpell(Wands.ChargeSpell))
         {
             bool canCharge = CanCast(Wands.ChargeSpell);
             actions.Add(new(Loc.T("UI.Wands.WandActions.04", StockLabel(Wands.ChargeSpell), CastPrice(Talents.Cost(P, Wands.ChargeSpell))),
@@ -50,9 +66,10 @@ internal sealed partial class Adventure
         string method = mage != null ? Loc.T("UI.Wands.ChargeMenu.01") : scroll != null ? Loc.T("UI.Wands.ChargeMenu.02") : Loc.T("UI.Wands.ChargeMenu.03");
         var options = P.Bag.Where(Wands.NeedsCharge).Select(w =>
             new Row($"{w.Charges}/{w.MaxCharges}    {w.Label}" + (mage != null ? $"   {Wands.Price(w)} G" : ""),
-                ChargeNotes(w, scroll, mage), () => Act(() => Wands.Recharge(g, P, w, scroll, mage)), Hue(w))).ToList();
+                ChargeNotes(w, scroll, mage), () => Act(() => Wands.Recharge(g, P, w, scroll, mage)), Hue(w),
+                SortItem: w, SortPrice: mage != null ? Wands.Price(w) : null)).ToList();
         if (options.Count == 0)
-            options.Add(new(Loc.T("UI.Wands.ChargeMenu.04"), Loc.T("UI.Wands.ChargeMenu.05"), cancel));
+            options.Add(new(Loc.T("UI.Wands.ChargeMenu.04"), "", cancel));
         Open(Loc.T("UI.Wands.ChargeMenu.06", method), options, cancel);
     }
 }

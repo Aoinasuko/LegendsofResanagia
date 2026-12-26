@@ -129,7 +129,8 @@ internal static partial class Flora
 
         var biomes = BiomeData.All.Select(row => row.Key).Where(b => b != Biome.Ocean).ToArray();
         rng.Shuffle(biomes);
-        bool Preferred(Essence id) => SharedEffects.Of(id).Pool == 100 || SharedEffects.Admitted(id, rng.Next(100));
+        bool Preferred(Essence id) => SharedEffects.Allows(id, EffectSource.Plant) &&
+            (SharedEffects.Of(id).Pool == 100 || SharedEffects.Admitted(id, rng.Next(100)));
         // Shuffled decks avoid exhausting the name pool or retrying forever.
         var decks = endings.Select(suffixes =>
         {
@@ -148,9 +149,9 @@ internal static partial class Flora
             var effect = type switch
             {
                 0 when rng.Next(3) != 0 && Preferred(Essence.Food) => Essence.Food,
-                1 when rng.Next(3) == 0 => SharedEffects.Draw(rng, SharedEffects.Pool.Take((int)Essence.Food)) ?? SharedEffects.Pick(rng, SharedEffects.RawPlants),
+                1 when rng.Next(3) == 0 => SharedEffects.Draw(rng, SharedEffects.Pool.Take((int)Essence.Food), EffectSource.Plant) ?? SharedEffects.Pick(rng, SharedEffects.RawPlants, EffectSource.Plant),
                 2 when rng.Next(3) == 0 && Preferred(Essence.Poison) => Essence.Poison,
-                _ => SharedEffects.Pick(rng, SharedEffects.RawPlants)
+                _ => SharedEffects.Pick(rng, SharedEffects.RawPlants, EffectSource.Plant)
             };
             bool detox = effect == Essence.Poison && rng.Next(3) < (type == 2 ? 2 : 1);
             int touch = rng.Next(100) < (type == 0 ? 4 : 16) ? rng.Next(2, 9) : 0;

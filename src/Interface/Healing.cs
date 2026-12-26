@@ -21,11 +21,11 @@ internal sealed partial class Adventure
         return AnatomyRules.Prosthetic(a, i) ? Aqua : Paper;
     }
 
-    static string FailureWarning(Actor a)
+    string FailureWarning(Actor a)
     {
         if (!a.Alive || !AnatomyRules.Failing(a)) return "";
         string gauge = a.HasVitality ? Loc.T("UI.Healing.FailureWarning.01") : Loc.T("UI.Healing.FailureWarning.02");
-        return Loc.T("UI.Healing.FailureWarning.03", gauge, AnatomyRules.LossPerTurn(a), gauge);
+        return Loc.T("UI.Healing.FailureWarning.03", gauge, AnatomyRules.LossPerTurn(g, a), gauge);
     }
 
     static string LossAdvice(Actor a, int i)
@@ -41,11 +41,11 @@ internal sealed partial class Adventure
     string InjuryLabel(Wound w)
     {
         string condition = w.Permanent ? Loc.T("UI.Healing.InjuryLabel.01") : w.Bleeding && P.Hp[w.Slot] > 0 ? Loc.T("UI.Healing.InjuryLabel.02") : "";
-        return $"{Loc.Label(Sim.BodyPart(P, w.Slot))}    {w.Name}    −{w.Loss} HP{condition}";
+        return $"{Loc.Label(Sim.BodyPart(P, w.Slot))}    {Loc.Label(w.Name)}    −{w.Loss} HP{condition}";
     }
 
     string InjuryDetail(Wound w) =>
-        Loc.T("UI.Healing.InjuryDetail.01", w.Source, Math.Max(0, g.Turn - w.Turn) * Game.MinutesPerTurn) +
+        Loc.T("UI.Healing.InjuryDetail.01", Loc.Label(w.Source), Math.Max(0, g.Turn - w.Turn) * Game.MinutesPerTurn) +
         $"{Loc.Label(Sim.BodyPart(P, w.Slot))}    HP {P.Hp[w.Slot]}/{P.MaxHp[w.Slot]}\n\n" +
         (w.Permanent ? Loc.T("UI.Healing.InjuryDetail.02") :
          w.Bleeding && P.Hp[w.Slot] > 0 ? Loc.T("UI.Healing.InjuryDetail.03") :

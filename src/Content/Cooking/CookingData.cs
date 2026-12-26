@@ -51,7 +51,7 @@ internal static partial class Cooking
         bossCorpseMultiplier = root.IntOr("bossCorpseMultiplier", 3, 1, 100);
         bossCorpsePerLevel = root.IntOr("bossCorpsePerLevel", 10, 1, 999);
         supplies.Clear(); foods.Clear(); wild.Clear(); inedible.Clear(); dishes.Clear();
-        string[] types = ["肉", "魚", "パン", "野菜", "木の実"];
+        string[] types = ["肉", "魚", "パン", "野菜", "木の実", "卵"];
         string[] Words(XElement e, string key) => e.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         foreach (var e in root.Elements())
         {
@@ -90,7 +90,8 @@ internal static partial class Cooking
                     break;
                 case "Recipe":
                     e.Only("id", "name", "types", "spice", "bonus", "minLevel", "count", "class");
-                    Dish dish = new(e.Required("id"), e.Required("name"), Words(e, "types"), e.Required("spice"), e.Number("bonus", 25, 80),
+                    string id = e.Required("id");
+                    Dish dish = new(id, Loc.Xml("Cooking", id, "name", e.Required("name")), Words(e, "types"), e.Required("spice"), e.Number("bonus", 25, 80),
                         e.IntOr("count", 1, 1, 10), e.IntOr("minLevel", 1, 1, 99), ModHooks.Bind<Recipe_Behavior>(e));
                     if (dish.Types.Length != 2 || !dish.Types.All(types.Contains) ||
                         dishes.Values.Any(d => d.Spice == dish.Spice && d.Types.Order().SequenceEqual(dish.Types.Order())) ||
@@ -139,7 +140,7 @@ internal static partial class Cooking
             int year = rng.Next(Math.Max(1, origin.Founded), Math.Max(1, g.Year - 1) + 1);
             Record(g, origin, d, year, d.Bonus + rng.Next(6));
         }
-        for (int year = 25; year < Math.Min(g.Year, 501); year += 25)
+        for (int year = 25; year < Math.Min(g.Year, g.HistoryYears + 1); year += 25)
             Improve(g, year);
         g.Recipes = g.Recipes.OrderBy(r => r.Year).ToList();
         g.History = g.History.OrderBy(c => c.Year).ToList();

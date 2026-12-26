@@ -4,9 +4,10 @@
   <Effect id="ShatterGear" name="装備破壊" itemName="装備破壊" element="物理" harmful="true" risk="4" pool="30" description="装備中の武具を一つ破損させる。唯一品は壊れない" />
   <Effect id="InstantHeal" name="即時回復" itemName="全快" element="神聖" harmful="false" risk="1" pool="30" description="凍傷を含む傷と全体HPを全快する。欠損は残る" />
   <Effect id="InstantDeath" name="即死" itemName="即死" element="混沌" harmful="true" risk="5" pool="30" description="耐性で防げなければ命を失う" />
-  <Effect id="DeathClock" name="死の宣告" itemName="死兆" element="毒" harmful="true" risk="5" pool="30" description="肉体のある生物は威力と同じターン後に死亡する。上限60。解呪で解除できる" />
+  <Effect id="DeathClock" name="死の宣告" itemName="死兆" element="毒" harmful="true" risk="5" pool="30" description="肉体のある生物は威力と同じターン後に死亡する。上限60。浄化で解除できる" />
   <Effect id="EraseSpecies" name="種族消滅" itemName="根絶" element="混沌" harmful="true" risk="5" pool="30" description="同じ階の中心から3マス以内にいる指定種族を消滅させる。遺体は残らない" />
-  <Effect id="BreakCurse" name="解呪" itemName="解呪" element="神聖" harmful="false" risk="1" pool="100" description="死の宣告、筋萎縮、熱病、再生封じをまとめて解く" />
+  <Effect id="BreakCurse" name="解呪" itemName="解呪" element="神聖" harmful="false" risk="1" pool="100" sources="Spell Wand Scroll" description="装備中の品と持ち物にかかった呪いを解く。容器の中も清める" />
+  <Effect id="Purify" name="浄化" itemName="浄化" element="神聖" harmful="false" risk="1" pool="100" description="死の宣告、筋萎縮、熱病、再生封じをまとめて解く" />
   <Effect id="Staunch" name="止血縫合" itemName="止血" element="物理" harmful="false" risk="1" pool="100" description="傷の深さを変えずに出血を全て止める" />
   <Effect id="PurgeStone" name="石解き" itemName="石解き" element="神聖" harmful="false" risk="1" pool="100" description="石化を解き、残っていた時間を守護に変える" />
   <Effect id="DeepScar" name="傷の凍結" itemName="凍結" element="氷結" harmful="true" risk="3" pool="60" description="最も深い自然治癒可能な傷を、治療が必要な凍傷に変える" />

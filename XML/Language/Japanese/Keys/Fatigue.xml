@@ -1,7 +1,7 @@
 <Language>
   <Text key="Fatigue.Collapse">疲れ果て、その場で眠り込んだ！</Text>
   <Text key="Fatigue.Companion">{0}は疲れ果て、眠り込んだ。</Text>
-  <Text key="Fatigue.Wake">{0}分眠り、すっかり疲れが取れた。</Text>
-  <Text key="Fatigue.Low">疲れゲージが残り{0}%。安全な場所で休もう。</Text>
-  <Text key="Fatigue.Stop">眠気が強い。休息が必要だ。</Text>
+  <Text key="Fatigue.Wake">{0}分眠った。すっかり疲れが取れた。</Text>
+  <Text key="Fatigue.Low">まぶたが重い。疲れゲージは残り{0}%だ。</Text>
+  <Text key="Fatigue.Stop">眠くてたまらない。</Text>
 </Language>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="order.left.01" text="At the well? You're after the red bucket." />
+  <Def id="order.left.02" text="We line up by height for the fair. Hats off, mind you." />
+  <Def id="order.left.03" text="Borrow a book, put it back on its shelf. Leave the ribbon in." />
+  <Def id="order.left.04" text="I wish my hens would keep quiet till the morning bell." />
+  <Def id="order.left.05" text="I wish folk wouldn't leave carts in the middle of the road." />
+  <Def id="order.left.06" text="We've all got our places at the table. Even the cat." />
+  <Def id="order.left.07" text="We take turns sweeping the square. Tomorrow it's my turn." />
+  <Def id="order.left.08" text="Got my pot back today. Third day, just as promised." />
+  <Def id="order.left.09" text="Packhorses go first on a bridge. Someone ought to tell the horses." />
+  <Def id="order.left.10" text="For fair shares of bread, whoever cuts picks last." />
+  <Def id="order.right.01" text="I came in through the window yesterday. Makes a nice change." />
+  <Def id="order.right.02" text="Halfway through the festival I started drumming my own beat." />
+  <Def id="order.right.03" text="Who says your socks have to match?" />
+  <Def id="order.right.04" text="I think I'll have my sweets first tonight." />
+  <Def id="order.right.05" text="They turned the inn sign upside down. Business picked right up." />
+  <Def id="order.right.06" text="I let the plow wander a bit. Now our field's a maze." />
+  <Def id="order.right.07" text="You end up in the funniest places when you wander at will." />
+  <Def id="order.right.08" text="The older the song, the more I want to make up another verse." />
+  <Def id="order.right.09" text="I give my dog a new name every day. He answers to them all." />
+  <Def id="order.right.10" text="I fancied a dance. A broom makes a fine partner." />
+  <Def id="diligence.left.01" text="I hone my knives first thing. A keen edge makes all the difference." />
+  <Def id="diligence.left.02" text="I turned the hay three times. It's dry to the core." />
+  <Def id="diligence.left.03" text="I keep a diary every day, even if it's just one line." />
+  <Def id="diligence.left.04" text="An uneven stitch bothers me even on the lining." />
+  <Def id="diligence.left.05" text="Tomorrow's wood is split. Just the billhook left to oil." />
+  <Def id="diligence.left.06" text="I weigh the salt every time. That way it tastes right." />
+  <Def id="diligence.left.07" text="A hundred practice swings. If I lose count, I start over." />
+  <Def id="diligence.left.08" text="I get more done if I beat the rooster out of bed." />
+  <Def id="diligence.left.09" text="Another page in my ledger. Every last coin accounted for." />
+  <Def id="diligence.left.10" text="On rainy days I smooth the tool handles till they fit my hand." />
+  <Def id="diligence.right.01" text="Bed hair? That's what hats are for." />
+  <Def id="diligence.right.02" text="I season by feel. Today's stew tastes a bit like the sea." />
+  <Def id="diligence.right.03" text="Frayed cuff? Just roll it up." />
+  <Def id="diligence.right.04" text="I'll sweep when company comes. They can lend a hand." />
+  <Def id="diligence.right.05" text="Shelf leans a bit, but things stay put. Mostly." />
+  <Def id="diligence.right.06" text="When did I sow those seeds? Maybe the sprouts will remind me." />
+  <Def id="diligence.right.07" text="I'll let the washing enjoy another night in the breeze." />
+  <Def id="diligence.right.08" text="Can't be bothered to slice the jerky. I just gnaw on the end." />
+  <Def id="diligence.right.09" text="Three things on the shopping list. Remembering two is pretty good." />
+  <Def id="diligence.right.10" text="I meant to do it after my nap. Is it evening already?" />
+  <Def id="courage.left.01" text="I hate wells at night. Feels like someone's looking up at me." />
+  <Def id="courage.left.02" text="One thump in the loft and I'm under the covers till dawn." />
+  <Def id="courage.left.03" text="That dog's wagging its tail, but look at those teeth..." />
+  <Def id="courage.left.04" text="Keep this quiet. I screamed at my own shadow." />
+  <Def id="courage.left.05" text="Every thunderclap makes me wish for two more hands over my ears." />
+  <Def id="courage.left.06" text="I hurry straight over bridges. Never look down." />
+  <Def id="courage.left.07" text="Wasn't that old suit of armor facing the other way?" />
+  <Def id="courage.left.08" text="There's a spider in the woodshed. Cold supper tonight." />
+  <Def id="courage.left.09" text="When I'm home alone I line up big boots by the door." />
+  <Def id="courage.left.10" text="I whistle on dark roads. What if something whistles back?" />
+  <Def id="courage.right.01" text="Nothing beats sunrise from the rooftop." />
+  <Def id="courage.right.02" text="Next fair I'm jumping through two hoops of fire in a row." />
+  <Def id="courage.right.03" text="When the horse bolted I was first to grab the reins." />
+  <Def id="courage.right.04" text="It's always my job to take down the beehive." />
+  <Def id="courage.right.05" text="I like a swaying rope bridge. Feels like being at sea." />
+  <Def id="courage.right.06" text="For arm wrestling I always pick the toughest one first." />
+  <Def id="courage.right.07" text="Lost in the woods at night? I'd sing till morning." />
+  <Def id="courage.right.08" text="As a child I was always first off the cliff into the river." />
+  <Def id="courage.right.09" text="I climbed out of an old well one-handed, cat in the other arm." />
+  <Def id="courage.right.10" text="If I meet a ghost I'll ask if the dead still get hungry." />
+  <Def id="patience.left.01" text="Give me a fishing line and I'll happily spend half a day waiting." />
+  <Def id="patience.left.02" text="No pears again this year. I'm looking forward to the next." />
+  <Def id="patience.left.03" text="I like teasing a tangle apart, one thread at a time." />
+  <Def id="patience.left.04" text="Tell me one more tale while the beans soften." />
+  <Def id="patience.left.05" text="Wait out a shower long enough and even the drops on leaves are fun." />
+  <Def id="patience.left.06" text="Three years of my brother's piping and I can tell which tune it is." />
+  <Def id="patience.left.07" text="It took a month, but I found every shard of that broken bowl." />
+  <Def id="patience.left.08" text="At my old dog's pace I notice every flower by the road." />
+  <Def id="patience.left.09" text="I hold the wick steady and wait for the wax to set." />
+  <Def id="patience.left.10" text="I can start over as often as I like. Knitting won't run away." />
+  <Def id="patience.right.01" text="Muddy boots again! I just mopped that floor!" />
+  <Def id="patience.right.02" text="That rotten fly buzzed in my ear all night!" />
+  <Def id="patience.right.03" text="Someone cut in line this morning. I'm still hoarse." />
+  <Def id="patience.right.04" text="Who put sugar in the salt jar?" />
+  <Def id="patience.right.05" text="Wet firewood! I'll catch fire before these logs do." />
+  <Def id="patience.right.06" text="One more squeak and I'll drown that weathercock in oil!" />
+  <Def id="patience.right.07" text="It makes my blood boil when someone yawns halfway through a story." />
+  <Def id="patience.right.08" text="Another broken lace! I'll go barefoot!" />
+  <Def id="patience.right.09" text="Half price? I've been stirring this stew all morning!" />
+  <Def id="patience.right.10" text="Blast it! One bit of straw down my back and I can't reach it!" />
+  <Def id="sociability.left.01" text="Tell me about your travels. I like a long story." />
+  <Def id="sociability.left.02" text="Every new chair makes our table a little livelier." />
+  <Def id="sociability.left.03" text="One lap of the market and I've made five new friends." />
+  <Def id="sociability.left.04" text="Even shelling peas is fun with company." />
+  <Def id="sociability.left.05" text="We add a verse to our drinking song with every new baby." />
+  <Def id="sociability.left.06" text="Glad you came by. I was just looking for someone to talk to." />
+  <Def id="sociability.left.07" text="Even the folk across the street joined in last night. Quite a singalong!" />
+  <Def id="sociability.left.08" text="What shall I call you? I envy people with nicknames." />
+  <Def id="sociability.left.09" text="I still trade letters with the folk I met on the road." />
+  <Def id="sociability.left.10" text="Think my good morning carried three doors down?" />
+  <Def id="sociability.right.01" text="My voice cracks in a crowd. Just us two is fine." />
+  <Def id="sociability.right.02" text="Oh, was it me you waved at earlier?" />
+  <Def id="sociability.right.03" text="I like to watch the fair from a little way off." />
+  <Def id="sociability.right.04" text="I know one shady spot where I can sit alone." />
+  <Def id="sociability.right.05" text="By the time I thought of a greeting, they'd gone." />
+  <Def id="sociability.right.06" text="What do you talk about while seeing someone to the door?" />
+  <Def id="sociability.right.07" text="You can sit here. I hope you don't mind the quiet." />
+  <Def id="sociability.right.08" text="I can enjoy supper in a quiet corner of the hall." />
+  <Def id="sociability.right.09" text="I'm quite talkative in letters." />
+  <Def id="sociability.right.10" text="Sing in public? Oh dear. They'd hear me down the well." />
+  <Def id="assertion.left.01" text="The crust is the best part of the loaf. I stand by that." />
+  <Def id="assertion.left.02" text="My hand goes up first at meetings. I've plenty to say." />
+  <Def id="assertion.left.03" text="I said we ought to have red flags for the fair. Three times!" />
+  <Def id="assertion.left.04" text="Leave the directions to me. I like walking in front." />
+  <Def id="assertion.left.05" text="Our wine is the best. I'll hear any objections." />
+  <Def id="assertion.left.06" text="I'm going as a dragon this year. I don't care what anyone says." />
+  <Def id="assertion.left.07" text="The price was wrong, so I called the shopkeeper over." />
+  <Def id="assertion.left.08" text="I'll lead the next dance. Watch my steps." />
+  <Def id="assertion.left.09" text="Blue for the fence, I say. I've even got the brushes ready." />
+  <Def id="assertion.left.10" text="I don't like the end of that song. I'd bring the sailor home." />
+  <Def id="assertion.right.01" text="Any seat will do. I'll take what's left." />
+  <Def id="assertion.right.02" text="My favorite color? That green everyone picked is nice enough." />
+  <Def id="assertion.right.03" text="I left it to the others to choose the act for the fair." />
+  <Def id="assertion.right.04" text="That second verse was a little off. Oh well." />
+  <Def id="assertion.right.05" text="Sugar in my tea? However you all take it, please." />
+  <Def id="assertion.right.06" text="I'll set out whenever suits you." />
+  <Def id="assertion.right.07" text="I'd have liked the window, but this is fine." />
+  <Def id="assertion.right.08" text="I wrote my thoughts down. Never did hand them in." />
+  <Def id="assertion.right.09" text="I let my brother name the horse. My idea was rather long." />
+  <Def id="assertion.right.10" text="I'll take the little one. Really, that's plenty." />
+  <Def id="generosity.left.01" text="I always bake extra loaves. I like giving them away." />
+  <Def id="generosity.left.02" text="I open my best bottle when a friend sets out." />
+  <Def id="generosity.left.03" text="I lent a traveler my cloak in the rain. They thanked me with a song." />
+  <Def id="generosity.left.04" text="The children line up whenever I've fruit to spare. They always know." />
+  <Def id="generosity.left.05" text="I loosen my purse strings for a celebration. Every time." />
+  <Def id="generosity.left.06" text="I gave the old dog a blanket. You should see him asleep!" />
+  <Def id="generosity.left.07" text="We shared the seeds so flowers would bloom on both sides of the street." />
+  <Def id="generosity.left.08" text="When times are hard, I don't keep score." />
+  <Def id="generosity.left.09" text="I gave a friend some shoes. Now we walk together every morning." />
+  <Def id="generosity.left.10" text="The sweeter the peach, the more I want someone else to taste it." />
+  <Def id="generosity.right.01" text="Two old shirts make a fine pillowcase." />
+  <Def id="generosity.right.02" text="Save your candle ends. Soon you'll have a whole candle." />
+  <Def id="generosity.right.03" text="I feel quite rich making broth out of vegetable scraps." />
+  <Def id="generosity.right.04" text="I close my purse three times before I part with a coin." />
+  <Def id="generosity.right.05" text="I patched the crack in my pot. Good for five more years." />
+  <Def id="generosity.right.06" text="I turn in at dusk. Saves lamp oil." />
+  <Def id="generosity.right.07" text="I've lost count of the soles I've put on these boots." />
+  <Def id="generosity.right.08" text="Yesterday's hard bread is a feast dipped in soup." />
+  <Def id="generosity.right.09" text="I smooth out wrapping paper and put it by for later." />
+  <Def id="generosity.right.10" text="Found a bargain. A leaky pail makes a perfect flowerpot." />
+  <Def id="curiosity.left.01" text="What color is the end of a rainbow from underneath?" />
+  <Def id="curiosity.left.02" text="Does a dragon breathe fire when it sneezes?" />
+  <Def id="curiosity.left.03" text="I see the mud on a traveler's boots and wonder where they've been." />
+  <Def id="curiosity.left.04" text="I followed a line of ants all the way to my sugar jar." />
+  <Def id="curiosity.left.05" text="Can fish hear the rain underwater?" />
+  <Def id="curiosity.left.06" text="Found a pebble with a hole through it. Who made that hole?" />
+  <Def id="curiosity.left.07" text="I wonder if someone's dreaming the rest of my dream." />
+  <Def id="curiosity.left.08" text="When I see letters I can't read I copy them down." />
+  <Def id="curiosity.left.09" text="What do you think red water would do to a white flower?" />
+  <Def id="curiosity.left.10" text="My cat stares at that wall. I've listened, but I can't hear a thing." />
+  <Def id="curiosity.right.01" text="I test my footing with a stick. Even stones can shift." />
+  <Def id="curiosity.right.02" text="I leave unfamiliar berries out of the basket. They get mixed up." />
+  <Def id="curiosity.right.03" text="I check the hearth ashes twice before I leave." />
+  <Def id="curiosity.right.04" text="I lean on an old chair before I trust it with my weight." />
+  <Def id="curiosity.right.05" text="Even in sunshine I carry a folded sheet of oiled paper." />
+  <Def id="curiosity.right.06" text="I like to know my way back before I set out." />
+  <Def id="curiosity.right.07" text="I only try a new herb with someone who knows it well." />
+  <Def id="curiosity.right.08" text="I lock up in order each night. Little back window last." />
+  <Def id="curiosity.right.09" text="I carry eggs in two baskets. One fall taught me that." />
+  <Def id="curiosity.right.10" text="I check the wheels before I board a coach. Force of habit." />
+  <Def id="kindness.left.01" text="Any blisters? They must hurt after a long walk." />
+  <Def id="kindness.left.02" text="I pulled a nail out of the road. Some children go barefoot." />
+  <Def id="kindness.left.03" text="Nothing warms cold hands like a hot cup of tea." />
+  <Def id="kindness.left.04" text="I held a lost child's hand. It comforted me too." />
+  <Def id="kindness.left.05" text="I carried firewood for my old neighbor. He told me a fine tale." />
+  <Def id="kindness.left.06" text="You look sleepy. We can always talk another day." />
+  <Def id="kindness.left.07" text="There's a nest in that branch. I'll wait till autumn to prune it." />
+  <Def id="kindness.left.08" text="I made a face for a crying child. Even the dog laughed." />
+  <Def id="kindness.left.09" text="On rainy nights I leave a light in the window to show the road." />
+  <Def id="kindness.left.10" text="That injured pigeon finally flew this morning." />
+  <Def id="kindness.right.01" text="Let them quarrel. I've supper to think about." />
+  <Def id="kindness.right.02" text="Pack too heavy? You packed it." />
+  <Def id="kindness.right.03" text="Take your troubles to the well. It'll listen." />
+  <Def id="kindness.right.04" text="Lost something? Ask whoever found it." />
+  <Def id="kindness.right.05" text="Their flowers died? Mine are blooming." />
+  <Def id="kindness.right.06" text="I've no idea why that song makes everyone cry." />
+  <Def id="kindness.right.07" text="I never answered that letter. They'll write again if it matters." />
+  <Def id="kindness.right.08" text="Someone's birthday, apparently. Can't even place the face." />
+  <Def id="kindness.right.09" text="Lost? Go back the way you came." />
+  <Def id="kindness.right.10" text="There's a cat crying outside. I'm keeping the door shut." />
+  <Def id="optimism.left.01" text="Worn soles show how far you've come." />
+  <Def id="optimism.left.02" text="All this rain! Think of the mushrooms we'll have." />
+  <Def id="optimism.left.03" text="My purse is light and so is my step home." />
+  <Def id="optimism.left.04" text="I scorched the pot and gave the porridge a lovely smoky taste." />
+  <Def id="optimism.left.05" text="I took a wrong turn and found a field of flowers. Lucky me!" />
+  <Def id="optimism.left.06" text="Two tea stalks standing in my cup. It's going to be a good day!" />
+  <Def id="optimism.left.07" text="This year's fair will be even better. I can feel it." />
+  <Def id="optimism.left.08" text="Half a basket of apples left! Another pie tomorrow." />
+  <Def id="optimism.left.09" text="Still work to do? Something to look forward to tomorrow." />
+  <Def id="optimism.left.10" text="There's a gap in the clouds. We'll see stars soon." />
+  <Def id="optimism.right.01" text="With skies this blue we're bound to get a downpour tomorrow." />
+  <Def id="optimism.right.02" text="Bought new boots. They'll be covered in mud in no time." />
+  <Def id="optimism.right.03" text="I suppose I'll draw another blank at the fair this year." />
+  <Def id="optimism.right.04" text="The loaf rose beautifully. Now I'll probably burn it." />
+  <Def id="optimism.right.05" text="A letter came. My heart sinks before I've even opened it." />
+  <Def id="optimism.right.06" text="So much fruit this year. The birds will get it all." />
+  <Def id="optimism.right.07" text="Just fixed the roof. I expect the floor will give way next." />
+  <Def id="optimism.right.08" text="Someone showed me a shortcut. I'm sure I'll get lost halfway." />
+  <Def id="optimism.right.09" text="Awfully quiet morning. I hope that doesn't mean trouble." />
+  <Def id="optimism.right.10" text="The sweeter the dream, the worse the day when I wake." />
+  <Def id="order.left.11" text="Even an old almanac gets the days of the Flasias exactly right." />
+  <Def id="order.right.11" text="A Flasia pops up the moment I finish my map. Keeps life interesting." />
+  <Def id="diligence.left.11" text="I write down every tremor. The Flasias change every fifteen days." />
+  <Def id="diligence.right.11" text="I never did finish painting that tower. Had no idea it was a Flasia." />
+  <Def id="courage.left.11" text="They say a buried artifact stirs and Flasias rise. Gives me the chills." />
+  <Def id="courage.right.11" text="One day I will find the ancient artifact that raises the Flasias." />
+  <Def id="patience.left.11" text="You can wait by the rubble all you like. No telling where the next Flasia will rise." />
+  <Def id="patience.right.11" text="Another detour! Turns out the tower I used to find my way was a Flasia." />
+  <Def id="sociability.left.11" text="Heard the tavern talk? Somewhere in the world an ancient artifact is raising the Flasias." />
+  <Def id="sociability.right.11" text="About the Flasias... the tavern broker might know where they are." />
+  <Def id="assertion.left.11" text="Mark my words. Only an ancient artifact could raise a fort like that overnight." />
+  <Def id="assertion.right.11" text="An old relic shakes the ground and makes the Flasias. So Grandfather said, anyway." />
+  <Def id="generosity.left.11" text="Back from a Flasia? Here, take my brush and get that sand off your boots." />
+  <Def id="generosity.right.11" text="Read the notice board before you pay for a Flasia map. Might save you a few coins." />
+  <Def id="curiosity.left.11" text="What does that ancient artifact copy to make so many different Flasias?" />
+  <Def id="curiosity.right.11" text="Family rule. Check the date before you set foot in a Flasia." />
+  <Def id="kindness.left.11" text="If the ground rumbles in a Flasia, give your friends a shout." />
+  <Def id="kindness.right.11" text="Left your pack in a Flasia? Take it up with the dirt." />
+  <Def id="optimism.left.11" text="Once that Flasia cave is gone I can nap on the hill again." />
+  <Def id="optimism.right.11" text="So long as that ancient artifact lasts, the tremors and Flasias will never stop." />
+</Language>

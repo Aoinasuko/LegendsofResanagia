@@ -184,7 +184,7 @@ internal static partial class Roads
     // back the same cargo just unloaded. An imported item retains its original ID.
     internal static void Exchange(Game g, Caravan c, Actor trader, Actor? horse, Site town)
     {
-        if (trader.Distance(town.X, town.Y, 0) > 5 || !town.IsTown || trader.Detained) return;
+        if (trader.Distance(town.X, town.Y, 0) > 5 || !town.IsTown || trader.Detained || Doors.AfterHours(g)) return;
         var rng = new Random(unchecked(g.Seed * 5569 + c.Id + c.Visits * 7927));
         var shops = g.Actors.Where(a => a.SiteId == town.Id && Markets.Fixed(a) && a.Alive && !a.Hostile && !a.Detained)
             .OrderBy(_ => rng.Next()).ToArray();

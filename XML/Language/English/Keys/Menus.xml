@@ -9,7 +9,7 @@
   <Text key="UI.Menu.Pages">   [PgUp/Dn] Page</Text>
   <Text key="UI.Menu.Confirm">   [Y] Yes  [N] No</Text>
   <Text key="Guide.Legacy">47   Journals and gold</Text>
-  <Text key="Guide.Legacy.Text">[I] Choose a journal or blank scroll, then Read / write.&#10;Record recipes or item effects.&#10;[G] Open a chest at your feet. [Tab] Deposit.&#10;Enter a coin amount or leave blank for all.&#10;Only loose coins can be spent.&#10;Recover the chest and read the journal in a later life.</Text>
+  <Text key="Guide.Legacy.Text">[I] Choose a journal or blank scroll, then Read / write.&#10;Record recipes or item effects.&#10;[a] Open a chest at your feet. [Tab] Deposit.&#10;Enter a coin amount or leave blank for all.&#10;Only loose coins can be spent.&#10;Recover the chest and read the journal in a later life.</Text>
   <Text key="Guide.Design">48   Design furniture</Text>
   <Text key="Guide.Design.Text">[B] Pick a direction, then design furniture.&#10;Choose a known item and a shape. Leave the name blank to use a default.&#10;Each piece consumes one item. Dismantling gives no refund.&#10;Record the design in a journal or scroll to pass it on.</Text>
 </Language>

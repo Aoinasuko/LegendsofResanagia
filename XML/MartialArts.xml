@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MartialArts annual="10" war="20" ancientMin="50" ancientMax="100">
+  <Names id="schools" prefixes="朧月|夕凪|白鷺|紅蓮|天狼|陽炎|疾風|獅子|飛燕|白夜|銀狼|百花|若葉|落葉|薄氷|風車|黒鉄|星屑|空蝉|雲海|水鏡|白銀|夜明け|黒曜|修羅|斑鳩|十六夜|黄金|焔|八重桜|蜃気楼|逆鱗|刹那|春雷|木霊|深山|東雲|雷鳴|砂塵|火花|竜骨|隼|翡翠|獣王|蒼天|海鳴り|満月|暗夜|茨|雪花|神速|銀河|千里|乱雲|黒豹|沈黙|勇者|亡霊|霧雨|虹彩|巨岩|陽光|鋼|荒鷲" />
+  <Effects id="effects" use="効能・Heal 効能・Light 効能・Ward 効能・Staunch 効能・Haste 効能・Foresight 効能・Antidote"
+           hit="火炎 氷結 電撃 毒 神聖 精神 効能・Cut 効能・Stun 効能・Dizzy 効能・Lacerate 効能・Wither 効能・Disarm"
+           breath="火炎 氷結 電撃 毒 神聖" />
+  <!-- debut は代表技の成立年。先頭の武具を使い、Strike と Breath は先頭の命中効果を伴う。 -->
+  <Style id="Sweep" equipment="sword greatsword axe greataxe scythe halberd" debut="1" min="80" max="116" endings="大旋風|円月|八方払い|荒波|輪舞|大車輪" />
+  <Style id="Flurry" equipment="mace hammer dagger sword staff katana" debut="8" min="58" max="86" endings="連打|乱舞|時雨|追い討ち|千鳥|乱れ打ち" />
+  <Style id="Strike" equipment="sword longsword greatsword katana cleaver axe" debut="15" min="118" max="162" endings="一閃|太刀風|断ち|一刀|逆落とし|袈裟斬り" />
+  <Style id="Wave" equipment="sword longsword greatsword katana scythe" debut="24" min="90" max="133" endings="飛刃|風切り|遠当て|剣気|残月|真空刃" />
+  <Style id="Guard" equipment="shield" debut="35" min="33" max="74" endings="堅陣|鉄壁|構え|大盾|不動|護り" />
+  <Style id="Breath" equipment="head" debut="42" min="68" max="105" endings="咆哮|息吹|吐息|竜巻|雄叫び|竜息" />
+  <Style id="Pierce" equipment="spear rapier halberd dagger longsword" debut="57" min="79" max="115" endings="穿ち|串刺し|貫き|流星|疾走|突き" />
+  <Style id="Bash" equipment="shield" debut="73" min="89" max="137" endings="盾打ち|突進|崩し|破城|盾押し|体当たり" />
+</MartialArts>

@@ -8,7 +8,7 @@ public enum Facility { None, Home, Tavern, Smith, Magic, Market, Inn, Hall, Barr
 public enum SiteKind { Town, Village, Slum, Tribe, Ruin, Dungeon, Tower, Fort, Lair }
 public enum Role { Player, Resident, Guard, Merchant, Recruit, Captive, Animal, Monster, Beast, Demon, Giant, Boss }
 public enum Diet { None, Herbivore, Carnivore, Omnivore }
-public enum Kind { Weapon, Armor, Potion, Book, Scroll, Food, Torch, Material, Blood, Container, Arrow, Sign, Cage, Corpse, Ingredient, Tool, Resource, Seed, Wand, Gold, Journal }
+public enum Kind { Weapon, Armor, Potion, Book, Scroll, Food, Torch, Material, Blood, Container, Arrow, Sign, Cage, Corpse, Ingredient, Tool, Resource, Seed, Wand, Gold, Journal, Manual }
 public enum Rarity { Common, Uncommon, Rare, Epic, Legendary, Unique }
 
 public partial class Tile
@@ -86,6 +86,8 @@ public partial class Rumor
     public bool Obsolete;
     public List<int> Sources = [];
 }
+public enum LogTone : byte { Normal, Danger, Notice, Recovery }
+
 public partial class Game
 {
     public string[] ContentOrder = [];
@@ -111,6 +113,7 @@ public partial class Game
     public List<Item> Ground = [], Catalog = [];
     public List<Rumor> Rumors = [];
     public List<string> Messages = [];
+    public List<LogTone> MessageTones = [];
     public bool Won;
     public uint State = 1;
     public int Roll(int max) { uint n = State; n ^= n << 13; n ^= n >> 17; n ^= n << 5; State = n; return max <= 1 ? 0 : (int)(n % (uint)max); }
@@ -126,6 +129,21 @@ public partial class Game
     }
     public Site? Site(int id) => id == 0 ? null : Sites.FirstOrDefault(s => s.Id == id);
     public Actor? Occupant(int x, int y, int z = 0) => Actors.FirstOrDefault(a => a.Alive && a.X == x && a.Y == y && a.Z == z);
-    public void Log(string text) { Messages.Add(text); if (Messages.Count > 1000) Messages.RemoveAt(0); }
+    public void Log(string text) => Log(text, LogTone.Normal);
+    public void Log(string text, LogTone tone)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return;
+        // Mods may clear the public plain-text history between generations.
+        if (MessageTones.Count != Messages.Count)
+        {
+            MessageTones.Clear();
+            MessageTones.AddRange(Enumerable.Repeat(LogTone.Normal, Messages.Count));
+        }
+        Messages.Add(text);
+        MessageTones.Add(tone);
+        if (Messages.Count <= 1000) return;
+        Messages.RemoveAt(0);
+        MessageTones.RemoveAt(0);
+    }
 }
 

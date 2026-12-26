@@ -40,7 +40,7 @@ public static partial class Sim
         {
             if (a.Role == Role.Captive && !a.Companion)
                 return RestSpot(a, a.X, a.Y);
-            bool returnHome = !a.Companion && a.CaravanId == 0 &&
+            bool returnHome = !a.Companion && a.CaravanId == 0 && !RoamingBeast(a) && a.Raid is not { Party: > 0 } &&
                 a.Distance(a.HomeX, a.HomeY) <= 32 && Math.Abs(a.Z - a.HomeZ) <= 1;
             int x = returnHome ? a.HomeX : a.X, y = returnHome ? a.HomeY : a.Y;
             int z = returnHome ? a.HomeZ : a.Z;

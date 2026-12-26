@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Local.None">そこには何もない。</Text>
+  <Text key="Local.Unavailable">今はそれを使えない。</Text>
+  <Text key="Local.Aim">どの方向？  [矢印・テンキー] 方角  [5/.] 足元  [Esc] 取消</Text>
+  <Text key="Local.Liquids">調薬の原料・液体一覧</Text>
+  <Text key="Local.Lower">ロープを垂らして降りる</Text>
+</Language>

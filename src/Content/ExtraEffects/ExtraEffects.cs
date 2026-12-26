@@ -70,7 +70,7 @@ internal static class ExtraEffects
 
     static bool SafeReturn(Game g, Actor a, ExtraPulse p) =>
         a.Z == p.Z && g.Inside(p.X, p.Y, p.Z) &&
-        g.At(p.X, p.Y, p.Z) is { Walkable: true, Aquatic: false, Terrain: not (Terrain.Lava or Terrain.Water) } &&
+        g.At(p.X, p.Y, p.Z) is { Passable: true, Aquatic: false, Terrain: not (Terrain.Lava or Terrain.Water) } &&
         g.Player.Distance(p.X, p.Y, p.Z) != 0 && g.Occupant(p.X, p.Y, p.Z) == null;
 
     public static void Tick(Game g, Actor a)
@@ -288,7 +288,7 @@ internal static class ExtraEffects
                 break;
             case Essence.Mercy:
                 int limb = Enumerable.Range(2, 4).MaxBy(i => a.Hp[i]);
-                Hit(limb, Math.Min(a.Hp[limb] - 1, n));
+                Sim.MercifulHit(g, source, a, limb, n, name);
                 break;
             case Essence.Shackle:
                 Hit(1, 1 + Math.Min(n * 2, Society.LoadGrams(a) / 3000));
@@ -348,7 +348,7 @@ internal static class ExtraEffects
             if (!Society.CanCarry(a, items, [old])) return false;
             if (old.Stolen) foreach (var item in items) item.Stolen = true;
             a.Bag.Remove(old);
-            a.Bag.AddRange(items);
+            foreach (var result in items) a.ReceiveItem(result);
             return true;
         }
 

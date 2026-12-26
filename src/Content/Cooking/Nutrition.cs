@@ -54,11 +54,7 @@ internal static class Nutrition
         if (room <= 0) return;
         int restored = fill ? room : Math.Min(room, power);
         eater.Hunger += restored;
-        if (eater == g.Player)
-        {
-            string amounts = Amounts(nutrients, room, power);
-            g.Log(Loc.T("Log.Nutrition.Consume.01", name, restored) + (amounts == "" ? "" : Loc.T("Log.Nutrition.Consume.02", amounts)));
-        }
+        if (eater == g.Player) g.Log(Loc.T("Battle.Ate", name));
         foreach (var nutrient in nutrients)
         {
             int xp = Earned(nutrient, room, power);

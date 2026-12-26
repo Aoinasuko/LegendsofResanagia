@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Ecology>
+  <!-- breedChance は成体の雌1頭あたりの日次確率（%）。期間は日、距離はタイル。 -->
+  <Rule id="none"/>
+  <Rule id="people" household="true"/>
+  <Rule id="goblin" hunt="true" raidChance="20" raidRadius="2000" raidMin="2" raidMax="5"
+        breedChance="20" pregnancyMin="3" pregnancyMax="5" range="12" populationLimit="8"/>
+  <Rule id="orc" hunt="true" raidChance="15" raidRadius="2500" raidMin="2" raidMax="5"
+        breedChance="16" pregnancyMin="4" pregnancyMax="6" range="12" populationLimit="8"/>
+  <Rule id="dragon" patrolChance="20" nestRadius="7" nestEggs="true" eggItem="dragonEgg"
+        eggInterval="15" incubation="10" range="14" populationLimit="4"/>
+  <Rule id="nymph" partners="人間 エルフ" courtship="true" breedChance="8"
+        pregnancyMin="5" pregnancyMax="8" range="12" populationLimit="4"/>
+  <Rule id="grazer" breedChance="35" pregnancyMin="3" pregnancyMax="10" range="18" populationLimit="8" seedPairs="true"/>
+  <Rule id="predator" breedChance="18" pregnancyMin="3" pregnancyMax="10" range="18" populationLimit="5" seedPairs="true"/>
+  <Rule id="bird" eggInterval="3" incubation="4" range="16" populationLimit="8" seedPairs="true"/>
+  <Rule id="reptile" eggInterval="7" incubation="6" range="16" populationLimit="6" seedPairs="true"/>
+  <Rule id="fish" breedChance="35" pregnancyMin="3" pregnancyMax="6" range="16" populationLimit="10" seedPairs="true"/>
+  <Rule id="insect" breedChance="28" pregnancyMin="3" pregnancyMax="5" range="12" populationLimit="8" seedPairs="true"/>
+</Ecology>

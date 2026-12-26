@@ -5,15 +5,13 @@ namespace Resanagia;
 internal sealed partial class Adventure
 {
     List<Exhibit> exhibits = [];
-    const int ExhibitPage = 9;
-    int exhibitScroll;
-    bool showOrigin;
+    const int ExhibitPage = ListRows;
 
     void RegisterItem(Item item)
     {
         try
         {
-            notice = store.Museum.Register(g, item, Symbol(item), ItemText(item, true).Replace("\f", "\n\n"))
+            notice = store.Museum.Register(g, item, Symbol(item), ItemText(item, true))
                 ? Loc.T("UI.Museum.RegisterItem.01") : Loc.T("UI.Museum.RegisterItem.02");
         }
         catch (Exception ex) { notice = Loc.T("UI.Museum.RegisterItem.03") + ex.Message; }
@@ -25,13 +23,18 @@ internal sealed partial class Adventure
         catch (Exception ex) { notice = Loc.T("UI.Museum.VisitMuseum.01") + ex.Message; return; }
         page = Page.Museum;
         cursor = Math.Clamp(index, 0, Math.Max(0, exhibits.Count - 1));
-        showOrigin = false;
-        exhibitScroll = 0;
+        pageVisits.Clear();
+        detailPage = 0;
     }
 
-    string[] ExhibitLines() => Grid.Lines(showOrigin ? exhibits[cursor].Origin : exhibits[cursor].Details, 67).ToArray();
+    string[][] ExhibitPages()
+    {
+        var e = exhibits[cursor];
+        string world = Loc.T("UI.Museum.DrawMuseum.08", e.World, e.Seed, e.Year, e.Generation, e.Owner);
+        return SplitText(world + "\n" + e.Details + "\f" + Loc.T("UI.Museum.DrawMuseum.09") + "\n" + e.Origin);
+    }
 
-    void MuseumKey(Keys k)
+    void MuseumKey(Keys k, bool shift)
     {
         if (k == Keys.Escape) { page = Page.Title; cursor = 2; return; }
         if (exhibits.Count == 0) return;
@@ -44,66 +47,45 @@ internal sealed partial class Adventure
             }, () => { });
             return;
         }
-        if (k is Keys.PageUp or Keys.PageDown)
+        int first = MenuLetters.Start(cursor, ExhibitPage);
+        int n = Math.Min(exhibits.Count - first, ExhibitPage);
+        int before = cursor;
+        if (IsTurn(k)) cursor = TurnSimple(cursor, ExhibitPage, exhibits.Count, Step(k, shift));
+        else if (k is >= Keys.A and <= Keys.Z)
         {
-            exhibitScroll = Math.Clamp(exhibitScroll + (k == Keys.PageDown ? 20 : -20), 0, Math.Max(0, ExhibitLines().Length - 21));
+            int choice = MenuLetters.Index(k, n);
+            if (choice >= 0) cursor = first + choice;
+        }
+        else if (Direction(k).X != 0)
+        {
+            detailPage = Cycle(detailPage + Direction(k).X, ExhibitPages().Length);
             return;
         }
-        if (k is >= Keys.A and <= Keys.Z)
-        {
-            int first = MenuLetters.Start(cursor, ExhibitPage);
-            int choice = MenuLetters.Index(k, Math.Min(exhibits.Count - first, ExhibitPage));
-            if (choice < 0) return;
-            cursor = first + choice;
-            k = Keys.Enter;
-        }
-        if (k is Keys.Tab or Keys.Enter or Keys.Left or Keys.Right) showOrigin = !showOrigin;
-        else if (k is Keys.NumPad4 or Keys.NumPad6)
-            cursor = Math.Clamp(cursor + (k == Keys.NumPad4 ? -ExhibitPage : ExhibitPage), 0, exhibits.Count - 1);
-        else if (k == Keys.Home) cursor = 0;
-        else if (k == Keys.End) cursor = exhibits.Count - 1;
-        else cursor = Cycle(cursor + Direction(k).Y, exhibits.Count);
-        exhibitScroll = 0;
+        else cursor = MoveRow(k, cursor, first, n);
+        if (before != cursor) detailPage = 0;
     }
 
     void DrawMuseum(Grid c)
     {
-        c.Clear();
-        c.Print(8, 3, Loc.T("UI.Museum.DrawMuseum.01"), Gold);
-        c.Print(110, 3, Loc.T("UI.Museum.DrawMuseum.02", exhibits.Count), Dim);
-        if (exhibits.Count == 0)
+        int first = MenuLetters.Start(cursor, ExhibitPage);
+        int count = Math.Min(ExhibitPage, exhibits.Count - first);
+        ListHead(c, Loc.T("UI.Museum.DrawMuseum.01"), Loc.T("UI.Museum.DrawMuseum.02", exhibits.Count),
+            first / ExhibitPage + 1, Math.Max(1, (exhibits.Count + ExhibitPage - 1) / ExhibitPage), count == 0 ? 0 : cursor + 1, exhibits.Count);
+        if (count == 0)
         {
-            c.Print(8, 8, Loc.T("UI.Museum.DrawMuseum.03"), Paper);
-            c.Print(8, 11, Loc.T("UI.Museum.DrawMuseum.04"), Dim);
-            c.Print(8, 13, Loc.T("UI.Museum.DrawMuseum.05"), Dim);
+            c.Print(2, 2, Loc.T("UI.Museum.DrawMuseum.03"), Dim);
+            ReadPane(c, Ui("Empty"), SplitText(Loc.T("UI.Museum.DrawMuseum.04") + "\n" + Loc.T("UI.Museum.DrawMuseum.05")));
         }
         else
         {
-            c.Print(8, 7, Loc.T("UI.Museum.DrawMuseum.06", cursor + 1, exhibits.Count), Gold);
-            int first = MenuLetters.Start(cursor, ExhibitPage);
-            for (int j = first; j < Math.Min(first + ExhibitPage, exhibits.Count); j++)
+            for (int j = 0; j < count; j++)
             {
-                var record = exhibits[j];
-                int y = 10 + (j - first) * 3;
-                bool selected = j == cursor;
-                MenuLetters.Mark(c, 6, y, j - first, selected);
-                c.Put(12, y, record.Glyph, Coral);
-                c.Print(14, y, Grid.Cut(record.Name, 41), selected ? Aqua : Paper);
-                c.Print(14, y + 1, Grid.Cut(Loc.T("UI.Museum.DrawMuseum.07", record.World, record.Generation, record.Owner), 41), Dim);
+                var e = exhibits[first + j];
+                ListLine(c, j, $"{e.Glyph} {e.Name}", cursor == j + first, Coral);
             }
-            var entry = exhibits[cursor];
-            c.Print(60, 7, Grid.Cut(entry.Name, 68), Coral);
-            c.Print(60, 9, Grid.Cut(Loc.T("UI.Museum.DrawMuseum.08", entry.World, entry.Seed, entry.Year, entry.Generation, entry.Owner), 68), Dim);
-            c.Print(60, 11, showOrigin ? Loc.T("UI.Museum.DrawMuseum.09") : Loc.T("UI.Museum.DrawMuseum.10"), Aqua);
-            var lines = ExhibitLines();
-            for (int i = 0; i < 21 && i + exhibitScroll < lines.Length; i++)
-            {
-                string line = lines[i + exhibitScroll];
-                c.Print(60, 13 + i, line, IsGearHeading(line) ? Aqua : i == 0 && exhibitScroll == 0 ? Sun : Paper);
-            }
-            if (lines.Length > 21) c.Print(60, 35, Loc.T("UI.Museum.DrawMuseum.11", exhibitScroll + 1, Math.Min(exhibitScroll + 21, lines.Length), lines.Length), Dim);
+            var pages = ExhibitPages();
+            ReadPane(c, exhibits[cursor].Name, pages, detailPage, Coral, detailPage == pages.Length - 1 ? Ui("Origin") : null);
         }
-        if (!confirming && exhibits.Count > ExhibitPage) c.Print(8, 38, Loc.T("UI.Museum.Pages"), Dim);
-        if (!confirming) c.Print(8, 40, Loc.T(exhibits.Count == 0 ? "UI.Museum.DrawMuseum.13" : "UI.Museum.DrawMuseum.14"), Aqua);
+        Guide(c, count, count != 0, exhibits.Count > ExhibitPage, false, extra: count == 0 ? "" : Ui("Delete"));
     }
 }

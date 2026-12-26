@@ -77,7 +77,7 @@ internal static class CreatureLore
         if (record.LastClash == g.Turn) return;
         record.LastClash = g.Turn;
         record.Stage++;
-        g.Log(Loc.T("Log.CreatureLore.Engage.01", a.DisplayName(g), Label(g, a)));
+        if (record.Stage == 3) g.Log(Loc.T("Log.CreatureLore.Engage.01", a.DisplayName(g)), LogTone.Notice);
     }
 
     public static int Price(Actor subject) => SocialServices.PerLevel * subject.Level;

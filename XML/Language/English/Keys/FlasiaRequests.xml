@@ -1,0 +1,11 @@
+<Language>
+  <Text key="Request.Flasia.Type">Flasia</Text>
+  <Text key="Request.Flasia.Unreached">Last floor unexplored</Text>
+  <Text key="Request.Flasia.Reached">Last floor reached</Text>
+  <Text key="Request.Flasia.Guarding">Guardian alive</Text>
+  <Text key="Request.Flasia.Defeated">Guardian slain</Text>
+  <Text key="Request.Flasia.Clue">Flasia Lv{0}   Last floor {1}   Entrance {2}</Text>
+  <Text key="Request.Flasia.Arrived">You reach the last floor of {0}, {1}.</Text>
+  <Text key="Request.Flasia.Slain">You have slain the guardian of {0}.</Text>
+  <Text key="Request.Flasia.Lost">Someone else slew the guardian of {0}.</Text>
+</Language>

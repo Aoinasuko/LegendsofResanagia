@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="Recall.Description">訪れた街やダンジョンの地表へ5ターンかけて帰還する。</Text>
+  <Text key="Recall.Description">訪れた街やダンジョンの地上に5ターンで戻る。</Text>
   <Text key="Recall.Select">地図から帰還先を選ぼう。</Text>
-  <Text key="Recall.None">まだ帰還できる場所がない。</Text>
-  <Text key="Recall.TooFar">自動歩行は{0}歩まで。</Text>
+  <Text key="Recall.None">まだ帰れる場所がない。</Text>
+  <Text key="Recall.TooFar">歩いて向かえるのは{0}歩までだ。</Text>
   <Text key="Recall.Begin">{0}への帰還を始めた。</Text>
-  <Text key="Recall.Unpaid">未払いの品がある。</Text>
-  <Text key="Recall.Blocked">帰還先に空きがない。</Text>
-  <Text key="Recall.Interrupted">帰還が中断された。</Text>
-  <Text key="Recall.Unvisited">そこにはまだ訪れていない。</Text>
-  <Text key="Recall.Arrived">{0}に帰還した。</Text>
+  <Text key="Recall.Unpaid">店の品は先に代金を払おう。</Text>
+  <Text key="Recall.Blocked">帰還先に降り立てる場所がない。</Text>
+  <Text key="Recall.Interrupted">帰還が途切れた。</Text>
+  <Text key="Recall.Unvisited">そこにはまだ行ったことがない。</Text>
+  <Text key="Recall.Arrived">{0}に戻った。</Text>
   <Text key="Recall.Title">帰還先を選ぶ　</Text>
   <Text key="Recall.Controls">[Tab / Shift+Tab] 訪問先を送る  [Enter] 帰還（5ターン）  [Esc] 取り消す</Text>
   <Text key="Recall.Visited">訪問済み</Text>

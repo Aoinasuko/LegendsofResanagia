@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画面図録 ｜ リザナギアの伝説</title>
+<link rel="stylesheet" href="style.css">
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header>
+<a href="index.html" class="logo"><b>@</b><span>LEGENDS OF RESANAGIA<small>リザナギアの伝説</small></span></a>
+<div class="search"><label for="query">検索</label><input id="query" type="search" placeholder="画面名・キー・説明で絞り込む" autocomplete="off"><kbd>/</kbd></div>
+<span class="count" id="status" role="status">281 枚</span>
+<button id="compare" disabled>比較する <b>0 / 2</b></button>
+</header>
+<div class="layout">
+<nav aria-label="画面の分類"><p>目次</p><a href="#sec1">持ち物と収納<small>30</small></a>
+<a href="#sec2">行動と検索<small>12</small></a>
+<a href="#sec3">旅人と世界設定<small>17</small></a>
+<a href="#sec4">タイトルと設定<small>13</small></a>
+<a href="#sec5">冒険と調査<small>12</small></a>
+<a href="#sec6">地図と階層<small>10</small></a>
+<a href="#sec7">地形と探索<small>10</small></a>
+<a href="#sec8">体調・傷と休息<small>12</small></a>
+<a href="#sec9">成長と装備<small>13</small></a>
+<a href="#sec10">魔法と戦闘<small>14</small></a>
+<a href="#sec11">住民と仲間<small>14</small></a>
+<a href="#sec12">街の施設と信仰<small>9</small></a>
+<a href="#sec13">取引・依頼とギルド<small>19</small></a>
+<a href="#sec14">情報と手帳<small>15</small></a>
+<a href="#sec15">採掘・建築と家具<small>20</small></a>
+<a href="#sec16">製作と鍛冶<small>11</small></a>
+<a href="#sec17">料理と食材<small>10</small></a>
+<a href="#sec18">農業・採取と釣り<small>12</small></a>
+<a href="#sec19">歴史・技術と遺品<small>17</small></a>
+<a href="#sec20">旅の結末と世代交代<small>11</small></a></nav>
+<main>
+<div class="intro">
+<p class="eyebrow">UI SURVEY &nbsp; / &nbsp; 開発版 &nbsp; · &nbsp; 日本語</p>
+<h1>画面図録</h1>
+<p>画像を開くと左右キーで移動できます。「比較に追加」で2枚を選ぶと、横に並べて表示します。</p>
+<div class="presets"><span>見比べる</span>
+<button data-pair="Inventory,Actions">持ち物と行動</button>
+<button data-pair="pack-main,pack-effect">概要と効果</button>
+<button data-pair="Create,setup-heir">初代と次の旅人</button>
+<button data-pair="Field,Inspect">探索と調査</button>
+</div>
+</div>
+<div id="groups"><section id="sec1"><h2><b>01</b>持ち物と収納<small>30 枚</small></h2><div class="grid">
+<article id="Inventory">
+<a href="shots/Inventory.png"><img loading="lazy" width="1360" height="880" src="shots/Inventory.png" alt="持ち物一覧を拡大"></a>
+<div class="meta"><h3><span>001</span>持ち物一覧</h3><div class="route">i</div><p>上部に種類数、重量、速度、所持金を置き、左に品名、右に詳細を表示する。</p></div>
+<button class="pick" aria-label="持ち物一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ItemOverview">
+<a href="shots/ItemOverview.png"><img loading="lazy" width="1360" height="880" src="shots/ItemOverview.png" alt="品物の詳細・概要を拡大"></a>
+<div class="meta"><h3><span>002</span>品物の詳細・概要</h3><div class="route">i → 鑑定済みの品を選ぶ</div><p>詳細の最初のページで価格、重量、攻撃力、材質の性質を確認できる。</p></div>
+<button class="pick" aria-label="品物の詳細・概要を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ItemEffects">
+<a href="shots/ItemEffects.png"><img loading="lazy" width="1360" height="880" src="shots/ItemEffects.png" alt="品物の詳細・効果を拡大"></a>
+<div class="meta"><h3><span>003</span>品物の詳細・効果</h3><div class="route">品物の概要で右キー</div><p>同じ品を選んだまま、攻撃性能や装備時の補正と耐性を表示する。</p></div>
+<button class="pick" aria-label="品物の詳細・効果を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ItemHistory">
+<a href="shots/ItemHistory.png"><img loading="lazy" width="1360" height="880" src="shots/ItemHistory.png" alt="品物の詳細・歴史を拡大"></a>
+<div class="meta"><h3><span>004</span>品物の詳細・歴史</h3><div class="route">品物の概要で左キー</div><p>最終ページには開発時期、製法、製作の経緯がまとまる。</p></div>
+<button class="pick" aria-label="品物の詳細・歴史を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pack-main">
+<a href="shots/pack-main.png"><img loading="lazy" width="1360" height="880" src="shots/pack-main.png" alt="持ち物・武器の概要を拡大"></a>
+<div class="meta"><h3><span>005</span>持ち物・武器の概要</h3><div class="route">i → 武器を選択</div><p>所持量、重量、速度、所持金と、武器の強さや耐久を表示。</p></div>
+<button class="pick" aria-label="持ち物・武器の概要を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pack-effect">
+<a href="shots/pack-effect.png"><img loading="lazy" width="1360" height="880" src="shots/pack-effect.png" alt="持ち物・効果と補正を拡大"></a>
+<div class="meta"><h3><span>006</span>持ち物・効果と補正</h3><div class="route">i → 武器 → 右</div><p>攻撃、装備中の補正、局所と全体の耐性を表示。</p></div>
+<button class="pick" aria-label="持ち物・効果と補正を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pack-history">
+<a href="shots/pack-history.png"><img loading="lazy" width="1360" height="880" src="shots/pack-history.png" alt="持ち物・製法と歴史を拡大"></a>
+<div class="meta"><h3><span>007</span>持ち物・製法と歴史</h3><div class="route">i → 武器 → 右で最終ページ</div><p>同じ武器の製作年、作られた場所と来歴を読む。</p></div>
+<button class="pick" aria-label="持ち物・製法と歴史を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pack-weapon-menu">
+<a href="shots/pack-weapon-menu.png"><img loading="lazy" width="1360" height="880" src="shots/pack-weapon-menu.png" alt="武器の操作を拡大"></a>
+<div class="meta"><h3><span>008</span>武器の操作</h3><div class="route">i → 武器 → Enter</div><p>装備する手の指定や、足元に置く操作を選ぶ。</p></div>
+<button class="pick" aria-label="武器の操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ItemName">
+<a href="shots/ItemName.png"><img loading="lazy" width="1360" height="880" src="shots/ItemName.png" alt="未鑑定の魔法書を拡大"></a>
+<div class="meta"><h3><span>009</span>未鑑定の魔法書</h3><div class="route">i → 未鑑定の魔法書を選ぶ</div><p>品名を伏せたまま、残りの読書回数と読書の見込みを示す。</p></div>
+<button class="pick" aria-label="未鑑定の魔法書を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pack-unknown">
+<a href="shots/pack-unknown.png"><img loading="lazy" width="1360" height="880" src="shots/pack-unknown.png" alt="未鑑定の品物を拡大"></a>
+<div class="meta"><h3><span>010</span>未鑑定の品物</h3><div class="route">i → 未鑑定の品物を選択</div><p>未判明の効果を伏せた状態の詳細欄。</p></div>
+<button class="pick" aria-label="未鑑定の品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ItemPrefixes">
+<a href="shots/ItemPrefixes.png"><img loading="lazy" width="1360" height="880" src="shots/ItemPrefixes.png" alt="効果名付きの品物を拡大"></a>
+<div class="meta"><h3><span>011</span>効果名付きの品物</h3><div class="route">i → 効果の付いた防具を選ぶ</div><p>効果を冠する薬や防具と、未鑑定品の短い名称を同じ一覧で比較できる。</p></div>
+<button class="pick" aria-label="効果名付きの品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pack-book">
+<a href="shots/pack-book.png"><img loading="lazy" width="1360" height="880" src="shots/pack-book.png" alt="魔法書の残り回数を拡大"></a>
+<div class="meta"><h3><span>012</span>魔法書の残り回数</h3><div class="route">i → 魔法書を選択</div><p>読める回数を一覧で確認。</p></div>
+<button class="pick" aria-label="魔法書の残り回数を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="scroll-menu">
+<a href="shots/scroll-menu.png"><img loading="lazy" width="1360" height="880" src="shots/scroll-menu.png" alt="白紙の巻物の操作を拡大"></a>
+<div class="meta"><h3><span>013</span>白紙の巻物の操作</h3><div class="route">i → 白紙の巻物 → Enter</div><p>記録前の巻物で選べる操作。</p></div>
+<button class="pick" aria-label="白紙の巻物の操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="use-list">
+<a href="shots/use-list.png"><img loading="lazy" width="1360" height="880" src="shots/use-list.png" alt="使う品物の選択を拡大"></a>
+<div class="meta"><h3><span>014</span>使う品物の選択</h3><div class="route">a</div><p>携帯品と足元の品物を区別して、使えるものを抽出。</p></div>
+<button class="pick" aria-label="使う品物の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="use-potion">
+<a href="shots/use-potion.png"><img loading="lazy" width="1360" height="880" src="shots/use-potion.png" alt="ポーションの使い方を拡大"></a>
+<div class="meta"><h3><span>015</span>ポーションの使い方</h3><div class="route">a → ポーション → Enter</div><p>薬を飲むか矢に塗るかを選ぶ。</p></div>
+<button class="pick" aria-label="ポーションの使い方を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="drink-list">
+<a href="shots/drink-list.png"><img loading="lazy" width="1360" height="880" src="shots/drink-list.png" alt="飲むものの選択を拡大"></a>
+<div class="meta"><h3><span>016</span>飲むものの選択</h3><div class="route">q</div><p>瓶の個数と水袋、手持ちの薬の詳細。</p></div>
+<button class="pick" aria-label="飲むものの選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Eat">
+<a href="shots/Eat.png"><img loading="lazy" width="1360" height="880" src="shots/Eat.png" alt="食事の候補を拡大"></a>
+<div class="meta"><h3><span>017</span>食事の候補</h3><div class="route">e</div><p>今食べられる品だけを並べ、同じ食品は個数をまとめて表示する。</p></div>
+<button class="pick" aria-label="食事の候補を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="eat-freshness">
+<a href="shots/eat-freshness.png"><img loading="lazy" width="1360" height="880" src="shots/eat-freshness.png" alt="食べ物の鮮度を拡大"></a>
+<div class="meta"><h3><span>018</span>食べ物の鮮度</h3><div class="route">e → 獣肉を選択</div><p>空腹度と傷みやすい食品の状態を確認。</p></div>
+<button class="pick" aria-label="食べ物の鮮度を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Gather">
+<a href="shots/Gather.png"><img loading="lazy" width="1360" height="880" src="shots/Gather.png" alt="拾う・開く・採取を拡大"></a>
+<div class="meta"><h3><span>019</span>拾う・開く・採取</h3><div class="route">品物と収穫物が近くにある場所で g</div><p>足元の品と近くで採れる植物が、行動名を添えて一つの一覧に並ぶ。</p></div>
+<button class="pick" aria-label="拾う・開く・採取を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pickup-all">
+<a href="shots/pickup-all.png"><img loading="lazy" width="1360" height="880" src="shots/pickup-all.png" alt="足元の品物を拡大"></a>
+<div class="meta"><h3><span>020</span>足元の品物</h3><div class="route">g（複数の品がある場所）</div><p>同じ場所での拾得、看板、容器の操作を一覧化。</p></div>
+<button class="pick" aria-label="足元の品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pickup-arrow">
+<a href="shots/pickup-arrow.png"><img loading="lazy" width="1360" height="880" src="shots/pickup-arrow.png" alt="拾得・矢を拡大"></a>
+<div class="meta"><h3><span>021</span>拾得・矢</h3><div class="route">g → Tab 2回</div><p>束ねた矢の個数と、拾った後の重量・速度の見込み。</p></div>
+<button class="pick" aria-label="拾得・矢を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="pickup-material">
+<a href="shots/pickup-material.png"><img loading="lazy" width="1360" height="880" src="shots/pickup-material.png" alt="拾得・素材を拡大"></a>
+<div class="meta"><h3><span>022</span>拾得・素材</h3><div class="route">g → Tab 3回</div><p>足元の品物から素材だけを選ぶ。</p></div>
+<button class="pick" aria-label="拾得・素材を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Storage">
+<a href="shots/Storage.png"><img loading="lazy" width="1360" height="880" src="shots/Storage.png" alt="鞄にしまうを拡大"></a>
+<div class="meta"><h3><span>023</span>鞄にしまう</h3><div class="route">i → 鞄 → 開く → Tab</div><p>鞄の使用量と重量を見ながら、移す品を持ち物から選ぶ。</p></div>
+<button class="pick" aria-label="鞄にしまうを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="chest-store">
+<a href="shots/chest-store.png"><img loading="lazy" width="1360" height="880" src="shots/chest-store.png" alt="宝箱・入れるを拡大"></a>
+<div class="meta"><h3><span>024</span>宝箱・入れる</h3><div class="route">宝箱を開く → Tab</div><p>持ち物から預ける品を選択。</p></div>
+<button class="pick" aria-label="宝箱・入れるを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="chest-take">
+<a href="shots/chest-take.png"><img loading="lazy" width="1360" height="880" src="shots/chest-take.png" alt="宝箱・取り出すを拡大"></a>
+<div class="meta"><h3><span>025</span>宝箱・取り出す</h3><div class="route">g → 宝箱を開く</div><p>中の品物と金貨の束を選択。</p></div>
+<button class="pick" aria-label="宝箱・取り出すを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Sharing">
+<a href="shots/Sharing.png"><img loading="lazy" width="1360" height="880" src="shots/Sharing.png" alt="置いた容器の共有設定を拡大"></a>
+<div class="meta"><h3><span>026</span>置いた容器の共有設定</h3><div class="route">g → 自作の共有容器 → 開く</div><p>容器の操作に「非共有に戻す」が並び、現在の共有状態を確認できる。</p></div>
+<button class="pick" aria-label="置いた容器の共有設定を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Urn">
+<a href="shots/Urn.png"><img loading="lazy" width="1360" height="880" src="shots/Urn.png" alt="錬金術の壺・換金確認を拡大"></a>
+<div class="meta"><h3><span>027</span>錬金術の壺・換金確認</h3><div class="route">i → 錬金術の壺 → 換金する品を選ぶ</div><p>冒険画面のログに換金額と取り消せない操作の確認を表示する。</p></div>
+<button class="pick" aria-label="錬金術の壺・換金確認を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-gold">
+<a href="shots/detail-gold.png"><img loading="lazy" width="1360" height="880" src="shots/detail-gold.png" alt="金額を入力を拡大"></a>
+<div class="meta"><h3><span>028</span>金額を入力</h3><div class="route">金貨 → 置く</div><p>金額の入力。説明と確定キーは自由記入と共通。</p></div>
+<button class="pick" aria-label="金額を入力を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="sign-menu">
+<a href="shots/sign-menu.png"><img loading="lazy" width="1360" height="880" src="shots/sign-menu.png" alt="看板の操作を拡大"></a>
+<div class="meta"><h3><span>029</span>看板の操作</h3><div class="route">看板の上で Enter → 看板を選択</div><p>その場で読む・書く操作と拾得の選択肢。</p></div>
+<button class="pick" aria-label="看板の操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-sign">
+<a href="shots/detail-sign.png"><img loading="lazy" width="1360" height="880" src="shots/detail-sign.png" alt="看板に書き込むを拡大"></a>
+<div class="meta"><h3><span>030</span>看板に書き込む</h3><div class="route">看板 → 書き込む</div><p>看板専用の入力画面。案内が上下に分かれる。</p></div>
+<button class="pick" aria-label="看板に書き込むを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec2"><h2><b>02</b>行動と検索<small>12 枚</small></h2><div class="grid">
+<article id="Actions">
+<a href="shots/Actions.png"><img loading="lazy" width="1360" height="880" src="shots/Actions.png" alt="全行動を拡大"></a>
+<div class="meta"><h3><span>031</span>全行動</h3><div class="route">冒険中に Tab</div><p>上に分類、左に行動名と通常キー、右に説明を置く。</p></div>
+<button class="pick" aria-label="全行動を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Nearby">
+<a href="shots/Nearby.png"><img loading="lazy" width="1360" height="880" src="shots/Nearby.png" alt="周囲の行動を拡大"></a>
+<div class="meta"><h3><span>032</span>周囲の行動</h3><div class="route">冒険中に Enter</div><p>同じマスにいる住民や看板など、今選べる行動を一覧にする。</p></div>
+<button class="pick" aria-label="周囲の行動を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-explore">
+<a href="shots/actions-explore.png"><img loading="lazy" width="1360" height="880" src="shots/actions-explore.png" alt="行動一覧・移動・探索を拡大"></a>
+<div class="meta"><h3><span>033</span>行動一覧・移動・探索</h3><div class="route">Tab → 左右で移動・探索</div><p>地図、調査、階段などを一覧に表示。</p></div>
+<button class="pick" aria-label="行動一覧・移動・探索を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-items">
+<a href="shots/actions-items.png"><img loading="lazy" width="1360" height="880" src="shots/actions-items.png" alt="行動一覧・持ち物・戦闘を拡大"></a>
+<div class="meta"><h3><span>034</span>行動一覧・持ち物・戦闘</h3><div class="route">Tab → 左右で持ち物・戦闘</div><p>持ち物、飲食、装備、射撃などをまとめて表示。</p></div>
+<button class="pick" aria-label="行動一覧・持ち物・戦闘を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-social">
+<a href="shots/actions-social.png"><img loading="lazy" width="1360" height="880" src="shots/actions-social.png" alt="行動一覧・人・街を拡大"></a>
+<div class="meta"><h3><span>035</span>行動一覧・人・街</h3><div class="route">Tab → 左右で人・街</div><p>会話、仲間、祈り、依頼と窃盗を表示。</p></div>
+<button class="pick" aria-label="行動一覧・人・街を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-craft">
+<a href="shots/actions-craft.png"><img loading="lazy" width="1360" height="880" src="shots/actions-craft.png" alt="行動一覧・作業を拡大"></a>
+<div class="meta"><h3><span>036</span>行動一覧・作業</h3><div class="route">Tab → 左右で作業</div><p>採掘、建築、釣りや制作を一覧に表示。</p></div>
+<button class="pick" aria-label="行動一覧・作業を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-records">
+<a href="shots/actions-records.png"><img loading="lazy" width="1360" height="880" src="shots/actions-records.png" alt="行動一覧・記録を拡大"></a>
+<div class="meta"><h3><span>037</span>行動一覧・記録</h3><div class="route">Tab → 左右で記録</div><p>情報、歴史、ログ、引退とセーブの一覧。</p></div>
+<button class="pick" aria-label="行動一覧・記録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-favorites">
+<a href="shots/actions-favorites.png"><img loading="lazy" width="1360" height="880" src="shots/actions-favorites.png" alt="行動一覧・お気に入りを拡大"></a>
+<div class="meta"><h3><span>038</span>行動一覧・お気に入り</h3><div class="route">Tab → F で登録 → 左右でお気に入り</div><p>登録済みの行動に絞り、左端に星印を表示。</p></div>
+<button class="pick" aria-label="行動一覧・お気に入りを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-query">
+<a href="shots/detail-query.png"><img loading="lazy" width="1360" height="880" src="shots/detail-query.png" alt="行動名を入力を拡大"></a>
+<div class="meta"><h3><span>039</span>行動名を入力</h3><div class="route">Tab → /</div><p>検索キーワードの入力中は検索専用の画面になる。</p></div>
+<button class="pick" aria-label="行動名を入力を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Search">
+<a href="shots/Search.png"><img loading="lazy" width="1360" height="880" src="shots/Search.png" alt="行動検索とお気に入りを拡大"></a>
+<div class="meta"><h3><span>040</span>行動検索とお気に入り</h3><div class="route">全行動で / → 検索語を入力 → F で登録</div><p>検索語で一件に絞った結果と、お気に入りの登録状態を確認できる。</p></div>
+<button class="pick" aria-label="行動検索とお気に入りを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-query">
+<a href="shots/actions-query.png"><img loading="lazy" width="1360" height="880" src="shots/actions-query.png" alt="行動の検索結果を拡大"></a>
+<div class="meta"><h3><span>041</span>行動の検索結果</h3><div class="route">Tab → / → 魔法 → Enter</div><p>検索語と件数を上に、候補の説明を右に表示。</p></div>
+<button class="pick" aria-label="行動の検索結果を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="actions-none">
+<a href="shots/actions-none.png"><img loading="lazy" width="1360" height="880" src="shots/actions-none.png" alt="行動の検索結果なしを拡大"></a>
+<div class="meta"><h3><span>042</span>行動の検索結果なし</h3><div class="route">Tab → / → 該当しない語を入力</div><p>候補がない場合の案内と検索語の解除方法。</p></div>
+<button class="pick" aria-label="行動の検索結果なしを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec3"><h2><b>03</b>旅人と世界設定<small>17 枚</small></h2><div class="grid">
+<article id="Create">
+<a href="shots/Create.png"><img loading="lazy" width="1360" height="880" src="shots/Create.png" alt="キャラクター作成と世界設定を拡大"></a>
+<div class="meta"><h3><span>043</span>キャラクター作成と世界設定</h3><div class="route">タイトルで B「新しい世界」</div><p>キャラ設定と世界設定を左側で分け、人物の経歴と種族の特徴を右側に示す。</p></div>
+<button class="pick" aria-label="キャラクター作成と世界設定を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-name">
+<a href="shots/detail-name.png"><img loading="lazy" width="1360" height="880" src="shots/detail-name.png" alt="名前の入力を拡大"></a>
+<div class="meta"><h3><span>044</span>名前の入力</h3><div class="route">登録 → A</div><p>一覧の値の位置が文字入力欄になる。</p></div>
+<button class="pick" aria-label="名前の入力を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-sex">
+<a href="shots/setup-sex.png"><img loading="lazy" width="1360" height="880" src="shots/setup-sex.png" alt="性別の選択を拡大"></a>
+<div class="meta"><h3><span>045</span>性別の選択</h3><div class="route">登録 → B</div><p>候補が短く、右の説明欄は空く。</p></div>
+<button class="pick" aria-label="性別の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-race">
+<a href="shots/setup-race.png"><img loading="lazy" width="1360" height="880" src="shots/setup-race.png" alt="種族の選択を拡大"></a>
+<div class="meta"><h3><span>046</span>種族の選択</h3><div class="route">登録 → C</div><p>初期値・寿命・得意と不得意を右で比較できる。</p></div>
+<button class="pick" aria-label="種族の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-god">
+<a href="shots/setup-god.png"><img loading="lazy" width="1360" height="880" src="shots/setup-god.png" alt="信仰の選択を拡大"></a>
+<div class="meta"><h3><span>047</span>信仰の選択</h3><div class="route">登録 → E</div><p>神ごとの恩恵と捧げ物を右に表示。</p></div>
+<button class="pick" aria-label="信仰の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-devotee">
+<a href="shots/setup-devotee.png"><img loading="lazy" width="1360" height="880" src="shots/setup-devotee.png" alt="登録・信仰の確認を拡大"></a>
+<div class="meta"><h3><span>048</span>登録・信仰の確認</h3><div class="route">登録 → E → B</div><p>選択中の神に合わせて右欄を切り替える。</p></div>
+<button class="pick" aria-label="登録・信仰の確認を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-bio">
+<a href="shots/setup-bio.png"><img loading="lazy" width="1360" height="880" src="shots/setup-bio.png" alt="経緯の全文を拡大"></a>
+<div class="meta"><h3><span>049</span>経緯の全文</h3><div class="route">登録 → F の入力を確定</div><p>左は長文を省略し、右で外見を含む全文を読める。</p></div>
+<button class="pick" aria-label="経緯の全文を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-write">
+<a href="shots/detail-write.png"><img loading="lazy" width="1360" height="880" src="shots/detail-write.png" alt="外見と経緯の編集を拡大"></a>
+<div class="meta"><h3><span>050</span>外見と経緯の編集</h3><div class="route">登録 → F</div><p>Enter と Esc の案内に変わる。右下は確定前の文章。長い入力は横にスクロールする。</p></div>
+<button class="pick" aria-label="外見と経緯の編集を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-number">
+<a href="shots/detail-number.png"><img loading="lazy" width="1360" height="880" src="shots/detail-number.png" alt="シード値の編集を拡大"></a>
+<div class="meta"><h3><span>051</span>シード値の編集</h3><div class="route">登録 → G</div><p>右欄に入力範囲が出る数字専用の入力欄。</p></div>
+<button class="pick" aria-label="シード値の編集を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-error">
+<a href="shots/setup-error.png"><img loading="lazy" width="1360" height="880" src="shots/setup-error.png" alt="シード値の入力エラーを拡大"></a>
+<div class="meta"><h3><span>052</span>シード値の入力エラー</h3><div class="route">登録 → G → 0 → Enter</div><p>エラーが最下段に出る。直前の値は維持される。</p></div>
+<button class="pick" aria-label="シード値の入力エラーを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-damage">
+<a href="shots/setup-damage.png"><img loading="lazy" width="1360" height="880" src="shots/setup-damage.png" alt="被ダメージ倍率の選択を拡大"></a>
+<div class="meta"><h3><span>053</span>被ダメージ倍率の選択</h3><div class="route">登録 → H</div><p>現在の倍率を左、対象と割合を右に表示。</p></div>
+<button class="pick" aria-label="被ダメージ倍率の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-density">
+<a href="shots/setup-density.png"><img loading="lazy" width="1360" height="880" src="shots/setup-density.png" alt="建築物数の選択を拡大"></a>
+<div class="meta"><h3><span>054</span>建築物数の選択</h3><div class="route">登録 → I</div><p>相対量とパーセントを併記し、固定の施設についても説明。</p></div>
+<button class="pick" aria-label="建築物数の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-years">
+<a href="shots/setup-years.png"><img loading="lazy" width="1360" height="880" src="shots/setup-years.png" alt="歴史の経過年数の選択を拡大"></a>
+<div class="meta"><h3><span>055</span>歴史の経過年数の選択</h3><div class="route">登録 → J</div><p>選択した長さに対応する旅の開始年が分かる。</p></div>
+<button class="pick" aria-label="歴史の経過年数の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-custom">
+<a href="shots/setup-custom.png"><img loading="lazy" width="1360" height="880" src="shots/setup-custom.png" alt="初代の設定例を拡大"></a>
+<div class="meta"><h3><span>056</span>初代の設定例</h3><div class="route">登録 → J → A</div><p>設定の引き継ぎを右側に案内。</p></div>
+<button class="pick" aria-label="初代の設定例を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-overwrite">
+<a href="shots/setup-overwrite.png"><img loading="lazy" width="1360" height="880" src="shots/setup-overwrite.png" alt="新しい世界の確認を拡大"></a>
+<div class="meta"><h3><span>057</span>新しい世界の確認</h3><div class="route">保存済みの世界があるときに新規登録 → 旅立つ</div><p>登録画面を残したまま、下端に確認を重ねる。</p></div>
+<button class="pick" aria-label="新しい世界の確認を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Journey">
+<a href="shots/Journey.png"><img loading="lazy" width="1360" height="880" src="shots/Journey.png" alt="物語を追加した登録画面を拡大"></a>
+<div class="meta"><h3><span>058</span>物語を追加した登録画面</h3><div class="route">サンプルMOD「潮読みの旅」を有効化 → 新規登録</div><p>世界設定の最後に物語が加わり、出発キーが L に移る。</p></div>
+<button class="pick" aria-label="物語を追加した登録画面を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="JourneyPicker">
+<a href="shots/JourneyPicker.png"><img loading="lazy" width="1360" height="880" src="shots/JourneyPicker.png" alt="物語の選択を拡大"></a>
+<div class="meta"><h3><span>059</span>物語の選択</h3><div class="route">「潮読みの旅」有効時の登録 → K</div><p>候補の右に旅立ちの動機が表示される。</p></div>
+<button class="pick" aria-label="物語の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec4"><h2><b>04</b>タイトルと設定<small>13 枚</small></h2><div class="grid">
+<article id="Title">
+<a href="shots/Title.png"><img loading="lazy" width="1360" height="880" src="shots/Title.png" alt="タイトルを拡大"></a>
+<div class="meta"><h3><span>060</span>タイトル</h3><div class="route">ゲームを起動</div><p>中央に題名、下に再開や新規作成など七つの選択肢を縦に並べる。</p></div>
+<button class="pick" aria-label="タイトルを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Pause">
+<a href="shots/Pause.png"><img loading="lazy" width="1360" height="880" src="shots/Pause.png" alt="一時停止を拡大"></a>
+<div class="meta"><h3><span>061</span>一時停止</h3><div class="route">冒険中に Esc</div><p>続行、ヘルプ、オプション、セーブして戻る操作が一つのメニューに集まる。</p></div>
+<button class="pick" aria-label="一時停止を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Controls">
+<a href="shots/Controls.png"><img loading="lazy" width="1360" height="880" src="shots/Controls.png" alt="旅の手引き・操作早見表を拡大"></a>
+<div class="meta"><h3><span>062</span>旅の手引き・操作早見表</h3><div class="route">F1 → 操作早見表</div><p>左に章、右にキー対応表を置き、追加で割り当てたキーも表示する。</p></div>
+<button class="pick" aria-label="旅の手引き・操作早見表を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-help">
+<a href="shots/setup-help.png"><img loading="lazy" width="1360" height="880" src="shots/setup-help.png" alt="ヘルプ・操作一覧を拡大"></a>
+<div class="meta"><h3><span>063</span>ヘルプ・操作一覧</h3><div class="route">F1</div><p>左右の欄に項目名と現在のキー配置を分けて表示。</p></div>
+<button class="pick" aria-label="ヘルプ・操作一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-help-next">
+<a href="shots/setup-help-next.png"><img loading="lazy" width="1360" height="880" src="shots/setup-help-next.png" alt="ヘルプ・次のページを拡大"></a>
+<div class="meta"><h3><span>064</span>ヘルプ・次のページ</h3><div class="route">F1 → PgDn</div><p>長い目次をページごとに選ぶ。</p></div>
+<button class="pick" aria-label="ヘルプ・次のページを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Sound">
+<a href="shots/Sound.png"><img loading="lazy" width="1360" height="880" src="shots/Sound.png" alt="サウンド設定を拡大"></a>
+<div class="meta"><h3><span>065</span>サウンド設定</h3><div class="route">Esc → オプション → サウンド</div><p>通知音とBGMの切り替え、音量の数値を同じ一覧で調整する。</p></div>
+<button class="pick" aria-label="サウンド設定を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Graphics">
+<a href="shots/Graphics.png"><img loading="lazy" width="1360" height="880" src="shots/Graphics.png" alt="グラフィック設定を拡大"></a>
+<div class="meta"><h3><span>066</span>グラフィック設定</h3><div class="route">Esc → オプション → グラフィック</div><p>画面表示の選択肢と現在値を並べ、変更対象を色で示す。</p></div>
+<button class="pick" aria-label="グラフィック設定を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-contrast">
+<a href="shots/detail-contrast.png"><img loading="lazy" width="1360" height="880" src="shots/detail-contrast.png" alt="補助文字の明るさを上げた例を拡大"></a>
+<div class="meta"><h3><span>067</span>補助文字の明るさを上げた例</h3><div class="route">オプション → グラフィック → 補助文字の明るさを高くする</div><p>通常のフィールドとの明度の違いを比較できる。</p></div>
+<button class="pick" aria-label="補助文字の明るさを上げた例を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Shortcuts">
+<a href="shots/Shortcuts.png"><img loading="lazy" width="1360" height="880" src="shots/Shortcuts.png" alt="キーコンフィグを拡大"></a>
+<div class="meta"><h3><span>068</span>キーコンフィグ</h3><div class="route">Esc → オプション → キーコンフィグ</div><p>行動、基本キー、追加キーの三列と、右側の割り当て案内を見比べられる。</p></div>
+<button class="pick" aria-label="キーコンフィグを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Mods">
+<a href="shots/Mods.png"><img loading="lazy" width="1360" height="880" src="shots/Mods.png" alt="MOD一覧を拡大"></a>
+<div class="meta"><h3><span>069</span>MOD一覧</h3><div class="route">タイトルで D「MOD一覧」</div><p>再起動後の構成と、選んだMODの前提・競合関係を左右で確認する。</p></div>
+<button class="pick" aria-label="MOD一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Museum">
+<a href="shots/Museum.png"><img loading="lazy" width="1360" height="880" src="shots/Museum.png" alt="博物館・品物を拡大"></a>
+<div class="meta"><h3><span>070</span>博物館・品物</h3><div class="route">タイトルで C「博物館」</div><p>左の展示目録を選ぶと、登録した品の性能と発見時の情報が右に出る。</p></div>
+<button class="pick" aria-label="博物館・品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="MuseumHistory">
+<a href="shots/MuseumHistory.png"><img loading="lazy" width="1360" height="880" src="shots/MuseumHistory.png" alt="博物館・来歴を拡大"></a>
+<div class="meta"><h3><span>071</span>博物館・来歴</h3><div class="route">博物館で展示品を選び Tab</div><p>作品名と目録を残して、右側だけを製作の物語に切り替える。</p></div>
+<button class="pick" aria-label="博物館・来歴を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="JourneyOptions">
+<a href="shots/JourneyOptions.png"><img loading="lazy" width="1360" height="880" src="shots/JourneyOptions.png" alt="MODのオプションを拡大"></a>
+<div class="meta"><h3><span>072</span>MODのオプション</h3><div class="route">「潮読みの旅」有効時にオプション → MOD</div><p>追加のタブで進捗の表示を変更できる。</p></div>
+<button class="pick" aria-label="MODのオプションを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec5"><h2><b>05</b>冒険と調査<small>12 枚</small></h2><div class="grid">
+<article id="Field">
+<a href="shots/Field.png"><img loading="lazy" width="1360" height="880" src="shots/Field.png" alt="冒険開始時の街を拡大"></a>
+<div class="meta"><h3><span>073</span>冒険開始時の街</h3><div class="route">キャラ作成で Shift + Enter</div><p>街の地形、右の旅人情報、下の開始ログを見渡せる基本画面。</p></div>
+<button class="pick" aria-label="冒険開始時の街を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Compact">
+<a href="shots/Compact.png"><img loading="lazy" width="1360" height="880" src="shots/Compact.png" alt="表示設定変更後の冒険画面を拡大"></a>
+<div class="meta"><h3><span>074</span>表示設定変更後の冒険画面</h3><div class="route">オプションで「補助文字の明るさ」を「高い」にして冒険に戻る</div><p>地形の色を保ったまま、補助文字を通常表示より明るくした例。</p></div>
+<button class="pick" aria-label="表示設定変更後の冒険画面を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="NearbyHealth">
+<a href="shots/NearbyHealth.png"><img loading="lazy" width="1360" height="880" src="shots/NearbyHealth.png" alt="付近の生物と残りHPを拡大"></a>
+<div class="meta"><h3><span>075</span>付近の生物と残りHP</h3><div class="route">複数の生物の情報が判明した場所を歩く</div><p>右下に最大五体の記号、名前、残りHPを並べる。</p></div>
+<button class="pick" aria-label="付近の生物と残りHPを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Inspect">
+<a href="shots/Inspect.png"><img loading="lazy" width="1360" height="880" src="shots/Inspect.png" alt="調査カーソルを拡大"></a>
+<div class="meta"><h3><span>076</span>調査カーソル</h3><div class="route">; → 方向キー</div><p>カーソルの位置にある地形や生物、看板の概要が右欄に現れる。</p></div>
+<button class="pick" aria-label="調査カーソルを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Targets">
+<a href="shots/Targets.png"><img loading="lazy" width="1360" height="880" src="shots/Targets.png" alt="調査対象の選択を拡大"></a>
+<div class="meta"><h3><span>077</span>調査対象の選択</h3><div class="route">; → 複数の対象があるマス → Enter</div><p>同じ場所の看板、住民、地形などを別々の行から選べる。</p></div>
+<button class="pick" aria-label="調査対象の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Hallucination">
+<a href="shots/Hallucination.png"><img loading="lazy" width="1360" height="880" src="shots/Hallucination.png" alt="幻覚中の調査を拡大"></a>
+<div class="meta"><h3><span>078</span>幻覚中の調査</h3><div class="route">幻覚中に ; → 生物にカーソルを移す</div><p>通常の調査と違い、見かけの記号や名前が変わり、詳しい判別ができない。</p></div>
+<button class="pick" aria-label="幻覚中の調査を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Log">
+<a href="shots/Log.png"><img loading="lazy" width="1360" height="880" src="shots/Log.png" alt="旅の記録を拡大"></a>
+<div class="meta"><h3><span>079</span>旅の記録</h3><div class="route">冒険中に /</div><p>ログを全画面に広げ、戦闘と旅の記録を色分けして行番号とともに示す。</p></div>
+<button class="pick" aria-label="旅の記録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-run">
+<a href="shots/setup-run.png"><img loading="lazy" width="1360" height="880" src="shots/setup-run.png" alt="連続歩行の方向を拡大"></a>
+<div class="meta"><h3><span>080</span>連続歩行の方向</h3><div class="route">行動一覧 → 連続歩行</div><p>連続歩行の方向案内をログの下端に表示する。</p></div>
+<button class="pick" aria-label="連続歩行の方向を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="direction-interact">
+<a href="shots/direction-interact.png"><img loading="lazy" width="1360" height="880" src="shots/direction-interact.png" alt="干渉する方向を拡大"></a>
+<div class="meta"><h3><span>081</span>干渉する方向</h3><div class="route">Shift + I</div><p>マップ上で相手のいる方角を選ぶ。</p></div>
+<button class="pick" aria-label="干渉する方向を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="direction-run">
+<a href="shots/direction-run.png"><img loading="lazy" width="1360" height="880" src="shots/direction-run.png" alt="連続歩行の方向を拡大"></a>
+<div class="meta"><h3><span>082</span>連続歩行の方向</h3><div class="route">Tab → 移動・探索 → 連続歩行</div><p>方向を指定して直進する前の地図表示。</p></div>
+<button class="pick" aria-label="連続歩行の方向を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="inspect-select">
+<a href="shots/inspect-select.png"><img loading="lazy" width="1360" height="880" src="shots/inspect-select.png" alt="調査する対象の選択を拡大"></a>
+<div class="meta"><h3><span>083</span>調査する対象の選択</h3><div class="route">; → 複数の対象があるマスで Enter</div><p>同じマスにいる生物や品物のうち、どれを調べるか選ぶ。</p></div>
+<button class="pick" aria-label="調査する対象の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="JourneyField">
+<a href="shots/JourneyField.png"><img loading="lazy" width="1360" height="880" src="shots/JourneyField.png" alt="冒険画面の追加表示を拡大"></a>
+<div class="meta"><h3><span>084</span>冒険画面の追加表示</h3><div class="route">サンプルMOD「潮読みの旅」で出発</div><p>右欄に釣りと潮読みの進捗を追加した表示例。</p></div>
+<button class="pick" aria-label="冒険画面の追加表示を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec6"><h2><b>06</b>地図と階層<small>10 枚</small></h2><div class="grid">
+<article id="Atlas">
+<a href="shots/Atlas.png"><img loading="lazy" width="1360" height="880" src="shots/Atlas.png" alt="世界地図・地域を拡大"></a>
+<div class="meta"><h3><span>085</span>世界地図・地域</h3><div class="route">Shift + M</div><p>一マスが地上100×100マスに相当する地図と、探査済みの周辺情報を表示する。</p></div>
+<button class="pick" aria-label="世界地図・地域を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Overview">
+<a href="shots/Overview.png"><img loading="lazy" width="1360" height="880" src="shots/Overview.png" alt="世界地図・全域を拡大"></a>
+<div class="meta"><h3><span>086</span>世界地図・全域</h3><div class="route">Shift + M → Space</div><p>同じ凡例と地域情報を残し、世界全域に対する探索範囲を縮小表示する。</p></div>
+<button class="pick" aria-label="世界地図・全域を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Town">
+<a href="shots/Town.png"><img loading="lazy" width="1360" height="880" src="shots/Town.png" alt="街の案内を拡大"></a>
+<div class="meta"><h3><span>087</span>街の案内</h3><div class="route">街や村で v</div><p>施設に方角と歩数を添え、右側に選択した目的地の説明を出す。</p></div>
+<button class="pick" aria-label="街の案内を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Floors">
+<a href="shots/Floors.png"><img loading="lazy" width="1360" height="880" src="shots/Floors.png" alt="塔の階層図を拡大"></a>
+<div class="meta"><h3><span>088</span>塔の階層図</h3><div class="route">塔で v → ↓ で階を選ぶ</div><p>上下三階分の平面図を横に並べ、現在階と選択階を区別する。</p></div>
+<button class="pick" aria-label="塔の階層図を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="RopeFloors">
+<a href="shots/RopeFloors.png"><img loading="lazy" width="1360" height="880" src="shots/RopeFloors.png" alt="ロープのある階層図を拡大"></a>
+<div class="meta"><h3><span>089</span>ロープのある階層図</h3><div class="route">冒険用ロープの途中で v</div><p>階をまたぐロープの位置と、上る先と下りる先を図の下で確認できる。</p></div>
+<button class="pick" aria-label="ロープのある階層図を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Tower">
+<a href="shots/Tower.png"><img loading="lazy" width="1360" height="880" src="shots/Tower.png" alt="魔術師の塔・最上階を拡大"></a>
+<div class="meta"><h3><span>090</span>魔術師の塔・最上階</h3><div class="route">塔の上り階段で PageUp を繰り返す</div><p>狭い最上階の間取りと魔術師の位置を冒険画面で示す。</p></div>
+<button class="pick" aria-label="魔術師の塔・最上階を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Deep">
+<a href="shots/Deep.png"><img loading="lazy" width="1360" height="880" src="shots/Deep.png" alt="地下50階を拡大"></a>
+<div class="meta"><h3><span>091</span>地下50階</h3><div class="route">深いダンジョンの下り階段で PageDown</div><p>暗い最深部で、わずかな視界と右上の階表示が手掛かりになる。</p></div>
+<button class="pick" aria-label="地下50階を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Peak">
+<a href="shots/Peak.png"><img loading="lazy" width="1360" height="880" src="shots/Peak.png" alt="地上100階を拡大"></a>
+<div class="meta"><h3><span>092</span>地上100階</h3><div class="route">高い塔の最上階まで上る</div><p>高所での階表示、傷ついた部位、付近の敵を同じ右欄に収める。</p></div>
+<button class="pick" aria-label="地上100階を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Stronghold">
+<a href="shots/Stronghold.png"><img loading="lazy" width="1360" height="880" src="shots/Stronghold.png" alt="群れの洞窟を拡大"></a>
+<div class="meta"><h3><span>093</span>群れの洞窟</h3><div class="route">群れのいる洞窟で PageDown</div><p>同じ系統の敵が密集したときの地図記号と右下の生物欄を比較できる。</p></div>
+<button class="pick" aria-label="群れの洞窟を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="map-recall">
+<a href="shots/map-recall.png"><img loading="lazy" width="1360" height="880" src="shots/map-recall.png" alt="帰還先の選択を拡大"></a>
+<div class="meta"><h3><span>094</span>帰還先の選択</h3><div class="route">帰還の巻物を読む</div><p>訪れた場所に絞った世界地図と帰還の操作案内。</p></div>
+<button class="pick" aria-label="帰還先の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec7"><h2><b>07</b>地形と探索<small>10 枚</small></h2><div class="grid">
+<article id="HeritageTown">
+<a href="shots/HeritageTown.png"><img loading="lazy" width="1360" height="880" src="shots/HeritageTown.png" alt="家具のある市街地を拡大"></a>
+<div class="meta"><h3><span>095</span>家具のある市街地</h3><div class="route">家具が配置された街を歩く</div><p>道路、店、民家の中で、家具の記号と建物の輪郭がどう見えるかを示す。</p></div>
+<button class="pick" aria-label="家具のある市街地を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="TownRuins">
+<a href="shots/TownRuins.png"><img loading="lazy" width="1360" height="880" src="shots/TownRuins.png" alt="滅んだ集落の遺品を拡大"></a>
+<div class="meta"><h3><span>096</span>滅んだ集落の遺品</h3><div class="route">集落跡で残った品を g で拾う</div><p>廃墟に残る地形と、遺品を回収したときのログを確認できる。</p></div>
+<button class="pick" aria-label="滅んだ集落の遺品を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Bridge">
+<a href="shots/Bridge.png"><img loading="lazy" width="1360" height="880" src="shots/Bridge.png" alt="川を渡る橋を拡大"></a>
+<div class="meta"><h3><span>097</span>川を渡る橋</h3><div class="route">街道と川の交差地点へ移動</div><p>川幅に対して橋の幅と両岸へのつながりが分かる。</p></div>
+<button class="pick" aria-label="川を渡る橋を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="River">
+<a href="shots/River.png"><img loading="lazy" width="1360" height="880" src="shots/River.png" alt="川の水面と筏を拡大"></a>
+<div class="meta"><h3><span>098</span>川の水面と筏</h3><div class="route">川底から PageUp → y で筏に乗る</div><p>水面へ戻ったときの乗船状態と、川と岸の境界を示す。</p></div>
+<button class="pick" aria-label="川の水面と筏を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Swim">
+<a href="shots/Swim.png"><img loading="lazy" width="1360" height="880" src="shots/Swim.png" alt="川への潜水を拡大"></a>
+<div class="meta"><h3><span>099</span>川への潜水</h3><div class="route">深さのある川で PageDown</div><p>水面下の階表示と、潜水中の息の残量を確認できる。</p></div>
+<button class="pick" aria-label="川への潜水を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Ocean">
+<a href="shots/Ocean.png"><img loading="lazy" width="1360" height="880" src="shots/Ocean.png" alt="海上の移動を拡大"></a>
+<div class="meta"><h3><span>100</span>海上の移動</h3><div class="route">筏に乗り、海へ進む</div><p>海岸線から広い海面へ出たときの地形記号の密度を比較できる。</p></div>
+<button class="pick" aria-label="海上の移動を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Ravine">
+<a href="shots/Ravine.png"><img loading="lazy" width="1360" height="880" src="shots/Ravine.png" alt="吹き抜けと崖を拡大"></a>
+<div class="meta"><h3><span>101</span>吹き抜けと崖</h3><div class="route">吹き抜けの縁へ近づく</div><p>歩ける地面と、その先で下の階へ落ちる空間の境目を示す。</p></div>
+<button class="pick" aria-label="吹き抜けと崖を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="RopeFall">
+<a href="shots/RopeFall.png"><img loading="lazy" width="1360" height="880" src="shots/RopeFall.png" alt="ロープ焼失と落下を拡大"></a>
+<div class="meta"><h3><span>102</span>ロープ焼失と落下</h3><div class="route">使用中のロープが炎で燃え落ちる</div><p>落下後の階と、受けた負傷を右欄とログで追える。</p></div>
+<button class="pick" aria-label="ロープ焼失と落下を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="TrapDiscovery">
+<a href="shots/TrapDiscovery.png"><img loading="lazy" width="1360" height="880" src="shots/TrapDiscovery.png" alt="罠と隠し扉の発見を拡大"></a>
+<div class="meta"><h3><span>103</span>罠と隠し扉の発見</h3><div class="route">ダンジョンで s</div><p>発見した罠や通路の位置と解除方法を地図下のログで知らせる。</p></div>
+<button class="pick" aria-label="罠と隠し扉の発見を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Disarm">
+<a href="shots/Disarm.png"><img loading="lazy" width="1360" height="880" src="shots/Disarm.png" alt="罠の解除を拡大"></a>
+<div class="meta"><h3><span>104</span>罠の解除</h3><div class="route">発見済みの罠の近くで c</div><p>床と宝箱の罠を並べ、対象の位置、仕掛け、解除成功率を表示する。</p></div>
+<button class="pick" aria-label="罠の解除を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec8"><h2><b>08</b>体調・傷と休息<small>12 枚</small></h2><div class="grid">
+<article id="Energy">
+<a href="shots/Energy.png"><img loading="lazy" width="1360" height="880" src="shots/Energy.png" alt="活動中の疲れゲージを拡大"></a>
+<div class="meta"><h3><span>105</span>活動中の疲れゲージ</h3><div class="route">休まずに時間を進める</div><p>右側で疲れゲージの残量と空腹度を見比べられる。</p></div>
+<button class="pick" aria-label="活動中の疲れゲージを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="HealthRest">
+<a href="shots/HealthRest.png"><img loading="lazy" width="1360" height="880" src="shots/HealthRest.png" alt="体調と疲れを拡大"></a>
+<div class="meta"><h3><span>106</span>体調と疲れ</h3><div class="route">h → 体調と負傷</div><p>休息が必要になるまでの目安と部位別HPが同じ詳細欄に並ぶ。</p></div>
+<button class="pick" aria-label="体調と疲れを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Rest">
+<a href="shots/Rest.png"><img loading="lazy" width="1360" height="880" src="shots/Rest.png" alt="休息時間の選択を拡大"></a>
+<div class="meta"><h3><span>107</span>休息時間の選択</h3><div class="route">r</div><p>眠る時間を選ぶと、疲れゲージの回復見込みを右欄で比較できる。</p></div>
+<button class="pick" aria-label="休息時間の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Anatomy">
+<a href="shots/Anatomy.png"><img loading="lazy" width="1360" height="880" src="shots/Anatomy.png" alt="欠損時の体調一覧を拡大"></a>
+<div class="meta"><h3><span>108</span>欠損時の体調一覧</h3><div class="route">部位を失ってから h</div><p>左に負傷の重い部位、右に全身の状態と欠損による影響をまとめる。</p></div>
+<button class="pick" aria-label="欠損時の体調一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="BodyLayers">
+<a href="shots/BodyLayers.png"><img loading="lazy" width="1360" height="880" src="shots/BodyLayers.png" alt="内層の部位・脳を拡大"></a>
+<div class="meta"><h3><span>109</span>内層の部位・脳</h3><div class="route">h → 脳</div><p>頭から脳へ伝わる損傷の割合を部位の詳細で説明する。</p></div>
+<button class="pick" aria-label="内層の部位・脳を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Neck">
+<a href="shots/Neck.png"><img loading="lazy" width="1360" height="880" src="shots/Neck.png" alt="外層の重要部位・首を拡大"></a>
+<div class="meta"><h3><span>110</span>外層の重要部位・首</h3><div class="route">h → 首</div><p>外層の判定と、失えば即死する部位であることを明記する。</p></div>
+<button class="pick" aria-label="外層の重要部位・首を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="VitalDanger">
+<a href="shots/VitalDanger.png"><img loading="lazy" width="1360" height="880" src="shots/VitalDanger.png" alt="臓器不全の警告を拡大"></a>
+<div class="meta"><h3><span>111</span>臓器不全の警告</h3><div class="route">生命維持に必要な臓器を失う</div><p>冒険画面の右欄に、負傷部位と毎ターンのHP減少量が出る。</p></div>
+<button class="pick" aria-label="臓器不全の警告を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Wounds">
+<a href="shots/Wounds.png"><img loading="lazy" width="1360" height="880" src="shots/Wounds.png" alt="同一部位の複数の傷を拡大"></a>
+<div class="meta"><h3><span>112</span>同一部位の複数の傷</h3><div class="route">h → 傷を負った左腕</div><p>切傷と凍傷を別々に示し、出血の有無や自然治癒の可否を説明する。</p></div>
+<button class="pick" aria-label="同一部位の複数の傷を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Healing">
+<a href="shots/Healing.png"><img loading="lazy" width="1360" height="880" src="shots/Healing.png" alt="治療対象の選択を拡大"></a>
+<div class="meta"><h3><span>113</span>治療対象の選択</h3><div class="route">i → 治癒のポーション → 使用</div><p>全身、部位全体、個々の傷という三つの治療範囲を選べる。</p></div>
+<button class="pick" aria-label="治療対象の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Resistance">
+<a href="shots/Resistance.png"><img loading="lazy" width="1360" height="880" src="shots/Resistance.png" alt="属性耐性を拡大"></a>
+<div class="meta"><h3><span>114</span>属性耐性</h3><div class="route">h → Tab</div><p>属性ごとの全身耐性を一覧にし、選んだ属性の部位ごとの軽減率を右に示す。</p></div>
+<button class="pick" aria-label="属性耐性を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="healing-part">
+<a href="shots/healing-part.png"><img loading="lazy" width="1360" height="880" src="shots/healing-part.png" alt="治す部位の指定を拡大"></a>
+<div class="meta"><h3><span>115</span>治す部位の指定</h3><div class="route">治癒薬 → 部位全体を回復</div><p>負傷した部位ごとの HP と、そこにある傷を表示。</p></div>
+<button class="pick" aria-label="治す部位の指定を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="healing-wound">
+<a href="shots/healing-wound.png"><img loading="lazy" width="1360" height="880" src="shots/healing-wound.png" alt="治す傷の指定を拡大"></a>
+<div class="meta"><h3><span>116</span>治す傷の指定</h3><div class="route">治癒薬 → 傷を選んで回復</div><p>個々の傷の原因と出血や凍傷の状態を確認。</p></div>
+<button class="pick" aria-label="治す傷の指定を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec9"><h2><b>09</b>成長と装備<small>13 枚</small></h2><div class="grid">
+<article id="Attributes">
+<a href="shots/Attributes.png"><img loading="lazy" width="1360" height="880" src="shots/Attributes.png" alt="成長の記録・六大能力を拡大"></a>
+<div class="meta"><h3><span>117</span>成長の記録・六大能力</h3><div class="route">n</div><p>六つの能力と信仰度が並び、基礎値、補正、経験値を確認できる。</p></div>
+<button class="pick" aria-label="成長の記録・六大能力を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Talents">
+<a href="shots/Talents.png"><img loading="lazy" width="1360" height="880" src="shots/Talents.png" alt="成長の記録・行動技能を拡大"></a>
+<div class="meta"><h3><span>118</span>成長の記録・行動技能</h3><div class="route">n → Tab</div><p>技能ごとの現在レベルと次の上昇までに必要な経験値を比較できる。</p></div>
+<button class="pick" aria-label="成長の記録・行動技能を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Aptitudes">
+<a href="shots/Aptitudes.png"><img loading="lazy" width="1360" height="880" src="shots/Aptitudes.png" alt="成長の記録・種族適性を拡大"></a>
+<div class="meta"><h3><span>119</span>成長の記録・種族適性</h3><div class="route">n → Tab を3回</div><p>技能ごとの初期レベルと成長率を色分けし、得意と不得意を示す。</p></div>
+<button class="pick" aria-label="成長の記録・種族適性を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Equipment">
+<a href="shots/Equipment.png"><img loading="lazy" width="1360" height="880" src="shots/Equipment.png" alt="装備一覧を拡大"></a>
+<div class="meta"><h3><span>120</span>装備一覧</h3><div class="route">w</div><p>右手、左手、防具、装飾品を並べ、両手武器で埋まる欄も表示する。</p></div>
+<button class="pick" aria-label="装備一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="HandLoss">
+<a href="shots/HandLoss.png"><img loading="lazy" width="1360" height="880" src="shots/HandLoss.png" alt="欠損時の装備制限を拡大"></a>
+<div class="meta"><h3><span>121</span>欠損時の装備制限</h3><div class="route">腕か手を失ってから w</div><p>使用できない武器と盾の欄に、装備できない理由を表示する。</p></div>
+<button class="pick" aria-label="欠損時の装備制限を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Skills">
+<a href="shots/Skills.png"><img loading="lazy" width="1360" height="880" src="shots/Skills.png" alt="武器の熟練度を拡大"></a>
+<div class="meta"><h3><span>122</span>武器の熟練度</h3><div class="route">w → Tab</div><p>武器種ごとのレベルと、使い込んだ場合の補正を確認できる。</p></div>
+<button class="pick" aria-label="武器の熟練度を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Quiver">
+<a href="shots/Quiver.png"><img loading="lazy" width="1360" height="880" src="shots/Quiver.png" alt="矢の準備を拡大"></a>
+<div class="meta"><h3><span>123</span>矢の準備</h3><div class="route">Shift + O</div><p>矢の材質と本数を一覧にし、現在の矢には印を付ける。</p></div>
+<button class="pick" aria-label="矢の準備を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Coating">
+<a href="shots/Coating.png"><img loading="lazy" width="1360" height="880" src="shots/Coating.png" alt="矢に塗る薬を拡大"></a>
+<div class="meta"><h3><span>124</span>矢に塗る薬</h3><div class="route">Shift + O → 矢 → 薬を塗る</div><p>選んだ矢の名前を見出しに残し、塗る薬の候補と追加効果を示す。</p></div>
+<button class="pick" aria-label="矢に塗る薬を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Repair">
+<a href="shots/Repair.png"><img loading="lazy" width="1360" height="880" src="shots/Repair.png" alt="鍛冶屋の装備修理を拡大"></a>
+<div class="meta"><h3><span>125</span>鍛冶屋の装備修理</h3><div class="route">武器屋か防具屋の店主と話す → 装備を修理</div><p>一覧の料金と耐久値を、修理後の耐久と所持金の変化に照らして確認できる。</p></div>
+<button class="pick" aria-label="鍛冶屋の装備修理を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Infusion">
+<a href="shots/Infusion.png"><img loading="lazy" width="1360" height="880" src="shots/Infusion.png" alt="強化薬の塗布先を拡大"></a>
+<div class="meta"><h3><span>126</span>強化薬の塗布先</h3><div class="route">i → 強化薬 → 品物に塗る</div><p>装備や道具の候補に対して、強化前後の数値と上限を示す。</p></div>
+<button class="pick" aria-label="強化薬の塗布先を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="EnhancedGear">
+<a href="shots/EnhancedGear.png"><img loading="lazy" width="1360" height="880" src="shots/EnhancedGear.png" alt="強化済み装備を拡大"></a>
+<div class="meta"><h3><span>127</span>強化済み装備</h3><div class="route">強化後に i → 装備を選択</div><p>品名の末尾に強化値を添え、詳細欄でも強化の効果を確認できる。</p></div>
+<button class="pick" aria-label="強化済み装備を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="equip-choice">
+<a href="shots/equip-choice.png"><img loading="lazy" width="1360" height="880" src="shots/equip-choice.png" alt="手に持つ装備の選択を拡大"></a>
+<div class="meta"><h3><span>128</span>手に持つ装備の選択</h3><div class="route">w → 右手 → Enter</div><p>外せる武器と持ち替え候補を並べて表示。</p></div>
+<button class="pick" aria-label="手に持つ装備の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="equip-resistance">
+<a href="shots/equip-resistance.png"><img loading="lazy" width="1360" height="880" src="shots/equip-resistance.png" alt="装備・耐性の内訳を拡大"></a>
+<div class="meta"><h3><span>129</span>装備・耐性の内訳</h3><div class="route">w → Tab 2回</div><p>属性ごとに全身と各部位の実効耐性を確認。</p></div>
+<button class="pick" aria-label="装備・耐性の内訳を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec10"><h2><b>10</b>魔法と戦闘<small>14 枚</small></h2><div class="grid">
+<article id="SpellBook">
+<a href="shots/SpellBook.png"><img loading="lazy" width="1360" height="880" src="shots/SpellBook.png" alt="魔法書の残り回数を拡大"></a>
+<div class="meta"><h3><span>130</span>魔法書の残り回数</h3><div class="route">i → 鑑定済みの魔法書を選択</div><p>一覧と詳細の両方で魔法書名の直後に読める回数を示す。</p></div>
+<button class="pick" aria-label="魔法書の残り回数を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="SpellSkills">
+<a href="shots/SpellSkills.png"><img loading="lazy" width="1360" height="880" src="shots/SpellSkills.png" alt="魔法・技能一覧を拡大"></a>
+<div class="meta"><h3><span>131</span>魔法・技能一覧</h3><div class="route">m</div><p>魔法と技能を見出しで分け、選んだ術の熟練度や命中率を示す。</p></div>
+<button class="pick" aria-label="魔法・技能一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Arcana">
+<a href="shots/Arcana.png"><img loading="lazy" width="1360" height="880" src="shots/Arcana.png" alt="歴史から生まれた呪文を拡大"></a>
+<div class="meta"><h3><span>132</span>歴史から生まれた呪文</h3><div class="route">m → 研究で生まれた呪文を選ぶ</div><p>通常の威力表示に加え、発生手段、効能、研究の由来を載せる。</p></div>
+<button class="pick" aria-label="歴史から生まれた呪文を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="SpellStocks">
+<a href="shots/SpellStocks.png"><img loading="lazy" width="1360" height="880" src="shots/SpellStocks.png" alt="使い切った呪文を拡大"></a>
+<div class="meta"><h3><span>133</span>使い切った呪文</h3><div class="route">m → 残り0回の術を選ぶ</div><p>灰色の術と無制限の術を並べ、右側に補充方法を案内する。</p></div>
+<button class="pick" aria-label="使い切った呪文を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="UntriedSpell">
+<a href="shots/UntriedSpell.png"><img loading="lazy" width="1360" height="880" src="shots/UntriedSpell.png" alt="未使用の不明な魔法を拡大"></a>
+<div class="meta"><h3><span>134</span>未使用の不明な魔法</h3><div class="route">未鑑定の魔法書を読んで m</div><p>初めて唱えるまでは本当の呪文名が隠れる。</p></div>
+<button class="pick" aria-label="未使用の不明な魔法を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ManaCost">
+<a href="shots/ManaCost.png"><img loading="lazy" width="1360" height="880" src="shots/ManaCost.png" alt="MP不足の詠唱確認を拡大"></a>
+<div class="meta"><h3><span>135</span>MP不足の詠唱確認</h3><div class="route">m → MPが足りない術を選んで Enter</div><p>不足するMPと代償になる全体HPをログに出して実行を確認する。</p></div>
+<button class="pick" aria-label="MP不足の詠唱確認を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Wands">
+<a href="shots/Wands.png"><img loading="lazy" width="1360" height="880" src="shots/Wands.png" alt="魔法杖の操作を拡大"></a>
+<div class="meta"><h3><span>136</span>魔法杖の操作</h3><div class="route">i → 魔法杖 → Enter</div><p>杖を振る操作の横に残り回数があり、軸と触媒の情報も読める。</p></div>
+<button class="pick" aria-label="魔法杖の操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Target">
+<a href="shots/Target.png"><img loading="lazy" width="1360" height="880" src="shots/Target.png" alt="標的の選択を拡大"></a>
+<div class="meta"><h3><span>137</span>標的の選択</h3><div class="route">敵が視界にいるとき Shift + T</div><p>プレイヤーから候補までの射線を着色し、相手と距離を右に示す。</p></div>
+<button class="pick" aria-label="標的の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ArcaneAim">
+<a href="shots/ArcaneAim.png"><img loading="lazy" width="1360" height="880" src="shots/ArcaneAim.png" alt="呪文の照準を拡大"></a>
+<div class="meta"><h3><span>138</span>呪文の照準</h3><div class="route">m → 遠距離呪文 → Enter → 方向キー</div><p>着弾位置を調整しながら、対象と発動範囲を地図上で確認する。</p></div>
+<button class="pick" aria-label="呪文の照準を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Ray">
+<a href="shots/Ray.png"><img loading="lazy" width="1360" height="880" src="shots/Ray.png" alt="光線の発動を拡大"></a>
+<div class="meta"><h3><span>139</span>光線の発動</h3><div class="route">標的を指定して光線型の術を放つ</div><p>色付きの線と先端の記号で、斜めに伸びる光線を描く。</p></div>
+<button class="pick" aria-label="光線の発動を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Splash">
+<a href="shots/Splash.png"><img loading="lazy" width="1360" height="880" src="shots/Splash.png" alt="薬を投げる照準を拡大"></a>
+<div class="meta"><h3><span>140</span>薬を投げる照準</h3><div class="route">i → ポーション → 投げる</div><p>薬を投げる先を、冒険画面を保ったまま指定する。</p></div>
+<button class="pick" aria-label="薬を投げる照準を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Residue">
+<a href="shots/Residue.png"><img loading="lazy" width="1360" height="880" src="shots/Residue.png" alt="残留効果の調査を拡大"></a>
+<div class="meta"><h3><span>141</span>残留効果の調査</h3><div class="route">; → 薬が残るマス → Enter</div><p>マスに残った液体の名前と、滞在による効果判定までの情報を表示する。</p></div>
+<button class="pick" aria-label="残留効果の調査を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="skill-steal">
+<a href="shots/skill-steal.png"><img loading="lazy" width="1360" height="880" src="shots/skill-steal.png" alt="窃盗する相手の選択を拡大"></a>
+<div class="meta"><h3><span>142</span>窃盗する相手の選択</h3><div class="route">m → 技能 → 窃盗</div><p>周囲の人物や物のある場所、盗める重さを確認。</p></div>
+<button class="pick" aria-label="窃盗する相手の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="steal-item">
+<a href="shots/steal-item.png"><img loading="lazy" width="1360" height="880" src="shots/steal-item.png" alt="窃盗する品物の選択を拡大"></a>
+<div class="meta"><h3><span>143</span>窃盗する品物の選択</h3><div class="route">窃盗 → 相手を選択</div><p>身に着けた装備や所持品ごとの重さを確認。</p></div>
+<button class="pick" aria-label="窃盗する品物の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec11"><h2><b>11</b>住民と仲間<small>14 枚</small></h2><div class="grid">
+<article id="talk-select">
+<a href="shots/talk-select.png"><img loading="lazy" width="1360" height="880" src="shots/talk-select.png" alt="話し相手の選択を拡大"></a>
+<div class="meta"><h3><span>144</span>話し相手の選択</h3><div class="route">複数の人物が隣にいるとき t</div><p>相手の名前とプロフィールを見比べる。</p></div>
+<button class="pick" aria-label="話し相手の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Dialog">
+<a href="shots/Dialog.png"><img loading="lazy" width="1360" height="880" src="shots/Dialog.png" alt="酒場の商人との会話を拡大"></a>
+<div class="meta"><h3><span>145</span>酒場の商人との会話</h3><div class="route">酒場の商人のそばで t → 相手を選択</div><p>噂、商品棚、鑑定、料理の伝授などの選択肢と相手の人物紹介を並べる。</p></div>
+<button class="pick" aria-label="酒場の商人との会話を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="TownTalk">
+<a href="shots/TownTalk.png"><img loading="lazy" width="1360" height="880" src="shots/TownTalk.png" alt="雑貨店の商人との会話を拡大"></a>
+<div class="meta"><h3><span>146</span>雑貨店の商人との会話</h3><div class="route">雑貨店の店主に Shift + I → 相手の方向</div><p>酒場の商人と比べ、製法を教わる選択肢や料金が多い例。</p></div>
+<button class="pick" aria-label="雑貨店の商人との会話を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Personality">
+<a href="shots/Personality.png"><img loading="lazy" width="1360" height="880" src="shots/Personality.png" alt="家族と交友関係を拡大"></a>
+<div class="meta"><h3><span>147</span>家族と交友関係</h3><div class="route">住民と話す → 家族と交友関係 → 知人を選択</div><p>交友相手との相性や親しさ、特に強い性格を一緒に確認できる。</p></div>
+<button class="pick" aria-label="家族と交友関係を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-relations">
+<a href="shots/detail-relations.png"><img loading="lazy" width="1360" height="880" src="shots/detail-relations.png" alt="住民の家族と交友関係を拡大"></a>
+<div class="meta"><h3><span>148</span>住民の家族と交友関係</h3><div class="route">住民と会話 → 家族と交友関係</div><p>左に続柄と相性、右に相手の詳しい記録。</p></div>
+<button class="pick" aria-label="住民の家族と交友関係を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="talk-recruit">
+<a href="shots/talk-recruit.png"><img loading="lazy" width="1360" height="880" src="shots/talk-recruit.png" alt="酒場の仲間募集を拡大"></a>
+<div class="meta"><h3><span>149</span>酒場の仲間募集</h3><div class="route">酒場で t → 募集中の人物</div><p>勧誘の費用、会話や贈り物などの選択肢。</p></div>
+<button class="pick" aria-label="酒場の仲間募集を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="party-members">
+<a href="shots/party-members.png"><img loading="lazy" width="1360" height="880" src="shots/party-members.png" alt="一行を拡大"></a>
+<div class="meta"><h3><span>150</span>一行</h3><div class="route">Shift + P</div><p>仲間の情報と、能力、家系、捕虜を調べる入口。</p></div>
+<button class="pick" aria-label="一行を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="NamePet">
+<a href="shots/NamePet.png"><img loading="lazy" width="1360" height="880" src="shots/NamePet.png" alt="ペットの命名を選ぶを拡大"></a>
+<div class="meta"><h3><span>151</span>ペットの命名を選ぶ</h3><div class="route">Shift + I → ペットの方向</div><p>名前を付ける操作と文字数の上限を、ペットの情報の上に表示する。</p></div>
+<button class="pick" aria-label="ペットの命名を選ぶを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-family">
+<a href="shots/detail-family.png"><img loading="lazy" width="1360" height="880" src="shots/detail-family.png" alt="家系と婚姻を拡大"></a>
+<div class="meta"><h3><span>152</span>家系と婚姻</h3><div class="route">Shift + P → 家系と婚姻</div><p>自分の人物記録を参照。親族がいると左に行が増える。</p></div>
+<button class="pick" aria-label="家系と婚姻を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Family">
+<a href="shots/Family.png"><img loading="lazy" width="1360" height="880" src="shots/Family.png" alt="捕虜と待遇・拘束と収容についてを拡大"></a>
+<div class="meta"><h3><span>153</span>捕虜と待遇・拘束と収容について</h3><div class="route">Shift + P → 捕虜と待遇</div><p>対象がいない場合に、拘束、収容、面会に関する案内だけが一行の選択肢として残る。</p></div>
+<button class="pick" aria-label="捕虜と待遇・拘束と収容についてを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-detained">
+<a href="shots/detail-detained.png"><img loading="lazy" width="1360" height="880" src="shots/detail-detained.png" alt="拘束した人物の一覧を拡大"></a>
+<div class="meta"><h3><span>154</span>拘束した人物の一覧</h3><div class="route">Shift + P → 捕虜と待遇</div><p>拘束状況と方角を人物名に添える。</p></div>
+<button class="pick" aria-label="拘束した人物の一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-escort">
+<a href="shots/detail-escort.png"><img loading="lazy" width="1360" height="880" src="shots/detail-escort.png" alt="護送中の操作を拡大"></a>
+<div class="meta"><h3><span>155</span>護送中の操作</h3><div class="route">拘束した人物の隣で対象を選択</div><p>収容先と世話の選択肢を並べる。</p></div>
+<button class="pick" aria-label="護送中の操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-cell">
+<a href="shots/detail-cell.png"><img loading="lazy" width="1360" height="880" src="shots/detail-cell.png" alt="独房の操作を拡大"></a>
+<div class="meta"><h3><span>156</span>独房の操作</h3><div class="route">独房の隣で対象を選択</div><p>状態に応じて選べる行動が変わる。</p></div>
+<button class="pick" aria-label="独房の操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Custody">
+<a href="shots/Custody.png"><img loading="lazy" width="1360" height="880" src="shots/Custody.png" alt="独房での面会を拡大"></a>
+<div class="meta"><h3><span>157</span>独房での面会</h3><div class="route">Shift + P → 捕虜と待遇 → 収容中の相手</div><p>面会の選択肢に対して、相手の意志や反乱度を右に示す。</p></div>
+<button class="pick" aria-label="独房での面会を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec12"><h2><b>12</b>街の施設と信仰<small>9 枚</small></h2><div class="grid">
+<article id="town-hall">
+<a href="shots/town-hall.png"><img loading="lazy" width="1360" height="880" src="shots/town-hall.png" alt="役所を拡大"></a>
+<div class="meta"><h3><span>158</span>役所</h3><div class="route">役所で Shift + B</div><p>周辺地図の発行や他国への工作を選ぶ。</p></div>
+<button class="pick" aria-label="役所を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="town-diplomacy">
+<a href="shots/town-diplomacy.png"><img loading="lazy" width="1360" height="880" src="shots/town-diplomacy.png" alt="他国への工作を拡大"></a>
+<div class="meta"><h3><span>159</span>他国への工作</h3><div class="route">役所 → 他国への工作</div><p>密告の標的を集落から選ぶ。</p></div>
+<button class="pick" aria-label="他国への工作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="town-church">
+<a href="shots/town-church.png"><img loading="lazy" width="1360" height="880" src="shots/town-church.png" alt="教会を拡大"></a>
+<div class="meta"><h3><span>160</span>教会</h3><div class="route">教会で Shift + B</div><p>傷跡や欠損の治療と費用を確認。</p></div>
+<button class="pick" aria-label="教会を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="town-temple">
+<a href="shots/town-temple.png"><img loading="lazy" width="1360" height="880" src="shots/town-temple.png" alt="神殿を拡大"></a>
+<div class="meta"><h3><span>161</span>神殿</h3><div class="route">神殿で Shift + B</div><p>祈祷の料金と利用できるサービスを確認。</p></div>
+<button class="pick" aria-label="神殿を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="town-inn">
+<a href="shots/town-inn.png"><img loading="lazy" width="1360" height="880" src="shots/town-inn.png" alt="宿屋を拡大"></a>
+<div class="meta"><h3><span>162</span>宿屋</h3><div class="route">宿屋で Shift + B</div><p>宿泊の費用を確認し、泊まるか決める。</p></div>
+<button class="pick" aria-label="宿屋を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="town-inn-stay">
+<a href="shots/town-inn-stay.png"><img loading="lazy" width="1360" height="880" src="shots/town-inn-stay.png" alt="宿泊の選択を拡大"></a>
+<div class="meta"><h3><span>163</span>宿泊の選択</h3><div class="route">宿屋 → 泊まる</div><p>宿の寝床で休む際の選択肢。</p></div>
+<button class="pick" aria-label="宿泊の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-faith">
+<a href="shots/detail-faith.png"><img loading="lazy" width="1360" height="880" src="shots/detail-faith.png" alt="能力画面の信仰情報を拡大"></a>
+<div class="meta"><h3><span>164</span>能力画面の信仰情報</h3><div class="route">n → End</div><p>信仰度、祈りの条件と成長の見込みを表示。</p></div>
+<button class="pick" aria-label="能力画面の信仰情報を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="faith-offer">
+<a href="shots/faith-offer.png"><img loading="lazy" width="1360" height="880" src="shots/faith-offer.png" alt="祭壇での捧げものを拡大"></a>
+<div class="meta"><h3><span>165</span>祭壇での捧げもの</h3><div class="route">信仰中の神の祭壇で p</div><p>所持品や足元から供物を選び、信仰度の変化を確認。</p></div>
+<button class="pick" aria-label="祭壇での捧げものを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="faith-convert">
+<a href="shots/faith-convert.png"><img loading="lazy" width="1360" height="880" src="shots/faith-convert.png" alt="改宗の選択を拡大"></a>
+<div class="meta"><h3><span>166</span>改宗の選択</h3><div class="route">他の神の祭壇で p</div><p>神罰の警告、加護、好む供物、能力の上昇条件。</p></div>
+<button class="pick" aria-label="改宗の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec13"><h2><b>13</b>取引・依頼とギルド<small>19 枚</small></h2><div class="grid">
+<article id="Shelf">
+<a href="shots/Shelf.png"><img loading="lazy" width="1360" height="880" src="shots/Shelf.png" alt="商品棚の品物を拡大"></a>
+<div class="meta"><h3><span>167</span>商品棚の品物</h3><div class="route">商品棚の上で g</div><p>各商品の価格や魔法書の残り回数、店主への支払い方法を示す。</p></div>
+<button class="pick" aria-label="商品棚の品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Checkout">
+<a href="shots/Checkout.png"><img loading="lazy" width="1360" height="880" src="shots/Checkout.png" alt="店主への支払いを拡大"></a>
+<div class="meta"><h3><span>168</span>店主への支払い</h3><div class="route">商品を取って店主と話す → 代金を支払う</div><p>未払いの商品数と合計額、支払い後の所持金を表示する。</p></div>
+<button class="pick" aria-label="店主への支払いを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Errands">
+<a href="shots/Errands.png"><img loading="lazy" width="1360" height="880" src="shots/Errands.png" alt="依頼掲示板・運送依頼を拡大"></a>
+<div class="meta"><h3><span>169</span>依頼掲示板・運送依頼</h3><div class="route">街で v → 依頼掲示板</div><p>更新間隔と報酬を表示し、選択した依頼の届け先、方角、距離を案内する。</p></div>
+<button class="pick" aria-label="依頼掲示板・運送依頼を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="BossHunt">
+<a href="shots/BossHunt.png"><img loading="lazy" width="1360" height="880" src="shots/BossHunt.png" alt="依頼掲示板・討伐を含む一覧を拡大"></a>
+<div class="meta"><h3><span>170</span>依頼掲示板・討伐を含む一覧</h3><div class="route">ボス討伐依頼のある掲示板の近くで Shift + J</div><p>運送、調査、討伐などが混在し、右欄には選択中の運送依頼が出ている。</p></div>
+<button class="pick" aria-label="依頼掲示板・討伐を含む一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Guilds">
+<a href="shots/Guilds.png"><img loading="lazy" width="1360" height="880" src="shots/Guilds.png" alt="ギルド支部を拡大"></a>
+<div class="meta"><h3><span>171</span>ギルド支部</h3><div class="route">街で Shift + B → ギルド支部を訪れる</div><p>戦士、魔術師、盗賊の支部を選び、利用できるサービスを確認する。</p></div>
+<button class="pick" aria-label="ギルド支部を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Training">
+<a href="shots/Training.png"><img loading="lazy" width="1360" height="880" src="shots/Training.png" alt="戦士ギルド・武器の訓練を拡大"></a>
+<div class="meta"><h3><span>172</span>戦士ギルド・武器の訓練</h3><div class="route">ギルド支部 → 戦士ギルド</div><p>武器ごとの熟練度と訓練倍率、料金と持続時間をまとめる。</p></div>
+<button class="pick" aria-label="戦士ギルド・武器の訓練を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="GuildStock">
+<a href="shots/GuildStock.png"><img loading="lazy" width="1360" height="880" src="shots/GuildStock.png" alt="魔術師ギルド・販売中を拡大"></a>
+<div class="meta"><h3><span>173</span>魔術師ギルド・販売中</h3><div class="route">ギルド支部 → 魔術師ギルド</div><p>支部の在庫を値段付きで示し、選んだ魔法書や巻物の詳細を読める。</p></div>
+<button class="pick" aria-label="魔術師ギルド・販売中を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="SpellOrder">
+<a href="shots/SpellOrder.png"><img loading="lazy" width="1360" height="880" src="shots/SpellOrder.png" alt="魔術師ギルド・魔法書の注文を拡大"></a>
+<div class="meta"><h3><span>174</span>魔術師ギルド・魔法書の注文</h3><div class="route">魔術師ギルドの在庫から Tab</div><p>注文可能な魔法書の長い一覧と、次の入荷までの日数や予約料を示す。</p></div>
+<button class="pick" aria-label="魔術師ギルド・魔法書の注文を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="talk-merchant">
+<a href="shots/talk-merchant.png"><img loading="lazy" width="1360" height="880" src="shots/talk-merchant.png" alt="店主との会話を拡大"></a>
+<div class="meta"><h3><span>175</span>店主との会話</h3><div class="route">店主の隣で t</div><p>商品棚への移動、売却、鑑定や修理などの選択肢。</p></div>
+<button class="pick" aria-label="店主との会話を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="shop-sell">
+<a href="shots/shop-sell.png"><img loading="lazy" width="1360" height="880" src="shots/shop-sell.png" alt="店主へ売る品物を拡大"></a>
+<div class="meta"><h3><span>176</span>店主へ売る品物</h3><div class="route">店主と会話 → 品物を売る</div><p>買取価格と手持ちの品の詳細。</p></div>
+<button class="pick" aria-label="店主へ売る品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="shop-identify">
+<a href="shots/shop-identify.png"><img loading="lazy" width="1360" height="880" src="shots/shop-identify.png" alt="鑑定を依頼する品物を拡大"></a>
+<div class="meta"><h3><span>177</span>鑑定を依頼する品物</h3><div class="route">店主と会話 → 鑑定を依頼</div><p>未鑑定の品と、装備中の鑑定候補を選ぶ。</p></div>
+<button class="pick" aria-label="鑑定を依頼する品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="shop-recharge">
+<a href="shots/shop-recharge.png"><img loading="lazy" width="1360" height="880" src="shots/shop-recharge.png" alt="魔法杖の再充填を拡大"></a>
+<div class="meta"><h3><span>178</span>魔法杖の再充填</h3><div class="route">魔法店の店主と会話 → 充填</div><p>杖ごとに残り回数と充填後の見込み、料金を確認。</p></div>
+<button class="pick" aria-label="魔法杖の再充填を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="shop-caravan">
+<a href="shots/shop-caravan.png"><img loading="lazy" width="1360" height="880" src="shots/shop-caravan.png" alt="行商人から買うを拡大"></a>
+<div class="meta"><h3><span>179</span>行商人から買う</h3><div class="route">行商人と会話 → 取引する</div><p>棚がない行商人の在庫、価格、所持金を表示。</p></div>
+<button class="pick" aria-label="行商人から買うを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="shop-caravan-sale">
+<a href="shots/shop-caravan-sale.png"><img loading="lazy" width="1360" height="880" src="shots/shop-caravan-sale.png" alt="行商人に売るを拡大"></a>
+<div class="meta"><h3><span>180</span>行商人に売る</h3><div class="route">行商人と取引 → Tab</div><p>買う画面から売る画面に切り替える。</p></div>
+<button class="pick" aria-label="行商人に売るを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="guild-fence">
+<a href="shots/guild-fence.png"><img loading="lazy" width="1360" height="880" src="shots/guild-fence.png" alt="盗賊ギルドの買取を拡大"></a>
+<div class="meta"><h3><span>181</span>盗賊ギルドの買取</h3><div class="route">支部 → 盗賊ギルド</div><p>買取額と品物の性能を見比べる。</p></div>
+<button class="pick" aria-label="盗賊ギルドの買取を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="guild-people">
+<a href="shots/guild-people.png"><img loading="lazy" width="1360" height="880" src="shots/guild-people.png" alt="盗賊ギルドの人身売買を拡大"></a>
+<div class="meta"><h3><span>182</span>盗賊ギルドの人身売買</h3><div class="route">盗賊ギルド → Tab</div><p>取引の対象者、人物の情報、料金の内訳。</p></div>
+<button class="pick" aria-label="盗賊ギルドの人身売買を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="quest-delivery">
+<a href="shots/quest-delivery.png"><img loading="lazy" width="1360" height="880" src="shots/quest-delivery.png" alt="運送の依頼を拡大"></a>
+<div class="meta"><h3><span>183</span>運送の依頼</h3><div class="route">掲示板で Shift + J → 運送の依頼</div><p>届け先の街と受取人の位置を調べる操作。</p></div>
+<button class="pick" aria-label="運送の依頼を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="quest-survey">
+<a href="shots/quest-survey.png"><img loading="lazy" width="1360" height="880" src="shots/quest-survey.png" alt="調査の依頼を拡大"></a>
+<div class="meta"><h3><span>184</span>調査の依頼</h3><div class="route">掲示板で Shift + J → 調査の依頼</div><p>目的地や到達すべき階層、条件を確認。</p></div>
+<button class="pick" aria-label="調査の依頼を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="shop-return">
+<a href="shots/shop-return.png"><img loading="lazy" width="1360" height="880" src="shots/shop-return.png" alt="未払い品の精算・返却を拡大"></a>
+<div class="meta"><h3><span>185</span>未払い品の精算・返却</h3><div class="route">店主の隣で i → 未払い品 → Enter</div><p>個別の品を支払うか、棚に返すか選ぶ。</p></div>
+<button class="pick" aria-label="未払い品の精算・返却を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec14"><h2><b>14</b>情報と手帳<small>15 枚</small></h2><div class="grid">
+<article id="Rumors">
+<a href="shots/Rumors.png"><img loading="lazy" width="1360" height="880" src="shots/Rumors.png" alt="情報一覧・追跡中を拡大"></a>
+<div class="meta"><h3><span>186</span>情報一覧・追跡中</h3><div class="route">住民から噂を聞いて j</div><p>竜の情報の確度、証言した人、次に取れる行動をまとめて読める。</p></div>
+<button class="pick" aria-label="情報一覧・追跡中を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="rumors-archive">
+<a href="shots/rumors-archive.png"><img loading="lazy" width="1360" height="880" src="shots/rumors-archive.png" alt="不要な情報を拡大"></a>
+<div class="meta"><h3><span>187</span>不要な情報</h3><div class="route">j → Tab</div><p>既に入手した品物の噂と、その品が生まれた歴史。</p></div>
+<button class="pick" aria-label="不要な情報を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="record-advice">
+<a href="shots/record-advice.png"><img loading="lazy" width="1360" height="880" src="shots/record-advice.png" alt="生活の知恵を拡大"></a>
+<div class="meta"><h3><span>188</span>生活の知恵</h3><div class="route">j → Tab 2回</div><p>情報屋などから得た知識を見返す。</p></div>
+<button class="pick" aria-label="生活の知恵を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="CreatureLore">
+<a href="shots/CreatureLore.png"><img loading="lazy" width="1360" height="880" src="shots/CreatureLore.png" alt="情報一覧・生物を拡大"></a>
+<div class="meta"><h3><span>189</span>情報一覧・生物</h3><div class="route">j → Shift + Tab → 生物を選択</div><p>知識の段階を一覧で区別し、確信的な生物には部位HPや素の能力まで表示する。</p></div>
+<button class="pick" aria-label="情報一覧・生物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-creatures">
+<a href="shots/detail-creatures.png"><img loading="lazy" width="1360" height="880" src="shots/detail-creatures.png" alt="見つけた生物を拡大"></a>
+<div class="meta"><h3><span>190</span>見つけた生物</h3><div class="route">j → Shift + Tab</div><p>目撃記録と知識の段階を照合できる。</p></div>
+<button class="pick" aria-label="見つけた生物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Informant">
+<a href="shots/Informant.png"><img loading="lazy" width="1360" height="880" src="shots/Informant.png" alt="酒場の情報屋を拡大"></a>
+<div class="meta"><h3><span>191</span>酒場の情報屋</h3><div class="route">酒場で t → 情報屋 → 生活の知恵</div><p>情報の種類ごとの価格を一覧にし、購入できる知識の範囲を案内する。</p></div>
+<button class="pick" aria-label="酒場の情報屋を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="WorldSecrets">
+<a href="shots/WorldSecrets.png"><img loading="lazy" width="1360" height="880" src="shots/WorldSecrets.png" alt="世界の秘密の購入を拡大"></a>
+<div class="meta"><h3><span>192</span>世界の秘密の購入</h3><div class="route">酒場の情報屋 → 世界の秘密</div><p>10 G の価格、既に聞いた話の扱い、聞き直す方法を確認できる。</p></div>
+<button class="pick" aria-label="世界の秘密の購入を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="CreatureBroker">
+<a href="shots/CreatureBroker.png"><img loading="lazy" width="1360" height="880" src="shots/CreatureBroker.png" alt="情報屋の生物調査を拡大"></a>
+<div class="meta"><h3><span>193</span>情報屋の生物調査</h3><div class="route">酒場の情報屋 → 生物の調査を依頼</div><p>目撃済みの生物を並べ、調査料金と調査できるレベルの上限を示す。</p></div>
+<button class="pick" aria-label="情報屋の生物調査を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="DragonThanks">
+<a href="shots/DragonThanks.png"><img loading="lazy" width="1360" height="880" src="shots/DragonThanks.png" alt="街からのお礼と竜の証言を拡大"></a>
+<div class="meta"><h3><span>194</span>街からのお礼と竜の証言</h3><div class="route">二つ目の手掛かりを得て、依頼を3件達成した街で話す</div><p>確実な手掛かりを得た会話と街からの感謝が冒険画面のログに残る。</p></div>
+<button class="pick" aria-label="街からのお礼と竜の証言を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Journal">
+<a href="shots/Journal.png"><img loading="lazy" width="1360" height="880" src="shots/Journal.png" alt="旅の手帳を拡大"></a>
+<div class="meta"><h3><span>195</span>旅の手帳</h3><div class="route">i → 旅の手帳 → 読む・書く</div><p>記録件数を見出しに置き、閲覧、習得、知識の書き込み、メモを分けている。</p></div>
+<button class="pick" aria-label="旅の手帳を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="diary-browse">
+<a href="shots/diary-browse.png"><img loading="lazy" width="1360" height="880" src="shots/diary-browse.png" alt="旅の手帳の記録を拡大"></a>
+<div class="meta"><h3><span>196</span>旅の手帳の記録</h3><div class="route">旅の手帳 → 記録を見る</div><p>記録の種別、題名、本文を表示。</p></div>
+<button class="pick" aria-label="旅の手帳の記録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="diary-edit">
+<a href="shots/diary-edit.png"><img loading="lazy" width="1360" height="880" src="shots/diary-edit.png" alt="手帳のメモの操作を拡大"></a>
+<div class="meta"><h3><span>197</span>手帳のメモの操作</h3><div class="route">記録を見る → メモ → Enter</div><p>選択したメモを編集・削除する画面。</p></div>
+<button class="pick" aria-label="手帳のメモの操作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-memo">
+<a href="shots/detail-memo.png"><img loading="lazy" width="1360" height="880" src="shots/detail-memo.png" alt="手帳のメモを編集を拡大"></a>
+<div class="meta"><h3><span>198</span>手帳のメモを編集</h3><div class="route">旅の手帳 → メモを書く</div><p>メモ、家具の命名、ペットの改名で共通の入力形式。</p></div>
+<button class="pick" aria-label="手帳のメモを編集を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="diary-types">
+<a href="shots/diary-types.png"><img loading="lazy" width="1360" height="880" src="shots/diary-types.png" alt="手帳に記す知識を拡大"></a>
+<div class="meta"><h3><span>199</span>手帳に記す知識</h3><div class="route">旅の手帳 → 知識を書き込む</div><p>知っている内容を種類ごとに分類し、件数を表示。</p></div>
+<button class="pick" aria-label="手帳に記す知識を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="diary-lessons">
+<a href="shots/diary-lessons.png"><img loading="lazy" width="1360" height="880" src="shots/diary-lessons.png" alt="書き写す内容の選択を拡大"></a>
+<div class="meta"><h3><span>200</span>書き写す内容の選択</h3><div class="route">手帳の知識一覧 → 分類を選択</div><p>題名を選び、右側で内容を確認する。</p></div>
+<button class="pick" aria-label="書き写す内容の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec15"><h2><b>15</b>採掘・建築と家具<small>20 枚</small></h2><div class="grid">
+<article id="Mining">
+<a href="shots/Mining.png"><img loading="lazy" width="1360" height="880" src="shots/Mining.png" alt="採掘の方向選択を拡大"></a>
+<div class="meta"><h3><span>201</span>採掘の方向選択</h3><div class="route">地下で d を押す</div><p>地図を残したまま、採掘や伐採の向きと足元の指定方法を案内する。</p></div>
+<button class="pick" aria-label="採掘の方向選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="direction-dig">
+<a href="shots/direction-dig.png"><img loading="lazy" width="1360" height="880" src="shots/direction-dig.png" alt="掘る・伐る方向を拡大"></a>
+<div class="meta"><h3><span>202</span>掘る・伐る方向</h3><div class="route">d</div><p>マップを残して作業の向きを選ぶ。</p></div>
+<button class="pick" aria-label="掘る・伐る方向を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="mining-tools">
+<a href="shots/mining-tools.png"><img loading="lazy" width="1360" height="880" src="shots/mining-tools.png" alt="道具と作業の手引きを拡大"></a>
+<div class="meta"><h3><span>203</span>道具と作業の手引き</h3><div class="route">1 → 道具と作業の手引き</div><p>伐採斧、ショベル、つるはしの有無と使い方。</p></div>
+<button class="pick" aria-label="道具と作業の手引きを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="mining-atlas">
+<a href="shots/mining-atlas.png"><img loading="lazy" width="1360" height="880" src="shots/mining-atlas.png" alt="鉱脈と宝石の分布を拡大"></a>
+<div class="meta"><h3><span>204</span>鉱脈と宝石の分布</h3><div class="route">1 → Tab</div><p>標高と階層、環境を手がかりに鉱脈を探す。</p></div>
+<button class="pick" aria-label="鉱脈と宝石の分布を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="mining-refine">
+<a href="shots/mining-refine.png"><img loading="lazy" width="1360" height="880" src="shots/mining-refine.png" alt="鉱石の精錬を拡大"></a>
+<div class="meta"><h3><span>205</span>鉱石の精錬</h3><div class="route">1 → 精錬する鉱石を選択</div><p>持っている鉱石と得られる素材、必要な設備を確認。</p></div>
+<button class="pick" aria-label="鉱石の精錬を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="direction-build">
+<a href="shots/direction-build.png"><img loading="lazy" width="1360" height="880" src="shots/direction-build.png" alt="建てる方向を拡大"></a>
+<div class="meta"><h3><span>206</span>建てる方向</h3><div class="route">b</div><p>建築一覧を開く前に対象のマスを選ぶ。</p></div>
+<button class="pick" aria-label="建てる方向を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Construction">
+<a href="shots/Construction.png"><img loading="lazy" width="1360" height="880" src="shots/Construction.png" alt="建築と家具の一覧を拡大"></a>
+<div class="meta"><h3><span>207</span>建築と家具の一覧</h3><div class="route">b → 方角</div><p>地形と家具を同じ一覧内で区切り、必要な材料と作業時間を右に示す。</p></div>
+<button class="pick" aria-label="建築と家具の一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="building-catalog">
+<a href="shots/building-catalog.png"><img loading="lazy" width="1360" height="880" src="shots/building-catalog.png" alt="建築と家具の工法を拡大"></a>
+<div class="meta"><h3><span>208</span>建築と家具の工法</h3><div class="route">Shift + F → 建築と家具</div><p>工法ごとの習得状況、必要な材料と所持数を確認。</p></div>
+<button class="pick" aria-label="建築と家具の工法を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Storeys">
+<a href="shots/Storeys.png"><img loading="lazy" width="1360" height="880" src="shots/Storeys.png" alt="自宅の上階を調査を拡大"></a>
+<div class="meta"><h3><span>209</span>自宅の上階を調査</h3><div class="route">上階へ移動 → ; → 階段に合わせる</div><p>階段の位置と行き先、上り下りに使うキーが右の調査欄に出る。</p></div>
+<button class="pick" aria-label="自宅の上階を調査を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Collapse">
+<a href="shots/Collapse.png"><img loading="lazy" width="1360" height="880" src="shots/Collapse.png" alt="崩落後の調査を拡大"></a>
+<div class="meta"><h3><span>210</span>崩落後の調査</h3><div class="route">崩落後に ; → 穴に合わせる</div><p>崩れた床の下に何階分の空間があるかを調べ、直前の被害ログと照合できる。</p></div>
+<button class="pick" aria-label="崩落後の調査を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Creations">
+<a href="shots/Creations.png"><img loading="lazy" width="1360" height="880" src="shots/Creations.png" alt="創作する家具の形を拡大"></a>
+<div class="meta"><h3><span>211</span>創作する家具の形</h3><div class="route">b → 方角 → 家具を創作 → 松明</div><p>材料を見出しに残し、作れる家具の形と用途を選択肢ごとに示す。</p></div>
+<button class="pick" aria-label="創作する家具の形を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="building-design">
+<a href="shots/building-design.png"><img loading="lazy" width="1360" height="880" src="shots/building-design.png" alt="建築一覧・家具の創作を拡大"></a>
+<div class="meta"><h3><span>212</span>建築一覧・家具の創作</h3><div class="route">b → 方角 → 家具を創作にカーソルを合わせる</div><p>地形と家具の一覧から新しい家具を作る入口。</p></div>
+<button class="pick" aria-label="建築一覧・家具の創作を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="creation-base">
+<a href="shots/creation-base.png"><img loading="lazy" width="1360" height="880" src="shots/creation-base.png" alt="家具の元にする品物を拡大"></a>
+<div class="meta"><h3><span>213</span>家具の元にする品物</h3><div class="route">b → 方角 → 家具を創作</div><p>知っている品物ごとに、加工に使える数を表示。</p></div>
+<button class="pick" aria-label="家具の元にする品物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="creation-shape">
+<a href="shots/creation-shape.png"><img loading="lazy" width="1360" height="880" src="shots/creation-shape.png" alt="家具の形を拡大"></a>
+<div class="meta"><h3><span>214</span>家具の形</h3><div class="route">家具を創作 → 元の品物を選択</div><p>記号、形の名前、使い道を一覧で確認。</p></div>
+<button class="pick" aria-label="家具の形を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="creation-material">
+<a href="shots/creation-material.png"><img loading="lazy" width="1360" height="880" src="shots/creation-material.png" alt="家具に加工する実物を拡大"></a>
+<div class="meta"><h3><span>215</span>家具に加工する実物</h3><div class="route">家具の形 → 名前を入力 → Enter</div><p>同じ種類の品が複数あり、強化値などが異なる場合の選択。</p></div>
+<button class="pick" aria-label="家具に加工する実物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="creation-station">
+<a href="shots/creation-station.png"><img loading="lazy" width="1360" height="880" src="shots/creation-station.png" alt="作業台を作るを拡大"></a>
+<div class="meta"><h3><span>216</span>作業台を作る</h3><div class="route">家具を創作 → 習得済みの作業台</div><p>工法を習得した作業台の材料と所要時間を確認。</p></div>
+<button class="pick" aria-label="作業台を作るを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="station-use">
+<a href="shots/station-use.png"><img loading="lazy" width="1360" height="880" src="shots/station-use.png" alt="自分の作業台を拡大"></a>
+<div class="meta"><h3><span>217</span>自分の作業台</h3><div class="route">b → 設置した作業台の方角 → 作業台を選択</div><p>その場で利用するか、作業台を回収するか選ぶ。</p></div>
+<button class="pick" aria-label="自分の作業台を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="furniture-rack">
+<a href="shots/furniture-rack.png"><img loading="lazy" width="1360" height="880" src="shots/furniture-rack.png" alt="防具立ての使い方を拡大"></a>
+<div class="meta"><h3><span>218</span>防具立ての使い方</h3><div class="route">b → 防具立ての方角 → 防具立てを選択</div><p>着替え前後の部位と装備、個別の出し入れ、共有を確認。</p></div>
+<button class="pick" aria-label="防具立ての使い方を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="furniture-bed">
+<a href="shots/furniture-bed.png"><img loading="lazy" width="1360" height="880" src="shots/furniture-bed.png" alt="ベッドで眠るを拡大"></a>
+<div class="meta"><h3><span>219</span>ベッドで眠る</h3><div class="route">ベッドの上で b → 5 → ベッドを選択</div><p>ベッドの効果と利用、解体の選択肢。</p></div>
+<button class="pick" aria-label="ベッドで眠るを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="furniture-power">
+<a href="shots/furniture-power.png"><img loading="lazy" width="1360" height="880" src="shots/furniture-power.png" alt="魔力炉の利用を拡大"></a>
+<div class="meta"><h3><span>220</span>魔力炉の利用</h3><div class="route">b → 魔力炉の方角 → 魔力炉を選択</div><p>利用できる回復効果と解体の操作。</p></div>
+<button class="pick" aria-label="魔力炉の利用を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec16"><h2><b>16</b>製作と鍛冶<small>11 枚</small></h2><div class="grid">
+<article id="Crafting">
+<a href="shots/Crafting.png"><img loading="lazy" width="1360" height="880" src="shots/Crafting.png" alt="製作メニューを拡大"></a>
+<div class="meta"><h3><span>221</span>製作メニュー</h3><div class="route">Shift + F</div><p>作業の種類、技能レベル、使用できる作業台を一画面で見渡せる。</p></div>
+<button class="pick" aria-label="製作メニューを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Forge">
+<a href="shots/Forge.png"><img loading="lazy" width="1360" height="880" src="shots/Forge.png" alt="武器鍛冶・剣の素材を拡大"></a>
+<div class="meta"><h3><span>222</span>武器鍛冶・剣の素材</h3><div class="route">Shift + F → 武器鍛冶 → 剣</div><p>材質ごとに所持数と必要数を並べ、作れる剣と作れない剣を色で示す。</p></div>
+<button class="pick" aria-label="武器鍛冶・剣の素材を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Tools">
+<a href="shots/Tools.png"><img loading="lazy" width="1360" height="880" src="shots/Tools.png" alt="道具製作の製法一覧を拡大"></a>
+<div class="meta"><h3><span>223</span>道具製作の製法一覧</h3><div class="route">Shift + F → 道具製作</div><p>簡易バッグなどの製作可否と、必要な素材や作業台を確認できる。</p></div>
+<button class="pick" aria-label="道具製作の製法一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Binding">
+<a href="shots/Binding.png"><img loading="lazy" width="1360" height="880" src="shots/Binding.png" alt="製本の製法一覧を拡大"></a>
+<div class="meta"><h3><span>224</span>製本の製法一覧</h3><div class="route">Shift + F → 製本</div><p>魔法書と巻物の候補をまとめ、必要な材料と製本に使う設備を表示する。</p></div>
+<button class="pick" aria-label="製本の製法一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Pharmacy">
+<a href="shots/Pharmacy.png"><img loading="lazy" width="1360" height="880" src="shots/Pharmacy.png" alt="製薬の製法一覧を拡大"></a>
+<div class="meta"><h3><span>225</span>製薬の製法一覧</h3><div class="route">Shift + F → 製薬</div><p>習得した処方と未習得の処方を並べ、選択した薬の原料と入手方法を示す。</p></div>
+<button class="pick" aria-label="製薬の製法一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="craft-stations">
+<a href="shots/craft-stations.png"><img loading="lazy" width="1360" height="880" src="shots/craft-stations.png" alt="作業台の一覧を拡大"></a>
+<div class="meta"><h3><span>226</span>作業台の一覧</h3><div class="route">Shift + F → 作業台を探す・設置する</div><p>設備がある店の種類や現在地で使える作業台を確認。</p></div>
+<button class="pick" aria-label="作業台の一覧を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="craft-salvage">
+<a href="shots/craft-salvage.png"><img loading="lazy" width="1360" height="880" src="shots/craft-salvage.png" alt="装備の解体を拡大"></a>
+<div class="meta"><h3><span>227</span>装備の解体</h3><div class="route">Shift + F → 装備を解体する</div><p>素材に戻せる装備と必要設備を表示。</p></div>
+<button class="pick" aria-label="装備の解体を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="forge-weapon-patterns">
+<a href="shots/forge-weapon-patterns.png"><img loading="lazy" width="1360" height="880" src="shots/forge-weapon-patterns.png" alt="武器の型を拡大"></a>
+<div class="meta"><h3><span>228</span>武器の型</h3><div class="route">Shift + F → 武器鍛冶</div><p>武器ごとに製法を習得したか確認し、素材を選ぶ画面へ進む。</p></div>
+<button class="pick" aria-label="武器の型を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="forge-armor-patterns">
+<a href="shots/forge-armor-patterns.png"><img loading="lazy" width="1360" height="880" src="shots/forge-armor-patterns.png" alt="防具の型を拡大"></a>
+<div class="meta"><h3><span>229</span>防具の型</h3><div class="route">Shift + F → 防具鍛冶</div><p>防具ごとの必要な材料や製法の習得状況を確認する。</p></div>
+<button class="pick" aria-label="防具の型を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="forge-armor-materials">
+<a href="shots/forge-armor-materials.png"><img loading="lazy" width="1360" height="880" src="shots/forge-armor-materials.png" alt="防具の素材選びを拡大"></a>
+<div class="meta"><h3><span>230</span>防具の素材選び</h3><div class="route">防具鍛冶 → 防具の型を選択</div><p>材質ごとに材料の数と製作の条件を確認する。</p></div>
+<button class="pick" aria-label="防具の素材選びを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="craft-liquids">
+<a href="shots/craft-liquids.png"><img loading="lazy" width="1360" height="880" src="shots/craft-liquids.png" alt="液体の採取を拡大"></a>
+<div class="meta"><h3><span>231</span>液体の採取</h3><div class="route">Shift + F → 液体の採取</div><p>採取可能な液体の種類、飲用時の効果、調薬に使う原料の所在。</p></div>
+<button class="pick" aria-label="液体の採取を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec17"><h2><b>17</b>料理と食材<small>10 枚</small></h2><div class="grid">
+<article id="Nutrition">
+<a href="shots/Nutrition.png"><img loading="lazy" width="1360" height="880" src="shots/Nutrition.png" alt="料理の持ち物表示を拡大"></a>
+<div class="meta"><h3><span>232</span>料理の持ち物表示</h3><div class="route">i → 川魚の串焼きを選択</div><p>料理の重量、空腹度の回復量、材質の性質を最初のページで確認できる。</p></div>
+<button class="pick" aria-label="料理の持ち物表示を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Cooking">
+<a href="shots/Cooking.png"><img loading="lazy" width="1360" height="880" src="shots/Cooking.png" alt="食材と料理を拡大"></a>
+<div class="meta"><h3><span>233</span>食材と料理</h3><div class="route">Shift + F → 料理</div><p>食材ごとの操作と覚えた料理を並べ、選んだ郷土料理の材料や栄養を示す。</p></div>
+<button class="pick" aria-label="食材と料理を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-roast">
+<a href="shots/cooking-roast.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-roast.png" alt="直火焼きの食材を拡大"></a>
+<div class="meta"><h3><span>234</span>直火焼きの食材</h3><div class="route">Shift + F → 料理 → 食材を焼く</div><p>焼き上がりの栄養と満腹度を確認する。</p></div>
+<button class="pick" aria-label="直火焼きの食材を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-first">
+<a href="shots/cooking-first.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-first.png" alt="試作の最初の食材を拡大"></a>
+<div class="meta"><h3><span>235</span>試作の最初の食材</h3><div class="route">料理 → 調味料で試作する</div><p>候補の食材を種類別の名前と詳細から選ぶ。</p></div>
+<button class="pick" aria-label="試作の最初の食材を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-second">
+<a href="shots/cooking-second.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-second.png" alt="試作の二つ目の食材を拡大"></a>
+<div class="meta"><h3><span>236</span>試作の二つ目の食材</h3><div class="route">調味料で試作する → 食材を一つ選択</div><p>すでに選んだ食材を見ながら組み合わせを選ぶ。</p></div>
+<button class="pick" aria-label="試作の二つ目の食材を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-spice">
+<a href="shots/cooking-spice.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-spice.png" alt="試作の調味料を拡大"></a>
+<div class="meta"><h3><span>237</span>試作の調味料</h3><div class="route">試作で食材を二つ選択</div><p>選択中の食材と、追加できる調味料を表示。</p></div>
+<button class="pick" aria-label="試作の調味料を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-result">
+<a href="shots/cooking-result.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-result.png" alt="郷土料理の完成予想を拡大"></a>
+<div class="meta"><h3><span>238</span>郷土料理の完成予想</h3><div class="route">習得済みの郷土料理 → 食材を選択</div><p>最後の調味料を確定する前に、できあがりと栄養を確認。</p></div>
+<button class="pick" aria-label="郷土料理の完成予想を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-butcher">
+<a href="shots/cooking-butcher.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-butcher.png" alt="肉を切り出す対象を拡大"></a>
+<div class="meta"><h3><span>239</span>肉を切り出す対象</h3><div class="route">Shift + F → 料理 → 解体する</div><p>足元と手持ちの死体を区別して表示。</p></div>
+<button class="pick" aria-label="肉を切り出す対象を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-knife">
+<a href="shots/cooking-knife.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-knife.png" alt="と殺用ナイフの対象を拡大"></a>
+<div class="meta"><h3><span>240</span>と殺用ナイフの対象</h3><div class="route">解体する → 意識不明の相手を解体する</div><p>対象の位置と解体の結果を確認する。</p></div>
+<button class="pick" aria-label="と殺用ナイフの対象を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="cooking-gather">
+<a href="shots/cooking-gather.png"><img loading="lazy" width="1360" height="880" src="shots/cooking-gather.png" alt="野菜と木の実の採取を拡大"></a>
+<div class="meta"><h3><span>241</span>野菜と木の実の採取</h3><div class="route">Shift + F → 料理 → 野菜・木の実を採る</div><p>近くの種類、方角、採取の見込みを確認する。</p></div>
+<button class="pick" aria-label="野菜と木の実の採取を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec18"><h2><b>18</b>農業・採取と釣り<small>12 枚</small></h2><div class="grid">
+<article id="Farming">
+<a href="shots/Farming.png"><img loading="lazy" width="1360" height="880" src="shots/Farming.png" alt="栽培中の作物を拡大"></a>
+<div class="meta"><h3><span>242</span>栽培中の作物</h3><div class="route">Shift + F → 栽培・採取 → 栽培中の作物</div><p>栽培場所や水やり後の状態を、ほかの畑仕事の候補とともに表示する。</p></div>
+<button class="pick" aria-label="栽培中の作物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Herbarium">
+<a href="shots/Herbarium.png"><img loading="lazy" width="1360" height="880" src="shots/Herbarium.png" alt="植物図鑑を拡大"></a>
+<div class="meta"><h3><span>243</span>植物図鑑</h3><div class="route">Shift + F → 植物図鑑</div><p>種類と判明状況を列で示し、調べた植物の生態や効能を右欄にまとめる。</p></div>
+<button class="pick" aria-label="植物図鑑を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Fishing">
+<a href="shots/Fishing.png"><img loading="lazy" width="1360" height="880" src="shots/Fishing.png" alt="釣り場の選択を拡大"></a>
+<div class="meta"><h3><span>244</span>釣り場の選択</h3><div class="route">釣り竿と餌を持って水辺で Shift + G</div><p>釣り場の方角や距離、成功率を比較し、使う竿と餌を確認できる。</p></div>
+<button class="pick" aria-label="釣り場の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="herbarium-unseen">
+<a href="shots/herbarium-unseen.png"><img loading="lazy" width="1360" height="880" src="shots/herbarium-unseen.png" alt="植物図鑑・未知の植物を拡大"></a>
+<div class="meta"><h3><span>245</span>植物図鑑・未知の植物</h3><div class="route">Shift + F → 植物図鑑</div><p>知識がない状態では生態と効能が伏せられる。</p></div>
+<button class="pick" aria-label="植物図鑑・未知の植物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="research-plant">
+<a href="shots/research-plant.png"><img loading="lazy" width="1360" height="880" src="shots/research-plant.png" alt="植物から生まれた製法を拡大"></a>
+<div class="meta"><h3><span>246</span>植物から生まれた製法</h3><div class="route">植物図鑑 → 効能を知る植物を選択</div><p>一つの植物を原料とした薬や呪文の研究をまとめて表示。</p></div>
+<button class="pick" aria-label="植物から生まれた製法を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-seeds">
+<a href="shots/farm-seeds.png"><img loading="lazy" width="1360" height="880" src="shots/farm-seeds.png" alt="手持ちの種を拡大"></a>
+<div class="meta"><h3><span>247</span>手持ちの種</h3><div class="route">Shift + F → 栽培・採取 → 耕して種をまく</div><p>種類ごとの所持数、生育できる土地と植物の性質を確認。</p></div>
+<button class="pick" aria-label="手持ちの種を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-location">
+<a href="shots/farm-location.png"><img loading="lazy" width="1360" height="880" src="shots/farm-location.png" alt="種まきの場所を拡大"></a>
+<div class="meta"><h3><span>248</span>種まきの場所</h3><div class="route">耕して種をまく → 種を選択</div><p>方角、地形、気温、収穫予想を見て場所を選ぶ。</p></div>
+<button class="pick" aria-label="種まきの場所を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-water">
+<a href="shots/farm-water.png"><img loading="lazy" width="1360" height="880" src="shots/farm-water.png" alt="植えた作物への水やりを拡大"></a>
+<div class="meta"><h3><span>249</span>植えた作物への水やり</h3><div class="route">栽培・採取 → 水やり</div><p>給水に使える水と収穫予定日の変化を表示。</p></div>
+<button class="pick" aria-label="植えた作物への水やりを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-plots">
+<a href="shots/farm-plots.png"><img loading="lazy" width="1360" height="880" src="shots/farm-plots.png" alt="畑の記録を拡大"></a>
+<div class="meta"><h3><span>250</span>畑の記録</h3><div class="route">栽培・採取 → 畑の記録</div><p>区画を収穫可能になる順に並べて、畑を探す。</p></div>
+<button class="pick" aria-label="畑の記録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-wild">
+<a href="shots/farm-wild.png"><img loading="lazy" width="1360" height="880" src="shots/farm-wild.png" alt="近くの自生地を拡大"></a>
+<div class="meta"><h3><span>251</span>近くの自生地</h3><div class="route">栽培・採取 → 近くの自生地を探す</div><p>視界に入った自生種の名前、方向、性質を確認。</p></div>
+<button class="pick" aria-label="近くの自生地を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-weeding">
+<a href="shots/farm-weeding.png"><img loading="lazy" width="1360" height="880" src="shots/farm-weeding.png" alt="草取り・手入れを拡大"></a>
+<div class="meta"><h3><span>252</span>草取り・手入れ</h3><div class="route">栽培・採取 → 草取り・手入れ</div><p>生えてきた草やキノコを見分けて除く対象を選ぶ。</p></div>
+<button class="pick" aria-label="草取り・手入れを比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="farm-spread">
+<a href="shots/farm-spread.png"><img loading="lazy" width="1360" height="880" src="shots/farm-spread.png" alt="植物の繁殖記録を拡大"></a>
+<div class="meta"><h3><span>253</span>植物の繁殖記録</h3><div class="route">栽培・採取 → 繁殖の記録</div><p>広がった先と親株の方角、繁殖方法を確認する。</p></div>
+<button class="pick" aria-label="植物の繁殖記録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec19"><h2><b>19</b>歴史・技術と遺品<small>17 枚</small></h2><div class="grid">
+<article id="History">
+<a href="shots/History.png"><img loading="lazy" width="1360" height="880" src="shots/History.png" alt="歴史閲覧・年代記を拡大"></a>
+<div class="meta"><h3><span>254</span>歴史閲覧・年代記</h3><div class="route">Shift + H</div><p>年代順の出来事に種類別の色を付け、選んだ記録の全文を右に置く。</p></div>
+<button class="pick" aria-label="歴史閲覧・年代記を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="record-tab-1">
+<a href="shots/record-tab-1.png"><img loading="lazy" width="1360" height="880" src="shots/record-tab-1.png" alt="歴史・諸国を拡大"></a>
+<div class="meta"><h3><span>255</span>歴史・諸国</h3><div class="route">Shift + H → Tab で諸国</div><p>国の興亡、王家、技術、戦争、街をたどる。</p></div>
+<button class="pick" aria-label="歴史・諸国を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="record-tab-2">
+<a href="shots/record-tab-2.png"><img loading="lazy" width="1360" height="880" src="shots/record-tab-2.png" alt="歴史・発明と製法を拡大"></a>
+<div class="meta"><h3><span>256</span>歴史・発明と製法</h3><div class="route">Shift + H → Tab で発明と製法</div><p>時代ごとに登場した品物の性質と来歴を読む。</p></div>
+<button class="pick" aria-label="歴史・発明と製法を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="record-tab-3">
+<a href="shots/record-tab-3.png"><img loading="lazy" width="1360" height="880" src="shots/record-tab-3.png" alt="歴史・集落と遺跡を拡大"></a>
+<div class="meta"><h3><span>257</span>歴史・集落と遺跡</h3><div class="route">Shift + H → Tab で集落と遺跡</div><p>知っている集落や遺跡の一覧から地図へ移る。</p></div>
+<button class="pick" aria-label="歴史・集落と遺跡を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Technology">
+<a href="shots/Technology.png"><img loading="lazy" width="1360" height="880" src="shots/Technology.png" alt="技術の系譜を拡大"></a>
+<div class="meta"><h3><span>258</span>技術の系譜</h3><div class="route">Shift + H → Tab を4回</div><p>技術の誕生年と発見内容を並べ、選択した発明の経緯と普及先を示す。</p></div>
+<button class="pick" aria-label="技術の系譜を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Pedigree">
+<a href="shots/Pedigree.png"><img loading="lazy" width="1360" height="880" src="shots/Pedigree.png" alt="製法の系譜を拡大"></a>
+<div class="meta"><h3><span>259</span>製法の系譜</h3><div class="route">技術の系譜 → 発明を選んで Enter</div><p>改良品から原型までを少数の行に絞り、各段階の性能を比較できる。</p></div>
+<button class="pick" aria-label="製法の系譜を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Research">
+<a href="shots/Research.png"><img loading="lazy" width="1360" height="880" src="shots/Research.png" alt="薬と呪文の研究を拡大"></a>
+<div class="meta"><h3><span>260</span>薬と呪文の研究</h3><div class="route">Shift + H → Tab を5回</div><p>薬と術の研究を年代ごとに並べ、発動条件、効能、先行研究を表示する。</p></div>
+<button class="pick" aria-label="薬と呪文の研究を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-formula">
+<a href="shots/detail-formula.png"><img loading="lazy" width="1360" height="880" src="shots/detail-formula.png" alt="歴史・薬と呪文の研究を拡大"></a>
+<div class="meta"><h3><span>261</span>歴史・薬と呪文の研究</h3><div class="route">Shift + H → Tab で研究へ</div><p>発明の年と素材、効能を参照。</p></div>
+<button class="pick" aria-label="歴史・薬と呪文の研究を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Lineage">
+<a href="shots/Lineage.png"><img loading="lazy" width="1360" height="880" src="shots/Lineage.png" alt="薬と呪文の系譜を拡大"></a>
+<div class="meta"><h3><span>262</span>薬と呪文の系譜</h3><div class="route">薬と呪文の研究 → 研究を選んで Enter</div><p>現在の術から先行研究、原料植物、液体までを同じ一覧でたどる。</p></div>
+<button class="pick" aria-label="薬と呪文の系譜を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Heritage">
+<a href="shots/Heritage.png"><img loading="lazy" width="1360" height="880" src="shots/Heritage.png" alt="郷土の家具を拡大"></a>
+<div class="meta"><h3><span>263</span>郷土の家具</h3><div class="route">街で v → 郷土の家具</div><p>街独自の家具の記号や由来、現在地からの方角と距離を示す。</p></div>
+<button class="pick" aria-label="郷土の家具を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-tradition">
+<a href="shots/detail-tradition.png"><img loading="lazy" width="1360" height="880" src="shots/detail-tradition.png" alt="歴史・家具の来歴を拡大"></a>
+<div class="meta"><h3><span>264</span>歴史・家具の来歴</h3><div class="route">Shift + H → Shift + Tab</div><p>集落をまたいで家具の起源をたどる。</p></div>
+<button class="pick" aria-label="歴史・家具の来歴を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="detail-decor">
+<a href="shots/detail-decor.png"><img loading="lazy" width="1360" height="880" src="shots/detail-decor.png" alt="集落の家具を拡大"></a>
+<div class="meta"><h3><span>265</span>集落の家具</h3><div class="route">v → 郷土の家具</div><p>街にある家具の数と所在、由来を確認。</p></div>
+<button class="pick" aria-label="集落の家具を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Relic">
+<a href="shots/Relic.png"><img loading="lazy" width="1360" height="880" src="shots/Relic.png" alt="鑑定済みのユニーク装備を拡大"></a>
+<div class="meta"><h3><span>266</span>鑑定済みのユニーク装備</h3><div class="route">i → ユニーク装備を選ぶ</div><p>赤い固有名と装備中の印を、同じ一覧の通常品と見比べられる。</p></div>
+<button class="pick" aria-label="鑑定済みのユニーク装備を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="RelicHistory">
+<a href="shots/RelicHistory.png"><img loading="lazy" width="1360" height="880" src="shots/RelicHistory.png" alt="ユニーク装備の製作記録を拡大"></a>
+<div class="meta"><h3><span>267</span>ユニーク装備の製作記録</h3><div class="route">i → ユニーク装備 → 製作の歴史を見る</div><p>未鑑定でも、年代記が対象の製作年に移動して来歴を表示する。</p></div>
+<button class="pick" aria-label="ユニーク装備の製作記録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="AncientHistory">
+<a href="shots/AncientHistory.png"><img loading="lazy" width="1360" height="880" src="shots/AncientHistory.png" alt="古代のユニーク装備の来歴を拡大"></a>
+<div class="meta"><h3><span>268</span>古代のユニーク装備の来歴</h3><div class="route">Shift + H → 年代記で古代の装備を選択</div><p>年の代わりに「古代」と記された装備の物語と保管場所を確認できる。</p></div>
+<button class="pick" aria-label="古代のユニーク装備の来歴を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="AncientWonder">
+<a href="shots/AncientWonder.png"><img loading="lazy" width="1360" height="880" src="shots/AncientWonder.png" alt="古代のユニーク道具の来歴を拡大"></a>
+<div class="meta"><h3><span>269</span>古代のユニーク道具の来歴</h3><div class="route">Shift + H → 年代記で古代の道具を選択</div><p>古代の道具固有の物語を、同時代のほかの遺品と見比べられる。</p></div>
+<button class="pick" aria-label="古代のユニーク道具の来歴を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="ResearchRelic">
+<a href="shots/ResearchRelic.png"><img loading="lazy" width="1360" height="880" src="shots/ResearchRelic.png" alt="研究から生まれたユニーク品を拡大"></a>
+<div class="meta"><h3><span>270</span>研究から生まれたユニーク品</h3><div class="route">Shift + H → 年代記で研究由来の品を選択</div><p>研究の進展から生まれた品の製作年と来歴を、ほかの出来事の中で読める。</p></div>
+<button class="pick" aria-label="研究から生まれたユニーク品を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section>
+<section id="sec20"><h2><b>20</b>旅の結末と世代交代<small>11 枚</small></h2><div class="grid">
+<article id="Dragon">
+<a href="shots/Dragon.png"><img loading="lazy" width="1360" height="880" src="shots/Dragon.png" alt="リザナギアとの戦闘を拡大"></a>
+<div class="meta"><h3><span>271</span>リザナギアとの戦闘</h3><div class="route">不老不死の竜の住処でリザナギアと交戦</div><p>暗い巣の中に水色のDが現れ、攻防の結果を下のログで追える。</p></div>
+<button class="pick" aria-label="リザナギアとの戦闘を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Victory">
+<a href="shots/Victory.png"><img loading="lazy" width="1360" height="880" src="shots/Victory.png" alt="＊勝利＊を拡大"></a>
+<div class="meta"><h3><span>272</span>＊勝利＊</h3><div class="route">リザナギアを倒し、不老不死の血を得る</div><p>王冠の文字絵の下に勝利の言葉、竜の台詞、冒険を続ける選択肢を置く。</p></div>
+<button class="pick" aria-label="＊勝利＊を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="DeathNotice">
+<a href="shots/DeathNotice.png"><img loading="lazy" width="1360" height="880" src="shots/DeathNotice.png" alt="死亡直後の通知を拡大"></a>
+<div class="meta"><h3><span>273</span>死亡直後の通知</h3><div class="route">旅人が死亡する</div><p>最終ターンの地図と戦闘ログを残し、赤い死亡通知で入力を待つ。</p></div>
+<button class="pick" aria-label="死亡直後の通知を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Death">
+<a href="shots/Death.png"><img loading="lazy" width="1360" height="880" src="shots/Death.png" alt="墓碑を拡大"></a>
+<div class="meta"><h3><span>274</span>墓碑</h3><div class="route">死亡から2秒以上経過後に Enter</div><p>墓の文字絵に名前や最期の日時と場所を刻み、次の世代への選択肢を示す。</p></div>
+<button class="pick" aria-label="墓碑を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="RetireQuestion">
+<a href="shots/RetireQuestion.png"><img loading="lazy" width="1360" height="880" src="shots/RetireQuestion.png" alt="引退の意思確認を拡大"></a>
+<div class="meta"><h3><span>275</span>引退の意思確認</h3><div class="route">Shift + Q</div><p>冒険画面のログ下部に引退後の扱いと y / n の確認を出す。</p></div>
+<button class="pick" aria-label="引退の意思確認を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="RetireConfirm">
+<a href="shots/RetireConfirm.png"><img loading="lazy" width="1360" height="880" src="shots/RetireConfirm.png" alt="引退の最終確認を拡大"></a>
+<div class="meta"><h3><span>276</span>引退の最終確認</h3><div class="route">Shift + Q → y</div><p>誤操作を防ぐため、二段階目は専用の記号入力を求める。</p></div>
+<button class="pick" aria-label="引退の最終確認を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Retirement">
+<a href="shots/Retirement.png"><img loading="lazy" width="1360" height="880" src="shots/Retirement.png" alt="引退直後の通知を拡大"></a>
+<div class="meta"><h3><span>277</span>引退直後の通知</h3><div class="route">Shift + Q → y → @</div><p>最後の地図を保ち、引退メッセージと続行キーをログに示す。</p></div>
+<button class="pick" aria-label="引退直後の通知を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Heir">
+<a href="shots/Heir.png"><img loading="lazy" width="1360" height="880" src="shots/Heir.png" alt="次の旅人の選択を拡大"></a>
+<div class="meta"><h3><span>278</span>次の旅人の選択</h3><div class="route">子のいる旅人の死後、墓碑から2年後の世界へ</div><p>子を選ぶ道と新しい旅人を作る道が並び、候補の家系や能力を確認できる。</p></div>
+<button class="pick" aria-label="次の旅人の選択を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="Inheritance">
+<a href="shots/Inheritance.png"><img loading="lazy" width="1360" height="880" src="shots/Inheritance.png" alt="継承候補の装備と持ち物を拡大"></a>
+<div class="meta"><h3><span>279</span>継承候補の装備と持ち物</h3><div class="route">次の旅人の候補を選び Shift + PageDown</div><p>左の候補を変えずに、右の詳細を下へ送って装備や持ち物を読む。</p></div>
+<button class="pick" aria-label="継承候補の装備と持ち物を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="setup-heir">
+<a href="shots/setup-heir.png"><img loading="lazy" width="1360" height="880" src="shots/setup-heir.png" alt="次の旅人の登録を拡大"></a>
+<div class="meta"><h3><span>280</span>次の旅人の登録</h3><div class="route">引退または死亡 → 新しい旅人</div><p>キャラ設定のみ。右上に継承した世界と年を表示。</p></div>
+<button class="pick" aria-label="次の旅人の登録を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+<article id="JourneyEnding">
+<a href="shots/JourneyEnding.png"><img loading="lazy" width="1360" height="880" src="shots/JourneyEnding.png" alt="追加の物語の結末を拡大"></a>
+<div class="meta"><h3><span>281</span>追加の物語の結末</h3><div class="route">サンプルMOD「潮読みの旅」で目標を達成</div><p>勝利時の王冠と、別の物語に合わせた勝利メッセージ。</p></div>
+<button class="pick" aria-label="追加の物語の結末を比較対象にする" aria-pressed="false">＋ 比較に追加</button></article>
+</div></section></div>
+<p hidden id="empty">該当する画面がありません。キーワードを短くするか、検索を解除してください。</p>
+<footer>1360 × 880 px　 /　 136列 × 44行　 /　 比較用の検証場面を含みます。　<a href="#top">先頭へ ↑</a></footer>
+</main>
+</div>
+<dialog id="viewer" aria-label="スクリーンショット">
+<div class="tools"><b id="position"></b><button id="prev">← 前へ</button><button id="next">次へ →</button>
+<button id="zoom">原寸</button><button id="close">閉じる <kbd>Esc</kbd></button></div>
+<div id="stage"></div>
+</dialog>
+</body>
+</html>

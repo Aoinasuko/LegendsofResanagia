@@ -1,0 +1,9 @@
+<Language>
+  <Text key="GearCurse.Label">[Cursed] {0}</Text>
+  <Text key="GearCurse.Hint">It is cursed. You must break the curse to take it off.</Text>
+  <Text key="GearCurse.Blocked">You cannot remove {0} until the curse is broken.</Text>
+  <Text key="GearCurse.Applied">A curse binds your {0}!</Text>
+  <Text key="GearCurse.OtherApplied">A curse binds {0}'s equipment!</Text>
+  <Text key="GearCurse.Removed">The curse on your gear lifts.</Text>
+  <Text key="GearCurse.OtherRemoved">The curse on {0}'s gear lifts.</Text>
+</Language>

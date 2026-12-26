@@ -1,0 +1,6 @@
+<Language>
+  <Text key="Water.OilLost">The oil washed off {0}.</Text>
+  <Text key="Water.Wear">{0} suffered water damage to {1} pieces of gear.</Text>
+  <Text key="Water.Plain">Water</Text>
+  <Text key="Water.Tainted">Toxic liquid</Text>
+</Language>

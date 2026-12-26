@@ -7,6 +7,7 @@ internal sealed partial class Adventure
     bool running;
     int walkZ;
     long walkHits;
+    int walkWarning;
     (int X, int Y)? departure, unknown, approach, nextLeg;
     string WalkingHint => (running ? Loc.T("UI.Walking.WalkingHint.01") : Loc.T("UI.Walking.WalkingHint.02")) + Loc.T("UI.Walking.WalkingHint.03");
 
@@ -17,6 +18,7 @@ internal sealed partial class Adventure
         departure = (P.X, P.Y);
         walkZ = P.Z;
         walkHits = g.PlayerHits;
+        walkWarning = g.FlasiaAlerts;
         unknown = approach = nextLeg = null;
     }
 
@@ -43,7 +45,8 @@ internal sealed partial class Adventure
     {
         string progress = departure is { } start && P.Distance(start.X, start.Y) > 0
             ? Loc.T("UI.Walking.WalkReport.01") + Game.BearingFrom(start.X, start.Y, P.X, P.Y) : "";
-        g.Log($"{(running ? Loc.T("Log.Walking.WalkReport.01") : Loc.T("Log.Walking.WalkReport.02"))}  {Whereabouts(P)}{progress}  {text}");
+        string mode = Loc.T(running ? "Log.Walking.WalkReport.01" : "Log.Walking.WalkReport.02");
+        g.Log(Loc.T("Log.Walking.Report", text, mode, Whereabouts(P), progress));
     }
 
     public void StopWalking(string reason)
@@ -121,7 +124,7 @@ internal sealed partial class Adventure
             (!Sim.CanTradePlaces(g, actor, to, Here) || WalkHazard(P.X, P.Y) != null))
             return Loc.T("UI.Walking.BlockedStep.04", ahead);
         if (to.Open) return Loc.T("UI.Walking.BlockedStep.05", ahead);
-        if (!to.Walkable) return Loc.T("UI.Walking.BlockedStep.06", ahead);
+        if (!to.Passable) return Loc.T("UI.Walking.BlockedStep.06", ahead);
         if (to.Terrain == Terrain.Lava) return Loc.T("UI.Walking.BlockedStep.07", ahead);
         if (!SafeStep(to)) return to.Flood != null ? Loc.T("UI.Walking.BlockedStep.08", ahead) : Loc.T("UI.Walking.BlockedStep.09", ahead);
         if (Steep(Here, to)) return Loc.T("UI.Walking.BlockedStep.10", ahead);
@@ -150,6 +153,7 @@ internal sealed partial class Adventure
         // encounters. Death and victory cancel the route there as well.
         Act(() => Sim.Move(g, x - P.X, y - P.Y));
         if (!Walking) return;
+        if (walkWarning != g.FlasiaAlerts) { route.Clear(); return; }
         if (WalkInterruption() is { } interruption) { StopWalking(interruption); return; }
         if (P.Distance(x, y) != 0) { StopWalking(Loc.T("UI.Walking.StepRoute.01")); return; }
         route.Dequeue();

@@ -1,5 +1,4 @@
 <Language>
   <Text key="Creature.Inspect">{0}&#10;知識  {1}&#10;</Text>
-  <Text key="Creature.BossName">【ボス】{0}</Text>
-  <Text key="Creature.BossRecord">【ボス】{0}   {1}に出現</Text>
+  <Text key="Creature.BossRecord">【ボス】{0}に出現</Text>
 </Language>

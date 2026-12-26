@@ -10,6 +10,7 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
     public string Label => Loc.Xml(Kind switch { Kind.Weapon => "Weapons", Kind.Armor => "Armor", _ => "Items" }, Id, "name", Name);
     public int? FreshHours { get; init; }
     public bool Preserve { get; init; }
+    public bool WildOnly { get; init; }
     public Nutrient[] Nutrients { get; init; } = [];
     public Item_Behavior? Behavior { get; init; }
 
@@ -66,6 +67,7 @@ internal static class ItemDefinitions
     internal static Item Materialize(Game g, Item draft)
     {
         if (draft.Id != 0) throw new InvalidOperationException("この品物には既に ID が割り当てられています。");
+        if (draft.Kind == Kind.Manual && draft.ArtId == 0) MartialArts.Inscribe(g, draft);
         draft.Id = g.Id();
         if (draft.Formula is { } f && f.Id.StartsWith("fixed-", StringComparison.Ordinal)) draft.Formula = FixedFormulas.Stamp(g, f);
         if (Behavior(draft) is { } handler && ModHooks.Enabled(handler))
@@ -95,18 +97,19 @@ internal static class ItemDefinitions
                 var gear = kind is Kind.Weapon or Kind.Armor;
                 var magic = kind is Kind.Potion or Kind.Scroll or Kind.Book;
                 if (kind is Kind.Arrow or Kind.Wand) e.Only("id", "name", "class", "power", "price", "materials", "weight");
-                else if (gear) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "slot", "hands", "style", "range");
-                else if (magic) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight");
+                else if (kind == Kind.Weapon) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "hands", "style", "range", "attacks", "waterproof");
+                else if (kind == Kind.Armor) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "slot", "waterproof");
+                else if (magic) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "waterproof");
                 else if (kind == Kind.Tool) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "appearance", "freshHours");
                 else if (kind == Kind.Container) e.Only("id", "name", "class", "power", "price", "material", "weight", "waterproof", "preserve");
-                else if (kind == Kind.Food) e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight", "nutrition", "freshHours");
+                else if (kind == Kind.Food) e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight", "nutrition", "freshHours", "wildOnly");
                 else e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight");
                 string id = e.Required("id"), name = e.Required("name");
                 string effect = magic || kind == Kind.Tool ? e.Required("effect") :
                     kind == Kind.Weapon ? "攻撃" : kind == Kind.Armor ? "防御" : "";
                 if (kind == Kind.Potion && !Supported(kind).Contains(effect) && effect.Any(char.IsAsciiLetter))
                     FixedFormulas.SimplePotion(e, effect);
-                if (magic && !(kind == Kind.Scroll && effect == "白紙") && (FixedFormulas.Has(effect) ?
+                if (magic && !(kind is Kind.Scroll or Kind.Book && effect == "白紙") && (FixedFormulas.Has(effect) ?
                     !FixedFormulas.Is(kind, effect) || Supported(kind).Contains(effect) :
                     !Supported(kind).Contains(effect)))
                     throw e.Error($"効果「{effect}」は {kind} に設定できません。");
@@ -116,6 +119,7 @@ internal static class ItemDefinitions
                 {
                     FreshHours = e.Attribute("freshHours") != null ? e.Number("freshHours", 0, 8760) : null,
                     Preserve = e.Flag("preserve"),
+                    WildOnly = e.Flag("wildOnly"),
                     Nutrients = ReadNutrients(e),
                     Behavior = ModHooks.Bind<Item_Behavior>(e) ?? (kind == Kind.Torch ? new Item_Torch { Id = id } : null)
                 };
@@ -128,13 +132,13 @@ internal static class ItemDefinitions
         }
 
         var items = XmlData.Root("Items.xml", "Items");
-        Read(items, Kind.Potion, Kind.Book, Kind.Scroll, Kind.Food, Kind.Torch, Kind.Material, Kind.Blood, Kind.Container, Kind.Arrow, Kind.Sign, Kind.Cage, Kind.Tool, Kind.Wand, Kind.Gold, Kind.Journal);
+        Read(items, Kind.Potion, Kind.Book, Kind.Scroll, Kind.Food, Kind.Torch, Kind.Material, Kind.Blood, Kind.Container, Kind.Arrow, Kind.Sign, Kind.Cage, Kind.Tool, Kind.Wand, Kind.Gold, Kind.Journal, Kind.Manual);
         Read(XmlData.Root("Weapons.xml", "Weapons"), Kind.Weapon);
         Read(XmlData.Root("Armor.xml", "Armors"), Kind.Armor);
         foreach (string container in new[] { "bag", "box", "chest", "dryBag" })
             if (!defs.TryGetValue(container, out var c) || c.Kind != Kind.Container)
                 throw items.Error($"Container に ID「{container}」が必要です。");
-        foreach (var (id, kind) in new[] { ("rations", Kind.Food), ("meat", Kind.Food), ("torch", Kind.Torch), ("immortal", Kind.Blood), ("arrow", Kind.Arrow), ("sign", Kind.Sign), ("cage", Kind.Cage), ("gold", Kind.Gold), ("journal", Kind.Journal), ("blankScroll", Kind.Scroll) })
+        foreach (var (id, kind) in new[] { ("rations", Kind.Food), ("meat", Kind.Food), ("torch", Kind.Torch), ("immortal", Kind.Blood), ("arrow", Kind.Arrow), ("sign", Kind.Sign), ("cage", Kind.Cage), ("gold", Kind.Gold), ("journal", Kind.Journal), ("martialManual", Kind.Manual) })
             if (!defs.TryGetValue(id, out var def) || def.Kind != kind) throw items.Error($"{kind} に ID「{id}」が必要です。");
         foreach (var kind in new[] { Kind.Potion, Kind.Book, Kind.Scroll })
         {
@@ -148,8 +152,11 @@ internal static class ItemDefinitions
                 throw items.Error($"義肢用の Tool に ID「{id}」が必要です。");
         Tributes = defs.Values.Where(d => d.Kind == Kind.Material).ToArray();
         if (Tributes.DistinctBy(d => d.Name).Count() != Tributes.Length) throw items.Error("交換品の名前が重複しています。");
-        Foods = defs.Values.Where(d => d.Kind == Kind.Food && d.Id != "meat").ToArray();
-        Spells = defs.Values.Where(d => d.Kind == Kind.Book || d.Kind == Kind.Scroll && FixedFormulas.Is(d.Kind, d.Effect))
+        Foods = defs.Values.Where(d => d.Kind == Kind.Food && !d.WildOnly).ToArray();
+        foreach (var (id, kind) in new[] { ("blankBook", Kind.Book), ("blankScroll", Kind.Scroll) })
+            if (!defs.TryGetValue(id, out var page) || page.Kind != kind || page.Effect != "白紙")
+                throw items.Error($"{kind} に ID「{id}」、効果「白紙」が必要です。");
+        Spells = defs.Values.Where(d => d.Kind == Kind.Book && d.Effect != "白紙" || d.Kind == Kind.Scroll && FixedFormulas.Is(d.Kind, d.Effect))
             .Select(d => d.Effect).Distinct().ToArray();
         All = defs;
     }

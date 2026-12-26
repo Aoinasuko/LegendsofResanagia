@@ -14,7 +14,8 @@ public partial class Item
     // Shared with this world only. Catalog copies inherit the reference, and
     // the save stores one set of names, never one copy per physical item.
     internal HashSet<ItemIdentity>? Names;
-    internal ItemIdentity Identity => new(Kind, BaseId, Name, Effect, Formula?.Id ?? "", Rarity == Rarity.Unique ? Id : 0);
+    internal ItemIdentity Identity => new(Kind, BaseId, Name, Effect,
+        Kind == Kind.Manual ? ArtId.ToString() : Formula?.Id ?? "", Rarity == Rarity.Unique ? Id : 0);
     public bool NameKnown => Identified || Names?.Contains(Identity) == true;
 }
 

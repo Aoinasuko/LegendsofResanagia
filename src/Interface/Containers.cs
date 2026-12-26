@@ -5,57 +5,62 @@ internal sealed partial class Adventure
 {
     Row SharingRow(bool shared, Func<bool> toggle)
     {
-        string text = Loc.T("UI.Containers.SharingRow.01") + Sharing.Status(shared) +
-            Loc.T("UI.Containers.SharingRow.02") +
-            Loc.T("UI.Containers.SharingRow.03");
+        string text = Loc.T("UI.Containers.SharingRow.01") + Sharing.Status(shared);
         return new(shared ? Loc.T("UI.Containers.SharingRow.04") : Loc.T("UI.Containers.SharingRow.05"), text, () => Act(toggle), shared ? Gold : Aqua);
     }
 
     // A meal, a harvest and a bottle of sap can compete for the same plant.
     // Picking up an object must never automatically consume a field resource.
-    IEnumerable<Row> GatheringRows(Action cancel)
+    IEnumerable<Row> GatheringRows(Action cancel, (int X, int Y)? square = null)
     {
-        if (Construction.At(g, P.X, P.Y, P.Z) is { ShopOwnerId: 0, StationItem: not null } station)
-            yield return RecoverStation(station);
-        foreach (var (x, y) in Farming.Nearby(g))
-            if (Farming.At(g, x, y, 0) is { } stand && stand.Mature(g) && Sim.CanSee(g, x, y))
+        bool Matches(int x, int y) => (square == null || square == (x, y)) &&
+            Society.CanReachGround(g, x, y, P.Z) && Sim.CanSee(g, x, y);
+        for (int y = P.Y - 1; y <= P.Y + 1; y++)
+        for (int x = P.X - 1; x <= P.X + 1; x++)
+        {
+            if (!Matches(x, y)) continue;
+            if (Construction.At(g, x, y, P.Z) is { ShopOwnerId: 0, StationItem: not null } station)
+                yield return RecoverStation(station);
+            if (Farming.At(g, x, y, P.Z) is { } stand && stand.Mature(g))
                 yield return PlantRow(stand, cancel);
+        }
         foreach (var h in Cooking.Nearby(g))
-            if (Sim.CanSee(g, h.X, h.Y)) yield return GatherFoodRow(h);
+            if (Matches(h.X, h.Y)) yield return GatherFoodRow(h);
         foreach (var spot in Discipline.Nearby(g))
         {
-            if (!Sim.CanSee(g, spot.X, spot.Y)) continue;
+            if (!Matches(spot.X, spot.Y)) continue;
             yield return new(Loc.T("UI.Gather.Liquid", spot.Liquid.Name, Bearing(spot.X, spot.Y)),
                 Flora.Amount(spot.Liquid.Effect, spot.Liquid.Power), () => Act(() => Discipline.Collect(g, spot)), Aqua);
         }
-        if (P.Hunger < 100 && Sim.Edible(g, P.X, P.Y, P.Z))
-            yield return new(Loc.T("UI.Actions.NearbyChoices.23"), Loc.T("UI.Actions.NearbyChoices.24"), () => Act(() => Sim.Forage(g)), Moss);
     }
+
+    bool NearbyGoods() => g.Ground.Any(i => Society.CanReachGround(g, i.X, i.Y, i.Z));
 
     void GroundItems()
     {
-        var items = g.Ground.Where(AtFeet).ToArray();
-        var gathering = GatheringRows(GroundItems).ToArray();
-        if (items.Length == 0)
-        {
-            if (gathering.Length == 0) g.Log(Loc.T("UI.Actions.AllChoices.37"));
-            else Open(Loc.T("UI.Shortcuts.Actions.03"), gathering);
-            return;
-        }
-        if (page == Page.Play && gathering.Length == 0 && items.Length == 1 && items[0].Kind is not (Kind.Container or Kind.Sign) && !Markets.Unpaid(items[0]))
-        {
-            Act(() => Society.Pickup(g, items[0]));
-            return;
-        }
         var cancel = ResumeItemMenu();
+        ChooseSquare(Loc.T("UI.Shortcuts.Actions.03"), (x, y) => GroundAt(x, y, cancel), cancel);
+    }
+
+    void GroundAt(int x, int y, Action cancel)
+    {
+        if (!Society.CanReachGround(g, x, y, P.Z)) { CloseMenu(); g.Log(Loc.T("Local.None")); return; }
+        var items = g.Ground.Where(i => i.X == x && i.Y == y && i.Z == P.Z);
+        var gathering = GatheringRows(cancel, (x, y)).ToArray();
         var accepted = g.Errands.Where(q => q.State == ErrandState.Accepted && Errands.Valid(g, q)).ToArray();
         var groups = Inventory.Stacks(items).Select(s => (s.Item, s.Count,
             Requested: accepted.Any(q => Errands.Matches(q, s.Item)),
             Arrows: s.Item.Identified && s.Item.Kind == Kind.Arrow,
             Material: s.Item.Identified && s.Item.Kind is Kind.Resource or Kind.Material or Kind.Ingredient))
             .OrderBy(s => s.Requested ? 0 : s.Arrows ? 1 : s.Material ? 2 : 3).ToArray();
+        // A chest or sign is one pickup target, even if it has other uses.
+        if (groups.Length == 1 && gathering.Length == 0)
+        {
+            Act(() => Society.Pickup(g, groups[0].Item));
+            return;
+        }
         string[] tabs = [Loc.T("UI.Containers.GroundItems.01"), Loc.T("UI.Containers.GroundItems.02"), Loc.T("UI.Containers.GroundItems.03"), Loc.T("UI.Containers.GroundItems.04")];
-        void Show(int filter, int selected = 0)
+        void Show(int filter, int selected = 0, bool initial = false)
         {
             List<Row> choices = [];
             foreach (var (item, count, requested, arrows, material) in groups)
@@ -65,26 +70,37 @@ internal sealed partial class Adventure
                 GroundActions(item, choices, count, requested, () => Show(filter, position));
             }
             if (filter == 0) choices.AddRange(gathering);
+            string place = g.At(x, y, P.Z).ShelfId != 0 ? Loc.T("UI.Containers.Show.04", P.Gold) :
+                gathering.Length > 0 ? Loc.T("UI.Shortcuts.Actions.03") : Loc.T("Ground.Items", Bearing(x, y));
+            if (initial && choices.Count <= 1)
+            {
+                ResolveSquare(place, choices, cancel);
+                return;
+            }
             if (choices.Count == 0)
-                choices.Add(new(Loc.T("UI.Containers.Show.01"), Loc.T("UI.Containers.Show.02"), null, Dim));
-            string place = Here.ShelfId != 0 ? Loc.T("UI.Containers.Show.04", P.Gold) :
-                gathering.Length > 0 ? Loc.T("UI.Shortcuts.Actions.03") : Loc.T("UI.Containers.Show.03");
+                choices.Add(new(Loc.T("UI.Containers.Show.01"), "", null, Dim, Placeholder: true));
             Open(place + "    /    " + tabs[filter], choices, cancel, selected, Loc.T("UI.Containers.Show.05"),
                 () => Show(Cycle(filter + TabStep, tabs.Length)));
         }
-        Show(0);
+        Show(0, initial: true);
     }
 
     void GroundItem(Item item, Action cancel, bool useOnly = false)
     {
-        if (!AtFeet(item) || !g.Ground.Contains(item)) { notice = Loc.T("UI.Containers.GroundItem.01"); return; }
+        if (!Society.CanReachGround(g, item.X, item.Y, item.Z) || !g.Ground.Contains(item)) { notice = Loc.T("UI.Containers.GroundItem.01"); return; }
         List<Row> choices = [];
-        GroundActions(item, choices, 1, false, () => GroundItem(item, cancel, useOnly), useOnly);
-        Open(Loc.T("UI.Containers.GroundItem.02") + item.Label, choices, cancel);
+        void Refresh()
+        {
+            if (choices.Count == 1) cancel();
+            else GroundItem(item, cancel, useOnly);
+        }
+        GroundActions(item, choices, 1, false, Refresh, useOnly);
+        ResolveSquare(Loc.T("UI.Containers.GroundItem.02") + item.Label, choices, cancel);
     }
 
     void GroundActions(Item item, List<Row> choices, int count, bool requested, Action refresh, bool useOnly = false)
     {
+        int first = choices.Count;
         string suffix = useOnly ? "" : "  " + item.Label;
         if (UsableItem(item, false))
         {
@@ -105,10 +121,13 @@ internal sealed partial class Adventure
         string amount = count > 1 ? $" ×{count}" : "";
         string label = Loc.T("UI.Containers.GroundActions.05") + suffix + amount + (requested ? Loc.T("UI.Containers.GroundActions.06") : "");
         string text = Loc.T("UI.Containers.GroundActions.07", slots, Inventory.Limit, Inventory.Kg(weight), Sim.Speed(P), Sim.Speed(P, weight));
+        int? quote = null;
         if (Markets.Unpaid(item))
         {
             var owner = g.Actors.Find(a => a.Id == item.ShopId);
             if (owner == null) blocked = Loc.T("UI.Containers.GroundActions.08");
+            else if (!AtFeet(item) && !Markets.InsideShop(g, owner)) blocked = Loc.T("Ground.Inside");
+            else quote = Society.QuotedPrice(g, owner, item);
             string price = owner == null ? Loc.T("UI.Containers.GroundActions.09") : Society.Cost(g, owner, item);
             label = Loc.T("UI.Containers.GroundActions.10") + Column(item.Label, 32) + price + amount;
             text = Loc.T("UI.Containers.GroundActions.12", price, owner?.DisplayName(g) ?? Loc.T("UI.Containers.GroundActions.11")) + text;
@@ -116,6 +135,9 @@ internal sealed partial class Adventure
         if (blocked != "") text = blocked + "\n\n" + text;
         choices.Add(new(label + ItemSuffix(item), text + "\n\n" + ItemText(item),
             blocked == "" ? () => Act(() => Society.Pickup(g, item)) : null, blocked == "" ? Hue(item) : Dim));
+        // Sort the read/open and pickup rows for the same object together.
+        for (int row = first; row < choices.Count; row++)
+            choices[row] = choices[row] with { SortItem = item, SortCount = count, SortPrice = quote, CompareGear = true };
     }
 
     void OpenContainer(Item box, Action cancel)
@@ -154,15 +176,16 @@ internal sealed partial class Adventure
             if (item.Kind == Kind.Gold)
                 return new Row(name, details, () => GoldAmount(deposit ? "Gold.Deposit" : "Gold.Withdraw", item,
                     n => deposit ? Society.StoreIn(g, box, item, n) : Society.TakeOut(g, box, item, n),
-                    () => InspectContainer(box, cancel, deposit)), Gold);
+                    () => InspectContainer(box, cancel, deposit)), Gold, ItemOnly: true, SortItem: item, SortCount: pair.Count);
             return new Row(name, details,
-                () => Act(() => deposit ? Society.StoreIn(g, box, item) : Society.TakeOut(g, box, item)), Hue(item));
+                () => Act(() => deposit ? Society.StoreIn(g, box, item) : Society.TakeOut(g, box, item)), Hue(item),
+                ItemOnly: true, SortItem: item, SortCount: pair.Count, CompareGear: true);
         }).ToList();
         if (choices.Count == 0) choices.Add(new(deposit ? Loc.T("UI.Containers.InspectContainer.04") : Loc.T("UI.Containers.InspectContainer.05"),
-            ItemText(box, true, Loc.T("UI.Containers.InspectContainer.06")), null, Dim));
+            ItemText(box, true), null, Dim));
         if (!deposit && Sharing.Owned(g, box)) choices.Add(SharingRow(box.Shared, () => Sharing.Toggle(g, box)));
-        Open(title, choices, cancel, 0, Loc.T("UI.Containers.InspectContainer.07", Society.StackCount(P), Inventory.Limit),
-            () => InspectContainer(box, cancel, !deposit));
+        string group = Loc.T("UI.Containers.InspectContainer.07", Society.StackCount(P), Inventory.Limit);
+        Open(title, choices.Select(row => row with { Section = group }), cancel, tab: () => InspectContainer(box, cancel, !deposit));
     }
 
     void GoldAmount(string key, Item pile, Func<int, bool> transfer, Action cancel)

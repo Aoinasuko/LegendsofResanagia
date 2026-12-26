@@ -23,6 +23,7 @@
   <Kind id="Scroll" glyph="~"/>
   <Kind id="Gold" glyph="$"/>
   <Kind id="Journal" glyph="+"/>
+  <Kind id="Manual" glyph="t"/>
   <Kind id="Food" glyph="%"/>
   <Kind id="Torch" glyph="i"/>
   <Kind id="Material" glyph="*"/>

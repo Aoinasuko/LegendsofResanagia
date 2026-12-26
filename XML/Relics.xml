@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 事業の区分ごとに、製作する装備のベースと、その来歴を記す。
-     chance は最初の500年、laterChance は501年以降の武具の製作率（%）。
+     chance は初期の歴史生成時、laterChance は冒険開始後の武具の製作率（%）。
      武具が生まれなかった事業では wonderChance（%）で道具を抽選する。 -->
 <Relics ancientMin="50" ancientMax="70">
   <!-- 古代の遺物。国や建造物の成立より前なので、来歴では人名だけを置換する。 -->

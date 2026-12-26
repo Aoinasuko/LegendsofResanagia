@@ -1,0 +1,12 @@
+<Language>
+  <Text key="FlasiaLead.Offer">近くのフラシアの場所    1件 {0} G</Text>
+  <Text key="FlasiaLead.None">{0}マス以内に新しい情報はない。</Text>
+  <Text key="FlasiaLead.Stock">{0}マス以内　未発見 {1}件　手持ち {2} G</Text>
+  <Text key="FlasiaLead.Time">崩壊まで {0}日 {1}時間 {2}分</Text>
+  <Text key="FlasiaLead.Candidate">{0}のフラシア    Lv {1}    {2}マス</Text>
+  <Text key="FlasiaLead.Details">Lv {0}    {1}</Text>
+  <Text key="FlasiaLead.Cave">洞窟型</Text>
+  <Text key="FlasiaLead.Ruin">遺跡型</Text>
+  <Text key="FlasiaLead.Tower">塔型</Text>
+  <Text key="FlasiaLead.Fort">砦型</Text>
+</Language>

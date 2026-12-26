@@ -61,6 +61,6 @@ public static partial class Sim
         if (!a.Unconscious) return;
         RestoreVitality(a, (a.MaxVitalHp + 19) / 20);
         if (!a.Unconscious && Witnessed(g, null, a))
-            g.Log(Loc.T("Log.Vitality.RecoverConsciousness.01", Who(g, a)) + (CreatureLore.Certain(g, a) ? VitalStatus(a) : ""));
+            g.Log(Loc.T("Log.Vitality.RecoverConsciousness.01", Who(g, a)), LogTone.Recovery);
     }
 }

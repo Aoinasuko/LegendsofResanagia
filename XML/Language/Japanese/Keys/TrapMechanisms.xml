@@ -1,0 +1,13 @@
+<Language>
+  <Text key="Traps.Pit">床の下で留め金が外れた！</Text>
+  <Text key="Traps.PitJammed">仕掛けが引っかかった。床は無事だ。</Text>
+  <Text key="Traps.PitOpen">床が抜けた！</Text>
+  <Text key="Traps.PitFall">{0}は{1}に落ちた！</Text>
+  <Text key="Traps.EquipmentCurse">{0}に黒い糸が絡みついた！</Text>
+  <Text key="Traps.Teleport">{0}を青い光が包んだ！</Text>
+  <Text key="Traps.Inscribed">{0}「{1}」</Text>
+  <Text key="Traps.SpellBurst">{0}の足元で呪文が炸裂した！</Text>
+  <Text key="Traps.Quicksand">{0}の足元で砂が渦を巻いた！</Text>
+  <Text key="Traps.BlackWind">{0}に冷たい風が吹きつけた！</Text>
+  <Text key="Traps.Silence">{0}の周りから音が消えた！</Text>
+</Language>

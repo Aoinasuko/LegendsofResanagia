@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Comparison.Unidentified">未鑑定のため比較できない。</Text>
+  <Text key="Comparison.UnknownGear">未鑑定の装備があり比較できない。</Text>
+  <Text key="Comparison.AlreadyWorn">別の部位に装備中。先に外す。</Text>
+  <Text key="Comparison.Range">{0}　装備による看破距離 {1} → {2}歩</Text>
+  <Text key="Comparison.Coated">塗布・{0}</Text>
+  <Text key="Comparison.Coat">塗布　{0}　強度{1}　残り{2}回</Text>
+</Language>

@@ -1,0 +1,8 @@
+<Language>
+  <Text key="Comparison.Unidentified">Unidentified item.</Text>
+  <Text key="Comparison.UnknownGear">Equipped item unidentified.</Text>
+  <Text key="Comparison.AlreadyWorn">Remove this item from its current slot first.</Text>
+  <Text key="Comparison.Range">{0}  Detection range from gear {1} → {2} steps</Text>
+  <Text key="Comparison.Coated">{0} coating</Text>
+  <Text key="Comparison.Coat">Coating  {0}  Power {1}  {2} hits left</Text>
+</Language>

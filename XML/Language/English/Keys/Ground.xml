@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Ground.Inside">Enter the shop before taking goods.</Text>
+  <Text key="Ground.Items">Items {0}</Text>
+  <Text key="Ground.Help">Choose a direction to pick up or gather. Press 5 or . for your tile. A single target is taken immediately.</Text>
+  <Text key="Ground.Drink">Drink from a water source</Text>
+  <Text key="Ground.Farm">Harvest or water</Text>
+  <Text key="Ground.FarmHint">Harvest ripe crops or water growing ones.</Text>
+  <Text key="Ground.Weed">Pull weeds</Text>
+  <Text key="Ground.WeedHint">Remove one wild plant without harvesting.</Text>
+</Language>

@@ -27,6 +27,8 @@ internal static class Hands
     public static string? Conflict(Actor a, WearSlot slot, Item item)
     {
         if (Restriction(a, slot, item) is { } reason) return reason;
+        if (Gear.At(a, slot) is { Cursed: true } current && current != item)
+            return EquipmentCurse.Blocked(current);
         if (slot is WearSlot.Shield or WearSlot.OffHand && Gear.TwoHands(a.Weapon))
             return Loc.T("Text.Hands.Conflict.01");
         if (Gear.TwoHands(item) && (Gear.At(a, WearSlot.OffHand) != null || Gear.At(a, WearSlot.Shield) != null))

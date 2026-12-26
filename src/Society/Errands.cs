@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment, BossHunt, Courier, Expedition }
+public enum ErrandKind { Herb, Supply, Meat, Bounty, Fish, Assignment, BossHunt, Courier, Expedition, Flasia }
 public enum ErrandState { Posted, Accepted, Completed, Withdrawn, Expired }
 
 public sealed class Errand
@@ -19,6 +19,7 @@ public sealed class Errand
     public ErrandState State;
     public bool Slain;
     internal bool IsHunt => Kind is ErrandKind.Bounty or ErrandKind.BossHunt;
+    internal bool NeedsReport => Kind is ErrandKind.Assignment or ErrandKind.Expedition or ErrandKind.Flasia;
     public string GoalText(Game g) => IsHunt ? g.Actors.Find(a => a.Id == TargetId)?.DisplayName(g) ?? Goal : Goal;
 }
 
@@ -50,21 +51,30 @@ internal static class Errands
     public static Site? Nearby(Game g) => g.Player.Z == 0 ? g.Sites.Find(s => s.IsTown && s.BoardUntil > 0 &&
         g.Player.Distance(s.BoardX, s.BoardY) <= 1) : null;
 
+    static void Expire(Game g, Errand[] jobs)
+    {
+        int expired = jobs.Count(q => q.State == ErrandState.Accepted);
+        if (expired > 0) g.Log(Loc.T("Log.Errands.Refresh.01", expired));
+        foreach (var q in jobs)
+        {
+            g.Errands.Remove(q);
+            if (q.State is ErrandState.Posted or ErrandState.Accepted) RequestRules.Changed(g, q, ErrandState.Expired);
+        }
+    }
+
+    // Called while destinations still exist so MOD callbacks can inspect the old site.
+    internal static void ExpireFlasias(Game g) =>
+        Expire(g, g.Errands.Where(q => q.Kind == ErrandKind.Flasia ||
+            q.DestinationId != 0 && g.Site(q.DestinationId)?.IsFlasia == true).ToArray());
+
     // No global ID or simulation RNG is consumed to put a notice on a board.
     // A town receives just one set of offers per half-season, even across reloads.
     public static void Refresh(Game g)
     {
         int today = Markets.Date(g);
-        int expired = g.Errands.Count(q => q.State == ErrandState.Accepted && q.Until <= today);
-        if (expired > 0) g.Log(Loc.T("Log.Errands.Refresh.01", expired));
-        foreach (var q in g.Errands.Where(q => q.Until <= today || g.Site(q.TownId)?.IsTown != true).ToArray())
-        {
-            g.Errands.Remove(q);
-            if (q.State is ErrandState.Posted or ErrandState.Accepted) RequestRules.Changed(g, q, ErrandState.Expired);
-        }
+        Expire(g, g.Errands.Where(q => q.Until <= today || g.Site(q.TownId)?.IsTown != true).ToArray());
         var boards = g.Sites.Where(s => s.IsTown && s.BoardUntil <= today).ToArray();
-        if (boards.Length == 0) return;
-        var targets = BossTargets(g);
+        var targets = boards.Length == 0 ? [] : BossTargets(g);
         foreach (var town in boards)
         {
             town.BoardX = town.X + 1;
@@ -74,6 +84,7 @@ internal static class Errands
             town.BoardUntil = today + Period - today % Period;
             Post(g, town, targets.GetValueOrDefault(town.Id));
         }
+        Request_Flasia.Post(g);
     }
 
     internal static bool Resident(Actor a) => a.Role is Role.Resident or Role.Merchant or Role.Guard &&
@@ -93,7 +104,7 @@ internal static class Errands
         if (towns.Length == 0) return result;
         foreach (var boss in g.Actors.Where(a => a.IsBoss && Huntable(a)).OrderBy(a => a.Id))
         {
-            if (g.Site(boss.SiteId) is not { IsTown: false } lair || g.Errands.Any(q => q.TargetId == boss.Id)) continue;
+            if (g.Site(boss.SiteId) is not { IsTown: false, IsFlasia: false } lair || g.Errands.Any(q => q.TargetId == boss.Id)) continue;
             int island = WorldGen.Landmass(g, lair.X, lair.Y);
             var town = towns.MinBy(t => (t.Island != island,
                 Math.Max(Math.Abs(t.Town.X - lair.X), Math.Abs(t.Town.Y - lair.Y)), t.Town.Id)).Town;
@@ -106,7 +117,8 @@ internal static class Errands
     static void Post(Game g, Site town, List<Actor>? bosses)
     {
         var rng = new Random(unchecked(g.Seed ^ (town.Id * 92173) ^ (town.BoardUntil * 7919)));
-        var people = g.Actors.Where(a => a.SiteId == town.Id && Resident(a))
+        var people = g.Actors.Where(a => a.SiteId == town.Id && Resident(a) &&
+                !g.Errands.Any(q => q.ClientId == a.Id && q.Kind == ErrandKind.Flasia))
             .OrderBy(a => a.Role == Role.Resident ? 0 : 1).ThenBy(_ => rng.Next()).ToList();
         if (people.Count == 0) return;
         int capacity = Math.Min(people.Count, RequestRules.Slots);
@@ -141,7 +153,7 @@ internal static class Errands
         foreach (var rule in RequestRules.All.Values)
         {
             if (capacity == 0) break;
-            if (rule.Town != null && rule.Town != town.Kind ||
+            if (rule.Handler is Request_Flasia || rule.Town != null && rule.Town != town.Kind ||
                 ModApi.RandomFor(g, "Request." + rule.Id, town.Id, town.BoardUntil).Next(100) >= rule.Chance) continue;
             int index = people.FindIndex(a => rule.Eligible(g, town, a));
             if (index < 0) continue;
@@ -216,11 +228,15 @@ internal static class Errands
         // Leave at least one slot for everyday supplies.
         if (capacity > 1 && Fishing.Order(g, rng) is { } fish) Add(fish);
 
-        var goods = ItemDefinitions.Foods.Append(ItemDefinitions.All["torch"]).OrderBy(_ => rng.Next());
+        var order = ModApi.RandomFor(g, "Core.EggOrder", town.Id, town.BoardUntil);
+        var goods = ItemDefinitions.Foods.Where(i => i.Id is not ("egg" or "dragonEgg"))
+            .Append(ItemDefinitions.All["torch"]).OrderBy(_ => rng.Next()).AsEnumerable();
+        if (order.Next(5) == 0)
+            goods = goods.Prepend(ItemDefinitions.All[order.Next(10) == 0 ? "dragonEgg" : "egg"]);
         foreach (var item in goods)
         {
             if (capacity == 0) break;
-            int count = rng.Next(1, 3);
+            int count = item.Id == "dragonEgg" ? 1 : rng.Next(1, 3);
             Add(new()
             {
                 Kind = ErrandKind.Supply,
@@ -228,7 +244,8 @@ internal static class Errands
                 Count = count,
                 Goal = item.Name,
                 Gold = count * item.Price + RequestRules.BuiltIn[ErrandKind.Supply].Gold(rng),
-                Brief = item.Kind == Kind.Torch ? "夜の見回りに明かりが要ります。倉の在庫が尽きる前に届けてください。" :
+                Brief = item.Id == "egg" ? Loc.T("EggOrder.Meal") :
+                    item.Id == "dragonEgg" ? Loc.T("EggOrder.Dragon") : item.Kind == Kind.Torch ? "夜の見回りに明かりが要ります。倉の在庫が尽きる前に届けてください。" :
                     rng.Next(2) == 0 ? "明日の街道工事で人手が増えます。差し入れを用意していただけますか。" :
                     "旅の一座が泊まりに来ます。人数分の食事を用意するのに手を貸してください。"
             });
@@ -316,7 +333,7 @@ internal static class Errands
 
     public static bool Ready(Game g, Errand q) =>
         q.IsHunt ? q.Slain :
-            (q.Kind is ErrandKind.Assignment or ErrandKind.Expedition || Goods(g.Player, q).Count() >= q.Count) && RequestRules.Complete(g, q);
+            (q.NeedsReport || Goods(g.Player, q).Count() >= q.Count) && RequestRules.Complete(g, q);
 
     public static bool CanSpeak(Game g, Actor client) => client.Distance(g.Player) <= 1 && !Perception.Hidden(g.Player, client) &&
         client.Sleep <= 0 && !Sim.Immobilized(client) && !Justice.Refuses(g, client);
@@ -340,16 +357,15 @@ internal static class Errands
 
     public static void OnDeath(Game g, Actor victim, Actor? attacker)
     {
-        if (victim.BandId == 0 && !victim.IsBoss) return;
-        foreach (var q in g.Errands.Where(q => q.TargetId == victim.Id && q.IsHunt &&
+        if (victim.BandId == 0 && !victim.IsBoss && g.Site(victim.SiteId)?.FlasiaGuardianId != victim.Id) return;
+        foreach (var q in g.Errands.Where(q => q.TargetId == victim.Id && (q.IsHunt || q.Kind == ErrandKind.Flasia) &&
             q.State == ErrandState.Accepted && !q.Slain && q.Until > Markets.Date(g)))
         {
-            if (attacker == g.Player || attacker?.Companion == true)
-            {
-                q.Slain = true;
-                g.Log(Loc.T("Log.Errands.OnDeath.01", q.GoalText(g)));
-            }
-            else g.Log(Loc.T("Log.Errands.OnDeath.02", q.GoalText(g)));
+            q.Slain = attacker == g.Player || attacker?.Companion == true;
+            string key = q.Kind == ErrandKind.Flasia
+                ? q.Slain ? "Request.Flasia.Slain" : "Request.Flasia.Lost"
+                : q.Slain ? "Log.Errands.OnDeath.01" : "Log.Errands.OnDeath.02";
+            g.Log(Loc.T(key, q.GoalText(g)));
         }
     }
 
@@ -381,16 +397,17 @@ internal static class Errands
         {
             prize = ItemDefinitions.Materialize(g, prize);
             prize.Year = g.Year;
-            g.Player.Bag.Add(prize);
+            g.Player.ReceiveItem(prize);
         }
-        int prior = client.Affinity;
-        client.Affinity = Math.Min(100, prior + q.Goodwill);
+        client.Affinity = Math.Min(100, client.Affinity + q.Goodwill);
         g.Player.ReceiveGold(g, q.Gold);
         int completed = CompletedIn(g, q.TownId) + 1;
         g.CompletedErrands[q.TownId] = completed;
         RequestRules.Changed(g, q, ErrandState.Completed);
-        g.Log(Loc.T("Log.Errands.Deliver.03", q.GoalText(g), q.Gold) + (prize != null ? Loc.T("Log.Errands.Deliver.04", prize.Name) : "") +
-            Loc.T("Log.Errands.Deliver.05", client.DisplayName(g), client.Affinity - prior));
+        string payment = prize == null
+            ? Loc.T("Log.Errands.Deliver.03", q.Gold)
+            : Loc.T("Log.Errands.Deliver.04", q.Gold, prize.Label);
+        g.Log(Loc.T("Log.Errands.Deliver.05", q.GoalText(g), client.DisplayName(g), payment), LogTone.Notice);
         if (completed == DragonClueThreshold && Society.DragonStage(g) == 2 && g.Site(q.TownId) is { } town)
             g.Log(Loc.T("Requests.Record.Reached", town.Name));
         return true;

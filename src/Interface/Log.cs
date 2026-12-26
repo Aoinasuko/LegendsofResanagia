@@ -26,20 +26,39 @@ internal sealed partial class Adventure
         });
     }
 
-    IEnumerable<(string Text, int Color)> LogLines(IEnumerable<string> messages)
+    IEnumerable<(string Text, int Color)> LogLines(int limit = int.MaxValue)
     {
-        foreach (var s in messages)
+        // Scan from the end so repetitions don't crowd out older messages in the HUD.
+        int end = g.Messages.Count;
+        var rows = new Stack<(string Text, int Color)>();
+        while (end > 0 && rows.Count < limit)
         {
-            int color = s.Contains("ブレス") || s.Contains("→ あなた") ? Coral :
-                s.Contains("証言") || s.Contains("手に入れた") ? Gold :
-                s.Contains("回復") ? Moss : s == g.Messages[^1] ? White : Paper;
-            foreach (var line in Grid.Lines(RecordText(s), 128)) yield return (line, color);
+            int start = end - 1;
+            string s = g.Messages[start];
+            while (start > 0 && g.Messages[start - 1] == s) start--;
+            LogTone tone = g.MessageTones.Count == g.Messages.Count ? g.MessageTones[end - 1] : LogTone.Normal;
+            int color = tone switch
+            {
+                LogTone.Danger => Coral, LogTone.Notice => Gold, LogTone.Recovery => Moss,
+                _ when s.Contains("証言") || s.Contains("手に入れた") => Gold,
+                _ when s.Contains("回復") => Moss,
+                _ => end == g.Messages.Count ? White : Paper
+            };
+            string text = RecordText(s);
+            if (end - start > 1) text = Loc.T("Battle.Repeat", text, end - start);
+            foreach (var line in Grid.Lines(text, 128).Reverse())
+            {
+                rows.Push((line, color));
+                if (rows.Count >= limit) break;
+            }
+            end = start;
         }
+        return rows;
     }
 
     void OpenLog()
     {
-        logRows = LogLines(g.Messages).ToArray();
+        logRows = LogLines().ToArray();
         logTop = Math.Max(0, logRows.Length - LogHeight);
         page = Page.Log;
     }

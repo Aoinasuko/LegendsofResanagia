@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="DoorState.Open">You open the door.</Text>
+  <Text key="DoorState.Close">You close the door.</Text>
+  <Text key="DoorState.Locked">The door is locked.</Text>
+  <Text key="DoorState.LockedShop">The shop is locked.</Text>
+  <Text key="DoorState.Pick">You pick the lock and open the door.</Text>
+  <Text key="DoorState.Fail">The lock resists your pick.</Text>
+  <Text key="DoorState.Occupied">Someone blocks the doorway.</Text>
+  <Text key="DoorState.Absent">There is no door there.</Text>
+  <Text key="DoorState.Actor">{0} opens the door.</Text>
+  <Text key="DoorState.Sound">You hear a door open.</Text>
+  <Text key="DoorState.OpenName">Open door</Text>
+  <Text key="DoorState.ClosedName">Closed door</Text>
+</Language>

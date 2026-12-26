@@ -8,7 +8,7 @@ internal static class Recall
         item.WonderId.Length == 0 && item.Formula == null;
 
     internal static bool Safe(Game g, int x, int y, int z) => g.Inside(x, y, z) &&
-        g.At(x, y, z) is { Walkable: true, Aquatic: false, Trap: null, Flood: null, Terrain: not (Terrain.Lava or Terrain.Water or Terrain.Fall) }
+        g.At(x, y, z) is { Passable: true, Aquatic: false, Trap: null, Flood: null, Terrain: not (Terrain.Lava or Terrain.Water or Terrain.Fall) }
         && !Cooking.Burning(g, x, y, z) && Discipline.At(g, x, y, z) == null;
 
     static (int X, int Y)[] Landings(Game g, Site destination, int count)
@@ -59,7 +59,7 @@ internal static class Recall
             }
         }
         var party = Party();
-        var spots = Landings(g, destination, party.Length);
+        var spots = g.Site(destination.Id) == destination ? Landings(g, destination, party.Length) : [];
         if (spots.Length < party.Length)
         {
             g.Log(Loc.T("Recall.Blocked"));

@@ -60,7 +60,7 @@ internal static class Restoration
         if (p.Gold < Fee) { g.Log(Loc.T("Log.Restoration.Miracle.02", Fee)); return false; }
         p.Gold -= Fee;
         AnatomyRules.RestoreAll(p, g);
-        g.Log(Loc.T("Log.Restoration.Miracle.03", Fee));
+        g.Log(Loc.T("Log.Restoration.Miracle.03", Fee), LogTone.Recovery);
         return true;
     }
 }

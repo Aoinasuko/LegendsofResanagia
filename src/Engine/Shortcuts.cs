@@ -34,7 +34,9 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.25"), Keys.PageDown),
         (Loc.T("UI.Shortcuts.Actions.26"), Keys.Enter),
         (Loc.T("UI.Shortcuts.Actions.27"), Keys.Tab),
-        (Loc.T("UI.Shortcuts.Actions.28"), Keys.D),
+        (Loc.T("UI.Shortcuts.Actions.28"), Keys.Shift | Keys.D),
+        (Loc.T("Dip.Command"), Keys.D),
+        (Loc.T("UI.UseItems.UseVerb.04"), Keys.Z),
         (Loc.T("UI.Shortcuts.Actions.29"), Keys.D1),
         (Loc.T("UI.Shortcuts.Actions.30"), Keys.B),
         (Loc.T("UI.Shortcuts.Actions.32"), Keys.Shift | Keys.F),
@@ -65,7 +67,7 @@ internal static class Shortcuts
         if (key == Keys.None) return Loc.T("UI.Shortcuts.Label.01");
         if (key == Keys.X) return ";";
         if (key == Keys.L) return "/";
-        if (key is Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M or Keys.P) return key.ToString().ToLowerInvariant();
+        if (key is Keys.D or Keys.Z or Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M or Keys.P) return key.ToString().ToLowerInvariant();
         if (key == Keys.PageUp) return "PgUp";
         if (key == Keys.PageDown) return "PgDn";
         var code = key & Keys.KeyCode;

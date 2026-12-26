@@ -28,7 +28,9 @@
 </Scenarios>
 ```
 
-`name` は日本語の既定名、`glyph` は物語の記号 1 文字。本文には [翻訳キー](../SampleMods/Tidewatch/Language/Japanese/Keys) を指定する。`background` は編集前の経歴、`welcome` は開始時のログ、`log` は＊勝利＊の際のログ、`history`、`event` は年表の本文と事件名。`{0}` は `welcome` では出発地、`history` では主人公の名前。
+`name` は日本語の既定名、`glyph` は物語の記号 1 文字。本文には [翻訳キー](../SampleMods/Tidewatch/Language/Japanese/Keys) を指定する。`background` は編集前の経歴、`welcome` は任意の導入文、`log` は＊勝利＊の際のログ、`history`、`event` は年表の本文と事件名。`{0}` は `welcome` では出発地、`history` では主人公の名前。
+
+新しい旅人の開始時には、どの物語でも「あなたは〈世界名〉の〈街名〉にたどり着いた。」と表示する。世界名は生成された世界、街名は初期装備の設定から決まった出発地を使う。`welcome` があればその後に表示する。
 
 結末の画面では王冠の文字絵の下に「＊勝利＊」が現れ、その下に物語ごとの見出し（`title`）、台詞（`speech`）、結びの文（`ending`）が続く。最後に冒険を続けるか、セーブしてタイトルに戻るかを選べる。
 

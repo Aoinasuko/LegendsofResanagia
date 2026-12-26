@@ -1,6 +1,6 @@
 <Scenarios default="resanagia">
   <Scenario id="resanagia" name="リザナギアの伝説" glyph="D" goal="Boss" reward="immortal"
-            background="UI.Adventure.options.27" welcome="Log.Adventure.Start.01"
+            background="UI.Adventure.options.27"
             title="UI.Screens.Draw.03" speech="UI.Screens.Draw.05" ending="UI.Screens.Draw.07"
             log="Log.SimCombat.Die.02" history="Scenario.Oath" event="Scenario.OathName"/>
 </Scenarios>

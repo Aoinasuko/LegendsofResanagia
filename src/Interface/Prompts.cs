@@ -102,10 +102,10 @@ internal sealed partial class Adventure
         {
             string pages = q.Lines.Length > WarningLines ? Loc.T("Prompt.Pages", warningPage + 1,
                 (q.Lines.Length + WarningLines - 1) / WarningLines) : "";
-            c.Print(3, y++, Grid.Cut(q.Heading, Grid.W - 6 - Grid.Width(pages)) + pages, Gold);
+            c.Print(3, y++, Grid.Cut(q.Heading, Grid.W - 6), Gold);
             foreach (string line in q.Lines.Skip(warningPage * WarningLines).Take(WarningLines))
                 c.Print(3, y++, line, Paper);
-            c.Print(3, Grid.H - 1, q.Prompt, Sun);
+            c.Print(3, Grid.H - 1, q.Prompt + pages, Sun);
         }
         else
         {

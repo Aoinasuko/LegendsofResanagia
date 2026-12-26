@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Ground.Inside">店に入ってから商品を取ろう。</Text>
+  <Text key="Ground.Items">{0}の品物</Text>
+  <Text key="Ground.Help">方角を選んで品物を拾うか採取する。足元は 5 か .。対象が一つならすぐ取る。</Text>
+  <Text key="Ground.Drink">水場から飲む</Text>
+  <Text key="Ground.Farm">収穫・水やり</Text>
+  <Text key="Ground.FarmHint">成熟した作物は収穫、栽培中の株には水やり。</Text>
+  <Text key="Ground.Weed">野草を抜く</Text>
+  <Text key="Ground.WeedHint">野草1株を除去。収穫なし。</Text>
+</Language>

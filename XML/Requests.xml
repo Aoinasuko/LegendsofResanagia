@@ -13,5 +13,7 @@
            brief="最深部まで道が通じているか確かめ、戻って報告してください。" gold="110" goodwill="16">
     <ModSettings kind="Dungeon"/>
   </Request>
+  <Request id="Flasia" class="Resanagia.Request_Flasia" goal="フラシア攻略"
+           brief="最奥に踏み込み、守り手を討ってくれ。地殻変動の前に報告を頼む。" gold="250" goodwill="20"/>
   <!-- 鮮魚の発生率・報酬は Fishing.xml の Delivery で変更する。 -->
 </Requests>

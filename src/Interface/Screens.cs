@@ -14,13 +14,13 @@ internal sealed partial class Adventure
         if (prompt != null)
         {
             c.Print(12, 18, prompt.Title, Gold);
-            c.Print(12, 24, Loc.T("UI.Screens.DrawCreate.10"), Dim);
+            c.Print(2, 43, Loc.T("UI.Screens.DrawCreate.10"), Dim);
         }
         else if (signEditor != null)
         {
             c.Print(26, 18, Loc.T("UI.Screens.Draw.13"), Gold);
             c.Print(26, 20, Loc.T("UI.Screens.Draw.14"), Dim);
-            c.Print(26, 26, Loc.T("UI.Screens.Draw.15"), Aqua);
+            c.Print(2, 43, Loc.T("UI.Screens.Draw.15"), Aqua);
         }
         else switch (page)
         {
@@ -53,11 +53,11 @@ internal sealed partial class Adventure
         c.Center(0, 9, Grid.W, Loc.T("UI.Title.Subtitle", Program.Release), Dim);
         for (int i = 0; i < TitleItems.Length; i++)
         {
-            int y = 14 + i * 2;
+            int y = 14 + i;
             MenuLetters.Mark(c, 51, y, i, cursor == i);
             c.Print(57, y, TitleItems[i], i == 0 && !store.Exists ? Faint : i == cursor ? Aqua : Paper);
         }
-        c.Center(0, 33, Grid.W, Loc.T("Mods.TitleKeys"), Dim);
+        c.Center(0, 43, Grid.W, Loc.T("Mods.TitleKeys"), Dim);
     }
 
     static readonly string[] Crown =
@@ -104,173 +104,197 @@ internal sealed partial class Adventure
         c.Print(47, 36, "B) " + Loc.T("UI.Screens.Draw.12"), Dim);
     }
 
-    const int ListRows = 26;
-    sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper, bool ItemOnly = false, string Section = "");
+    sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper,
+        bool ItemOnly = false, string Section = "", string? Marker = null, string[]? PageNames = null, string? DetailName = null, bool Placeholder = false,
+        Item? SortItem = null, int SortCount = 1, int? SortPrice = null, bool CompareGear = false, GearOption? Option = null);
     List<Row> rows = [];
-    string title = "", hint = "";
+    List<ListSlice> slices = [];
+    string title = "", returnLabel = "";
     Action? back, toggle;
+    int detailPage;
+    int TabStep { get; set; } = 1;
+    bool emptyList => rows[cursor].Placeholder;
+    Dictionary<(string, int), int> listVisits = [];
+    int SliceIndex => slices.FindIndex(s => cursor >= s.First && cursor < s.First + s.Count);
     void CloseMenu() { recallRequest = null; inspectingDetails = false; page = Page.Play; }
+
     void Open(string name, IEnumerable<Row> items, Action? cancel = null, int selected = 0, string footer = "", Action? tab = null)
     {
         var entries = items.ToList();
-        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Screens.Open.01"), Loc.T("UI.Screens.Open.02"), null, Dim));
-        rows = entries; title = name; cursor = Math.Clamp(selected, 0, rows.Count - 1);
-        detailOffset = detailPage = 0;
-        page = Page.List; back = cancel ?? CloseMenu; toggle = tab; hint = footer;
-    }
-    int detailOffset, detailPage;
-    const int DetailWidth = 59, DetailHeight = 26;
-    static bool IsGearHeading(string line) =>
-        line.StartsWith('＝') && line.EndsWith('＝') || line.StartsWith("= ") && line.EndsWith(" =");
-
-    static IEnumerable<string[]> WrapDetails(string text)
-    {
-        var lines = Grid.Lines(text.TrimEnd(), DetailWidth).ToArray();
-        int start = 0;
-        while (lines.Length - start > DetailHeight)
-        {
-            // Keep a resistance list with its scope when a long item spills over.
-            int end = start + DetailHeight;
-            int heading = Array.FindLastIndex(lines, end, DetailHeight, IsGearHeading);
-            if (heading > start) end = heading;
-            yield return lines[start..end];
-            start = end;
-        }
-        if (start < lines.Length) yield return start == 0 ? lines : lines[start..];
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Screens.Open.01"), "", null, Dim, Placeholder: true));
+        originalRows = entries;
+        canSort = entries.Any(r => r.SortItem != null);
+        listReserved = entries.Any(Comparable) ? "X" : "";
+        sorting = comparisonOpen = false;
+        comparisonPage = 0;
+        rows = OrderedRows();
+        slices = Slices(rows, ListRows - listReserved.Length);
+        listVisits = [];
+        title = name;
+        cursor = 0;
+        if (selected != 0) FocusOriginal(selected);
+        detailPage = 0;
+        page = Page.List;
+        back = cancel ?? CloseMenu;
+        toggle = tab;
+        returnLabel = back == ToTitle ? footer : "";
     }
 
     Row? preparedRow;
     string[][] detailPages = [];
+    string detailTitle = "";
     string[][] DetailPages(Row row)
     {
         if (ReferenceEquals(row, preparedRow)) return detailPages;
         preparedRow = row;
-        // A translated paragraph, a MOD or a shop's extra notes can take more
-        // space than the original page. Wrap by display cells before paging.
-        detailPages = row.ItemOnly || row.Text.Contains('\f')
-            ? row.Text.Split('\f').SelectMany(WrapDetails).ToArray()
-            : [];
+        string text = row.Text;
+        detailTitle = row.DetailName ?? row.Name;
+        int split = text.IndexOf('\n');
+        if (row.ItemOnly && split > 0)
+        {
+            detailTitle = text[..split].Trim();
+            text = text[(split + 1)..];
+        }
+        if (Grid.Width(detailTitle) > DetailWidth) text = detailTitle + "\n" + text;
+        detailPages = SplitText(text, Comparable(row) ? ComparisonLine - 2 : DetailHeight);
         return detailPages;
     }
-    int TabStep { get; set; } = 1;
+
     int LetterRow(Keys k)
     {
-        int first = MenuLetters.Start(cursor, ListRows);
-        int index = MenuLetters.Index(k, Math.Min(ListRows, rows.Count - first));
-        return index < 0 ? -1 : first + index;
+        if (emptyList) return -1;
+        var slice = slices[SliceIndex];
+        int index = MenuLetters.Index(k, slice.Count, listReserved);
+        return index < 0 ? -1 : slice.First + index;
+    }
+
+    void TurnList(Keys k, bool shift)
+    {
+        if (toggle == null && slices.Count == 1) return;
+        int current = SliceIndex;
+        TabStep = Step(k, shift);
+        int next = current + TabStep;
+        bool groupJump = k != Keys.Tab && (toggle != null || slices[0].GroupSize != rows.Count);
+        listVisits[(title, current)] = cursor;
+        if (toggle != null && (groupJump || next < 0 || next >= slices.Count))
+        {
+            // History and several indexes are built lazily, one category at a time.
+            var visits = listVisits;
+            toggle();
+            if (page != Page.List) return;
+            listVisits = visits;
+            next = !groupJump && TabStep < 0 ? slices.Count - 1 : 0;
+        }
+        else if (groupJump)
+        {
+            int group = slices[current].GroupFirst;
+            while (slices[Cycle(next, slices.Count)].GroupFirst == group) next += TabStep;
+            next = Cycle(next, slices.Count);
+            int first = slices[next].GroupFirst;
+            next = slices.FindIndex(s => s.First == first);
+        }
+        else next = Cycle(next, slices.Count);
+        var target = slices[next];
+        cursor = Math.Clamp(listVisits.GetValueOrDefault((title, next), target.First), target.First, target.First + target.Count - 1);
+        detailPage = 0;
     }
 
     void MenuKey(Keys k, bool shift)
     {
+        if (k == Keys.Escape && comparisonOpen) { comparisonOpen = false; return; }
+        if (k == Keys.X && listReserved.Length > 0)
+        {
+            comparisonOpen = Comparable(rows[cursor]) && !comparisonOpen;
+            comparisonPage = 0;
+            return;
+        }
+        if (k == Keys.Escape) { back?.Invoke(); return; }
+        if (IsTurn(k)) { TurnList(k, shift); comparisonOpen = false; return; }
+        if (emptyList) return;
+        var slice = slices[SliceIndex];
+        int before = cursor;
         if (k is >= Keys.A and <= Keys.Z)
         {
             int row = LetterRow(k);
             if (row < 0) return;
-            if (cursor != row) detailPage = 0;
             cursor = row;
             k = Keys.Enter;
         }
-        var pages = DetailPages(rows[cursor]);
-        if (pages.Length > 1 && k is Keys.Left or Keys.Right or Keys.NumPad4 or Keys.NumPad6)
+        else if (Direction(k).X != 0 && Direction(k).Y == 0)
         {
-            detailPage = Cycle(detailPage + Direction(k).X, pages.Length);
+            if (comparisonOpen) comparisonPage = Cycle(comparisonPage + Direction(k).X, ComparisonFor(rows[cursor]).Pages.Length);
+            else detailPage = Cycle(detailPage + Direction(k).X, DetailPages(rows[cursor]).Length);
             return;
         }
-        if (pages.Length > 0 && shift && k is Keys.PageUp or Keys.PageDown)
+        else cursor = MoveRow(k, cursor, slice.First, slice.Count);
+        if (cursor != before)
         {
-            detailPage = Math.Clamp(detailPage + (k == Keys.PageUp ? -1 : 1), 0, pages.Length - 1);
-            return;
+            detailPage = comparisonPage = 0;
+            if (!Comparable(rows[cursor])) comparisonOpen = false;
         }
-        if (inspectingDetails && rows.Count == 1 && Direction(k).Y != 0)
+        if (k is not (Keys.Enter or Keys.Space) || rows[cursor].Choose is not { } select) return;
+        MenuSignal();
+        var previous = (title, cursor, detailPage, listVisits, comparisonOpen, comparisonPage);
+        var parent = rows;
+        select();
+        if (page != Page.List || ReferenceEquals(parent, rows) || back == null || back == CloseMenu) return;
+        var cancel = back;
+        back = () =>
         {
-            detailOffset = Math.Max(0, detailOffset + Direction(k).Y);
-            return;
-        }
-        if (shift && k is Keys.PageUp or Keys.PageDown)
-        {
-            detailOffset = Math.Max(0, detailOffset + (k == Keys.PageUp ? -12 : 12));
-            return;
-        }
-        detailOffset = 0;
-        int dy = Direction(k).Y;
-        if (k == Keys.Escape) { back?.Invoke(); return; }
-        if (k is Keys.Tab or Keys.Left or Keys.Right)
-        {
-            TabStep = k == Keys.Left || k == Keys.Tab && shift ? -1 : 1;
-            toggle?.Invoke();
-            return;
-        }
-        if (k is Keys.Enter or Keys.Space)
-        {
-            if (rows[cursor].Choose is { } select) { MenuSignal(); select(); }
-            return;
-        }
-        int previous = cursor;
-        if (k == Keys.Home) cursor = 0;
-        if (k == Keys.End) cursor = rows.Count - 1;
-        if (k is Keys.PageUp or Keys.PageDown) cursor = Math.Clamp(cursor + (k == Keys.PageDown ? ListRows : -ListRows), 0, rows.Count - 1);
-        if (dy != 0) cursor = Cycle(cursor + dy, rows.Count);
-        if (cursor != previous) detailPage = 0;
+            cancel();
+            if (page != Page.List || title != previous.title) return;
+            listVisits = previous.listVisits;
+            var old = parent[previous.cursor];
+            if (old.SortItem != null)
+            {
+                int kept = rows.FindIndex(r => r.SortItem == old.SortItem && r.Name == old.Name);
+                if (kept >= 0) cursor = kept;
+            }
+            if (rows[cursor].Name == old.Name)
+            {
+                detailPage = Math.Min(previous.detailPage, DetailPages(rows[cursor]).Length - 1);
+                comparisonOpen = previous.comparisonOpen && Comparable(rows[cursor]);
+                comparisonPage = previous.comparisonPage;
+            }
+        };
     }
 
     void DrawList(Grid c)
     {
+        int index = SliceIndex;
+        var slice = slices[index];
         var current = rows[cursor];
-        int first = MenuLetters.Start(cursor, ListRows);
-        int count = Math.Min(ListRows, rows.Count - first);
-        int gap = count > 13 ? 1 : 2;
-        c.Print(6, 3, Grid.Cut(title, 100), Gold);
-        c.Print(110, 3, $"{cursor + 1,6} / {rows.Count}", Dim);
-        // Headings have no cursor or shortcut of their own. Repeat them on each page.
-        int headings = 0;
+        int count = emptyList ? 0 : slice.Count;
+        string group = slice.Name.Length > 0 ? slice.Name : Ui("Entries");
+        if (canSort && sortBy != ItemOrder.Original) group = SortName(sortBy, descending) + "  " + group;
+        ListHead(c, title, group, index + 1, slices.Count, emptyList ? 0 : cursor + 1 - slice.GroupFirst,
+            emptyList ? 0 : slice.GroupSize);
         for (int j = 0; j < count; j++)
         {
-            int i = first + j, y = 7 + headings + j * gap;
+            int i = slice.First + j;
             var row = rows[i];
-            if (row.Section.Length > 0 && (j == 0 || row.Section != rows[i - 1].Section))
-            {
-                c.Print(6, y++, row.Section, Gold);
-                headings++;
-            }
-            MenuLetters.Mark(c, 6, y, j, i == cursor);
-            c.Print(11, y, Grid.Cut(row.Name, 53), i == cursor && row.Color == Paper ? Aqua : row.Color);
+            ListLine(c, j, row.Name, i == cursor, row.Color, listReserved, row.Marker);
         }
+        if (emptyList) c.Print(2, 2, current.Name, Dim);
+        if (sorting) { DrawSort(c); return; }
         var pages = DetailPages(current);
-        if (pages.Length > 0)
-        {
-            detailPage = Math.Clamp(detailPage, 0, pages.Length - 1);
-            var lines = pages[detailPage];
-            for (int j = 0; j < lines.Length; j++)
-            {
-                string line = lines[j];
-                int color = line.StartsWith('【') || line.StartsWith('[') ? Gold :
-                    IsGearHeading(line) ? Aqua :
-                    j == 0 && detailPage == 0 ? (current.Color == Paper ? Aqua : current.Color) : Paper;
-                c.Print(70, 7 + j, line, color);
-            }
-            if (pages.Length > 1)
-                c.Print(70, 35, Loc.T("UI.Details.Page", detailPage + 1, pages.Length), Aqua);
-        }
+        detailPage = Math.Clamp(detailPage, 0, pages.Length - 1);
+        string? section = current.PageNames?.ElementAtOrDefault(detailPage);
+        if (section == null && current.ItemOnly && detailPage > 0)
+            section = Ui(pages[detailPage].Contains(Loc.T("ItemPage.History")) ? "Origin" : "Effects");
+        var comparison = Comparable(current) ? ComparisonFor(current) : null;
+        bool expanded = comparisonOpen && comparison != null;
+        if (expanded) DrawComparison(c, comparison!);
         else
         {
-            int next = c.Paragraph(70, 7, DetailWidth, current.Name, current.Color == Paper ? Aqua : current.Color, 4) + 1;
-            if (current.Text.Length != 0 && !current.Name.EndsWith(current.Text, StringComparison.Ordinal))
-            {
-                var lines = Grid.Lines(current.Text, DetailWidth).ToArray();
-                int space = 34 - next;
-                detailOffset = Math.Clamp(detailOffset, 0, Math.Max(0, lines.Length - space));
-                for (int j = 0; j < space && j + detailOffset < lines.Length; j++)
-                    c.Print(70, next + j, lines[j + detailOffset], Paper);
-                if (lines.Length > space)
-                    c.Print(70, 35, Loc.T("UI.Screens.DrawList.01", detailOffset + 1, detailOffset + space, lines.Length), Dim);
-            }
+            ReadPane(c, emptyList ? Ui("Empty") : detailTitle, pages, detailPage, current.Color, section);
+            if (comparison != null) DrawSummary(c, comparison);
         }
-        if (hint.Length > 0) c.Print(6, 37, Grid.Cut(hint, 124), Aqua);
-        bool selectable = current.Choose != null;
-        string help = Loc.T("UI.Menu.Letters", MenuLetters.Range(count));
-        if (selectable) help += Loc.T("UI.Menu.Accept");
-        if (rows.Count > ListRows) help += Loc.T("UI.Menu.Pages");
-        c.Print(6, 39, help + Loc.T("UI.Screens.DrawList.03"), Dim);
+        bool groups = toggle != null || slice.GroupSize != rows.Count;
+        string extra = comparison == null ? "" : Ui(expanded ? "Collapse" : "Compare");
+        if (canSort) extra = (extra + "  " + Ui("Sort")).Trim();
+        Guide(c, count, (expanded ? comparison!.Pages.Length : pages.Length) > 1,
+            slices.Count > 1 || groups, current.Choose != null, listReserved, extra,
+            groups: groups, backLabel: expanded ? Ui("Fold") : returnLabel);
     }
 }
-

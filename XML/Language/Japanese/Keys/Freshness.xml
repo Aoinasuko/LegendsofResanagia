@@ -6,6 +6,6 @@
   <Text key="Freshness.RottenName">腐った{0}</Text>
   <Text key="Freshness.Cooler">中に入れた品は腐らない。</Text>
   <Text key="Freshness.Aura">中の品は腐らない。鑑定して持ち歩くと所持品も守る。</Text>
-  <Text key="Freshness.RotLog">持ち物が{0}個腐った。</Text>
-  <Text key="Freshness.LostLog">腐った品が{0}個朽ちた。</Text>
+  <Text key="Freshness.RotLog">持ち物が{0}個、腐ってしまった。</Text>
+  <Text key="Freshness.LostLog">腐った品が{0}個、朽ちてなくなった。</Text>
 </Language>

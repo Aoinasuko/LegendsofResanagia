@@ -89,7 +89,7 @@ internal static class PlantKnowledge
             else if (!KnowsEffect(g.Player, plant))
             {
                 g.Player.FieldNotes.Add(EffectNote(g.Player, plant));
-                g.Log(Loc.T("Flora.Tasted", Loc.Label(plant.Name), Flora.Amount(plant.Effect, plant.Power)));
+                g.Log(Loc.T("Flora.Tasted", Loc.Label(plant.Name), Loc.Label(Flora.Label(plant.Effect))));
             }
         }
     }

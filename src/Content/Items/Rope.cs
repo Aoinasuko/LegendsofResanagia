@@ -140,10 +140,8 @@ internal sealed partial class Adventure
             finally { item.RopeAim = null; }
         }
 
-        foreach (var (x, y, depth) in Sim.RopeEdges(g))
-            actions.Add(new(Loc.T("Daily.Lower", Game.BearingFrom(P.X, P.Y, x, y), depth),
-                details, () => Act(() => Descend(x, y)), Ink.Aqua));
-        if (actions.Count == 0)
-            actions.Add(new(Loc.T("Daily.NoHole"), details, null, Ink.Dim));
+        string label = Loc.T("Local.Lower");
+        actions.Add(new(label, details, () => ChooseSquare(label, (x, y) =>
+            Act(() => Descend(x, y))), Ink.Aqua));
     }
 }

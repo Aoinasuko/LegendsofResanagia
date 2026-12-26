@@ -1,5 +1,14 @@
 namespace Resanagia;
 
+public partial class Game
+{
+    public int StructurePercent = 100;
+    public int HistoryYears = 500;
+
+    // Scale each XML roll independently, leaving zero disabled and rounding halves up.
+    internal int StructureCount(int count) => (count * StructurePercent + 50) / 100;
+}
+
 public static partial class WorldGen
 {
     static string[] First => Vocabulary.Get("WorldHistory.First");
@@ -87,7 +96,7 @@ public static partial class WorldGen
         if (s.Tribute != "") Record(g, "盟約", HistoryStories.Compose(g, g.Year, "Pact", name, s.Tribute));
         BuildTown(g, s, services, Heritage.Found(g, s, nation));
         OpenTownGate(g, s);
-        if (g.Year > 500)
+        if (g.Year > g.HistoryYears)
         {
             // Even a previously unoccupied building plot can contain animals
             // and dropped items. Do not entomb either under the new foundations.
@@ -205,7 +214,7 @@ public static partial class WorldGen
             }
         }
         Record(g, "の惨禍", HistoryStories.Compose(g, g.Year, "Ruin", site.Name, cause), site.Id, isRuin: true);
-        if (g.Year > 500 && g.Rumors.Count > 0) Society.NewReports(g, site);
+        if (g.Year > g.HistoryYears && g.Rumors.Count > 0) Society.NewReports(g, site);
         if (memorial) Commission(g, site, Project.Memorial, cause, playerAction);
         Dissolve(g, Owner(g, site), site);
     }
@@ -218,6 +227,7 @@ public static partial class WorldGen
         var frontier = Towns(g, a).MinBy(s => Towns(g, b).Min(t => Distance(s, t)))!;
         Commission(g, frontier, Project.Frontier, b.Name + "との戦争", playerAction);
         Society.WarRelic(g, a, b, frontier);
+        MartialArts.War(g, frontier, b);
     }
 
     static void Campaign(Game g, Nation a, Nation b)
@@ -231,7 +241,7 @@ public static partial class WorldGen
         var targets = Towns(g, b);
         Site target = g.Pick(targets);
         // The starting town survives the historical simulation, but can change hands.
-        if (g.Roll(100) < 44 && (target != g.Sites[0] || g.Year > 500))
+        if (g.Roll(100) < 44 && (target != g.Sites[0] || g.Year > g.HistoryYears))
             Ruin(g, target, a.Name + "の包囲戦");
         else
         {
@@ -254,7 +264,7 @@ public static partial class WorldGen
         }
         int count = g.Sites.Count(s => s.IsTown);
         // New sites continue to appear in populous worlds. A depleted world recovers faster.
-        if (g.Year > 500 && count < LandscapeSettings.Current.MaxSurvivingTowns + 10 && g.Roll(count < 12 ? 6 : count < 40 ? 11 : 24) == 0)
+        if (g.Year > g.HistoryYears && count < g.StructureCount(LandscapeSettings.Current.MaxSurvivingTowns) + 10 && g.Roll(count < 12 ? 6 : count < 40 ? 11 : 24) == 0)
             Expand(g);
         var nations = g.Nations.Where(n => n.Ruined == 0).ToList();
         if (g.Roll(28) == 0 && nations.Count < 12)
@@ -283,10 +293,10 @@ public static partial class WorldGen
         foreach (var a in nations)
             foreach (var id in a.Wars.Where(id => id > a.Id).ToArray())
                 Campaign(g, a, g.Nations.Single(b => b.Id == id));
-        bool firstLossDue = g.Year == 500 && !g.Sites.Any(s => s.Kind == SiteKind.Ruin);
+        bool firstLossDue = g.Year == g.HistoryYears && !g.Sites.Any(s => s.Kind == SiteKind.Ruin);
         if (firstLossDue || count > 10 && g.Roll(80) == 0)
         {
-            var vulnerable = g.Sites.Where(s => s.IsTown && (s != g.Sites[0] || g.Year > 500)).ToList();
+            var vulnerable = g.Sites.Where(s => s.IsTown && (s != g.Sites[0] || g.Year > g.HistoryYears)).ToList();
             if (vulnerable.Count > 1) Ruin(g, g.Pick(vulnerable), g.Pick(new[] { "大地震", "火災", "凶作", "幻獣の襲撃" }));
         }
         PublicWorks(g);
@@ -315,36 +325,38 @@ public static partial class WorldGen
             Settle(g, x, y, SiteKind.Town, null);
         }
         var settings = LandscapeSettings.Current;
-        int foundingCount = g.Roll(settings.MinTowns, settings.MaxTowns + 1);
+        int foundingCount = Math.Max(g.Sites.Count, g.StructureCount(g.Roll(settings.MinTowns, settings.MaxTowns + 1)));
         for (int attempts = 0; g.Sites.Count < foundingCount; attempts++)
         {
             if (attempts >= foundingCount * 4) throw new InvalidDataException("初期の街と村を置ける土地が足りません。");
             Expand(g, g.Roll(4) == 0 ? SiteKind.Town : SiteKind.Village, initial: true);
         }
-        var census = ModApi.RandomFor(g, "Core.Settlements", 0, 0)
-            .Next(settings.MinSurvivingTowns, settings.MaxSurvivingTowns + 1);
+        int census = Math.Max(foundingCount + 4, g.StructureCount(ModApi.RandomFor(g, "Core.Settlements", 0, 0)
+            .Next(settings.MinSurvivingTowns, settings.MaxSurvivingTowns + 1)));
         var relics = new Society.AncientRelics(g);
         // Leave the first six guardian caves and the ordinary public works budget intact.
         var occupiedCaves = Strongholds.Caves(g);
         var bosses = BossBirth.Schedule(g);
-        var survey = SurveySchedule(g.Seed);
+        var survey = SurveySchedule(g);
         int settlements = Strongholds.Ruins(g).Length;
         var frontier = new List<(Site Village, int Year)>();
         int nextCave = 0;
-        for (g.Year = 1; g.Year <= 500; g.Year++)
+        for (g.Year = 1; g.Year <= g.HistoryYears; g.Year++)
         {
             if (ModHooks.Active) ModHooks.Year(g, true, true);
             OneYear(g);
             FrontierHistory(g, settlements, frontier);
             foreach (var plan in survey[g.Year]) Survey(g, plan.Form, plan.Ordinal);
-            if (nextCave < occupiedCaves.Length && g.Year >= 60 + 400 * nextCave / occupiedCaves.Length)
+            // A dense, short history may need several discoveries in one year.
+            while (nextCave < occupiedCaves.Length && g.Year >= 60 + (g.HistoryYears - 100) * nextCave / occupiedCaves.Length)
             {
                 int before = g.Sites.Count;
                 Commission(g, g.Pick(g.Sites.Where(s => s.IsTown).ToList()), Project.Prospect, pack: occupiedCaves[nextCave]);
-                if (g.Sites.Count > before) nextCave++;
+                if (g.Sites.Count == before) break;
+                nextCave++;
             }
             Discipline.Year(g);
-            if (g.Year == 500)
+            if (g.Year == g.HistoryYears)
             {
                 foreach (var kind in new[] { SiteKind.Slum, SiteKind.Village, SiteKind.Tribe })
                     if (!g.Sites.Any(s => s.IsTown && s.Kind == kind)) Expand(g, kind);
@@ -365,7 +377,8 @@ public static partial class WorldGen
             // Colonies scheduled for abandonment contribute only to the ruins census.
             // New settlements replace losses from wars, while four final plots remain
             // available for any missing settlement types and the island port above.
-            int goal = g.Year == 500 ? census : foundingCount + (census - 4 - foundingCount) * (g.Year - 1) / 498;
+            int goal = g.Year == g.HistoryYears ? census :
+                foundingCount + (census - 4 - foundingCount) * (g.Year - 1) / (g.HistoryYears - 2);
             int missing = goal - g.Sites.Count(s => s.IsTown) + frontier.Count(p => p.Village.IsTown);
             for (int attempts = 0; missing > 0; attempts++)
             {
@@ -374,6 +387,7 @@ public static partial class WorldGen
             }
             BossBirth.Yearly(g, bosses);
             SocialHistory.Year(g, true);
+            MartialArts.Year(g);
             if (ModHooks.Active) ModHooks.Year(g, true, false);
         }
         BuildRavines(g);
@@ -383,6 +397,9 @@ public static partial class WorldGen
         if (nextCave != occupiedCaves.Length)
             throw new InvalidDataException("群れの洞窟を置ける土地が足りません。");
         Strongholds.Settle(g);
+        // Other historical stories seed their prose from the chronicle count.
+        // Publish schools after all their founding years have been simulated.
+        foreach (var art in g.Arts) g.History.Add(new(art.Year, art.Origin, art.SiteId));
         g.History = g.History.OrderBy(c => c.Year).ToList();
     }
 
@@ -398,6 +415,7 @@ public static partial class WorldGen
         Discipline.Year(g);
         Roads.Year(g);
         SocialHistory.Year(g, false);
+        MartialArts.Year(g);
         if (ModHooks.Active) ModHooks.Year(g, false, false);
         if (g.History.Count > before) g.Log(g.History[^1].Text);
     }
@@ -420,8 +438,9 @@ public static partial class WorldGen
         companion.SiteId = s.Id;
         companion.HomeX = companion.X = x + 1;
         companion.HomeY = companion.Y = y;
-        Record(g, "", HistoryStories.Compose(g, g.Year, "Mayor", companion.Name, s.Name));
-        g.Log(Loc.T("Log.WorldHistory.Found.04", companion.Name, s.Name));
+        string name = companion.DisplayName(g);
+        Record(g, "", HistoryStories.Compose(g, g.Year, "Mayor", name, s.Name));
+        g.Log(Loc.T("Log.WorldHistory.Found.04", name, s.Name));
         return true;
     }
 

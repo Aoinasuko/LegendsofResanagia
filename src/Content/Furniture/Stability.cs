@@ -10,7 +10,7 @@ public partial class Tile
     public string? Pillar;
 }
 
-internal static class Stability
+internal static partial class Stability
 {
     internal static int Radius = 7;
 
@@ -117,7 +117,8 @@ internal static class Stability
         if (t.Up) Disconnect(z + 1);
         t.Pillar = null;
         t.FaithAltar = null;
-        t.SecretDoor = false;
+        t.SecretDoor = t.DoorOpen = t.DoorLocked = false;
+        t.DoorShopId = 0;
         t.Trap = null;
         t.Up = t.Down = false;
         if (t.Flood != null)
@@ -193,7 +194,7 @@ internal static class Stability
 
 public static partial class Sim
 {
-    internal static void CollapseHit(Game g, Actor a, MaterialDef debris, int bottom)
+    internal static void CollapseHit(Game g, Actor a, MaterialDef debris, int bottom, bool natural = false)
     {
         int x = a.X, y = a.Y, z = a.Z;
         bool Vacant(int xx, int yy, int zz) =>
@@ -203,25 +204,27 @@ public static partial class Sim
         bool Push(int level)
         {
             var space = LandingArea(g, x, y, level, Stability.Radius, leaveHazard: true)
-                .Where(p => (p.X != x || p.Y != y) && Vacant(p.X, p.Y, level))
-                .OrderBy(p => g.At(p.X, p.Y, level).Aquatic).FirstOrDefault((X: -1, Y: -1));
+                .Where(p => p.X != x || p.Y != y)
+                .OrderBy(p => g.At(p.X, p.Y, level).Aquatic)
+                .FirstOrDefault(p => Vacant(p.X, p.Y, level), (X: -1, Y: -1));
             if (space.X < 0) return false;
             (a.X, a.Y, a.Z) = (space.X, space.Y, level);
             return true;
         }
         if (!Push(bottom) && z != bottom)
         {
-            if (g.At(x, y, bottom).Walkable && Vacant(x, y, bottom)) a.Z = bottom;
+            if (g.At(x, y, bottom).Passable && Vacant(x, y, bottom)) a.Z = bottom;
             else Push(z);
         }
         if (a == g.Player && z != a.Z) WitnessTransition(g, x, y, z);
-        if (a.Distance(x, y) != 0 && Witnessed(g, g.Player, a))
+        var source = natural ? null : g.Player;
+        if (a.Distance(x, y) != 0 && Witnessed(g, source, a))
             g.Log(Loc.T("Log.Stability.CollapseHit.01", Who(g, a), Game.LevelName(a.Z)));
         int amount = debris.CollapseDamage +
             Math.Clamp(debris.WeightPercent / 20, 1, 10);
         string cause = debris.Name + "の崩落";
-        Harm(g, g.Player, a, 1, amount * 2 / 3, cause, "物理", "打撲");
-        Harm(g, g.Player, a, g.Roll(4, 6), amount - amount * 2 / 3, cause, "物理", "打撲");
+        Harm(g, source, a, 1, amount * 2 / 3, cause, "物理", "打撲");
+        Harm(g, source, a, g.Roll(4, 6), amount - amount * 2 / 3, cause, "物理", "打撲");
         if (g.At(a.X, a.Y, a.Z).Aquatic) EnterWater(g, a);
         Arrive(g, a);
         if (a == g.Player && a.Alive) EnterTile(g);

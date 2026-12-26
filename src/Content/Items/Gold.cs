@@ -16,7 +16,7 @@ public partial class Actor
             int next = Math.Max(0, value);
             if (Role != Role.Player) { NpcGold = next; return; }
             int delta = next - Gold;
-            if (delta > 0) Coinage.Add(null, Bag, delta);
+            if (delta > 0) Coinage.Add(null, this, delta);
             else if (delta < 0) Coinage.Spend(Bag, -delta);
         }
     }
@@ -24,7 +24,7 @@ public partial class Actor
     public void ReceiveGold(Game game, int amount)
     {
         if (amount <= 0) return;
-        if (Role == Role.Player) Coinage.Add(game, Bag, amount);
+        if (Role == Role.Player) Coinage.Add(game, this, amount);
         else NpcGold = (int)Math.Min(int.MaxValue, (long)NpcGold + amount);
     }
 }
@@ -54,8 +54,9 @@ internal static class Coinage
         }
     }
 
-    public static void Add(Game? game, List<Item> items, int amount)
+    public static void Add(Game? game, Actor owner, int amount)
     {
+        var items = owner.Bag;
         amount = Math.Min(amount, int.MaxValue - Balance(items));
         if (amount <= 0) return;
         var pile = items.Find(i => Spendable(i) && !i.Stolen);
@@ -65,7 +66,7 @@ internal static class Coinage
             if (pile.Id == 0 && game != null) ItemDefinitions.Materialize(game, pile);
             return;
         }
-        items.Add(Create(game, amount, false));
+        owner.ReceiveItem(Create(game, amount, false));
     }
 
     internal static Item Create(Game? game, int amount, bool stolen)
@@ -102,7 +103,8 @@ internal static class Coinage
         {
             if (moved.Id == 0) ItemDefinitions.Materialize(g, moved);
             if (to == g.Ground) (moved.X, moved.Y, moved.Z) = (g.Player.X, g.Player.Y, g.Player.Z);
-            to.Add(moved);
+            if (to == g.Player.Bag) g.Player.ReceiveItem(moved);
+            else to.Add(moved);
         }
         return true;
     }

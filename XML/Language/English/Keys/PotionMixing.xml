@@ -1,0 +1,7 @@
+<Language>
+  <Text key="Mix.Recipe">{0} + {1}</Text>
+  <Text key="Mix.Spoiled">Failed potion</Text>
+  <Text key="Mix.Inert">Drinking it has no effect.</Text>
+  <Text key="Mix.Success">You made {0}.</Text>
+  <Text key="Mix.Failure">The mixture turns cloudy and loses its potency.</Text>
+</Language>

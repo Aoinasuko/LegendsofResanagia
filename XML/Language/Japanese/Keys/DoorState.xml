@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="DoorState.Open">扉を開けた。</Text>
+  <Text key="DoorState.Close">扉を閉めた。</Text>
+  <Text key="DoorState.Locked">鍵がかかっている。</Text>
+  <Text key="DoorState.LockedShop">店には鍵がかかっている。</Text>
+  <Text key="DoorState.Pick">鍵を外し、扉を開けた。</Text>
+  <Text key="DoorState.Fail">鍵が外れない。</Text>
+  <Text key="DoorState.Occupied">誰かがいて閉められない。</Text>
+  <Text key="DoorState.Absent">そこに扉はない。</Text>
+  <Text key="DoorState.Actor">{0}が扉を開けた。</Text>
+  <Text key="DoorState.Sound">扉の開く音がした。</Text>
+  <Text key="DoorState.OpenName">開いた扉</Text>
+  <Text key="DoorState.ClosedName">閉じた扉</Text>
+</Language>

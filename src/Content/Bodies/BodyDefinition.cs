@@ -19,11 +19,13 @@ public partial class Actor
 internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed, BodySlot[] Slots, bool OptionalWings,
     int[] Parents, int[] Chances)
 {
+    public string Attacks { get; init; } = "unarmed";
+
     // The first six regions anchor armor coverage and the old injury actions.
     // Additional parts have independent HP. Only the final wing pair can be optional.
     public static BodyDefinition Read(XElement body)
     {
-        body.Only("id", "armed", "optionalWings");
+        body.Only("id", "armed", "optionalWings", "attacks");
         var parts = new Dictionary<BodySlot, XElement>();
         foreach (var part in body.Elements())
         {
@@ -67,7 +69,7 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
             chances[i] = part.Number("chance", 1, 100);
         }
         return new(slots.Select(s => parts[s].Required("name")).ToArray(), slots.Select(s => parts[s].Number("percent", 1, 500)).ToArray(),
-            body.Flag("armed"), slots, optional, parents, chances);
+            body.Flag("armed"), slots, optional, parents, chances) { Attacks = AttackMethods.SetId(body, "unarmed") };
     }
 
     public void Build(Actor a, int hp, bool flies)

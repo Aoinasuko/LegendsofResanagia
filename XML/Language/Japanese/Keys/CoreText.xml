@@ -35,11 +35,11 @@
   <Text key="Text.Flora.Describe.05">{0}
 食べたとき    {1}</Text>
   <Text key="Text.Flora.Describe.06">
-加熱で無毒になる。</Text>
+火を通すと毒が抜ける。</Text>
   <Text key="Text.Flora.Describe.07">
 加熱後も毒が半分残る。</Text>
   <Text key="Text.Flora.Describe.08">
-生食すると分泌液も摂取。</Text>
+生で食べると分泌液も口に入る。</Text>
   <Text key="Text.Gear.Label.01">右手</Text>
   <Text key="Text.Gear.Label.02">左手</Text>
   <Text key="Text.Gear.Label.03">盾</Text>
@@ -55,7 +55,7 @@
   <Text key="Text.Gear.SlotLabel.01">両手</Text>
   <Text key="Text.Gear.Details.01">両手</Text>
   <Text key="Text.Gear.Details.02">片手</Text>
-  <Text key="Text.Gear.Details.03">  [f] 射程 {0}</Text>
+  <Text key="Text.Gear.Details.03">  射程 {0}</Text>
   <Text key="Text.Gear.Details.04">  斬撃</Text>
   <Text key="Text.Gear.Details.05">  打撃</Text>
   <Text key="Text.Gear.Details.06">左右の指</Text>
@@ -102,8 +102,8 @@
   <Text key="Text.Passives.Text.06">死亡時、攻撃者へ</Text>
   <Text key="Text.Passives.Text.07">頭か胴のHPが3割未満で自分へ</Text>
   <Text key="Text.Passives.Text.08">{0}ターンごとに自分へ</Text>
-  <Text key="Text.Preferences.Load.01">新しい基本キーと競合するか、使えなくなった追加キーを解除しました。</Text>
-  <Text key="Text.Preferences.Load.02">オプションを読めないため、初期設定で起動しました。</Text>
+  <Text key="Text.Preferences.Load.01">無効な追加キーがあります。キーコンフィグを確認してください。</Text>
+  <Text key="Text.Preferences.Load.02">設定を読めなかったので、初期設定で起動しました。</Text>
   <Text key="Text.SkillDefinitions.Progress.01">最高レベル</Text>
   <Text key="Text.SkillDefinitions.Progress.02">次のレベルまで {0:0.##} 点</Text>
   <Text key="Text.SkillDefinitions.Describe.01">得意</Text>
@@ -198,7 +198,7 @@
   <Text key="Text.Stability.Summary.01">伐採斧</Text>
   <Text key="Text.Stability.Summary.02">つるはし</Text>
   <Text key="Text.Stability.Summary.03">{0}  通行可
-[D] {1}で撤去
+[Shift+D] {1}で撤去
 </Text>
   <Text key="Text.Stability.Summary.04">通行可・上階を支える
 </Text>
@@ -212,7 +212,7 @@
   <Text key="Text.Traps.Type.03">投石の罠</Text>
   <Text key="Text.Traps.Type.04">飛び石で打撲。もろい装備に損傷。</Text>
   <Text key="Text.Traps.Type.05">腐食薬の罠</Text>
-  <Text key="Text.Traps.Type.06">腐食液が残る。触れると装備が腐食、激痛とめまい。</Text>
+  <Text key="Text.Traps.Type.06">腐食液が残る。触れると装備が腐食し、激痛とめまいに襲われる。</Text>
   <Text key="Text.Traps.Type.07">麻痺毒の吹き矢</Text>
   <Text key="Text.Traps.Type.08">毒矢で一時的に麻痺。</Text>
   <Text key="Text.Traps.Type.09">火炎の魔法弾</Text>
@@ -251,7 +251,7 @@
 
 {2}
 {3}</Text>
-  <Text key="Text.Arcana.Describe.01">読むと術を習得。</Text>
+  <Text key="Text.Arcana.Describe.01">読むと術を覚える。</Text>
   <Text key="Text.Arcana.Describe.02">1回限り。MP不要。</Text>
   <Text key="Text.Arcana.Describe.03">{0}
 {1}
@@ -263,47 +263,44 @@
 </Text>
   <Text key="Text.Arrows.Describe.02">命中時の威力 +{0}    材質補正 {1:+0;-0;±0}
 </Text>
-  <Text key="Text.Arrows.Describe.03">未塗布  薬1本で束ごと加工。</Text>
+  <Text key="Text.Arrows.Describe.03">未塗布</Text>
   <Text key="Text.Arrows.Describe.04">{0}    追加威力 {1}</Text>
-  <Text key="Text.Arrows.Describe.05">
-
-弓を装備し [Shift+O] 矢を選ぶ  [f] 撃つ。外れても1本消費。</Text>
   <Text key="Text.Arrows.Preview.01">命中時に体内へ。滞在効果なし。
 </Text>
   <Text key="Text.Arrows.Preview.02">基礎</Text>
   <Text key="Text.Arrows.Preview.03">追加</Text>
   <Text key="Text.Arrows.Preview.04">{0}   {1}威力 {2}</Text>
-  <Text key="Text.Construction.Description.01">通行・視線を遮る。ドアと併用可。</Text>
+  <Text key="Text.Construction.Description.01">行く手と視界を遮る。出入りには扉を使う。</Text>
   <Text key="Text.Construction.Description.02">通り抜けられる扉。独房にも使える。</Text>
-  <Text key="Text.Construction.Description.03">通行可。周囲の天井と上階を支える。</Text>
-  <Text key="Text.Construction.Description.04">水面・吹き抜けに1マス架ける。壁や家具を載せられるが、橋が壊れると一緒に壊れる。</Text>
-  <Text key="Text.Construction.Description.05">穴を塞ぐか、上階の床を1マス延ばす。下階の支えが要る。壁・家具を置ける。</Text>
-  <Text key="Text.Construction.Description.06">足元か隣の床・地面から上階へ。隣の穴なら下階へ。踊り場も作る。</Text>
-  <Text key="Text.Construction.Description.07">足元か隣で眠ると自然治癒が2倍。治らない傷には無効。</Text>
+  <Text key="Text.Construction.Description.03">通り抜けられる柱。周りの天井と上の階を支える。</Text>
+  <Text key="Text.Construction.Description.04">水面や吹き抜けに1マス架ける。橋が崩れると上の壁や家具も壊れる。</Text>
+  <Text key="Text.Construction.Description.05">穴を塞ぐか、上階の床を1マス延ばす。下から支えれば壁や家具も置ける。</Text>
+  <Text key="Text.Construction.Description.06">地面や床から上階へ、隣の穴から下階へ階段を造る。踊り場もつく。</Text>
+  <Text key="Text.Construction.Description.07">ここか隣で眠ると傷が倍の速さで癒える。自然に治らない傷には効かない。</Text>
   <Text key="Text.Construction.Description.08">自作の壁に掛け、手前5歩を照らす。星火は消えない。</Text>
-  <Text key="Text.Construction.Description.09">盾・頭・胴・腕・脚・足の防具を一括交換。1点ずつ出し入れ可。</Text>
-  <Text key="Text.Construction.Description.10">{0}。{1}ターン後に再使用可。</Text>
+  <Text key="Text.Construction.Description.09">盾と全身の防具を一度に着替える。1点ずつでも出し入れできる。</Text>
+  <Text key="Text.Construction.Description.10">{0}。{1}ターン後にまた使える。</Text>
   <Text key="Text.Construction.Name.01">の</Text>
-  <Text key="Text.Construction.Obstruction.01">足元か隣を選ぶ。</Text>
-  <Text key="Text.Construction.Obstruction.02">先に床が要る。</Text>
-  <Text key="Text.Construction.Obstruction.03">先に岩を掘る。</Text>
+  <Text key="Text.Construction.Obstruction.01">足元か隣を選ぼう。</Text>
+  <Text key="Text.Construction.Obstruction.02">先に床を張ろう。</Text>
+  <Text key="Text.Construction.Obstruction.03">先に岩を掘ろう。</Text>
   <Text key="Text.Construction.Obstruction.04">水や溶岩が流れ込んでいる。</Text>
   <Text key="Text.Construction.Obstruction.05">支柱が立っている。</Text>
-  <Text key="Text.Construction.Obstruction.06">自作の壁に取り付ける。</Text>
+  <Text key="Text.Construction.Obstruction.06">自分で造った壁にしか掛けられない。</Text>
   <Text key="Text.Construction.Obstruction.07">すでに建物がある。</Text>
   <Text key="Text.Construction.Obstruction.08">{0}が置かれている。</Text>
-  <Text key="Text.Construction.Obstruction.09">壁やドアは隣に建てる。</Text>
+  <Text key="Text.Construction.Obstruction.09">壁やドアは隣にしか建てられない。</Text>
   <Text key="Text.Construction.Obstruction.10">すでに橋がある。</Text>
-  <Text key="Text.Construction.Obstruction.11">水面・吹き抜け・崖に架ける。</Text>
-  <Text key="Text.Construction.Obstruction.12">陸地か橋から隣へ架ける。</Text>
-  <Text key="Text.Construction.Obstruction.13">野外・自分の村の空き地・掘った坑道・橋の上に建てる。</Text>
-  <Text key="Text.Construction.Obstruction.14">平らな空き地か橋を選ぶ。</Text>
-  <Text key="Text.Construction.Obstruction.15">道・施設・階段を避け、平地に建てる。</Text>
+  <Text key="Text.Construction.Obstruction.11">橋を架けるなら水面か吹き抜け、崖を選ぼう。</Text>
+  <Text key="Text.Construction.Obstruction.12">岸か橋から隣に架けよう。</Text>
+  <Text key="Text.Construction.Obstruction.13">建てられるのは野外、自分の村の空き地、坑道、橋の上だ。</Text>
+  <Text key="Text.Construction.Obstruction.14">平らな空き地か橋の上を選ぼう。</Text>
+  <Text key="Text.Construction.Obstruction.15">道や施設、階段を避けて平地に建てよう。</Text>
   <Text key="Text.Construction.Obstruction.16">根城には建てられない。</Text>
-  <Text key="Text.Construction.Obstruction.17">生き物、品物、焚火、残留効果がある。</Text>
-  <Text key="Text.Construction.Obstruction.18">先に草取りか収穫が必要。</Text>
-  <Text key="Text.Construction.Requirements.01">店主から工法を学ぶ。</Text>
-  <Text key="Text.Construction.Requirements.02">材料不足。精算・鑑定済みの私物を容器から出す。</Text>
+  <Text key="Text.Construction.Obstruction.17">そこは塞がっている。</Text>
+  <Text key="Text.Construction.Obstruction.18">植物が生えている。</Text>
+  <Text key="Text.Construction.Requirements.01">作り方は店主に習おう。</Text>
+  <Text key="Text.Construction.Requirements.02">材料が足りない。鑑定・精算済みの手荷物が必要。</Text>
   <Text key="Text.Cooking.Warning.01">　生食注意</Text>
   <Text key="Text.Cooking.Warning.02">　人肉・加熱後も食中毒</Text>
   <Text key="Text.Cooking.Warning.03">　有毒 +{0}</Text>
@@ -315,7 +312,7 @@
   <Text key="Text.Cooking.CutName.03">の獣肉</Text>
   <Text key="Text.Cooking.KnifeYield.01">{0} 1 点、内臓 {1} 点。</Text>
   <Text key="Text.Cooking.KnifeYield.02">
-人肉は加熱しても食中毒になる。</Text>
+人肉は火を通しても食中毒になる。</Text>
   <Text key="Text.Cooking.Heat.01">焚火（残り {0} ターン）</Text>
   <Text key="Text.Cooking.Preview.01">の直火焼き</Text>
   <Text key="Text.CreatureLore.Label.01">確信的</Text>
@@ -369,9 +366,9 @@
   <Text key="Text.Hands.Restriction.02">右</Text>
   <Text key="Text.Hands.Restriction.03">左</Text>
   <Text key="Text.Hands.Restriction.04">{0}腕か{1}手がない。義手か欠損再生を。</Text>
-  <Text key="Text.Hands.Conflict.01">左手を使うなら両手武器や弓を外す。</Text>
+  <Text key="Text.Hands.Conflict.01">左手を使うなら先に両手武器や弓を外そう。</Text>
   <Text key="Text.Hands.Conflict.02">両手が要る。左手の武器か盾を外す。</Text>
-  <Text key="Text.Hands.Conflict.03">盾と左手の武器は併用不可。</Text>
+  <Text key="Text.Hands.Conflict.03">盾と武器は同じ手に持てない。</Text>
   <Text key="Text.Hands.Drop.01">あなた</Text>
   <Text key="Text.Hands.Drop.02">盾</Text>
   <Text key="Text.Hands.Drop.03">武器</Text>
@@ -386,30 +383,30 @@
   <Text key="Text.Markets.Tag.01">[未払い] </Text>
   <Text key="Text.Markets.Tag.02">[盗品] </Text>
   <Text key="Text.Mining.Access.01">ここは掘れない。</Text>
-  <Text key="Text.Mining.Access.02">階段の下は掘れない。横穴に移って足元を掘る。</Text>
+  <Text key="Text.Mining.Access.02">階段の下は掘れない。横穴に移って足元を掘ろう。</Text>
   <Text key="Text.Mining.Access.03">自作の床の下は掘れない。</Text>
   <Text key="Text.Mining.Access.04">建物や家具が邪魔だ。</Text>
   <Text key="Text.Mining.Access.05">水中では掘れない。</Text>
   <Text key="Text.Mining.Access.06">生き物がいる。</Text>
-  <Text key="Text.Mining.Access.07">岩か木の隣で使う。</Text>
-  <Text key="Text.Mining.Access.08">足元から1階ずつ掘る。</Text>
+  <Text key="Text.Mining.Access.07">掘れる岩も切れる木もない。</Text>
+  <Text key="Text.Mining.Access.08">足元から1階ずつ掘ろう。</Text>
   <Text key="Text.Mining.Access.09">柱の下は掘れない。</Text>
-  <Text key="Text.Mining.Access.10">野外の大地・草地か自分の坑道で掘る。</Text>
-  <Text key="Text.Mining.Access.11">植物がある。[Shift+F] 収穫・草取り</Text>
+  <Text key="Text.Mining.Access.10">野外の大地や草地か、自分の坑道で掘ろう。</Text>
+  <Text key="Text.Mining.Access.11">植物が邪魔だ。先に収穫するか草を抜こう。</Text>
   <Text key="Text.Mining.Access.12">足元の品物か焚火が邪魔だ。</Text>
-  <Text key="Text.Mining.Access.13">地形か構造物が邪魔だ。</Text>
-  <Text key="Text.Mining.Access.14">真下は水没した坑道だ。</Text>
+  <Text key="Text.Mining.Access.13">真下に障害物がある。</Text>
+  <Text key="Text.Mining.Access.14">真下の坑道は水に浸かっている。</Text>
   <Text key="Text.Mining.Access.15">真下は吹き抜けだ。</Text>
   <Text key="Text.Mining.Access.16">真下は溶岩だ。</Text>
   <Text key="Text.Mining.Access.17">これ以上掘れない。</Text>
-  <Text key="Text.Mining.Access.18">真下は溶岩。横穴から掘る。</Text>
-  <Text key="Text.Mining.Inspect.01">使える{0}がない。精算・鑑定済みの道具が要る。</Text>
-  <Text key="Text.Mining.Inspect.02">退避できない。隣に足場が要る。</Text>
-  <Text key="Text.Nutrition.Describe.01">満腹度 +{0}。贈り物や餌にも。</Text>
+  <Text key="Text.Mining.Access.18">真下は溶岩だ。横穴から掘ろう。</Text>
+  <Text key="Text.Mining.Inspect.01">使える{0}がない。代金と鑑定を済ませた道具が要る。</Text>
+  <Text key="Text.Mining.Inspect.02">隣に足場がなく、退避できない。</Text>
+  <Text key="Text.Nutrition.Describe.01">満腹度 +{0}。贈り物や餌にもなる。</Text>
   <Text key="Text.Nutrition.Describe.02">
 栄養（1 食分の経験値）  </Text>
   <Text key="Text.Nutrition.Preview.01">
-満腹で食べられない。</Text>
+腹がいっぱいで食べられない。</Text>
   <Text key="Text.Nutrition.Preview.02">
 今食べると  満腹度 +{0}  </Text>
   <Text key="Text.Nutrition.Preview.03">経験値なし</Text>
@@ -419,18 +416,18 @@
   <Text key="Text.SocietyEquipment.DescribeGear.01">  断熱+{0}</Text>
   <Text key="Text.SocietyEquipment.DescribeGear.02">破損・効果なし</Text>
   <Text key="Text.SocietyEquipment.DescribeGear.03">{0}製  {1}  耐久 {2}/100  {3}</Text>
-  <Text key="Text.SocietyEquipment.Describe.01">見覚えがある。性能は未鑑定。</Text>
+  <Text key="Text.SocietyEquipment.Describe.01">見覚えはあるが、詳しい性能はわからない。</Text>
   <Text key="Text.SocietyEquipment.Describe.02">未鑑定。</Text>
   <Text key="Text.SocietyEquipment.Describe.03">鑑定は情報屋（{0} G）、商人（8 G）、魔法で。</Text>
   <Text key="Text.SocietyEquipment.Describe.04">
-飲用・投擲・矢への塗布可。</Text>
+飲用・投擲・武器や矢への塗布可。</Text>
   <Text key="Text.SocietyEquipment.Describe.05">
-足元か荷物で [Shift+F] → 食材と料理 → 解体。</Text>
-  <Text key="Text.SocietyEquipment.Describe.06">携帯調理器具。[Shift+F] で焚火なしで調理。</Text>
-  <Text key="Text.SocietyEquipment.Describe.07">食材2点と合わせて [Shift+F] で試作。</Text>
-  <Text key="Text.SocietyEquipment.Describe.08">空の看板。[A] で書く。</Text>
+「食材と料理」で足元か手持ちの死体を解体できる。</Text>
+  <Text key="Text.SocietyEquipment.Describe.06">焚火なしで料理ができる。</Text>
+  <Text key="Text.SocietyEquipment.Describe.07">食材を2つ合わせて新しい料理を試せる。</Text>
+  <Text key="Text.SocietyEquipment.Describe.08">空の看板。書き込める。</Text>
   <Text key="Text.SocietyEquipment.Describe.09">1人用。地面に置き [Shift+P → 捕虜と待遇] で管理。</Text>
-  <Text key="Text.SocietyEquipment.Describe.10">矢に塗る薬液。 </Text>
+  <Text key="Text.SocietyEquipment.Describe.10">近接武器や矢に塗る薬液。 </Text>
   <Text key="Text.SocietyEquipment.Describe.11">白紙。魔力なし。</Text>
   <Text key="Text.SocietyEquipment.Describe.12">{0}ターン照らす。</Text>
   <Text key="Text.SocietyEquipment.Describe.13">MPを {0} 回復。</Text>
@@ -438,11 +435,11 @@
   <Text key="Text.SocietyEquipment.Describe.15">何かの突然変異を起こす。</Text>
   <Text key="Text.SocietyEquipment.Describe.16">ただの水。火を消せる。</Text>
   <Text key="Text.SocietyEquipment.Describe.17">有毒な液体。飲むと危険。</Text>
-  <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}。全身・部位・傷を指定。</Text>
+  <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}　全身・部位・傷</Text>
   <Text key="Text.SocietyEquipment.Describe.19">
 術の強さ {0}</Text>
   <Text key="Text.SocietyEquipment.Describe.20">視界内の最寄りの敵を攻撃。</Text>
-  <Text key="Text.SocietyEquipment.Describe.21">基本回復量 {0}。全身・部位・傷を指定。</Text>
+  <Text key="Text.SocietyEquipment.Describe.21">基本回復量 {0}　全身・部位・傷</Text>
   <Text key="Text.SocietyEquipment.Describe.22">基本{0}ターン、全身と荷物を保護。</Text>
   <Text key="Text.SocietyEquipment.Describe.23">基本{0}ターン照らす。</Text>
   <Text key="Text.SocietyEquipment.Describe.24">杖を基本{0}回分充填。</Text>
@@ -452,7 +449,7 @@
   <Text key="Text.SocietyEquipment.Describe.27">MPを使って魔法杖を充填。</Text>
   <Text key="Text.SocietyEquipment.Describe.28">部族との物々交換用。</Text>
   <Text key="Text.SocietyEquipment.Describe.29">リザナギアが与えた永遠の命の証。</Text>
-  <Text key="Text.SocietyEquipment.NoScrollTarget.01">巻物を使える相手や品がない。</Text>
+  <Text key="Text.SocietyEquipment.NoScrollTarget.01">巻物を使える相手も品物もない。</Text>
   <Text key="Text.SocietyRumors.DisplayName.01">何か</Text>
   <Text key="Text.SocietyRumors.Direction.01">北</Text>
   <Text key="Text.SocietyRumors.Direction.02">南</Text>
@@ -506,23 +503,23 @@
 吸入  </Text>
   <Text key="Text.Spellcraft.Details.05">
 耐性による補正前の効能。</Text>
-  <Text key="Text.Storeys.Clear.01">掘られていない地層だ。</Text>
-  <Text key="Text.Storeys.Clear.02">水中や溶岩には建てられない。水面には橋を。</Text>
+  <Text key="Text.Storeys.Clear.01">まだ掘っていない地層だ。</Text>
+  <Text key="Text.Storeys.Clear.02">水中や溶岩には建てられない。水面には橋を架けよう。</Text>
   <Text key="Text.Storeys.Clear.03">根城には建てられない。</Text>
   <Text key="Text.Storeys.Clear.04">柱・建物・家具が邪魔だ。</Text>
   <Text key="Text.Storeys.Clear.05">施設や建物の中には建てられない。</Text>
-  <Text key="Text.Storeys.Clear.06">生き物・品物・焚火・残留効果がある。</Text>
-  <Text key="Text.Storeys.Clear.07">先に草取りか収穫が必要。</Text>
-  <Text key="Text.Storeys.Clear.08">既存の階段は残す。</Text>
-  <Text key="Text.Storeys.Clear.09">平地か床を選ぶ。</Text>
+  <Text key="Text.Storeys.Clear.06">そこは塞がっている。</Text>
+  <Text key="Text.Storeys.Clear.07">植物が生えている。</Text>
+  <Text key="Text.Storeys.Clear.08">今ある階段は壊せない。</Text>
+  <Text key="Text.Storeys.Clear.09">平地か床を選ぼう。</Text>
   <Text key="Text.Storeys.Obstruction.01">床か階段がすでにある。</Text>
-  <Text key="Text.Storeys.Obstruction.02">先に下階をここまで広げる。</Text>
-  <Text key="Text.Storeys.Obstruction.03">支えがない。下階の{0}歩以内に柱か壁が要る。</Text>
-  <Text key="Text.Storeys.Obstruction.04">隣の空間に床が要る。</Text>
-  <Text key="Text.Storeys.Obstruction.05">高さの限界だ。</Text>
-  <Text key="Text.Storeys.Obstruction.06">1階下に足場がない。下階に床が要る。</Text>
+  <Text key="Text.Storeys.Obstruction.02">先に下の階をここまで広げよう。</Text>
+  <Text key="Text.Storeys.Obstruction.03">支えがない。下の階の{0}歩以内に柱か壁を建てよう。</Text>
+  <Text key="Text.Storeys.Obstruction.04">隣に床を張ろう。</Text>
+  <Text key="Text.Storeys.Obstruction.05">これ以上高くは建てられない。</Text>
+  <Text key="Text.Storeys.Obstruction.06">下に足場がない。ひとつ下の階に床を張ろう。</Text>
   <Text key="Text.Storeys.Obstruction.07">すでに階段がある。</Text>
-  <Text key="Text.Storeys.Obstruction.08">頭上に穴がない。上から掘る。</Text>
+  <Text key="Text.Storeys.Obstruction.08">頭上に穴がない。上から掘ろう。</Text>
   <Text key="Text.Technology.Summary.01">国内の発明 </Text>
   <Text key="Text.Technology.Summary.02">伝来した技術 </Text>
   <Text key="Text.Technology.Summary.03">{0}件   薬学 {1}  防具 {2}</Text>
@@ -555,7 +552,7 @@
   <Text key="Text.Wonders.Describe.01">耐水</Text>
   <Text key="Text.Wonders.Describe.02">通常</Text>
   <Text key="Text.Wonders.Describe.03">{0}  収納 {1}/{2} 個</Text>
-  <Text key="Text.Wonders.Describe.04">{0}  [Tab] で出し入れ</Text>
+  <Text key="Text.Wonders.Describe.04">{0}  品物を出し入れできる。</Text>
   <Text key="Text.Wonders.Describe.05">効能の定義がありません。</Text>
   <Text key="Text.Wonders.Describe.06">何度でも飲める。{0}。
 {1}歩以内の最寄りの敵に{2}の一撃（威力 {3}）。</Text>
@@ -577,12 +574,12 @@
   <Text key="Text.Bridges.Description.05">崖</Text>
   <Text key="Text.Bridges.Description.06">吹き抜け</Text>
   <Text key="Text.Bridges.Description.07">{0}  橋の下  {1}
-通行可。[B] で橋上に壁・家具を設置。</Text>
-  <Text key="Text.Geology.Summary.01">{0}  [D] 伐採斧
+歩いて渡れる。橋の上に壁や家具も置ける。</Text>
+  <Text key="Text.Geology.Summary.01">{0}  [Shift+D] 伐採斧
 </Text>
-  <Text key="Text.Geology.Summary.02">{0}  [D] つるはし
+  <Text key="Text.Geology.Summary.02">{0}  [Shift+D] つるはし
 </Text>
-  <Text key="Text.Geology.Summary.03">坑道  [D] 伐採・採掘
+  <Text key="Text.Geology.Summary.03">坑道  [Shift+D] 伐採・採掘
 </Text>
   <Text key="Text.Heritage.Describe.01">国の意匠</Text>
   <Text key="Text.Heritage.Describe.02">郷土の意匠</Text>

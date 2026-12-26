@@ -6,6 +6,7 @@ public partial class Game
     // These fields belong to the current call stack only, never to a save.
     internal int ItemImpactDepth;
     internal HashSet<Item>? ProtectedInImpact;
+    internal HashSet<Item>? OiledInImpact;
     internal HashSet<(int X, int Y, int Z)>? BurningRopes;
 }
 
@@ -26,11 +27,28 @@ internal static class ItemGuard
         {
             if (--game.ItemImpactDepth != 0) return;
             game.ProtectedInImpact?.Clear();
+            game.OiledInImpact?.Clear();
             // Finish every dose of the hit before a fall can move the target.
             if (game.BurningRopes is not { } ropes) return;
             game.BurningRopes = null;
             foreach (var (x, y, z) in ropes) Sim.BurnRope(game, x, y, z);
         }
+    }
+
+    // A single waterproof coating protects a container and all its contents.
+    // Even if it washes off, the entire current exposure is covered.
+    internal static bool RepelsWater(Game? g, Actor owner, Item item)
+    {
+        if (item.Waterproof || g?.OiledInImpact?.Contains(item) == true) return true;
+        if (!item.Oiled) return false;
+        if (g == null) return true;
+        if (g.ItemImpactDepth > 0) (g.OiledInImpact ??= []).Add(item);
+        if (Sim.EffectRoll(g, 100) < 5)
+        {
+            item.Oiled = false;
+            if (owner == g.Player || owner.Companion) g.Log(Loc.T("Water.OilLost", item.Label));
+        }
+        return true;
     }
 
     internal static bool Blocks(Game? g, Actor owner, Item item)

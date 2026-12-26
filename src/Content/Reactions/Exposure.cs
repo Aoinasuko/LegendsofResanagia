@@ -63,7 +63,7 @@ internal static class Exposure
     static Dose Generate(Random rng, Delivery[] routes, int power)
     {
         var via = Pick(rng, routes);
-        var op = SharedEffects.Pick(rng, SharedEffects.RawPlants);
+        var op = SharedEffects.Pick(rng, SharedEffects.RawPlants, EffectSource.Plant);
         return new(op, Math.Min(power, op == Essence.Poison ? 35 : 12), 10 * rng.Next(5, 11), via, Pick(rng, paths[via]));
     }
 
@@ -174,7 +174,7 @@ internal static class Exposure
             if (!a.Alive) break;
             if (Air(d.Method) != air) continue;
             if (Apply(g, a, d, air ? Encounter.Drift : Encounter.Handle, source: source) && a == g.Player)
-                g.Log($"【{plant.Name}】{d.Method} → {d.When} → {Flora.Label(d.Effect)}");
+                g.Log(Loc.T("Battle.Exposed", plant.Name, Loc.Label(d.Method.ToString())));
         }
     }
 

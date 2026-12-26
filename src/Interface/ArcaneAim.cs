@@ -90,15 +90,12 @@ internal sealed partial class Adventure
         c.Print(103, 21, Grid.Cut(concealed ? SpellKnowledge.Label(P, f.Name) : f.Name, 30), White);
         if (item == null && f.Spell) c.Print(103, 22, Loc.T("UI.ArcaneAim.DrawAim.09") + StockLabel(f.Name), Sky);
         c.Print(103, 23, Loc.T("UI.ArcaneAim.DrawAim.10", P.Distance(lookX, lookY), f.Range, f.Radius), Paper);
-        string hint = !concealed ? Arcana.AimHint(f) : Arcana.Centered(f) ? Loc.T("UI.ArcaneAim.DrawAim.11") :
-            Arcana.Ground(f) ? Loc.T("UI.ArcaneAim.DrawAim.12") : Loc.T("UI.ArcaneAim.DrawAim.13");
-        c.Paragraph(103, 24, 30, hint, Dim, 2);
-        if (trace.Error.Length != 0) c.Paragraph(103, 27, 30, trace.Error, Coral, 3);
+        if (trace.Error.Length != 0) c.Paragraph(103, 24, 30, trace.Error, Coral, 3);
         else
         {
             var seen = trace.Targets.Where(a => Sim.CanSee(g, a)).ToArray();
-            c.Print(103, 27, Loc.T("UI.ArcaneAim.DrawAim.14", seen.Length), Aqua);
-            int y = 28;
+            c.Print(103, 24, Loc.T("UI.ArcaneAim.DrawAim.14", seen.Length), Aqua);
+            int y = 25;
             foreach (var a in seen.Take(5))
             {
                 string who = a == P ? Loc.T("UI.ArcaneAim.DrawAim.15") : (a.Companion ? Loc.T("UI.ArcaneAim.DrawAim.16") : "") + TargetName(a);
@@ -106,23 +103,28 @@ internal sealed partial class Adventure
             }
         }
         string move = Arcana.Centered(f) ? "" : Loc.T("UI.ArcaneAim.DrawAim.17");
-        c.Print(3, 41, Loc.T("UI.ArcaneAim.DrawAim.18", move, action), color);
+        c.Print(2, 43, Loc.T("UI.ArcaneAim.DrawAim.18", move, action), color);
         if (concealed)
         {
             c.Print(3, 35, Loc.T("UI.ArcaneAim.DrawAim.19"), Gold);
-            c.Print(3, 42, Loc.T("UI.ArcaneAim.DrawAim.20"), Paper);
             return;
         }
         int line = 35;
         int power = EffectRisk.Bonus(P, f, item);
-        foreach (var dose in SpellAmplification.ForCast(P, f, power, item).Effects.Take(5))
-            c.Print(3, line++, Grid.Cut(Exposure.Description(dose, power), 128), Discipline.Harmful(dose.Effect) ? Coral : Moss);
+        var preview = SpellAmplification.ForCast(P, f, power, item);
         string chance = Arcana.Aimed(f) ? Loc.T("UI.ArcaneAim.DrawAim.21", Talents.SpellChance(P, Arcana.Skill(f))) : "";
         string linger = f.Duration > 0 ? Loc.T("UI.ArcaneAim.DrawAim.22", f.Duration) : "";
-        c.Print(3, 42, chance + linger + Loc.T("UI.ArcaneAim.DrawAim.23"), Paper);
+        if (chance.Length + linger.Length > 0) c.Print(3, line++, chance + linger, Paper);
+        foreach (var dose in preview.Effects.OrderBy(d => d.When == Trigger.滞在).Take(5))
+        {
+            string when = dose.When == Trigger.滞在 ? ArcText("Delay", SpellShapes.Delay(f)) :
+                f.Spell ? SpellTiming(f) : ArcText("Splash");
+            c.Print(3, line++, Grid.Cut(when + Exposure.Description(dose, power), 128),
+                Discipline.Harmful(dose.Effect) ? Coral : Moss);
+        }
         if (f.Effects.Any(d => d.Effect == Essence.Blast))
-            c.Print(3, 43, Loc.T("UI.ArcaneAim.DrawAim.24"), Coral);
-        else if (f.Effects.Any(d => d.When == Trigger.滞在))
-            c.Print(3, 43, Loc.T("UI.ArcaneAim.DrawAim.25"), Gold);
+            c.Print(3, line++, Loc.T("UI.ArcaneAim.DrawAim.24"), Coral);
+        if (f.Effects.Any(d => d.When == Trigger.滞在))
+            c.Print(3, line, ArcText("Reenter"), Gold);
     }
 }

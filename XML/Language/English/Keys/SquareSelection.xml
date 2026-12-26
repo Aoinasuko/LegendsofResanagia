@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Local.None">There is nothing there.</Text>
+  <Text key="Local.Unavailable">You cannot use that now.</Text>
+  <Text key="Local.Aim">Which way?  [Arrows/Numpad] Aim  [5/.] Here  [Esc] Cancel</Text>
+  <Text key="Local.Liquids">Alchemical liquids</Text>
+  <Text key="Local.Lower">Lower the rope and descend</Text>
+</Language>

@@ -1,0 +1,14 @@
+<Language>
+  <Text key="Text.SocietyRumors.Direction.01">N</Text>
+  <Text key="Text.SocietyRumors.Direction.02">S</Text>
+  <Text key="Text.SocietyRumors.Direction.03">W</Text>
+  <Text key="Text.SocietyRumors.Direction.04">E</Text>
+  <Text key="Rumor.Speech">{0}: “{1}”</Text>
+  <Text key="Rumor.Place.Unknown">{2} · {1} of {0}</Text>
+  <Text key="Rumor.Place.Named">Location · {0}</Text>
+  <Text key="Rumor.Place.Vague">My old map says “{2}” somewhere {1} of {0}.</Text>
+  <Text key="Rumor.Place.Clear">{3} is about {2} steps {1} of {0}.</Text>
+  <Text key="Rumor.Place.Certain">{2} steps {1} of {0}. I've marked {3} on your map.</Text>
+  <Text key="Rumor.Place.Offset">{2} steps {1} and {4} steps {3} of {0}. I've marked {5} on your map.</Text>
+  <Text key="Rumor.Place.Follow">Ask another resident of {0}.</Text>
+</Language>

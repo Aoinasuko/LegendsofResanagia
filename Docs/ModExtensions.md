@@ -6,7 +6,7 @@
 
 ## XML だけで斧を追加する
 
-[SampleMods/RangerTools](../SampleMods/RangerTools) を Mods にフォルダごと置く。タイトルの **D** から有効にし、**R → Y** で再起動する。鍛冶屋の棚で「山守の斧」を取り、店主と会計を済ませる。木の隣で **D → 木の方角** と入力する。
+[SampleMods/RangerTools](../SampleMods/RangerTools) を Mods にフォルダごと置く。タイトルの **D** から有効にし、**R → Y** で再起動する。鍛冶屋の棚で「山守の斧」を取り、店主と会計を済ませる。木の隣で **Shift+D → 木の方角** と入力する。
 
 | ファイル | 山守の斧の例 | 動作 |
 | --- | --- | --- |

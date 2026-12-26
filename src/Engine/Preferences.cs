@@ -43,6 +43,8 @@ internal sealed record Preferences
                 if (loaded.Favorites.Remove(Keys.H.ToString())) loaded.Favorites.Add((Keys.Shift | Keys.H).ToString());
                 if (loaded.Favorites.Remove(Keys.S.ToString())) loaded.Favorites.Add(Keys.H.ToString());
             }
+            if (loaded.KeyLayout < 2 && loaded.Favorites.Remove(Keys.D.ToString()))
+                loaded.Favorites.Add((Keys.Shift | Keys.D).ToString());
             Dictionary<Keys, Keys> valid = [];
             foreach (var (previous, key) in loaded.Bindings)
             {
@@ -51,6 +53,7 @@ internal sealed record Preferences
                 {
                     Keys.H when loaded.KeyLayout == 0 => Keys.Shift | Keys.H,
                     Keys.S when loaded.KeyLayout == 0 => Keys.H,
+                    Keys.D when loaded.KeyLayout < 2 => Keys.Shift | Keys.D,
                     Keys.F2 => Keys.Shift | Keys.J,
                     Keys.F3 => Keys.H,
                     Keys.F4 => Keys.W,
@@ -63,7 +66,7 @@ internal sealed record Preferences
                 if (Shortcuts.Assign(valid, command, key) != "")
                     message = Loc.T("Text.Preferences.Load.01");
             }
-            return loaded with { Bindings = valid, KeyLayout = 1, MusicVolume = Math.Clamp(loaded.MusicVolume, 10, 100) };
+            return loaded with { Bindings = valid, KeyLayout = 2, MusicVolume = Math.Clamp(loaded.MusicVolume, 10, 100) };
         }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -76,7 +79,7 @@ internal sealed record Preferences
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         string temp = path + ".tmp";
-        File.WriteAllBytes(temp, JsonSerializer.SerializeToUtf8Bytes(this with { KeyLayout = 1 }));
+        File.WriteAllBytes(temp, JsonSerializer.SerializeToUtf8Bytes(this with { KeyLayout = 2 }));
         File.Move(temp, path, true);
     }
 }

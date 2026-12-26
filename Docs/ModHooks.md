@@ -64,7 +64,7 @@
 | XML 一覧の作成前 | `RegisterDefinitions` で独自の XML 表を登録する。[使い方](ModExtensions.md) |
 | 年次処理の前後 | `OnYearStarted`、`OnYearEnded`。生成中の各年は initial が true、プレイ中と世代交代は false |
 | 開店・入荷時 | `OnDelivery`。店主の一時的な商品袋から棚に並べる直前に発火 |
-| D の作業完了時・釣りで餌を消費した時 | `OnToolUsed`。task は loggingAxe / shovel / pickaxe / fishing。実際に選ばれた品物は tool |
+| Shift+D の作業完了時・釣りで餌を消費した時 | `OnToolUsed`。task は loggingAxe / shovel / pickaxe / fishing。実際に選ばれた品物は tool |
 | 定義をすべて検査した後 | `OnDefinitionsLoaded` |
 | 世界の生成後、主人公の決定後 | `OnWorldCreated`、`OnHeroStarted` |
 | 保存直前、再開直後 | `OnSaving`、`OnLoaded` |

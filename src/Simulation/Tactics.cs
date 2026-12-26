@@ -26,13 +26,14 @@ internal static class Tactics
     }
 
     static bool Poisoned(Actor a) => a.Poison > 0 || a.NervePoison > 0 || a.HiddenPoison > 0;
-    static bool Cursed(Actor a) => a.BodyClock is { Doom: > 0 } or { Fever: > 0 } or { Still: > 0 } or { Wither: > 0 };
+    static bool BodyCursed(Actor a) => a.BodyClock is { Doom: > 0 } or { Fever: > 0 } or { Still: > 0 } or { Wither: > 0 };
     static bool NeedsCare(Actor a) => Poisoned(a) || a.Burning > 0 || Hurt(a) || a.Mp < 4 || a.Stone > 0 ||
-        a.Air <= 3 || a.Exposure > 0 || a.Hunger <= 35 || Cursed(a) || a.Wounds.Exists(w => w.Bleeding);
+        a.Air <= 3 || a.Exposure > 0 || a.Hunger <= 35 || BodyCursed(a) || EquipmentCurse.Bound(a) ||
+        a.Wounds.Exists(w => w.Bleeding);
     static bool Eligible(Actor a, Item i) => i.Identified && !Markets.Unpaid(i) &&
         i.WonderId.Length == 0 && i.Effect is not ("白紙" or Recall.Spell) && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
         {
-            Kind.Potion => !Arrows.Oil(i.Effect),
+            Kind.Potion => !PotionMixing.Failed(i) && !Arrows.Oil(i.Effect),
             Kind.Scroll => true,
             Kind.Wand => a.Wits >= Intellect.人間並み && i.Charges > 0 && i.Formula != null,
             _ => false
@@ -50,7 +51,8 @@ internal static class Tactics
         Essence.Invisibility when combat && !Perception.Invisible(a) => 35,
         Essence.Infrared when combat && Perception.Range(a, true) == 0 => 14,
         Essence.Telepathy when combat && Perception.Range(a, false) == 0 => 14,
-        Essence.BreakCurse when Cursed(a) => a.BodyClock!.Doom > 0 ? 200 : 95,
+        Essence.Purify when BodyCursed(a) => a.BodyClock!.Doom > 0 ? 200 : 95,
+        Essence.BreakCurse when EquipmentCurse.Bound(a) => 30,
         Essence.PurgeStone when a.Stone > 0 => 160,
         Essence.Air when a.Air <= 3 => 150,
         Essence.Douse or Essence.WashAway when a.Burning > 0 => 120,
@@ -91,9 +93,10 @@ internal static class Tactics
         if (!Discipline.Harmful(effect)) return Benefit(g, a, effect, true);
         if (a.Wits == Intellect.高い && (Returned(foe) || Passives.Blocks(foe, effect))) return 0;
         var risk = new EffectRisk(g);
-        risk.Shared(foe, effect, 8, SharedEffects.Seed(g, name, a.Id));
+        int power = Talents.Power(a, name, 8);
+        risk.Shared(foe, effect, SpellAmplification.Apply(a, power), SharedEffects.Seed(g, name, a.Id));
         if (risk.Threatens(a, foe)) return 0;
-        return Offense(a, foe, SharedEffects.Of(effect).Element, 4);
+        return Offense(a, foe, SharedEffects.Of(effect), 4);
     }
 
     static bool CanStrike(Game g, Actor a, Actor? foe, int range) => foe is { Alive: true } && a != foe && a.Z == foe.Z &&
@@ -109,9 +112,12 @@ internal static class Tactics
         return !g.Actors.Any(b => b.Alive && b != target && b.Hostile == a.Hostile && b.Distance(target) <= radius);
     }
 
-    static int Offense(Actor a, Actor target, string element, int power)
+    static int Offense(Actor a, Actor target, EffectDefinition effect, int power) =>
+        Offense(a, target, effect.IgnoresResistance ? null : effect.Element, power);
+
+    static int Offense(Actor a, Actor target, string? element, int power)
     {
-        int rank = a.Wits == Intellect.高い ? Sim.Resistance(target, 1, element) : 0;
+        int rank = element != null && a.Wits == Intellect.高い ? Sim.Resistance(target, 1, element) : 0;
         return rank == 20 ? 0 : Math.Max(1, 26 + power - rank * 2);
     }
 
@@ -154,7 +160,7 @@ internal static class Tactics
         }
         if (risk.Threatens(a, victim)) return 0;
         return f.Effects.Where(d => valid(d) && Discipline.Harmful(d.Effect))
-            .Select(d => Offense(a, victim, SharedEffects.Of(d.Effect).Element, d.Power)).DefaultIfEmpty().Max();
+            .Select(d => Offense(a, victim, SharedEffects.Of(d.Effect), d.Power)).DefaultIfEmpty().Max();
     }
 
     static int Score(Game g, Actor a, Actor? foe, Item i)
@@ -277,12 +283,19 @@ internal static class Tactics
 
     internal static string? BestSkill(Game g, Actor a, Actor foe, bool requireMp = false)
     {
-        if (a.Silenced > 0 || a.Distance(foe) > EnemySkills.MaxRange) return null;
+        if (a.Silenced > 0 || a.Schools == null && a.Distance(foe) > EnemySkills.MaxRange) return null;
         string? result = null;
         int best = 0;
         foreach (var name in a.Skills)
         {
             int score;
+            if (a.Schools?.ContainsKey(name) == true && Discipline.Spell(g, name) is { } f)
+            {
+                if (requireMp && a.Mp < Faiths.Cost(a, f.Cost)) continue;
+                score = FormulaScore(g, a, foe, f, false);
+                if (score > best) { best = score; result = name; }
+                continue;
+            }
             var rule = EnemySkills.Get(name);
             if (!EnemySkills.CanCast(g, a, foe, rule, requireMp)) continue;
             if (rule.Custom) score = EnemySkills.Score(g, a, foe, rule);

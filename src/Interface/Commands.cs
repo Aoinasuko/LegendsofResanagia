@@ -67,11 +67,13 @@ internal sealed partial class Adventure
             case Keys.Enter: ActionMenu(false); break;
             case Keys.Tab: ActionMenu(true); break;
             case Keys.T: Interact(); break;
-            case Keys.Shift | Keys.I: page = Page.InteractDirection; break;
+            case Keys.Shift | Keys.I: Interact(); break;
             case Keys.V: Guide(); break;
             case Keys.Shift | Keys.B: Civic(); break;
             case Keys.B: StartBuild(); break;
-            case Keys.D: StartDig(); break;
+            case Keys.Shift | Keys.D: StartDig(); break;
+            case Keys.D: DipMenu(); break;
+            case Keys.Z: ZapMenu(); break;
             case Keys.Shift | Keys.M: Atlas(P.X, P.Y); break;
             case Keys.U: if (P.Z != 0) TowardSurface(); else if (g.MarkX >= 0) Travel(g.MarkX, g.MarkY); else g.Log(Loc.T("Log.Commands.ExecuteField.01")); break;
             case Keys.Shift | Keys.H: History(); break;
@@ -95,7 +97,7 @@ internal sealed partial class Adventure
         else if (!prayer && Sim.Immobilized(P))
         {
             route.Clear();
-            g.Log(P.Unconscious ? Sim.VitalStatus(P) + Loc.T("Log.Commands.Act.01") : Loc.T("Log.Commands.Act.02"));
+            g.Log(P.Unconscious ? Loc.T("Log.Commands.Act.01") : Loc.T("Log.Commands.Act.02"));
             Sim.Tick(g);
         }
         else if (!prayer && Sim.Controlled(P)) route.Clear();
@@ -150,15 +152,16 @@ internal sealed partial class Adventure
         var entries = gear.Concat(Inventory.Stacks(P.Bag)).Select((entry, j) =>
         {
             var item = entry.Item;
-            string prefix = P.Bag.Contains(item) ? "   " : Loc.T("UI.Commands.Pack.01");
-            string label = prefix + Symbol(item) + "  " + item.Label + (entry.Count > 1 ? $"  ×{entry.Count}" : "");
+            string marker = P.Bag.Contains(item) ? "" : "E";
+            string label = Symbol(item) + " " + item.Label + (entry.Count > 1 ? $"  ×{entry.Count}" : "");
             string note = !P.Bag.Contains(item) ? Gear.SlotLabel(P, item) : "";
             if (item.Kind == Kind.Arrow && P.QuiverId == item.Id) note += Loc.T("UI.Commands.Pack.03");
             if (entry.Count > 1) note += Loc.T("UI.Commands.Pack.04", Inventory.Kg(entry.Count * item.Weight));
-            return new Row(label + ItemSuffix(item), ItemText(item, true, note), () => ItemMenu(item, j), Hue(item), ItemOnly: true);
+            return new Row(label + ItemSuffix(item), ItemText(item, true, note), () => ItemMenu(item, j), Hue(item), ItemOnly: true, Section: Ui("Pack"), Marker: marker,
+                SortItem: item, SortCount: entry.Count, CompareGear: true);
         });
-        Open(Loc.T("UI.Commands.Pack.05", Society.StackCount(P), Inventory.Kg(Society.LoadGrams(P)), Sim.Speed(P), P.Gold, Inventory.Limit, Inventory.Kg(Sim.FreeLoad)),
-            entries, null, index, Loc.T("UI.Commands.Pack.06"));
+        Open(Ui("Bag") + "  " + Loc.T("ListUI.Money", Society.StackCount(P), Inventory.Kg(Society.LoadGrams(P)), Sim.Speed(P), P.Gold, Inventory.Limit, Inventory.Kg(Sim.FreeLoad)),
+            entries, null, index);
     }
     void ItemMenu(Item i, int index)
     {
@@ -181,7 +184,8 @@ internal sealed partial class Adventure
         else if (Wonders.IsUrn(i))
             actions.Add(new(Loc.T(i.NameKnown ? "Artifact.Choose" : "UI.Commands.ItemMenu.01"), details,
                 () => ConfirmUnidentified(i, () => AlchemyUrn(i, index), ResumeItemMenu()), i.NameKnown ? Gold : Paper));
-        else if (Wonders.IsArtifact(i) && i.Kind != Kind.Wand)
+        else if (i.Kind == Kind.Wand) WandChargeAction(i, index, actions);
+        else if (Wonders.IsArtifact(i))
         {
             string verb = i.Identified && Wonders.EternalLamp(i)
                 ? Loc.T(i.WonderPaused ? "Eternal.LightAction" : "Eternal.DouseAction")
@@ -206,16 +210,16 @@ internal sealed partial class Adventure
             if (UseVerb(i.Kind) is { } verb)
                 actions.Add(new(verb, details, () => TryItem(i, () => Society.Use(g, i))));
         }
-        else if (i.Kind == Kind.Wand) WandActions(i, index, details, actions);
         else if (i.Kind == Kind.Potion && i.Formula is { Spell: false } coating && Effect_Enhance.Targeted(coating))
             actions.Add(new(Loc.T("Infusion.Coat"), details, () => Infuse(coating, i, () => ItemMenu(i, index)), Aqua));
         else if (i.Kind == Kind.Scroll && i.Effect == Wands.ChargeSpell && i.WonderId.Length == 0)
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.03"), UseNotes(i) + details, () => ChargeMenu(() => ItemMenu(i, index), scroll: i), Aqua));
+            actions.Add(new(Loc.T("UI.Commands.ItemMenu.03"), details, () => ChargeMenu(() => ItemMenu(i, index), scroll: i), Aqua));
         else if (i.Kind == Kind.Seed)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.04"), details, () => ItemSubmenu(() => PlantSeedMenu(i)), Moss));
-        else if (i.Kind == Kind.Arrow) AddArrowOptions(i, actions);
+        else if (i.Kind == Kind.Arrow)
+            actions.Add(new(Loc.T("UI.FieldTools.AddArrowOptions.01"), details, () => ReadyArrows(i), Aqua));
         else if (Smithing.IsBench(i))
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), OnOverview(details, Loc.T("UI.Commands.ItemMenu.06")), () => Act(() => Workstations.Place(g, i, P.X, P.Y)), Gold));
+            actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), details, () => Act(() => Workstations.Place(g, i, P.X, P.Y)), Gold));
         else if (i.Kind == Kind.Resource)
         {
             if (Discipline.Contents(g, i) is { } liquid)
@@ -239,16 +243,18 @@ internal sealed partial class Adventure
             if (!i.Spoiled) actions.Add(new(Loc.T("UI.Commands.ItemMenu.11"), details, () => ItemSubmenu(CookingMenu), Gold));
         }
         else if (i.Kind == Kind.Sign) SignActions(i, actions);
-        else if (i.Kind == Kind.Cage) actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), Loc.T("UI.Commands.ItemMenu.12"), () => Act(() => Society.Drop(g, i)), Gold));
+        else if (i.Kind == Kind.Cage) actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), details, () => Act(() => Society.Drop(g, i)), Gold));
         else if (i.Kind is not (Kind.Blood or Kind.Material or Kind.Gold) && !Arrows.Oil(i.Effect) && i.Effect != "白紙")
-            actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), UseNotes(i) + details, Use, Hue(i)));
+            actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), details, Use, Hue(i)));
         if (i.Identified && i.Kind == Kind.Potion && i.Formula is { Spell: false } fluid && !Effect_Enhance.Targeted(fluid))
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.13"), Loc.T("UI.Commands.ItemMenu.14") + details, () => AimPotion(i, index), Aqua));
-        if (CanApplyToArrow(i)) actions.Add(new(Loc.T("UI.Commands.ItemMenu.15"), CoatingNotes(i) + Loc.T("UI.Commands.ItemMenu.16"), () => PickShaft(i), Gold));
-        else if (i.Identified && Arrows.Oil(i.Effect))
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.15"), Loc.T("UI.Commands.ItemMenu.17") + details, null, Dim));
+            actions.Add(new(Loc.T("UI.Commands.ItemMenu.13"), details, () => AimPotion(i, index), Aqua));
         if (useOnly)
         {
+            if (actions.Count == 1 && ItemDefinitions.Behavior(i) is Item_Expedition { IsRope: true } && actions[0].Choose is { } lower)
+            {
+                lower();
+                return;
+            }
             Open(i.Label, actions, () => UseItems(i));
             return;
         }
@@ -257,7 +263,7 @@ internal sealed partial class Adventure
             if (KnowsSpell("鑑定"))
             {
                 int cost = Talents.Cost(P, "鑑定");
-                int loss = Mana.VitalCost(P, cost);
+                int loss = Mana.VitalCost(g, P, cost);
                 bool ready = CanCast("鑑定");
                 string warning = loss > 0 && ready ? CastWarning(cost) + "\n\n" : "";
                 actions.Add(new(Loc.T("UI.Commands.ItemMenu.18", StockLabel("鑑定"), CastPrice(cost)), StockNotes("鑑定") + warning + details,
@@ -269,7 +275,7 @@ internal sealed partial class Adventure
         if (i.Identified && !Wonders.InfiniteWand(i) && i.Formula is { } research)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.20"), ResearchNotes(research), () => ResearchLine(research, () => ItemMenu(i, index)), Aqua));
         if (i.Identified && i.Rarity == Rarity.Unique)
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.21"), Loc.T("UI.Commands.ItemMenu.22") + details,
+            actions.Add(new(Loc.T("UI.Commands.ItemMenu.21"), details,
                 () => RegisterItem(i), Aqua));
         if (i.Kind == Kind.Gold)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.23"), details,
@@ -287,7 +293,8 @@ internal sealed partial class Adventure
         var funds = tribute.Length == 0 ? $"{P.Gold} G" : Loc.T("UI.Commands.Shop.01", tribute, P.Bag.Count(i => i.Name == tribute));
         Open($"{a.DisplayName(g)}    /    {(selling ? Loc.T("UI.Commands.Shop.02") : tribute == "" ? Loc.T("UI.Commands.Shop.03") : Loc.T("UI.Commands.Shop.04"))}    /    {funds}", (selling ? P.Bag : a.Bag).Where(i => i.Kind != Kind.Gold).Select(i =>
             new Row(i.Label + ItemSuffix(i) + "    " + (selling ? SaleLabel(a, i) : Society.Cost(g, a, i)), ItemText(i),
-                () => Act(() => selling ? Society.Sell(g, a, i) : Society.Buy(g, a, i)), Hue(i))), () => Meet(a), 0,
+                () => Act(() => selling ? Society.Sell(g, a, i) : Society.Buy(g, a, i)), Hue(i), ItemOnly: true,
+                SortItem: i, SortPrice: selling ? Society.Sale(i) : Society.QuotedPrice(g, a, i), CompareGear: true)), () => Meet(a), 0,
             tribute == "" ? Loc.T("UI.Commands.Shop.05") : Loc.T("UI.Commands.Shop.06"), tribute == "" ? () => Shop(a, !selling) : null);
     }
     IEnumerable<Item> Appraisable() => P.Bag.Concat(Gear.Equipped(P)).Where(i => !Markets.Unpaid(i) && PlantKnowledge.NeedsAppraisal(g, i));
@@ -295,7 +302,7 @@ internal sealed partial class Adventure
     void Identify(bool magic, Action cancel)
     {
         Open(magic ? Loc.T("UI.Commands.Identify.01", CastPrice(Talents.Cost(P, "鑑定"))) : Loc.T("UI.Commands.Identify.02"), Appraisable().Select(i =>
-            new Row((P.Bag.Contains(i) ? "" : Loc.T("UI.Commands.Identify.03")) + i.Label, ItemText(i), () => Act(() => Society.Identify(g, i, magic)))), cancel);
+            CarriedItem(i, () => Act(() => Society.Identify(g, i, magic)))), cancel);
     }
     void Spells() => Spells(0);
     void Spells(int selected)
@@ -303,39 +310,28 @@ internal sealed partial class Adventure
         var spellRows = P.Skills.Select((s, index) =>
         {
             int cost = Talents.Cost(P, s);
-            int burden = Mana.VitalCost(P, cost);
+            int burden = Mana.VitalCost(g, P, cost);
             bool available = CanCast(s);
-            string label = $"{SpellKnowledge.Label(P, s)}   {StockLabel(s)}   {CastPrice(cost)}    Lv {Talents.SpellLevel(P, s)}";
+            string label = $"{SpellKnowledge.Label(P, s)}    {StockLabel(s)}    Lv {Talents.SpellLevel(P, s)}";
             string detail = SpellSummary(s);
-            if (s != Recall.Spell && !SpellKnowledge.Unknown(P, s)) detail += "\n\n" + (s switch
-            {
-                "鑑定" => Loc.T("UI.Commands.Spells.02"),
-                "治癒" => Loc.T("UI.Commands.Spells.03"),
-                "守護" => Loc.T("UI.Commands.Spells.04"),
-                "灯明" => Loc.T("UI.Commands.Spells.05"),
-                "火矢" => Loc.T("UI.Commands.Spells.06"),
-                _ => Spellcraft.Details(s)
-            });
-            if (burden > 0 && P.Silenced <= 0 && SpellStock.Remaining(P, s) != 0)
-                detail = CastWarning(cost) + "\n\n" + detail;
-            detail = StockNotes(s) + detail;
             void Select() => ConfirmCastCost(s, () => ChooseSpell(s, index), () => Spells(index));
             return new Row(label, detail, available ? Select : null, !available ? Dim : burden > 0 ? Coral : Sky,
-                Section: Loc.T("Skills.Magic"));
+                Section: Loc.T("Skills.Magic"), PageNames: SpellPageNames(), DetailName: SpellKnowledge.Label(P, s));
         });
         int firstSkill = Math.Max(1, P.Skills.Count);
         var spells = spellRows.DefaultIfEmpty(new Row(Loc.T("Skills.NoSpell"), Loc.T("Log.Commands.Spells.01"),
-            null, Dim, Section: Loc.T("Skills.Magic")));
-        Open(Loc.T("UI.Commands.Spells.01", P.Mp, Sim.VitalStatus(P)), spells.Concat(ActiveSkills(firstSkill)), null,
-            P.Skills.Count == 0 ? firstSkill : selected, Loc.T("Skills.Hint"),
-            () => Spells(cursor < firstSkill ? firstSkill : 0));
+            null, Dim, Section: Loc.T("Skills.Magic"), Placeholder: true));
+        var arts = g.Arts.Where(art => P.LearnedArts.Contains(art.Id)).ToArray();
+        Open(Loc.T("UI.Commands.Spells.01", P.Mp, Sim.VitalStatus(P)),
+            spells.Concat(arts.Select((art, i) => MartialRow(art, firstSkill + i))).Concat(ActiveSkills(firstSkill + arts.Length)),
+            null, P.Skills.Count == 0 ? Math.Max(firstSkill, selected) : selected);
     }
 
     string CastPrice(int cost)
     {
         if (P.Silenced > 0) return Loc.T("UI.Commands.CastPrice.01");
         if (!Mana.CanPay(g, P, cost)) return Loc.T("UI.Commands.CastPrice.02", cost);
-        int loss = Mana.VitalCost(P, cost);
+        int loss = Mana.VitalCost(g, P, cost);
         return $"{cost} MP" + (loss > 0 ? Loc.T("UI.Commands.CastPrice.03", loss) : "");
     }
 
@@ -343,7 +339,7 @@ internal sealed partial class Adventure
     {
         if (P.Silenced > 0) return Loc.T("UI.Commands.CastWarning.01", P.Silenced);
         if (!Mana.CanPay(g, P, cost)) return Loc.T("UI.Commands.CastWarning.02");
-        int loss = Mana.VitalCost(P, cost);
+        int loss = Mana.VitalCost(g, P, cost);
         return Loc.T("UI.Commands.CastWarning.03", cost - P.Mp, loss) +
             (loss >= P.VitalHp ? Loc.T("UI.Commands.CastWarning.04") : "");
     }
@@ -353,7 +349,7 @@ internal sealed partial class Adventure
         if (!SpellStock.Check(g, P, spell)) { cancel(); return; }
         int cost = Talents.Cost(P, spell);
         if (!Mana.CanPay(g, P, cost)) { g.Log(CastWarning(cost)); cancel(); return; }
-        if (Mana.VitalCost(P, cost) == 0) { cast(); return; }
+        if (Mana.VitalCost(g, P, cost) == 0) { cast(); return; }
         string info = $"{SpellKnowledge.Label(P, spell)}    {CastPrice(cost)}\n{Sim.VitalStatus(P)}\n\n{CastWarning(cost)}";
         if (SpellKnowledge.Unknown(P, spell)) info += Loc.T("UI.Commands.ConfirmCastCost.01");
         Confirm(Loc.T("UI.Commands.ConfirmCastCost.02"), info + Loc.T("UI.Commands.ConfirmCastCost.03"), cast, cancel);
@@ -378,7 +374,7 @@ internal sealed partial class Adventure
             if (g.LockedTarget is { } chosen)
             {
                 if (chosen.Distance(P) > range) { CloseMenu(); g.Log(Loc.T("Target.SpellRange", range)); }
-                else if (unknown && Mana.VitalCost(P, Talents.Cost(P, s)) == 0)
+                else if (unknown && Mana.VitalCost(g, P, Talents.Cost(P, s)) == 0)
                     Confirm(label + Loc.T("UI.Commands.ChooseSpell.09"), TargetName(chosen) + "\n" +
                         Loc.T("UI.Commands.ChooseSpell.10", CastPrice(Talents.Cost(P, s))), () => CastAt(chosen), Back);
                 else CastAt(chosen);
@@ -392,12 +388,11 @@ internal sealed partial class Adventure
         {
             var items = s == "鑑定" ? Appraisable() : P.Bag.Where(Wands.NeedsCharge);
             Open(label + Loc.T("UI.Commands.ChooseSpell.04"), items.Select(i =>
-                new Row((P.Bag.Contains(i) ? "" : Loc.T("UI.Commands.ChooseSpell.05")) + i.Label, CastPrice(Talents.Cost(P, s)) +
-                    Loc.T("UI.Commands.ChooseSpell.06"),
-                    () => Act(() => s == "鑑定" ? Society.Identify(g, i, true) : Wands.Recharge(g, P, i))))
+                CarriedItem(i, () => Act(() => s == "鑑定" ? Society.Identify(g, i, true) : Wands.Recharge(g, P, i)),
+                    CastPrice(Talents.Cost(P, s)) + Loc.T("UI.Commands.ChooseSpell.06")))
                 .DefaultIfEmpty(new Row(Loc.T("UI.Commands.ChooseSpell.07"), Loc.T("UI.Commands.ChooseSpell.08"), Back, Dim)), Back);
         }
-        else if (unknown && Mana.VitalCost(P, Talents.Cost(P, s)) == 0)
+        else if (unknown && Mana.VitalCost(g, P, Talents.Cost(P, s)) == 0)
             Confirm(label + Loc.T("UI.Commands.ChooseSpell.09"), Loc.T("UI.Commands.ChooseSpell.10", CastPrice(Talents.Cost(P, s))), Invoke, Back);
         else if (unknown) Invoke();
         else if (s == "鑑定") Identify(true, Back);
@@ -409,9 +404,8 @@ internal sealed partial class Adventure
     {
         if (Here.Aquatic) { g.Log(Loc.T("Log.Commands.Rest.01")); return; }
         int gain = Sim.RestGain(g, P, inn);
-        string details = "\n\n" + Loc.T("UI.Commands.Rest.04") +
-            (inn || Sim.RestingPlace(g, P) ? "\n\n" + Loc.T("Rest.Bedding") : "") +
-            (inn ? Loc.T("UI.Commands.Rest.06") : Loc.T("UI.Commands.Rest.07"));
+        string details = inn || Sim.RestingPlace(g, P) ? "\n" + Loc.T("Rest.Bedding") : "";
+        if (inn) details += Loc.T("UI.Commands.Rest.06");
         string Preview(int hours)
         {
             if (P.Tireless) return Loc.T("Rest.Tireless");
@@ -437,15 +431,15 @@ internal sealed partial class Adventure
             Family.Profile(a, g) + Detention.Profile(a);
     }
     void Party() => Open(Loc.T("UI.Commands.Party.01", g.Generation), new[] { P }.Concat(g.Actors.Where(a => a.Companion && a.Alive)).Select(a =>
-        Perception.Hidden(g, a) ? new Row(Loc.T("UI.Commands.Party.02"), Profile(a), null, Dim) : new Row(a.DisplayName(g), Profile(a), a == P ? () => Pack() : () => { if (a.Distance(P) <= 1) Meet(a); else Atlas(a.X, a.Y, a.DisplayName(g)); }, a.Color)).Append(new Row(Loc.T("UI.Commands.Party.03"), AttributesOf(s => Stats.Value(P, s)) + Loc.T("UI.Commands.Party.04"), () => Abilities(0, Party), Gold))
+        Perception.Hidden(g, a) ? new Row(Loc.T("UI.Commands.Party.02"), Profile(a), null, Dim) : new Row(a.DisplayName(g), Profile(a), a == P ? () => Pack() : () => { if (a.Distance(P) <= 1) Meet(a); else Atlas(a.X, a.Y, a.DisplayName(g)); }, a.Color)).Append(new Row(Loc.T("UI.Commands.Party.03"), AttributesOf(s => Stats.Value(P, s)), () => Abilities(0, Party), Gold))
         .Append(new Row(Loc.T("UI.Commands.Party.05"), Family.Profile(P, g), FamilyBook))
-        .Append(new Row(Loc.T("UI.Commands.Party.06"), Loc.T("UI.Commands.Party.07"), PrisonMenu, Gold)));
+        .Append(new Row(Loc.T("UI.Commands.Party.06"), "", PrisonMenu, Gold)));
     void Interact()
     {
-        var nearby = Visible(1).ToList();
-        if (nearby.Count == 0) { ActionMenu(false); return; }
-        if (nearby.Count == 1) { Meet(nearby[0]); return; }
-        Open(Loc.T("UI.Commands.Interact.01"), nearby.Select(a => new Row(InteractionName(a, "   "), Profile(a), () => Meet(a), a.Color)));
+        string title = Loc.T("UI.Commands.Interact.01");
+        ChooseSquare(title, (x, y) =>
+            ResolveSquare(title, Visible(1).Where(a => a.X == x && a.Y == y)
+                .Select(a => new Row(InteractionName(a, "   "), Profile(a), () => Meet(a), a.Color)), Interact), CloseMenu);
     }
     void Meet(Actor a)
     {
@@ -468,12 +462,15 @@ internal sealed partial class Adventure
             else if (!a.Hostile && a.Role != Role.Beast)
             {
                 if (a.Role == Role.Captive) menu.Add(new(Loc.T("UI.Commands.Meet.08"), data, () => Act(() => Society.Rescue(g, a)), Aqua));
-                else if (a.Role != Role.Animal)
+                else if (a.Role != Role.Animal && !(a.Role == Role.Monster && Family.Child(a)))
                     menu.Add(new(Loc.T("UI.Commands.Meet.09"), Society.ConversationHint(g, a) + "\n\n" + data,
                         () => Act(() => Society.Talk(g, a)), Aqua));
                 InformantActions(a, menu);
-                menu.AddRange(ServiceRows(a, null));
-                if (a.Role == Role.Merchant)
+                bool closed = Resanagia.Doors.ShopClosed(g, a);
+                if (!closed) menu.AddRange(ServiceRows(a, null));
+                if (closed)
+                    menu.Add(new(Loc.T("ShopHours.Closed"), Loc.T("ShopHours.Hours"), null, Dim));
+                else if (a.Role == Role.Merchant)
                 {
                     MarketActions(a, menu);
                     if (a.Facility == Facility.Magic) MageCharge(a, menu);

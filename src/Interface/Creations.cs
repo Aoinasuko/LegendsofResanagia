@@ -18,7 +18,7 @@ internal sealed partial class Adventure
         // Every Design is free-standing floor furniture. A blocked tile stops
         // the whole group before the player is asked for a name.
         string blocked = Construction.Obstruction(g, Construction.Styles.Values.FirstOrDefault() ?? Workshop.Fixtures.First(), x, y);
-        entries.Add(new(Loc.T("Creation.New"), blocked == "" ? Loc.T("Creation.Hint") : blocked,
+        entries.Add(new(Loc.T("Creation.New"), blocked,
             blocked == "" ? () => CreationBases(x, y) : null, blocked == "" ? Gold : Dim));
         foreach (var design in P.Designs)
         {
@@ -26,8 +26,7 @@ internal sealed partial class Adventure
             var def = ItemDefinitions.All[design.BaseId];
             string reason = blocked;
             if (reason == "" && !Creations.Stock(g, def).Any()) reason = Loc.T("Creation.Missing", def.Label);
-            entries.Add(new($"{design.Style.Glyph}   {design.Name}", design.Description + "\n\n" +
-                (reason == "" ? Loc.T("Creation.Repeat") : reason),
+            entries.Add(new($"{design.Style.Glyph}   {design.Name}", ArcLines(design.Description, reason),
                 reason == "" ? () => CreationMaterial(design, x, y, () => BuildAt(x, y)) : null,
                 reason == "" ? design.Style.Color : Dim));
         }
@@ -39,11 +38,11 @@ internal sealed partial class Adventure
         foreach (var def in P.KnownBases.Select(id => ItemDefinitions.All[id]).Where(Creations.Allowed).OrderBy(d => d.Label))
         {
             int count = Creations.Stock(g, def).Sum(i => i.Kind == Kind.Arrow ? i.ArrowCount : 1);
-            entries.Add(new($"{def.Label}   ×{count}", count > 0 ? Loc.T("Creation.Hint") : Loc.T("Creation.Missing", def.Label),
+            entries.Add(new($"{def.Label}   ×{count}", count > 0 ? "" : Loc.T("Creation.Missing", def.Label),
                 count > 0 ? () => CreationStyles(def, x, y) : null, count > 0 ? Paper : Dim));
         }
         StationCreationRows(entries, x, y);
-        if (entries.Count == 0) entries.Add(new(Loc.T("Creation.Unknown"), Loc.T("Creation.Hint"), null, Dim));
+        if (entries.Count == 0) entries.Add(new(Loc.T("Creation.Unknown"), "", null, Dim));
         Open(Loc.T("Creation.Base"), entries.OrderBy(r => r.Choose == null), () => BuildAt(x, y));
     }
 
@@ -75,6 +74,7 @@ internal sealed partial class Adventure
         }
         if (stock.Length == 1) { Decide(stock[0].Item, cancel); return; }
         Open(Loc.T("Creation.Choose"), stock.Select(s => new Row(s.Item.Label, ItemText(s.Item, true),
-            () => Decide(s.Item, () => CreationMaterial(design, x, y, cancel)), Hue(s.Item))), cancel);
+            () => Decide(s.Item, () => CreationMaterial(design, x, y, cancel)), Hue(s.Item), ItemOnly: true,
+            SortItem: s.Item, SortCount: s.Count)), cancel);
     }
 }

@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090f19;--line:#2a4051;--dim:#a1b9c7;--gold:#ffde91;--aqua:#6ce6d2}
+body{background:#0e1926;color:#d7e4df;font:15px/1.6 "Yu Gothic UI","Meiryo",sans-serif;margin:0}
+header,main{width:min(1360px,96vw);margin:auto}
+header,.lead,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font:700 14px Consolas,monospace;color:var(--gold);padding:14px 0;border-bottom:1px solid var(--line);letter-spacing:1px}
+.brand{font-size:23px;vertical-align:middle}.tag{font:12px sans-serif;margin-left:8px;color:var(--dim)}
+a{color:var(--dim);font:13px sans-serif;text-decoration:none}
+.lead{margin:15px 0}h1,p{margin:0}h1{font-size:24px;letter-spacing:2px}
+.lead p,#guide{font-size:14px;color:var(--dim)}
+#demos,#pad,.switch{display:flex;flex-wrap:wrap;gap:6px}
+.examples,#shortcuts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.examples{margin:0 0 12px;justify-content:space-between}
+#shortcuts button{padding:3px 6px;font-size:14px;color:var(--gold);background:transparent;border-color:transparent}
+#shortcuts button:hover,#shortcuts button[aria-pressed=true]{border-bottom-color:#92744a}
+button{color:inherit;cursor:pointer;border-radius:4px;padding:5px 13px;border:1px solid var(--line);background:var(--bg);font:inherit}
+button:hover,button[aria-pressed=true]{color:var(--aqua);background:#143439;border-color:#43867f}
+.switch button[aria-pressed=true]{color:var(--gold);background:#2e2b24;border-color:#92744a}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+[hidden]{display:none!important}
+.frame{background:var(--bg);outline:1px solid var(--line);position:relative;container-type:inline-size}
+canvas,img{display:block;width:100%;height:auto;aspect-ratio:136/88}
+#search{position:absolute;left:1.4706%;top:4.54545%;height:2.27273%;width:47.05%;padding:0;border:0;background:#183845;color:var(--gold);font:1.34cqw/1 "BIZ UDゴシック",monospace}
+.controls button:disabled{opacity:.45;cursor:default}
+.controls{margin:13px 0;flex-wrap:wrap}.controls button{font-size:14px}
+#caption{color:var(--gold);margin:16px 0 4px}#guide{padding-bottom:24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:980px){main{width:min(96vw,1360px,max(900px,calc((100vh - 260px) * 1.54545)))}}
+@media(max-width:700px){.tag{display:none}.lead{align-items:start;flex-direction:column}button{padding:4px 8px;font-size:14px}h1{font-size:20px}header{font-size:12px}}

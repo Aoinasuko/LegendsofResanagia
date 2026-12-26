@@ -1,0 +1,12 @@
+<Language>
+  <Text key="FlasiaLead.Offer">Nearby Flasias    {0} G per location</Text>
+  <Text key="FlasiaLead.None">No new leads within {0} tiles.</Text>
+  <Text key="FlasiaLead.Stock">Within {0} tiles    Unknown {1}    Purse {2} G</Text>
+  <Text key="FlasiaLead.Time">Collapse in {0}d {1}h {2}m</Text>
+  <Text key="FlasiaLead.Candidate">Flasia {0}    Lv {1}    {2} tiles</Text>
+  <Text key="FlasiaLead.Details">Lv {0}    {1}</Text>
+  <Text key="FlasiaLead.Cave">Cave</Text>
+  <Text key="FlasiaLead.Ruin">Ruins</Text>
+  <Text key="FlasiaLead.Tower">Tower</Text>
+  <Text key="FlasiaLead.Fort">Fort</Text>
+</Language>

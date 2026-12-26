@@ -1,13 +1,13 @@
 <Language>
-  <Text key="Justice.Contraband">禁制品。売ろうとすると信用を失う恐れあり。</Text>
-  <Text key="Justice.RefuseImport">禁制品は買い取れない。</Text>
+  <Text key="Justice.Contraband">禁制品。売ろうとすると信用を失うことがある。</Text>
+  <Text key="Justice.RefuseImport">禁制品の買い取りを断られた。</Text>
   <Text key="Services.Empty">今は利用できない。</Text>
-  <Text key="Services.Hall">{0}の支部で用件を選ぶ。</Text>
+  <Text key="Services.Hall">{0}の支部で用件を選ぼう。</Text>
   <Text key="Services.Lore">料金は対象のLv × {1} G。上限は情報屋のLv +{2}（Lv {0}まで）。</Text>
   <Text key="Services.Appraise">情報屋に鑑定を依頼    {0} G</Text>
   <Text key="Services.Appraisal">情報屋の鑑定    /    1 点 {0} G</Text>
   <Text key="Requests.Goal">条件を満たして依頼人に報告する。</Text>
   <Text key="Requests.Report">達成を報告する</Text>
   <Text key="Requests.Type">特別</Text>
-  <Text key="Requests.Posting">{0}日ごとに更新。期限は各依頼に記載。</Text>
+  <Text key="Requests.Posting">{0}日ごとに更新。</Text>
 </Language>

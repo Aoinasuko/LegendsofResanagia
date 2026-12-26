@@ -1,0 +1,10 @@
+<Language>
+  <Text key="MartialHistory.Name">{0}の{1}</Text>
+  <Text key="MartialHistory.War">{0}との戦で、{1}の守備隊が「{2}」を編み出した。</Text>
+  <Text key="MartialHistory.School">{0}に道場が開かれ、「{1}」が初めて伝授された。</Text>
+  <Text key="MartialHistory.Contest">{0}の御前試合で、無名の旅人が「{1}」を披露した。</Text>
+  <Text key="MartialHistory.Escort">{0}の隊商護衛が「{1}」を技術書にまとめた。</Text>
+  <Text key="MartialHistory.Patrol">{0}の夜警が稽古を重ね、「{1}」を編み出した。</Text>
+  <Text key="MartialHistory.Ancient">{0}に眠っていた古代の技術書。伝承は途絶えている。</Text>
+  <Text key="MartialHistory.Number">{0}・第{1}式</Text>
+</Language>

@@ -1,5 +1,5 @@
 <Language>
   <Text key="Temper.Success">Enhanced to {0}.</Text>
-  <Text key="Temper.Guard">Protection left: {0}. Damage or destruction costs one enhancement instead.</Text>
+  <Text key="Temper.Guard">Protection remaining  {0}</Text>
   <Text key="Temper.Unbreakable">Indestructible. Damage never consumes enhancement.</Text>
 </Language>

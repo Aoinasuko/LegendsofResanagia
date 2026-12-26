@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="ArtsUI.Strike">Strike one adjacent foe.</Text>
+  <Text key="ArtsUI.Sweep">Sweep all eight adjacent squares.</Text>
+  <Text key="ArtsUI.Flurry">Strike the same foe {0} times.</Text>
+  <Text key="ArtsUI.Wave">Launch a wave of force at one foe.</Text>
+  <Text key="ArtsUI.Guard">Brace your shield. Defense +{0}% for {1} turns.</Text>
+  <Text key="ArtsUI.Breath">Exhale in a cone.</Text>
+  <Text key="ArtsUI.Pierce">Pierce all foes in a line.</Text>
+  <Text key="ArtsUI.Bash">Bash and push back with a shield.</Text>
+  <Text key="ArtsUI.Need">{0} Lv{1}+</Text>
+  <Text key="ArtsUI.Head">Headgear</Text>
+  <Text key="ArtsUI.Ready">{0} turns left</Text>
+  <Text key="ArtsUI.Unknown">You have not learned this art.</Text>
+  <Text key="ArtsUI.Missing">Equip {0}.</Text>
+  <Text key="ArtsUI.Condition">[Requirements]</Text>
+  <Text key="ArtsUI.Reset">0 MP   Cooldown {0} turns</Text>
+  <Text key="ArtsUI.Use">[On use]</Text>
+  <Text key="ArtsUI.Hit">[On hit]</Text>
+  <Text key="ArtsUI.Attack">Physical power {0}%   Range {1}</Text>
+  <Text key="ArtsUI.Proc">{1}  Power {0} ({2}%)</Text>
+  <Text key="ArtsUI.Origin">[History]</Text>
+  <Text key="ArtsUI.Ancient">Ancient times</Text>
+  <Text key="ArtsUI.Year">Year {0}   {1}</Text>
+  <Text key="ArtsUI.Guarding">Guard {0}</Text>
+  <Text key="ArtsUI.Invoke">You unleash {0}.</Text>
+  <Text key="ArtsUI.Brace">You take the {0} stance.</Text>
+  <Text key="ArtsUI.None">No target in reach.</Text>
+  <Text key="ArtsUI.Aim">{0}   Range {1}</Text>
+  <Text key="ArtsUI.Confirm">Use {0}?</Text>
+  <Text key="ArtsUI.Blocked">Someone is in the way.</Text>
+  <Text key="ArtsUI.Inactive">You cannot move.</Text>
+</Language>

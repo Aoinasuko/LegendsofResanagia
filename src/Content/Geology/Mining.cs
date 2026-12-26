@@ -90,8 +90,8 @@ internal static partial class Mining
         public int Rating { get; init; }
         public (int Dx, int Dy)? Retreat { get; init; }
         public bool Down(Actor p) => p.Z > Z;
-        public string Product => Deposit == null ? "既存の坑道へ接続" :
-            (Deposit.Ore ? Deposit.Name : Deposit.Part.Name) + $" × {Count}";
+        public string Product => Deposit == null ? Loc.T("Log.Mining.Tunnel") :
+            Loc.T("Log.Mining.Yield", Deposit.Ore ? Deposit.Name : Deposit.Part.Name, Count);
     }
 
     static readonly (int Dx, int Dy)[] Neighbors =
@@ -204,7 +204,7 @@ internal static partial class Mining
             above.Tilled = false;
             tile.Terrain = Terrain.Floor;
             Sim.FlowChanged(g, x, y, z + 1, p);
-            verb = $"{Game.LevelName(z)}まで穴を開け、隣に退避した。[B] で穴に階段を造れる";
+            verb = Loc.T("Log.Mining.Shaft", Game.LevelName(z));
         }
         else
         {
@@ -214,19 +214,19 @@ internal static partial class Mining
                 // Leave cleared land immediately available for planting.
                 g.Regrows[Game.Index(x, y, 0)] = g.Turn + Farming.Day;
             }
-            verb = work.Tool == Axe ? $"{work.Deposit!.Name}を伐採した" : $"{work.Deposit!.Name}を掘った";
+            verb = Loc.T(work.Tool == Axe ? "Log.Mining.Fell" : "Log.Mining.Excavate", work.Deposit!.Name);
         }
         if (tile.Mine) Reveal(g, x, y, z);
         if (work.Deposit is { } d)
         {
-            for (int n = 0; n < work.Count; ++n) p.Bag.Add(d.Gather(g));
+            for (int n = 0; n < work.Count; ++n) p.ReceiveItem(d.Gather(g));
             Talents.Train(g, p, work.Tool == Axe ? Talent.伐採 : Talent.採掘);
             Stats.Gain(g, p, Stat.筋力, 3);
             Stats.Gain(g, p, Stat.耐久, 2);
             if (d.Part.Material.Behavior is { } behavior)
                 WorldMod.Notify(g, behavior, () => behavior.OnGathered(g, p, tool, x, y, z, work.Count));
         }
-        g.Log($"{verb}。{work.Product}");
+        g.Log(Loc.T("Log.Mining.Result", verb, work.Product));
         ToolUses.Used(g, tool, work.Tool, x, y, z);
         Stability.Changed(g, x, y, z);
         return true;
@@ -243,7 +243,7 @@ internal static partial class Mining
         var ingot = Workshop.Parts[ore.MaterialId].Create(g);
         ingot.Stolen = ore.Stolen;
         p.Bag.Remove(ore);
-        p.Bag.Add(ingot);
+        p.ReceiveItem(ingot);
         if (MaterialDefinitions.Of(ingot)?.Behavior is { } behavior)
             WorldMod.Notify(g, behavior, () => behavior.OnRefined(g, p, ore, ingot));
         Talents.Train(g, p, Talent.道具製作);

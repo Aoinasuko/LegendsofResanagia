@@ -38,17 +38,33 @@ internal sealed partial class Adventure
             {
                 if (Arrows.Ready(P) is not { } arrow) { Quiver(); return; }
                 verb = Loc.T("UI.Danger.CheckStrike.04");
-                if (arrow.Formula is { Spell: false } dose)
-                    risk.Dose(target, dose, Encounter.Arrow, arrow.CoatPower - dose.Effects[0].Power);
-                else if (arrow.Coating != "") risk.Element(target, arrow.Coating, arrow.CoatPower, arrow.Id);
+                StrikeCoating(risk, target, arrow);
             }
-            foreach (var item in Society.Equipped(P))
-                if (item.Durability > 0)
-                    foreach (var effect in item.Affixes)
-                        if (effect.Kind == AffixKind.Burst && effect.Chance > 0)
-                            risk.Element(target, effect.Target, effect.Value, item.Id);
+            else
+            {
+                foreach (var hand in new[] { WearSlot.MainHand, WearSlot.OffHand })
+                    if (Gear.At(P, hand) is { Durability: > 0, CoatHits: > 0 } weapon && Hands.CanHold(P, hand, weapon))
+                        StrikeCoating(risk, target, weapon);
+            }
+            StrikeBursts(risk, target);
         }
         risk.Resolve(this, target.DisplayName(g) + verb, perform, back, concealed: concealed);
+    }
+
+    static void StrikeCoating(AttackRisk risk, Actor target, Item item)
+    {
+        if (Arrows.AppliedFormula(item) is { Spell: false } dose)
+            risk.Dose(target, dose, Encounter.Arrow, item.CoatPower - dose.Effects[0].Power);
+        else if (item.Coating != "") risk.Element(target, item.Coating, item.CoatPower, item.Id);
+    }
+
+    void StrikeBursts(AttackRisk risk, Actor target, Item? martialGear = null)
+    {
+        foreach (var item in Society.Equipped(P))
+            if (item.Durability > 0 && (martialGear == null || item.Kind != Kind.Weapon || item == martialGear))
+                foreach (var effect in item.Affixes)
+                    if (effect.Kind == AffixKind.Burst && effect.Chance > 0)
+                        risk.Element(target, effect.Target, effect.Value, item.Id);
     }
 
     void CheckItemRisk(Item item, Action perform, Action cancel)

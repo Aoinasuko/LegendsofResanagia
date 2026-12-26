@@ -1,7 +1,9 @@
 <Language>
   <Def id="gold" name="Gold coin" />
   <Def id="journal" name="Travel journal" />
+  <Def id="martialManual" name="Technique manual" />
   <Def id="blankScroll" name="Blank scroll" />
+  <Def id="blankBook" name="Blank spellbook" />
   <Def id="fishingRod" name="Fishing Rod" appearance="Slender rod" effect="Use with bait from the shore of a sea, river or pond." />
   <Def id="fishingBait" name="Fishing Bait" appearance="Packet of bait" effect="Use with a fishing rod. Each cast consumes one bait, even on a miss." />
   <Def id="lantern" name="Lantern" appearance="Copper lamp" effect="Burns for {power} turns per 25 durability. Refill with lamp oil." />
@@ -18,7 +20,7 @@
   <Def id="handbell" name="Handbell" appearance="Small bell" effect="Wake all sleeping creatures within {power} steps, friend or foe." />
   <Def id="airBladder" name="Air bladder" appearance="Inflated skin" effect="Recover up to {power} breath underwater. Single use." />
   <Def id="smellingSalts" name="Smelling salts" appearance="Pungent vial" effect="Reduce drowsiness and dizziness by {power} each. Single use." />
-  <Def id="lampOil" name="Lamp oil" appearance="Vial of oil" effect="Fully refill the emptiest ordinary lantern in your pack. Single use." />
+  <Def id="lampOil" name="Lamp oil" appearance="Vial of oil" effect="Refill a lantern or oil gear and containers against water and frost. Single use." />
   <Def id="charcoalTablets" name="Medicinal charcoal" appearance="Black pellets" effect="Reduce poisoning by {power} points. Single use." />
   <Def id="handLens" name="Hand lens" appearance="Quartz with a handle" effect="Search for traps and hidden doors once with a bonus of {power}." />
   <Def id="trailChalk" name="Trail chalk" appearance="White stick" effect="Set your current surface location as a travel destination, replacing any previous marker." />
@@ -35,6 +37,8 @@
   <Def id="loreBook" name="Book of Identification" />
   <Def id="wardBook" name="Book of Warding" />
   <Def id="recallBook" name="Spellbook of Recall" />
+  <Def id="removeCurseScroll" name="Scroll of Remove Curse" />
+  <Def id="purifyScroll" name="Scroll of Purification" />
   <Def id="recallScroll" name="Scroll of Recall" />
   <Def id="chargeBook" name="Book of Recharge" />
   <Def id="fireScroll" name="Scroll of Fire Arrows" />
@@ -68,6 +72,8 @@
   <Def id="porridge" name="Honey Porridge" />
   <Def id="stew" name="Hunter's Stew" />
   <Def id="meat" name="Game Meat" />
+  <Def id="egg" name="Egg" />
+  <Def id="dragonEgg" name="Dragon egg" />
   <Def id="torch" name="Torch" />
   <Def id="moonSalt" name="Moon Salt" />
   <Def id="redCoral" name="Red Coral" />

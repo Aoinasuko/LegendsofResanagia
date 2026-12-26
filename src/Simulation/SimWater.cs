@@ -23,6 +23,7 @@ public static partial class Sim
         }
         bool wet = g.At(p.X, p.Y).Aquatic;
         p.Boat = !p.Boat;
+        WaterContact(g, p, g.At(p.X, p.Y));
         g.Log(p.Boat
             ? (wet ? Loc.T("Log.SimWater.ToggleBoat.02") : Loc.T("Log.SimWater.ToggleBoat.03"))
             : (wet ? Loc.T("Log.SimWater.ToggleBoat.04") : Loc.T("Log.SimWater.ToggleBoat.05")));
@@ -113,11 +114,11 @@ public static partial class Sim
             return;
         }
         if (a == g.Player) a.Air = Math.Min(a.Air, Talents.Breath(a));
-        if (a.Air > 0) a.Air--;
+        if (a.Air > 0 && --a.Air == 0 && Ally(a)) Afflicted(g, a, "Drowning");
         if (a.Air == 0)
             Harm(g, Originator(g, here.Flood?.Owner), a, 1, 5, "溺水", impact: false);
         else if (a == g.Player && (a.Air <= 3 || a.Air == -a.Z))
-            g.Log(here.Flood != null ? Loc.T("Log.SimWater.Breathe.01", a.Air) :
-                Loc.T("Log.SimWater.Breathe.02", a.Air, -a.Z));
+            g.Log(here.Flood != null ? Loc.T("Log.SimWater.Breathe.01") :
+                Loc.T("Log.SimWater.Breathe.02", -a.Z), LogTone.Danger);
     }
 }

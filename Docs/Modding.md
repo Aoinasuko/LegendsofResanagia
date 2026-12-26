@@ -88,7 +88,9 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
 
 ## 前提と競合
 
-[信仰と加護](Faiths.md#modで神を追加する)を含む v0.07 以降の本体を前提とする場合は、内部のデータ形式番号を使い、`<Requires id="Core" minVersion="31" />` と書く。配布版の表示名と MOD API の番号はそれぞれ別に管理する。
+品物を旅人に付与する DLL では、容量と支払いを確認してから `g.Player.ReceiveItem(item)` を呼ぶと、旅人の入手順も記録される。`Bag.Add` で直接追加した未記録の品は入手順の末尾に並ぶ。`ReceiveItem` を使う場合は `<Requires id="Core" minVersion="34" />` を指定する。
+
+[信仰と加護](Faiths.md#modで神を追加する)を含む v0.07 以降の本体を前提とする場合は、内部のデータ形式番号を使い、`<Requires id="Core" minVersion="31" />` と書く。v0.08 の[生態](Ecology.md)や[有精卵](Eggs.md)を使う場合は `<Requires id="Core" minVersion="41" />` と書く。配布版の表示名と MOD API の番号はそれぞれ別に管理する。
 
 `Mod.xml` に、前提の数だけ `Requires`、競合の数だけ `Conflicts` を書く。下の例は「葦原の釣り場」を使うために本体 22 以上と Harbor 1.2 以上を必要とし、Ice と併用できない。
 

@@ -62,9 +62,10 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
 
     // A historical spell borrows an XML school's learning curve. Its own
     // counters stay keyed by the historical name within the current world.
+    string? SchoolKey { get; init; }
     public SkillDefinition Variation(string spell)
     {
-        var result = new SkillDefinition(SkillKind.Spell, spell, spell, points, normal) { Step = Step, Behavior = Behavior, Attribute = Attribute, Reward = Reward };
+        var result = new SkillDefinition(SkillKind.Spell, spell, spell, points, normal) { SchoolKey = Key, Step = Step, Behavior = Behavior, Attribute = Attribute, Reward = Reward };
         foreach (var pair in Races) result.Races.Add(pair.Key, pair.Value);
         result.Techniques.AddRange(Techniques);
         return result;
@@ -75,8 +76,15 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
 
     public Aptitude For(Actor a)
     {
+        var inherited = Inherited(a);
+        return a.StartingSkills?.TryGetValue(SchoolKey ?? Key, out int start) == true
+            ? inherited with { Start = start } : inherited;
+    }
+
+    Aptitude Inherited(Actor a)
+    {
         if (Races.Count == 0) return normal;
-        if (a.Parents?.Blood is not { Count: > 0 } blood) return For(a.Species);
+        if (Family.BloodOf(a) is not { Count: > 0 } blood) return For(a.Species);
         double start = 0, rate = 0;
         foreach (var (race, share) in blood)
         {
@@ -99,7 +107,8 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
     public int Points(Actor a) => Counters(a)?.GetValueOrDefault(id) ?? 0;
     int Fraction(Actor a) => a.SkillFractions?.GetValueOrDefault(Key) ?? 0;
     public bool Practiced(Actor a) => Points(a) > 0 || Fraction(a) > 0;
-    public int Level(Actor a) => Math.Min(Society.MaxWeaponLevel, For(a).Start + Gains(Points(a)) + Faiths.Skill(a, Key));
+    public int Level(Actor a) => Math.Clamp(For(a).Start + Gains(Points(a)) + Faiths.Skill(a, Key) +
+        Gear.SkillBonus(a, Key), 1, Society.MaxWeaponLevel);
 
     public void Practice(Game g, Actor a, int multiplier = 1)
     {
@@ -123,7 +132,7 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
 
         int gained = Gains(next) - Gains(earned);
         if (gained == 0) return;
-        if (a == g.Player) g.Log(Loc.T("Log.SkillDefinitions.Practice.01", Loc.Label(name), Level(a)));
+        if (a == g.Player) g.Log(Loc.T("Log.SkillDefinitions.Practice.01", Loc.Label(name), Level(a)), LogTone.Notice);
         if (Reward > 0) Stats.Gain(g, a, Attribute, Reward * gained);
         if (Behavior is { } handler && ModHooks.Enabled(handler))
             try { handler.OnLevel(g, a, ability.Start + Gains(earned), ability.Start + Gains(next)); }
@@ -154,6 +163,8 @@ internal static class SkillDefinitions
     static readonly SkillDefinition[] Actions = new SkillDefinition[Enum.GetValues<Talent>().Length];
     public static int DefaultPoints { get; private set; }
     public static IEnumerable<SkillDefinition> All => ByKey.Values;
+    internal static bool Has(string key) => ByKey.ContainsKey(key);
+    internal static string Label(string key) => Loc.Label(ByKey.GetValueOrDefault(key)?.Name ?? key);
     public static SkillDefinition Action(Talent talent) => Actions[(int)talent];
     public static SkillDefinition Action(string id) => ByKey["Action:" + id];
     public static IEnumerable<SkillDefinition> AdditionalActions =>
@@ -180,7 +191,8 @@ internal static class SkillDefinitions
         Array.Clear(Actions);
 
         var spells = ItemDefinitions.Spells.Concat(Guilds.Spells).Concat(ElementData.Attacks.Keys).Concat(EnemySkills.Names)
-            .Concat(["地響き", "治癒の歌", "吸血", "不死のブレス"]).ToHashSet();
+            .Concat(SharedEffects.Pool.Select(e => "効能・" + SharedEffects.Key(e)))
+            .Concat(["地響き", "治癒の歌", "吸血"]).ToHashSet();
         foreach (var e in root.Elements().Where(e => e.Name != "Race" && e.Name != "Technique"))
         {
             e.Only("id", "name", "points", "start", "rate", "step", "stat", "reward", "class");
@@ -222,7 +234,7 @@ internal static class SkillDefinitions
         // be enough for it to have a usable, independent skill.
         foreach (var w in ItemDefinitions.All.Values.Where(w => w.Kind == Kind.Weapon))
             Default(Weapons, SkillKind.Weapon, w.Id, w.Name);
-        foreach (string spell in spells) Default(Spells, SkillKind.Spell, spell, spell);
+        foreach (string spell in spells) Default(Spells, SkillKind.Spell, spell, SharedEffects.SkillName(spell));
 
         foreach (var e in root.Elements("Technique"))
         {
@@ -241,9 +253,9 @@ internal static class SkillDefinitions
             parent.Techniques.Add(skill);
         }
 
-        var available = CreatureDefinitions.Playable.Select(p => p.Type)
+        var available = CreatureDefinitions.TownRaces.Select(p => p.Type)
             .Concat(CreatureDefinitions.Monsters).Concat(CreatureDefinitions.Special.Values)
-            .Concat(CreatureDefinitions.Wildlife.SelectMany(b => b)).Select(c => c.Name).ToHashSet();
+            .Concat(CreatureDefinitions.Wildlife.SelectMany(b => b)).SelectMany(c => new[] { c.Name, c.Lineage }).ToHashSet();
         HashSet<string> races = [];
         foreach (var race in root.Elements("Race"))
         {

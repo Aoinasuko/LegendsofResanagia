@@ -182,7 +182,15 @@ public static partial class Sim
                 field.SweptAt = g.Turn;
             }
             Carry(g, from, to, lava, rule);
-            if (lava) BurnRope(g, to.X, to.Y, to.Z);
+            var occupant = g.Player.Distance(to.X, to.Y, to.Z) == 0 ? g.Player : g.Occupant(to.X, to.Y, to.Z);
+            if (lava)
+            {
+                // Contact also affects an occupant already at the outlet, even
+                // if a burning rope sends them to another floor immediately.
+                if (occupant is { Alive: true }) LavaContact(g, occupant, t);
+                BurnRope(g, to.X, to.Y, to.Z);
+            }
+            else if (occupant is { Alive: true }) WaterContact(g, occupant, t);
             if (rule.Handler != null || rule.Contact != null || rule.Mix != null)
                 FlowReaction(g, from, to, lava, rule);
             QueueFlow(g, to);
@@ -199,7 +207,7 @@ public static partial class Sim
         while (field.Z > Game.MinZ && Drain(g.At(field.X, field.Y, field.Z)))
         {
             var below = g.At(field.X, field.Y, field.Z - 1);
-            if (!below.Open && !below.Walkable) break;
+            if (!below.Open && !below.Passable) break;
             field.Z--;
         }
         if (field.Z != original) field.Entered.Clear();

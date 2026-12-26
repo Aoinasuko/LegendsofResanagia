@@ -80,7 +80,7 @@ internal static class Fieldwork
                 return false;
             }
             int duration = DigTime(p, new(x, y, z, required, null, 0, "") { Selected = cutter, Rating = rating }, cutter);
-            return Complete(g, duration, $"{material.Name}の柱の撤去", () =>
+            return Complete(g, duration, Loc.T("Log.Fieldwork.Pillar", material.Name), () =>
             {
                 var t = z == 0 ? g.Pin(x, y) : g.At(x, y, z);
                 if (t.Pillar != id || Mining.BestTool(g, required, id, out _) is not { } used) return false;
@@ -96,7 +96,7 @@ internal static class Fieldwork
         var work = Mining.Inspect(g, x, y, z);
         if (work.Error != "") { g.Log(work.Error); return false; }
         var tool = work.Selected!;
-        return Complete(g, DigTime(p, work, tool), $"{tool.Name}（Lv {tool.Level}）の作業",
+        return Complete(g, DigTime(p, work, tool), Loc.T("Log.Fieldwork.Tool", tool.Name),
             () => Mining.Dig(g, x, y, z));
     }
 
@@ -105,7 +105,7 @@ internal static class Fieldwork
         var p = g.Player;
         string reason = Construction.Requirements(g, plan, part, x, y);
         if (reason != "") { g.Log(reason); return false; }
-        if (!Complete(g, BuildTime(p, plan, part), $"{part.Material.Name}の{plan.Name}の設置",
+        if (!Complete(g, BuildTime(p, plan, part), Loc.T("Log.Fieldwork.Build", part.Material.Name, plan.Name),
             () => Construction.Build(g, plan.Id, part.Id, x, y))) return false;
         p.LastPlan = plan.Id;
         p.LastMaterial = part.Id;

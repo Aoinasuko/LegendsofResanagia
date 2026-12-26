@@ -31,7 +31,7 @@ internal static class Stats
     public static int Base(Actor a, Stat stat) => a.Attributes[(int)stat];
     public static int Xp(Actor a, Stat stat) => a.AttributeXp[(int)stat];
     public static int Mutation(Actor a, Stat stat) => a.MutationBonus?[(int)stat] ?? 0;
-    static int Contribution(Item item, Stat stat, string name)
+    internal static int Contribution(Item item, Stat stat, string name)
     {
         if (item.Durability <= 0) return 0;
         var bonus = ItemLevels.Attribute(item);
@@ -96,12 +96,11 @@ internal static class Stats
         int sum = a.AttributeXp[i] + xp;
         a.AttributeXp[i] = sum % Threshold;
         if (sum < Threshold) return;
-        int before = a.Attributes[i];
         a.Attributes[i] += sum / Threshold;
         if (stat is Stat.耐久 or Stat.魔力 or Stat.知力) Refresh(a);
         if (a == g.Player || a.Companion)
-            g.Log(Loc.T("Log.Stats.Gain.02", (a == g.Player ? Loc.T("Log.Stats.Gain.01") : a.DisplayName(g)), stat) +
-                (CreatureLore.Certain(g, a) ? $"  {before} → {a.Attributes[i]}" : Loc.T("Log.Stats.Gain.03")));
+            g.Log(Loc.T("Battle.Gain", a == g.Player ? Loc.T("Log.Stats.Gain.01") : a.DisplayName(g),
+                Loc.Label(stat.ToString())), LogTone.Notice);
     }
 
     public static void Mutate(Actor a, Stat stat, int delta)
@@ -116,13 +115,14 @@ internal static class Stats
     public static void Refresh(Actor a, bool starting = false)
     {
         int endurance = Delta(a, Stat.耐久);
-        if (endurance != 0 || a.HpAdjustments != null)
+        if (endurance != 0 || a.EliteHealth || a.HpAdjustments != null)
         {
             var prior = a.HpAdjustments ??= new int[a.Hp.Length];
             for (int i = 0; i < a.Hp.Length; i++)
             {
                 int anatomy = a.MaxHp[i] - prior[i];
                 int max = Math.Max(1, anatomy + endurance * (i == 1 ? 2 : 1));
+                if (a.EliteHealth) max = (3 * max + 1) / 2;
                 int missing = a.MaxHp[i] - a.Hp[i];
                 // Wounds can exceed the reduced maximum. Keep their full severity
                 // so swapping equipment at 1 HP cannot heal the wearer.

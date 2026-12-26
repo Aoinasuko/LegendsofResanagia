@@ -9,8 +9,10 @@ internal sealed partial class Adventure
     static readonly string[] Places = [Loc.T("UI.Field.Places.Town"), Loc.T("UI.Field.Places.Village"), Loc.T("UI.Field.Places.Slum"), Loc.T("UI.Field.Places.Tribe"), Loc.T("UI.Field.Places.Ruin"), Loc.T("UI.Field.Places.Dungeon"), Loc.T("UI.Field.Places.Tower"), Loc.T("UI.Field.Places.Fort"), Loc.T("UI.Field.Places.Lair")];
     static string TileName(Tile t) => t.Terrain switch
     {
+        Terrain.Door => Loc.T(t.DoorOpen ? "DoorState.OpenName" : "DoorState.ClosedName"),
         Terrain.Wall when t.WoodFence => Loc.T("Palisade.Name"),
         Terrain.Ground when t.Tilled => Loc.T("Fields.Name"),
+        Terrain.Ground when t.TowerRubble => Loc.T("Flasia.Rubble"),
         Terrain.Oasis when !BiomeData.Of(t.Biome).Oasis => Loc.T("Fishing.Pond"),
         Terrain.Stairs when t.Rope != null => Loc.T("UI.Rope.Name"),
         Terrain.Stairs when !t.Up && !t.Down => Loc.T("UI.Field.TileName.01"),
@@ -34,6 +36,7 @@ internal sealed partial class Adventure
         return t.Terrain switch
         {
             Terrain.Ground when t.Tilled => ('=', 0xd1955b),
+            Terrain.Ground when t.TowerRubble => ('%', 0xb59d85),
             Terrain.Ground => (".,'."[hash % 4], Mix(hue, Base, .24)),
             Terrain.Grass => ("\"',;"[hash % 4], hue),
             Terrain.Tree => ("Y♣♠"[hash % 3], hue),
@@ -46,7 +49,7 @@ internal sealed partial class Adventure
             Terrain.Lava => ('~', 0xff6c36),
             Terrain.Wall when t.WoodFence => (PrimitiveVillage.FenceGlyph, PrimitiveVillage.WoodColor),
             Terrain.Wall => ('#', t.Facility != Facility.None ? 0xa9a59a : 0x858995),
-            Terrain.Door => ('+', Sun),
+            Terrain.Door => (t.DoorOpen ? '_' : '+', Sun),
             Terrain.Stairs => (StairGlyph(t), t.Up ? Aqua : t.Down ? Sun : Dim),
             Terrain.Chasm => ('○', Lilac),
             Terrain.Cliff => ('▼', Coral),
@@ -125,7 +128,7 @@ internal sealed partial class Adventure
                 if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, P.Z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
                 var decor = Heritage.At(g, x, y, P.Z);
                 if (decor != null) (glyph, fg) = (decor.Glyph, decor.Color);
-                if (Construction.At(g, x, y, P.Z) is { } furnishing) (glyph, fg) = (furnishing.Glyph, furnishing.Color);
+                if (t.Terrain != Terrain.Door && Construction.At(g, x, y, P.Z) is { } furnishing) (glyph, fg) = (furnishing.Glyph, furnishing.Color);
                 if (t.BandId != 0) (glyph, fg) = ('F', Coral);
                 if (t.ShelfId != 0) (glyph, fg) = ('=', Sun);
                 // Terrain is conveyed by the glyph and its light level. Reserve
@@ -214,21 +217,19 @@ internal sealed partial class Adventure
             c.Print(SidebarX, 20, Loc.T("UI.Field.Field.01") + Bearing(lookX, lookY), Aqua);
             c.Paragraph(SidebarX, 21, SidebarWidth, InspectText(), Paper, 13);
         }
-        int logLines = page is Page.DigDirection or Page.BuildDirection ? 6 : inspect || Walking || page is Page.RunDirection or Page.InteractDirection ? 8 : 9;
+        int logLines = page is Page.DigDirection or Page.BuildDirection ? 8 : inspect || Walking || page is Page.RunDirection or Page.SquareDirection ? 8 : 9;
         if (PendingInput) logLines -= PromptHeight;
-        var lines = LogLines(g.Messages.TakeLast(logLines)).TakeLast(logLines).ToArray();
+        var lines = LogLines(logLines).ToArray();
         for (int i = 0; i < lines.Length; i++)
             c.Print(3, MapHeight + 1 + i, lines[i].Text, lines[i].Color);
         if (page is Page.DigDirection or Page.BuildDirection)
         {
-            c.Print(3, 41, page == Page.DigDirection ? Loc.T("UI.Field.Field.02") :
-                Loc.T("UI.Field.Field.03"), Gold);
-            c.Print(3, 42, Loc.T("UI.Field.Field.04"), Aqua);
-            c.Print(3, 43, page == Page.DigDirection ? Loc.T("UI.Field.Field.05") :
-                Loc.T("UI.Field.Field.06"), Dim);
+            string action = Ui(page == Page.DigDirection ? "Dig" : "Build");
+            c.Print(2, 43, action + "  " + Loc.T("UI.Field.Field.04") +
+                (page == Page.DigDirection ? "  " + Loc.T("UI.Field.Field.05") : ""), Aqua);
         }
-        else if (page == Page.InteractDirection)
-            c.Print(3, 43, Loc.T("Interaction.Direction"), Aqua);
+        else if (page == Page.SquareDirection)
+            c.Print(3, 43, Grid.Cut(squareRequest?.Title ?? "", 54) + "  " + Loc.T("Local.Aim"), Aqua);
         else if (inspect || Walking || page == Page.RunDirection)
         {
             c.Print(3, 43, page == Page.RunDirection ? Loc.T("UI.Field.Field.07") : inspect ? Loc.T("UI.Field.Field.08") : WalkingHint, Aqua);

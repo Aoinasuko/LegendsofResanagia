@@ -7,4 +7,18 @@
   <Trap id="Frostbolt" weight="1" attack="氷結" magic="true" message="Traps.Bolt"/>
   <Trap id="Lightning" weight="1" attack="雷光" magic="true" message="Traps.Bolt"/>
   <Trap id="Drain" weight="1" attack="魔力吸収" magic="true" message="Traps.Bolt"/>
+  <Trap id="Pit" name="落とし穴" info="床が抜け、真下の階に落ちる。開いた穴は残る。"
+        placement="Floor" weight="1" kind="Pit" message="Traps.Pit"/>
+  <Trap id="EquipmentCurse" name="呪縛の罠" info="身につけた装備のひとつが呪われ、外せなくなる。"
+        weight="1" kind="EquipmentCurse" magic="true" message="Traps.EquipmentCurse"/>
+  <Trap id="Teleport" name="転移の罠" info="同じ階の近くの空きマスへ飛ばされる。"
+        weight="1" effect="Teleport" bonus="-4" magic="true" message="Traps.Teleport"/>
+  <Trap id="SpellBurst" name="術式爆発の罠" info="刻まれた呪文が炸裂し、周囲2歩の生き物を巻き込む。"
+        weight="1" kind="SpellBurst" magic="true" message="Traps.SpellBurst"/>
+  <Trap id="Quicksand" name="流砂の罠" info="その場に留まるほど体が沈み、動きが鈍る。"
+        weight="1" effect="Snare" message="Traps.Quicksand"/>
+  <Trap id="BlackWind" name="闇の風" info="冷たい風が携帯している明かりを消す。"
+        weight="1" effect="SnuffLight" message="Traps.BlackWind"/>
+  <Trap id="Silence" name="沈黙の印" info="しばらく声を奪われ、呪文を唱えられなくなる。"
+        weight="1" effect="Silence" magic="true" message="Traps.Silence"/>
 </Traps>

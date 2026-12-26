@@ -13,7 +13,7 @@ internal sealed partial class Adventure
         menu.Add(new(Loc.T("UI.Construction.ConstructionActions.01"), Loc.T("UI.Construction.ConstructionActions.02") +
             string.Join("、", lessons.Select(p => p.Name)), () =>
                 Open(teacher.Name + Loc.T("UI.Construction.ConstructionActions.03"), lessons.Select(plan =>
-                    new Row($"{plan.Glyph}   {plan.Name}", PlanText(plan) + Loc.T("UI.Construction.ConstructionActions.04"),
+                    new Row($"{plan.Glyph}   {plan.Name}", PlanText(plan),
                         () => Act(() => Construction.Learn(g, teacher, plan.Id)), plan.Color)), () => Meet(teacher)), Gold));
     }
 
@@ -36,8 +36,8 @@ internal sealed partial class Adventure
             Loc.T("UI.Construction.PlanText.02", material.Name, plan.Units, Construction.Stock(P, material).Count());
         foreach (var extra in plan.Extras)
             costs += Loc.T("UI.Construction.PlanText.03", extra.Part.Name, extra.Amount, Construction.Stock(P, extra.Part).Count());
-        string lesson = plan.IsStorey ? Loc.T("UI.Construction.PlanText.04") : Loc.T("UI.Construction.PlanText.05", Workshops(plan.Teachers));
-        return Loc.T("UI.Construction.PlanText.06", plan.Description, costs, lesson);
+        string lesson = plan.Learned(P) ? "" : Loc.T("UI.Construction.PlanText.05", Workshops(plan.Teachers));
+        return Loc.T("UI.Construction.PlanText.06", plan.Description, costs, lesson).TrimEnd();
     }
 
     static string BuildSection(bool terrain) => Loc.T(terrain ? "UI.Build.Terrain" : "UI.Build.Furniture");
@@ -51,18 +51,13 @@ internal sealed partial class Adventure
         if (tile.BridgeMaterial != null) entries.Add(BridgeRow(x, y) with { Section = BuildSection(true) });
     }
 
-    void BuildList(string title, List<Row> entries, int selected, string footer)
+    void BuildList(string title, List<Row> entries, int selected)
     {
         // Group after picking a target so a bench on a bridge takes priority over the bridge.
         var focus = selected >= 0 ? entries[selected] : entries.Find(r => r.Choose != null);
         string terrain = BuildSection(true);
         var grouped = entries.OrderBy(r => r.Section != terrain).ToList();
-        void SwitchSection()
-        {
-            int next = rows.FindIndex(r => r.Section != rows[cursor].Section);
-            if (next >= 0) cursor = next;
-        }
-        Open(title, grouped, selected: grouped.FindIndex(r => ReferenceEquals(r, focus)), footer: footer, tab: SwitchSection);
+        Open(title, grouped, selected: grouped.FindIndex(r => ReferenceEquals(r, focus)));
     }
 
     Row PlanRow(BuildingPlan plan, bool catalogue)
@@ -70,10 +65,10 @@ internal sealed partial class Adventure
         bool learned = plan.Learned(P);
         string text = learned ? string.Join("\n", plan.Choices.Select(m =>
             Loc.T("UI.Construction.ConstructionMenu.03", Column(m.Name, 22), Construction.Stock(P, m).Count(), plan.Units, SupplyPlace(m)))) :
-            Loc.T("UI.Construction.ConstructionMenu.04");
+            "";
         string state = Loc.T(!learned ? "UI.Construction.ConstructionMenu.06" :
             catalogue ? "UI.Construction.ConstructionMenu.05" : "UI.Build.Short");
-        return new($"{state}   {plan.Glyph}   {plan.Name}", PlanText(plan) + "\n\n" + text,
+        return new($"{state}   {plan.Glyph}   {plan.Name}", ArcLines(PlanText(plan), text),
             catalogue && learned ? StartBuild : null, catalogue && learned ? Paper : Dim, Section: BuildSection(plan.IsTerrain));
     }
 
@@ -88,7 +83,7 @@ internal sealed partial class Adventure
         foreach (var plan in Construction.Plans.Values.OrderByDescending(p => p.Learned(P)))
             entries.Add(PlanRow(plan, catalogue: true));
         BuildList(Loc.T("UI.Construction.ConstructionMenu.07", Game.LevelName(P.Z), Talents.Level(P, Talent.道具製作)),
-            entries, 0, Loc.T("UI.Construction.ConstructionMenu.08"));
+            entries, 0);
     }
 
     void BuildAt(int x, int y)
@@ -114,13 +109,13 @@ internal sealed partial class Adventure
                 string reason = Construction.Requirements(g, plan, part, x, y);
                 int minutes = Fieldwork.BuildTime(P, plan, part) * Game.MinutesPerTurn;
                 bool down = plan.Kind == BuildingKind.Stairs && g.At(x, y, P.Z).Open;
-                string action = plan.Kind != BuildingKind.Stairs ? Loc.T("UI.Construction.BuildAt.01") :
-                    down ? Loc.T("UI.Construction.BuildAt.02") : Loc.T("UI.Construction.BuildAt.03");
+                string direction = plan.Kind == BuildingKind.Stairs
+                    ? Loc.T(down ? "UI.Construction.StoreyRow.02" : "UI.Construction.StoreyRow.01") : "";
                 string label = $"{(down ? '>' : plan.Glyph)}   {Column(part.Material.Name + Loc.T("UI.Construction.BuildAt.04") + plan.Name, 27)}" +
                     (reason == "" ? Loc.T("UI.Construction.BuildAt.05", minutes) : Loc.T("UI.Construction.BuildAt.06"));
                 if (last) previous = entries.Count;
                 entries.Add(new(label, PlanText(plan, part) + Loc.T("UI.Construction.BuildAt.07", minutes) +
-                    (reason == "" ? Loc.T("UI.Construction.BuildAt.08", action) : reason),
+                    (reason == "" ? ArcLines(direction, Loc.T("UI.Construction.BuildAt.08")) : reason),
                     reason == "" ? () => Act(() => Fieldwork.Build(g, plan, part, x, y), false) : null,
                     reason == "" ? plan.Color : Dim, Section: BuildSection(plan.IsTerrain)));
             }
@@ -132,7 +127,7 @@ internal sealed partial class Adventure
             entries[i] = entries[i] with { Section = BuildSection(false) };
         entries.AddRange(unavailable);
         BuildList(Loc.T("UI.Construction.BuildAt.11", Game.LevelName(P.Z), Bearing(x, y)), entries,
-            placed ? 0 : previous, Loc.T("UI.Construction.BuildAt.12"));
+            placed ? 0 : previous);
     }
 
     Row StoreyRow(int x, int y)
@@ -145,7 +140,7 @@ internal sealed partial class Adventure
         string name = Storeys.Name(tile);
         string warning = WorkSite(x, y, z) + Loc.T("UI.Construction.StoreyRow.04", name) +
             Loc.T("UI.Construction.StoreyRow.05") + FlowRisk(x, y, z);
-        string detail = Storeys.Description(tile) + "\n\n" + (near ? Loc.T("UI.Construction.StoreyRow.06", target) : Loc.T("UI.Construction.StoreyRow.07"));
+        string detail = ArcLines(Storeys.Description(tile), near ? Loc.T("UI.Construction.StoreyRow.05") : "");
         return new(Loc.T("UI.Construction.StoreyRow.08", glyph, name, Bearing(x, y)), detail, near ?
             () => Confirm(target + Loc.T("UI.Construction.StoreyRow.09"), warning,
                 () => Act(() => Storeys.Remove(g, x, y, z)), () => BuildAt(x, y))
@@ -175,7 +170,7 @@ internal sealed partial class Adventure
         };
         if (near && (P.Distance(x, y) == 0 ? P : g.Occupant(x, y, z)) is { } victim)
             warning += Loc.T("UI.Construction.BridgeRow.10") + (victim == P ? Loc.T("UI.Construction.BridgeRow.11") : victim.DisplayName(g));
-        string description = Bridges.Description(tile) + "\n\n" + (near ? Loc.T("UI.Construction.BridgeRow.12") + warning : Loc.T("UI.Construction.BridgeRow.13"));
+        string description = ArcLines(Bridges.Description(tile), near ? warning : "");
         return new($"=   {name}  {Bearing(x, y)}", description, near ?
             () => Confirm(Loc.T("UI.Construction.BridgeRow.14"), warning,
                 () => Act(() => P.Distance(x, y, z) <= 1 && Bridges.Break(g, x, y, z)), () => BuildAt(x, y))
@@ -185,10 +180,9 @@ internal sealed partial class Adventure
     Row BuildingRow(Furnishing f)
     {
         bool near = P.Distance(f.X, f.Y, f.Z) <= 1;
-        string hint = near ? Loc.T("UI.Construction.BuildingRow.01") : Loc.T("UI.Construction.BuildingRow.02");
         string detail = f.Plan.Kind == BuildingKind.Rack ? Loc.T("UI.Construction.BuildingRow.03", f.Suits.Count, Sharing.Status(f.Shared)) : "";
         if (f.Support != null) detail += Loc.T("UI.Construction.BuildingRow.04") + f.Support.Name;
-        return new(Loc.T("UI.Construction.BuildingRow.05", f.Glyph, f.Name, Bearing(f.X, f.Y)), f.Description + detail + "\n\n" + hint,
+        return new(Loc.T("UI.Construction.BuildingRow.05", f.Glyph, f.Name, Bearing(f.X, f.Y)), f.Description + detail,
             near ? () => FurnitureOptions(f) : null, f.Color);
     }
 
@@ -209,14 +203,14 @@ internal sealed partial class Adventure
                 () => Act(() => Construction.Swap(g, f)), Moss));
             foreach (var (slot, item) in f.Suits)
                 entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.09", Gear.Label(slot), item.Label), Loc.T("UI.Construction.FurnitureOptions.10") + outfit,
-                    () => Act(() => Construction.Take(g, f, slot)), Gold));
+                    () => Act(() => Construction.Take(g, f, slot)), Gold, SortItem: item, CompareGear: true));
             foreach (var item in P.Bag.Where(Construction.Wearable))
             {
                 var slot = Gear.Slot(item);
                 bool empty = !f.Suits.ContainsKey(slot);
                 entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.11", Gear.Label(slot), item.Label), (empty ? Loc.T("UI.Construction.FurnitureOptions.12") :
                     Loc.T("UI.Construction.FurnitureOptions.13")) + "\n\n" + outfit,
-                    empty ? () => Act(() => Construction.Hang(g, f, item)) : null, empty ? Paper : Dim));
+                    empty ? () => Act(() => Construction.Hang(g, f, item)) : null, empty ? Paper : Dim, SortItem: item, CompareGear: true));
             }
         }
         if (Sharing.Owned(g, f)) entries.Add(SharingRow(f.Shared, () => Sharing.Toggle(g, f)));

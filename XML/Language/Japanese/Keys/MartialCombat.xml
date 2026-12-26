@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="ArtsUI.Strike">一撃を浴びせる。</Text>
+  <Text key="ArtsUI.Sweep">周囲8マスを薙ぎ払う。</Text>
+  <Text key="ArtsUI.Flurry">同じ相手に{0}回攻撃する。</Text>
+  <Text key="ArtsUI.Wave">武器に練った気を飛ばす。</Text>
+  <Text key="ArtsUI.Guard">盾を構える。防御力 +{0}%（{1}ターン）</Text>
+  <Text key="ArtsUI.Breath">扇状に息を吐く。</Text>
+  <Text key="ArtsUI.Pierce">一直線に貫く。</Text>
+  <Text key="ArtsUI.Bash">盾で打ち、相手を押し返す。</Text>
+  <Text key="ArtsUI.Need">{0} Lv{1}以上</Text>
+  <Text key="ArtsUI.Head">頭防具</Text>
+  <Text key="ArtsUI.Ready">あと{0}ターン</Text>
+  <Text key="ArtsUI.Unknown">まだ習得していない。</Text>
+  <Text key="ArtsUI.Missing">{0}を装備する必要がある。</Text>
+  <Text key="ArtsUI.Condition">【使用条件】</Text>
+  <Text key="ArtsUI.Reset">消費MP 0　再使用 {0}ターン</Text>
+  <Text key="ArtsUI.Use">【使用時】</Text>
+  <Text key="ArtsUI.Hit">【命中時】</Text>
+  <Text key="ArtsUI.Attack">物理威力 {0}%　射程 {1}</Text>
+  <Text key="ArtsUI.Proc">強度{0}の{1}（{2}%）</Text>
+  <Text key="ArtsUI.Origin">【来歴】</Text>
+  <Text key="ArtsUI.Ancient">古代</Text>
+  <Text key="ArtsUI.Year">{0}年　{1}</Text>
+  <Text key="ArtsUI.Guarding">盾構え{0}</Text>
+  <Text key="ArtsUI.Invoke">『{0}』を繰り出した。</Text>
+  <Text key="ArtsUI.Brace">『{0}』の構えをとった。</Text>
+  <Text key="ArtsUI.None">届く相手がいない。</Text>
+  <Text key="ArtsUI.Aim">{0}　射程 {1}</Text>
+  <Text key="ArtsUI.Confirm">『{0}』を使う？</Text>
+  <Text key="ArtsUI.Blocked">間に誰かがいる。</Text>
+  <Text key="ArtsUI.Inactive">今は動けない。</Text>
+</Language>

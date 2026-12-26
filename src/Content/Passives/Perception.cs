@@ -4,19 +4,27 @@ public partial class Actor
 {
     public bool ColdBlooded;
 
-    internal string SpeciesLabel => Loc.Xml("Creatures", Species, "name", Loc.Label(Species));
+    internal string SpeciesLabel => BeastKind is { } kind ? Loc.T("Beast.Species", kind) :
+        Loc.Xml("Creatures", Species, "name", Loc.Label(Species));
 
     // Never replace a name in the simulation or the save file. Different
     // observers may recognize the same invisible actor on the very same tick.
-    public string DisplayName(Game g)
+    public string DisplayName(Game g) =>
+        Perception.Hidden(g, this) ? Loc.T("Text.Perception.DisplayName.01") : IdentityLabel();
+
+    // The legend archive stores the real identity. Rumor.DisplayName masks it
+    // when read, so learning to see the invisible can reveal an old entry.
+    internal string IdentityLabel()
     {
-        if (Perception.Hidden(g, this)) return Loc.T("Text.Perception.DisplayName.01");
-        if (Role == Role.Boss) return Loc.Xml("Creatures", Species, "title", Name);
-        // Translate only names supplied by the definition. A generated or
-        // player-given name must survive even if a translation exists for this species.
-        if (IsBoss)
-            return CreatureDefinitions.Find(Species)?.BossName == Name && Name.Length != 0
-                ? Loc.Xml("Creatures", Species, "bossName", Name) : Name;
+        if (ItemLevels.IsElite(this))
+        {
+            // Translate only XML names, never procedurally generated names.
+            if (Name.Length == 0 || Name == Species) return SpeciesLabel;
+            var definition = CreatureDefinitions.Find(Species);
+            string title = IsBoss && definition?.BossName == Name ? Loc.Xml("Creatures", Species, "bossName", Name) :
+                Role == Role.Boss || definition?.Title == Name ? Loc.Xml("Creatures", Species, "title", Name) : Name;
+            return Loc.T("Boss.Named", SpeciesLabel, title);
+        }
         if (Role is not (Role.Monster or Role.Animal or Role.Beast)) return Name;
         if (Name == Species) return SpeciesLabel;
         return CreatureDefinitions.Find(Species)?.Title == Name ? Loc.Xml("Creatures", Species, "title", Name) : Name;

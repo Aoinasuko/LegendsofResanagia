@@ -29,6 +29,24 @@ public partial class Item
 internal static partial class Discipline
 {
     public static IEnumerable<Formula> Spells(Game g) => g.Formulas.Where(f => f.Spell && f.Year <= g.Year);
+    internal static bool CanInscribe(Game g, string name, Kind kind) =>
+        kind != Kind.Scroll || !g.Formulas.Any(f => f.Name == name && f.Spell && !SharedEffects.Allows(f, EffectSource.Scroll));
+
+    // Some effects exist only on a physical medium. Only random workshop
+    // products get these variants. Orders and copies preserve the named spell.
+    internal static Formula Inscription(Game g, Formula original, EffectSource medium, int itemId)
+    {
+        var candidates = medium == EffectSource.Wand ? SharedEffects.WandOnly : SharedEffects.ScrollOnly;
+        if (candidates.Length == 0 || original.Effects.Length >= 3) return original;
+        var rng = ModApi.RandomFor(g, original.Id, itemId, (int)medium);
+        var extra = SharedEffects.Draw(rng, candidates.Where(id => Harmful(id) == original.Offensive), medium);
+        if (extra is not { } effect) return original;
+        string key = $"{original.Id}-{medium}-{itemId}";
+        var dose = original.Effects[0] with { Effect = effect, Seed = 0, Content = null };
+        var stamped = SharedEffects.Stamp(g, key, [dose])[0];
+        return original with { Id = key, Name = $"{original.Name}・{Flora.Label(effect)}",
+            Parent = original.Id, Effects = [.. original.Effects, stamped] };
+    }
     public static Formula? Spell(Game g, string name) =>
         g.Formulas.Find(f => f.Spell && f.Year <= g.Year && f.Name == name) ?? FixedFormulas.Spell(g, name);
     public static IEnumerable<Formula> Potions(Game g) => g.Formulas.Where(f => !f.Spell && f.Year <= g.Year);

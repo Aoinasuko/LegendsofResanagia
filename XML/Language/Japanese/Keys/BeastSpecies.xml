@@ -1,0 +1,15 @@
+<Language>
+  <Text key="Beast.Species">幻獣・{0}</Text>
+  <Text key="Beast.Origin">初出　{0}年　{1}</Text>
+  <Text key="Beast.Defensive">近づくと襲う</Text>
+  <Text key="Beast.Nest">巣の周りで暮らす</Text>
+  <Text key="Beast.Raider">集落を襲う</Text>
+  <Text key="Beast.Herd">群れで旅をする</Text>
+  <Text key="Beast.Nomad">単独で旅をする</Text>
+  <Text key="Beast.First">{0}で初めて{1}が目撃された。</Text>
+  <Text key="Beast.Quake">{0}の出現とともに、新種の{1}が現れた。</Text>
+  <Text key="Beast.History.Nest">その地に巣を構えた。</Text>
+  <Text key="Beast.History.Raider">集落を狙う習性があるという。</Text>
+  <Text key="Beast.History.Herd">{0}頭の群れで旅に出た。</Text>
+  <Text key="Beast.History.Nomad">一頭でどこへともなく旅立った。</Text>
+</Language>

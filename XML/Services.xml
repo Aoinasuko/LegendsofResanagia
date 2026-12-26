@@ -1,4 +1,4 @@
-<Services hearsay="3" investigation="20" lesson="8" appraisal="5" perLevel="5" extraLevels="10" certainty="80">
+<Services hearsay="3" investigation="20" lesson="8" appraisal="5" perLevel="5" extraLevels="10" certainty="80" flasia="15">
   <!-- 初期都市は常設。数値は小集落・スラム・通常都市の順。 -->
   <Lot id="Tavern" compact="66" slum="90" town="90"/>
   <Lot id="Magic" compact="45" slum="53" town="79"/>

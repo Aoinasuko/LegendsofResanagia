@@ -130,9 +130,6 @@ internal sealed partial class Adventure
             var guide = GuideAt(lookX, lookY);
             c.Print(102, 7, guide == null ? Loc.T("UI.Atlas.DrawAtlas.17") : Loc.T("UI.Atlas.DrawAtlas.18"), Sky);
             if (guide != null) c.Paragraph(102, 8, 31, guide, Gold, 2);
-            c.Paragraph(102, guide == null ? 8 : 10, 31, guide == null
-                ? Loc.T("UI.Atlas.DrawAtlas.19")
-                : Loc.T("UI.Atlas.DrawAtlas.20"), Paper, 6);
         }
         else
         {
@@ -148,11 +145,12 @@ internal sealed partial class Adventure
             {
                 int land = WorldGen.Landmass(g, lookX, lookY);
                 c.Print(102, 8, land < 0 ? Loc.T("UI.Atlas.DrawAtlas.23") : land == 0 ? Loc.T("UI.Atlas.DrawAtlas.24") : Loc.T("UI.Atlas.DrawAtlas.25"), Gold);
-                if (t0.Aquatic) c.Paragraph(102, 9, 30, Loc.T("UI.Atlas.DrawAtlas.26"), Sky, 6);
+                if (t0.Aquatic) c.Paragraph(102, 9, 30, Ui("Water"), Sky, 6);
                 else c.Print(102, 9, WorldGen.CanFound(g, lookX, lookY) ? Loc.T("UI.Atlas.DrawAtlas.27") : Loc.T("UI.Atlas.DrawAtlas.28"), Moss);
             }
         }
         if (sites.Count > 0) c.Print(102, 19, Loc.T(recallRequest == null ? "UI.Atlas.DrawAtlas.29" : "Recall.Visited"), Gold);
+        for (int y = 3; y < 35; y++) c.Put(100, y, '│', Faint);
         int y0 = 20, index = 0;
         foreach (var s in AtlasSites(sites))
         {
@@ -166,8 +164,7 @@ internal sealed partial class Adventure
         for (int i = first; i < Math.Min(first + 10, Biomes.Length); i++)
             c.Print(3 + (i - first) * 13, 36, Grid.Cut(MapGlyphs[i] + " " + Biomes[i], 12), Tints[i]);
         c.Print(3, 37, Loc.T("UI.Atlas.DrawAtlas.31"), Dim);
-        c.Print(3, 39, Loc.T("UI.Atlas.DrawAtlas.32"), Paper);
-        c.Print(3, 40, recallRequest != null ? Loc.T("Recall.Controls") : P.Z == 0 ? Loc.T("UI.Atlas.DrawAtlas.33") :
-            Loc.T("UI.Atlas.DrawAtlas.34"), Aqua);
+        c.Print(2, 43, recallRequest != null ? Loc.T("Recall.Controls") :
+            Ui("Map") + "  " + Ui(P.Z == 0 ? "Walk" : "Return") + "  " + Ui("Back"), Aqua);
     }
 }

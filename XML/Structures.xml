@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Structures quota="81" dungeonMin="10" dungeonMax="20">
+<Structures quota="81" dungeonMin="10" dungeonMax="20" dungeonDoorChance="60" lockedDoorChance="25" flasiaRolls="100" flasiaChance="60">
   <!-- 生成命令は各階で順番に循環。最初に基本構造を作り、必要なら部屋や通路を追加する。 -->
   <Generator id="stairs"><Floor code="Tower" /></Generator>
   <Generator id="fort"><Floor code="Maze" /></Generator>
@@ -158,6 +158,41 @@
     <Form id="goblinForge" name="ゴブリンの鍛冶場" motif="3" mountainside="Goblin" guards="ゴブリンの錬金術師 ゴブリンの罠師 ゴブリンの衛兵 ゴブリンの魔術師" generator="forgeHalls" depth="shaft" />
     <Form id="thievesVault" name="盗賊の隠し蔵" motif="4" mountainside="Bandit" guards="人間の盗賊 人間の暗殺者" generator="cacheVaults" />
     <Form id="banditGrotto" name="山賊の岩屋" motif="0" mountainside="Bandit" guards="人間の盗賊 人間の傭兵 人間の狩人" generator="banditRooms" depth="shaft" />
+  </Family>
+  <!-- フラシア。通常の歴史・探索隊から外し、地殻変動時にだけ出現させる。 -->
+  <Depth id="flasiaBelow" bands="6:3-4 3:5-6 1:7-9" />
+  <Depth id="flasiaAbove" bands="6:3-5 3:6-7 1:8-10" />
+  <Generator id="flasiaFissure">
+    <Floor code="Cavern; Room 0 0 4 1; Join -5 -4; Join 5 4" />
+    <Floor code="Cavern; Room -2 -2 1 2; Room 2 2 1 2; Join 0 4" />
+    <Floor code="Maze; Room -3 0 1 3; Room 3 0 1 3; Room 0 0 3 1" />
+  </Generator>
+  <Generator id="flasiaOratory">
+    <Floor code="DenseMaze; Room 0 0 1 4; Room 0 -3 4 1" />
+    <Floor code="Maze; Room 0 0 2 2; Join -5 4; Join 5 -4" />
+    <Floor code="DenseMaze; Room -4 0 1 3; Room 4 0 1 3; Room 0 3 4 1" />
+  </Generator>
+  <Generator id="flasiaSpire">
+    <Floor code="Tower; Room -3 -2 2 1; Room 3 2 2 1" />
+    <Floor code="Tower; Room 3 -2 2 1; Room -3 2 2 1" />
+    <Floor code="Tower; Room 0 0 1 4; Room 0 0 5 1" />
+  </Generator>
+  <Generator id="flasiaRedoubt">
+    <Floor code="Maze; Room 0 -2 5 1; Room 0 2 5 1" />
+    <Floor code="DenseMaze; Room -4 -3 1 1; Room 4 -3 1 1; Room -4 3 1 1; Room 4 3 1 1" />
+    <Floor code="DenseMaze; Room 0 0 3 2; Join -5 0; Join 5 0" />
+  </Generator>
+  <Family layout="Cave" kind="Dungeon" generator="flasiaFissure" depth="flasiaBelow" minLevel="1" maxLevel="200" biomes="*">
+    <Form id="flasiaCave" name="裂け目の洞窟" motif="3" flasia="Cave" />
+  </Family>
+  <Family layout="Hall" kind="Dungeon" generator="flasiaOratory" depth="flasiaBelow" minLevel="1" maxLevel="200" biomes="*">
+    <Form id="flasiaRuin" name="祈りの遺跡" motif="1" flasia="Ruin" />
+  </Family>
+  <Family layout="Tower" kind="Tower" generator="flasiaSpire" depth="flasiaAbove" minLevel="1" maxLevel="200" biomes="*">
+    <Form id="flasiaTower" name="螺旋の塔" motif="4" flasia="Tower" />
+  </Family>
+  <Family layout="Keep" kind="Fort" generator="flasiaRedoubt" depth="flasiaBelow" minLevel="1" maxLevel="200" biomes="*">
+    <Form id="flasiaFort" name="四隅の砦" motif="2" flasia="Fort" />
   </Family>
   <Landmark project="Tower" form="tower0" aspect="1" depth="study" />
   <Landmark project="Observatory" form="tower1" aspect="1" depth="observatory" />

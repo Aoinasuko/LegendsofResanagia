@@ -1,3 +1,17 @@
 <EnemySkills range="6" cost="3" cooldownMin="3" cooldownMax="6" skipChanceDenominator="3">
-  <Skill id="不死のブレス" range="6" cooldownMin="4" cooldownMax="4"/>
+  <Skill id="生滅のブレス" range="6" cost="0" breath="true" effect="SoulBurn" power="7" powerMax="11" cooldownMin="4" cooldownMax="4"/>
+  <Skill id="火炎のブレス" shape="Cone" range="6" radius="3" attack="灼熱の息" power="7" cost="0" score="55"/>
+  <Skill id="氷結のブレス" shape="Cone" range="6" radius="3" attack="凍傷の息" power="7" cost="0" score="55"/>
+  <Skill id="雷鳴のブレス" shape="Cone" range="7" radius="2" attack="電撃" power="8" effect="Stun" effectPower="2" chance="20" cost="0" score="55"/>
+  <Skill id="腐食のブレス" shape="Cone" range="5" radius="3" attack="革を蝕む霧" power="5" cost="0" score="55"/>
+  <Skill id="毒の胞子" shape="Burst" self="true" range="2" radius="2" attack="毒" power="3" cost="0"/>
+  <Skill id="眠りの粉" shape="Burst" self="true" range="2" radius="2" effect="Sleep" power="3" cost="0"/>
+  <Skill id="氷の槍" shape="Ray" range="8" attack="氷結" power="5" magic="true" cost="4"/>
+  <Skill id="火の玉" shape="Projectile" range="8" radius="1" attack="火炎" power="6" magic="true" cost="5"/>
+  <Skill id="聖なる光" shape="Burst" range="5" radius="1" attack="神聖" power="6" magic="true" cost="5"/>
+  <Skill id="精神の矢" shape="Projectile" range="7" attack="精神" power="4" magic="true"/>
+  <Skill id="混沌の霧" shape="Burst" range="5" radius="2" attack="混沌" effect="Confuse" effectPower="3" chance="30" power="3" magic="true" cost="5"/>
+  <Skill id="影縫い" shape="Projectile" range="5" effect="Paralysis" power="2" magic="true" cost="4"/>
+  <Skill id="癒やしの光" self="true" hurt="true" effect="Heal" power="5" magic="true" cost="4" score="85"/>
+  <Skill id="石化の視線" range="5" attack="石化の視線" power="3" cost="0"/>
 </EnemySkills>

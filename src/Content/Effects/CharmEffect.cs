@@ -96,7 +96,7 @@ public static partial class Sim
                     int x = p.X + s.X, y = p.Y + s.Y;
                     if (!g.Inside(x, y, p.Z)) return false;
                     var tile = g.At(x, y, p.Z);
-                    return tile.Walkable && !tile.Aquatic && tile.Terrain != Terrain.Lava &&
+                    return tile.Passable && !tile.Aquatic && tile.Terrain != Terrain.Lava &&
                         (p.Z == 0 || WaterPassage(g.At(p.X, p.Y, p.Z), tile)) && g.Occupant(x, y, p.Z) == null;
                 }).ToArray();
                 if (steps.Length > 0)

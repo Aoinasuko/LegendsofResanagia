@@ -1,0 +1,11 @@
+<Language>
+  <Text key="Request.Flasia.Type">攻略</Text>
+  <Text key="Request.Flasia.Unreached">最奥未踏</Text>
+  <Text key="Request.Flasia.Reached">最奥到達</Text>
+  <Text key="Request.Flasia.Guarding">守り手未討伐</Text>
+  <Text key="Request.Flasia.Defeated">守り手討伐済</Text>
+  <Text key="Request.Flasia.Clue">フラシア Lv{0}　最奥 {1}　入口 {2}</Text>
+  <Text key="Request.Flasia.Arrived">{0}の最奥、{1}に着いた。</Text>
+  <Text key="Request.Flasia.Slain">{0}の守り手を討った。</Text>
+  <Text key="Request.Flasia.Lost">{0}の守り手は他の者に討たれた。</Text>
+</Language>

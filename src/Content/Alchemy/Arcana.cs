@@ -18,6 +18,8 @@ internal static class Arcana
         Essence.Heal or Essence.Food => "治癒",
         Essence.Mana => "魔力吸収",
         Essence.Antidote => "浄化の光",
+        Essence.BreakCurse => "解呪",
+        Essence.Purify => "浄化",
         Essence.Light => "灯明",
         Essence.Ward => "守護",
         Essence.Poison => "毒",
@@ -97,7 +99,7 @@ internal static class Arcana
         if (caster == g.Player ? !Sim.CanSee(g, x, y, z) : !Sim.Clear(g, caster.X, caster.Y, x, y, z))
             return aim.Fail(Loc.T("Log.Arcana.Trace.02"));
         var tile = g.At(x, y, z);
-        if (tile.Terrain is Terrain.Wall or Terrain.Rock) return aim.Fail(Loc.T("Log.Arcana.Trace.03"));
+        if (tile.Opaque) return aim.Fail(Loc.T("Log.Arcana.Trace.03"));
         if (!f.Spell && !Discipline.CanThrow(g, f, x, y) ||
             f.Form == Shape.罠 && (!tile.Walkable || tile.Aquatic || tile.Terrain is Terrain.Lava or Terrain.Water or Terrain.Oasis))
             return aim.Fail(Loc.T("Log.Arcana.Trace.04"));
@@ -116,7 +118,7 @@ internal static class Arcana
                 foreach (var (cx, cy) in Sim.Line(caster.X, caster.Y, tx, ty))
                 {
                     if (caster.Distance(cx, cy) > f.Range || !g.Inside(cx, cy, z) ||
-                        g.At(cx, cy, z).Terrain is Terrain.Wall or Terrain.Rock) break;
+                        g.At(cx, cy, z).Opaque) break;
                     aim.Cells.Add((cx, cy));
                     aim.Path.Add((cx, cy));
                     if (At(cx, cy) is not { } body) continue;
@@ -136,7 +138,7 @@ internal static class Arcana
             {
                 int cx = aim.X + dx, cy = aim.Y + dy;
                 if (SpellShapes.Contains(g, f, dx, dy) && g.Inside(cx, cy, z) && Sim.Clear(g, aim.X, aim.Y, cx, cy, z) &&
-                    g.At(cx, cy, z).Terrain is not (Terrain.Wall or Terrain.Rock)) aim.Cells.Add((cx, cy));
+                    !g.At(cx, cy, z).Opaque) aim.Cells.Add((cx, cy));
             }
         if (f.Radius > 0 || Ground(f) || Centered(f))
         {
@@ -215,8 +217,9 @@ internal static class Arcana
 
         if (witnessed)
         {
-            string action = Ground(f) ? f.Form == Shape.罠 ? "罠を仕掛けた。" : "霧が広がった。" : $"対象 {aim.Targets.Count} 体";
-            g.Log(Loc.T("Log.Arcana.CastAt.06", (player ? Loc.T("Log.Arcana.CastAt.04") : caster.DisplayName(g)), f.Name, action));
+            string key = Ground(f) ? f.Form == Shape.罠 ? "Battle.SetTrap" : "Battle.Mist" : "Battle.Cast";
+            g.Log(Loc.T(key, player ? Loc.T("Log.Arcana.CastAt.04") : caster.DisplayName(g), f.Name),
+                !player && aim.Targets.Contains(g.Player) ? LogTone.Danger : LogTone.Normal);
         }
         // Traps and mists let the field handle first contact. Other shapes
         // apply now, with only the dwell condition left for later turns.

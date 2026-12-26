@@ -22,7 +22,7 @@ internal static class Creations
     internal static string StyleName(BuildingPlan style) => Loc.Xml("Furniture", style.Id, "name", style.Name);
 
     internal static bool Allowed(ItemDef def) =>
-        def.Kind is not (Kind.Blood or Kind.Gold or Kind.Journal) && def.Id != "blankScroll";
+        def.Kind is not (Kind.Blood or Kind.Gold or Kind.Journal) && def.Effect != "白紙";
 
     internal static bool Suitable(Game g, Item item, ItemDef def) =>
         item.BaseId == def.Id && item.Kind == def.Kind && item.NameKnown && item.Rarity != Rarity.Unique &&

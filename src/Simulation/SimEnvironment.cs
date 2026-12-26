@@ -4,6 +4,10 @@ public partial class Game
 {
     // Keys are tile indices. Only recently picked plants need saved state.
     public Dictionary<long, long> Regrows = [];
+
+    // Player actions normally happen just before their world tick. Currents
+    // and NPC actions happen within it. This flag belongs to the call stack.
+    internal bool InWorldTick;
 }
 
 public static partial class Sim
@@ -74,7 +78,7 @@ public static partial class Sim
         foreach (var (cx, cy) in Line(x, y, toX, toY))
         {
             if (cx == toX && cy == toY) return true;
-            if (g.At(cx, cy, z).Terrain is Terrain.Wall or Terrain.Rock) return false;
+            if (g.At(cx, cy, z).Opaque) return false;
         }
         return true;
     }
@@ -128,6 +132,13 @@ public static partial class Sim
     // the next world tick, including a landing on a different floor.
     internal static void Arrive(Game g, Actor a)
     {
+        var tile = g.At(a.X, a.Y, a.Z);
+        if (a.Alive) WaterContact(g, a, tile);
+        if (a.Alive && tile is { Terrain: Terrain.Lava, BridgeMaterial: null } lava)
+        {
+            LavaContact(g, a, lava);
+            if (!a.Alive) return;
+        }
         if (a.Alive && a.Burning > 0 && g.At(a.X, a.Y, a.Z).Rope is { } rope)
         {
             FlameContact(g, a.X, a.Y, a.Z);
@@ -139,6 +150,7 @@ public static partial class Sim
             g.ChartSurroundings();
             CreatureLore.ObserveVisible(g);
             Errands.Arrived(g);
+            Flasias.Warn(g);
         }
         else if (a.Distance(g.Player) <= 20) CreatureLore.Observe(g, a);
         if (a.Alive && a.Z == 0 && !g.At(a.X, a.Y).Aquatic) Farming.Contact(g, a);
@@ -150,6 +162,7 @@ public static partial class Sim
     {
         if (fall > 0 && !CanFly(a) && !a.Passives.Contains("Feather"))
         {
+            if (Witnessed(g, null, a)) Afflicted(g, a, "Fell");
             ExposeGear(g, a, Hazard.Impact, fall * 4);
             fall = Math.Max(1, (fall * (100 - Talents.Cushion(a)) + 50) / 100);
             Talents.Train(g, a, Talent.受け身);
@@ -181,6 +194,7 @@ public static partial class Sim
         if (p.Z != 0 && !WaterPassage(g.At(p.X, p.Y, p.Z), tile)) return false;
         if (tile.Open) return Fall(g, x, y);
         if (!tile.Walkable) return false;
+        if (tile.ClosedDoor) return Doors.Toggle(g, x, y, picking: false);
         int oldX = p.X, oldY = p.Y, oldZ = p.Z;
         Actor? block = g.Occupant(x, y, p.Z);
         if (block is not { Hostile: true } && CharmStalls(g, p)) return true;
@@ -218,9 +232,9 @@ public static partial class Sim
             if (site.ClanId != "") g.Log(Strongholds.Note(site).TrimEnd());
         }
         if (tile.Up || tile.Down)
-            g.Log(Loc.T(tile.Rope == null ? "Log.SimEnvironment.EnterTile.02" : "Daily.RopeHere") +
-                (tile.Up ? Loc.T("Log.SimEnvironment.EnterTile.03") : "") +
-                (tile.Down ? Loc.T("Log.SimEnvironment.EnterTile.04") : ""));
+            g.Log(Loc.T(tile.Rope != null ? "Daily.RopeHere" :
+                tile.Up && tile.Down ? "Log.SimEnvironment.EnterTile.02" :
+                tile.Up ? "Log.SimEnvironment.EnterTile.03" : "Log.SimEnvironment.EnterTile.04"));
         if (tile.ShelfId != 0) g.Log(Loc.T("Log.SimEnvironment.EnterTile.05"));
         else if (g.Ground.Find(i => p.Distance(i.X, i.Y, i.Z) == 0) is { } item) g.Log(Loc.T("Log.SimEnvironment.EnterTile.06", item.Label));
         Roads.Notice(g);
@@ -272,15 +286,16 @@ public static partial class Sim
     static void Environment(Game g, Actor a)
     {
         Tile tile = g.At(a.X, a.Y, a.Z);
+        WaterContact(g, a, tile);
         Breathe(g, a, tile);
         if (a.Alive && a.Z == 0 && g.Turn % Game.TurnsPerHour == 0) Farming.EmitSpores(g, a);
         if (!a.Alive) return;
-        if (tile.Terrain == Terrain.Lava)
+        if (tile is { Terrain: Terrain.Lava, BridgeMaterial: null })
         {
-            ExposeGear(g, a, Hazard.Fire, 40);
-            if (a.MaxTemp < 100) Harm(g, Originator(g, tile.Flood?.Owner), a, 1, 8, "溶岩", "火炎");
+            LavaContact(g, a, tile);
+            return;
         }
-        if (!a.Alive || a.MaxTemp >= 100 || (!Ally(a) && tile.SiteId == a.SiteId)) return;
+        if (a.MaxTemp >= 100 || (!Ally(a) && tile.SiteId == a.SiteId)) return;
         var (cold, heat) = ThermalStress(g, a);
         if (Math.Max(cold, heat) <= 0) { a.Exposure = Math.Max(0, a.Exposure - 3); return; }
         if (a.Exposure == 0 && a == g.Player)
@@ -300,6 +315,7 @@ public static partial class Sim
         Ailments(g, a);
         if (!a.Alive) return;
         if (a.Cooldown > 0) a.Cooldown--;
+        if (a != g.Player && a.GuardTurns > 0) a.GuardTurns = MartialArts.Guarding(a) ? a.GuardTurns - 1 : 0;
         if (a.Alert > 0) a.Alert--;
         if (a.Torch > 0 && --a.Torch == 0 && a == g.Player && Wonders.EternalRadius(a) == 0)
             g.Log(Loc.T("Log.SimEnvironment.Metabolize.01"));
@@ -314,8 +330,10 @@ public static partial class Sim
         if (!a.Alive) return;
         if (g.HungerTick && (a.Diet != Diet.None || a == g.Player))
         {
+            int before = a.Hunger;
             a.Hunger = Math.Max(0, a.Hunger - 1 - AnatomyRules.MissingPair(a, BodySlot.Stomach, BodySlot.Gut));
-            if (a.Hunger == 20 && a == g.Player) g.Log(Loc.T("Log.SimEnvironment.Metabolize.02"));
+            if (before > 20 && a.Hunger <= 20 && a == g.Player) g.Log(Loc.T("Log.SimEnvironment.Metabolize.02"));
+            if (before > 0 && a.Hunger == 0 && Ally(a)) Afflicted(g, a, "Starving");
             if (a.Hunger == 0) Harm(g, null, a, 1, 2, "飢餓", impact: false);
             if (a != g.Player && (!a.Companion || Family.Child(a)) && a.Diet == Diet.Omnivore && a.Hunger < 40)
                 a.Hunger = a.Role == Role.Captive ? 50 : 100;
@@ -342,6 +360,14 @@ public static partial class Sim
     static void TickWorld(Game g, bool plannedSleep, bool inn)
     {
         if (!g.Player.Alive) return;
+        bool previous = g.InWorldTick;
+        g.InWorldTick = true;
+        try { AdvanceWorld(g, plannedSleep, inn); }
+        finally { g.InWorldTick = previous; }
+    }
+
+    static void AdvanceWorld(Game g, bool plannedSleep, bool inn)
+    {
         Farming.Observe(g);
         g.Turn++;
         if (ModHooks.Active) ModHooks.Start(g);
@@ -360,6 +386,7 @@ public static partial class Sim
             Markets.Day(g);
             Roads.Day(g);
             Guilds.Advance(g);
+            Flasias.Renew(g);
             Errands.Refresh(g);
             if (ModHooks.Active) ModHooks.Day(g);
             foreach (long id in g.Regrows.Where(p => p.Value <= g.Turn).Select(p => p.Key).ToArray())
@@ -367,6 +394,7 @@ public static partial class Sim
             foreach (long id in g.Campfires.Where(p => p.Value <= g.Turn).Select(p => p.Key).ToArray())
                 g.Campfires.Remove(id);
         }
+        Flasias.Warn(g);
         AdvanceFlow(g);
         Sim.TickEchoes(g);
         Discipline.Tick(g);
@@ -382,7 +410,9 @@ public static partial class Sim
             Justice.ResolveRaids(g);
             if (g.Turn % 64 == 0) g.TrimTerrain();
         }
+        if (g.Player.GuardTurns > 0) g.Player.GuardTurns = MartialArts.Guarding(g.Player) ? g.Player.GuardTurns - 1 : 0;
         if (g.Player.DivineWrath > 0 && --g.Player.DivineWrath == 0) g.Log(Loc.T("Faith.End"));
+        Doors.StoreHours(g);
         if (ModHooks.Active) ModHooks.End(g);
         if (!plannedSleep && g.Player.Rest == Actor.MaxRest) g.Player.Sleep = 0;
     }

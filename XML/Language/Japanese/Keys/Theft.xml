@@ -5,7 +5,7 @@
   <Text key="Skills.NoSpell">未習得</Text>
   <Text key="Skills.Hint">[Tab] 魔法・技能の切替    フィールドの [N] で全技能の熟練度を確認</Text>
   <Text key="Theft.Name">窃盗</Text>
-  <Text key="Theft.Title">窃盗 Lv {0}    /    相手か場所を選ぶ</Text>
+  <Text key="Theft.Title">窃盗 Lv {0}</Text>
   <Text key="Theft.Items">窃盗    /    {0}</Text>
   <Text key="Theft.Help">足元か隣の品物・店の作業台・相手の持ち物や装備を盗む。&#10;筋力が高いほど重い品を盗める。窃盗技能で発覚しにくくなる。</Text>
   <Text key="Theft.Limit">盗める重さ    {0} まで</Text>
@@ -14,10 +14,10 @@
   <Text key="Theft.Bag">所持</Text>
   <Text key="Theft.Ground">地面</Text>
   <Text key="Theft.Shelf">商品棚</Text>
-  <Text key="Theft.Empty">手の届く品がない。</Text>
+  <Text key="Theft.Empty">手の届く所に盗める品がない。</Text>
   <Text key="Theft.Gone">もう手が届かない。</Text>
-  <Text key="Theft.Heavy">重すぎる。{0} まで。</Text>
+  <Text key="Theft.Heavy">重すぎる。盗めるのは{0}までだ。</Text>
   <Text key="Theft.Taken">{0}を盗んだ。</Text>
-  <Text key="Theft.Seen">{0}に見つかった。目撃者 {1} 人。</Text>
-  <Text key="Theft.Alarm">衛兵が{0}人、追ってきた！</Text>
+  <Text key="Theft.Seen">{0}に見つかった！ {1}人が見ていた。</Text>
+  <Text key="Theft.Alarm">衛兵が{0}人、追ってくる！</Text>
 </Language>

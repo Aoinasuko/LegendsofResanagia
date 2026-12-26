@@ -26,7 +26,7 @@
   <Text key="Settings.Music">Music</Text>
   <Text key="Settings.Music.Help">Play MIDI music for the current scene.</Text>
   <Text key="Settings.Music.Volume">Music volume</Text>
-  <Text key="Settings.Music.Volume.Help">Enter cycles from 10% to 100% in steps of 10%.</Text>
+  <Text key="Settings.Music.Volume.Help">10–100% in steps of 10%.</Text>
   <Text key="Settings.Music.Unavailable">No playable tracks. Check your MIDI output and Sound folder.</Text>
   <Text key="Settings.Restart">Restart to apply the language change.</Text>
   <Text key="Save.ContentOrder">Content mismatch. Saved [{0}] Current [{1}]</Text>

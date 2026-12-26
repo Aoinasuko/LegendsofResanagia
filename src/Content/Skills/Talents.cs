@@ -42,8 +42,7 @@ internal static class Talents
         int chance = SpellChance(caster, name);
         bool hit = chance == 100 || g.Roll(100) < chance;
         TrainSpell(g, caster, name);
-        if (!hit && witnessed) g.Log(Loc.T("Log.Talents.AimSpell.01", name) +
-            (CreatureLore.Certain(g, caster) ? Loc.T("Log.Talents.AimSpell.02", chance) : ""));
+        if (!hit && witnessed) g.Log(Loc.T("Log.Talents.AimSpell.01", Loc.Label(name)));
         return hit;
     }
 

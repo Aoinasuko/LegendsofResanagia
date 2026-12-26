@@ -5,7 +5,7 @@
   <Text key="Skills.NoSpell">No known spells</Text>
   <Text key="Skills.Hint">[Tab] Magic / skills    Use [N] in the field to view all proficiencies</Text>
   <Text key="Theft.Name">Theft</Text>
-  <Text key="Theft.Title">Theft Lv {0}    /    Choose a target or a location</Text>
+  <Text key="Theft.Title">Theft Lv {0}</Text>
   <Text key="Theft.Items">Theft    /    {0}</Text>
   <Text key="Theft.Help">Steal a nearby item, shop workbench, possession or piece of worn gear.&#10;Strength raises the weight limit. Theft skill lowers the chance of being noticed.</Text>
   <Text key="Theft.Limit">Weight limit    {0}</Text>

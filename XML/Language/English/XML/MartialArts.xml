@@ -1,0 +1,11 @@
+<Language>
+  <Def id="schools" prefixes="Hazy Moon|Evening Calm|Egret|Crimson Lotus|Sky Wolf|Heat Haze|Gale|Lion|Swallow|White Night|Silver Wolf|Blossom|Green Leaf|Falling Leaf|Thin Ice|Windmill|Iron|Stardust|Cicada|Cloud Sea|Still Water|Silver|Dawn|Obsidian|Asura|Grosbeak|Waning Moon|Golden|Flame|Cherry|Mirage|Dragon Scale|Fleeting|Spring Thunder|Echo|Mountain|Daybreak|Thunder|Dust|Spark|Dragonbone|Falcon|Jade|Beast King|Blue Sky|Ocean|Full Moon|Midnight|Thorn|Snowflake|Swift|Star River|Distant|Stormcloud|Panther|Silent|Hero|Wraith|Drizzle|Rainbow|Boulder|Solar|Steel|Eagle" />
+  <Def id="Sweep" endings="Whirl|Circle|Eightfold Gale|Surge|Reel|Wheel" />
+  <Def id="Flurry" endings="Barrage|Dance|Shower|Pursuit|Flutter|Fury" />
+  <Def id="Strike" endings="Flash|Bladewind|Cleave|Cut|Downstroke|Slash" />
+  <Def id="Wave" endings="Flying Edge|Windcutter|Far Strike|Sword Arc|Crescent|Windblade" />
+  <Def id="Guard" endings="Bastion|Bulwark|Stance|Greatshield|Resolve|Ward" />
+  <Def id="Breath" endings="Roar|Breath|Sigh|Twister|Cry|Dragonbreath" />
+  <Def id="Pierce" endings="Lance|Skewer|Piercer|Meteor|Rush|Thrust" />
+  <Def id="Bash" endings="Slam|Charge|Breaker|Siege|Shove|Ram" />
+</Language>

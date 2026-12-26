@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Text key="ItemPage.Reads">（残り{0}回）</Text>
-  <Text key="ItemPage.Rank">レアリティ: {0}  レベル: {1}</Text>
-  <Text key="ItemPage.Price">$ {0} G   重量: {1}</Text>
-  <Text key="ItemPage.Condition">耐久: {0}/100</Text>
-  <Text key="ItemPage.Attack">攻撃力: {0}</Text>
-  <Text key="ItemPage.Defense">防御力: {0}</Text>
-  <Text key="ItemPage.Hunger">空腹度回復: {0}</Text>
+  <Text key="ItemPage.Rank">{0}  Lv {1}</Text>
+  <Text key="ItemPage.Price">{0} G  重量 {1}</Text>
+  <Text key="ItemPage.Condition">耐久 {0}/100</Text>
+  <Text key="ItemPage.Attack">攻撃力 {0}</Text>
+  <Text key="ItemPage.Defense">防御力 {0}</Text>
+  <Text key="ItemPage.Hunger">空腹度回復 {0}</Text>
   <Text key="ItemPage.Type">それは{0}だ。</Text>
-  <Text key="ItemPage.OneHand">それは片手持ちの武器だ。</Text>
-  <Text key="ItemPage.TwoHands">それは両手持ちの武器だ。</Text>
+  <Text key="ItemPage.OneHand">片手</Text>
+  <Text key="ItemPage.TwoHands">両手</Text>
   <Text key="ItemPage.Armor">それは{0}に装備する防具だ。</Text>
   <Text key="ItemPage.Coin">それは金貨だ。</Text>
   <Text key="ItemPage.Furniture">それは品物をしまえる家具だ。</Text>
-  <Text key="ItemPage.Material">材質: {0}</Text>
+  <Text key="ItemPage.Material">それは{0}で出来ている。</Text>
   <Text key="ItemPage.Burns">それは火炎で燃える。</Text>
   <Text key="ItemPage.Fireproof">それは火炎で破壊されない。</Text>
   <Text key="ItemPage.ColdWeak">それは冷気で変質する。</Text>
@@ -25,13 +25,13 @@
   <Text key="ItemPage.Conducts">それは電気を通す。</Text>
   <Text key="ItemPage.Insulator">それは電気を通さない。</Text>
   <Text key="ItemPage.Unknown">それはまだ完全には判明していない。</Text>
-  <Text key="ItemPage.Strike">【攻撃性能】</Text>
-  <Text key="ItemPage.Equipped">【装備時効果】</Text>
-  <Text key="ItemPage.Read">【読書時効果】</Text>
-  <Text key="ItemPage.Use">【使用時効果】</Text>
+  <Text key="ItemPage.Strike">【攻撃時】</Text>
+  <Text key="ItemPage.Equipped">【装備中】</Text>
+  <Text key="ItemPage.Read">【読書時】</Text>
+  <Text key="ItemPage.Use">【使用時】</Text>
   <Text key="ItemPage.Linger">【滞在時効果】</Text>
-  <Text key="ItemPage.Eat">【食事時効果】</Text>
-  <Text key="ItemPage.Storage">【収納時効果】</Text>
+  <Text key="ItemPage.Eat">【食べたとき】</Text>
+  <Text key="ItemPage.Storage">【収納時】</Text>
   <Text key="ItemPage.Plant">【植物の知識】</Text>
   <Text key="ItemPage.Power">強度{0}の{1}</Text>
   <Text key="ItemPage.Shoot">強度{0}の射撃を行う。</Text>
@@ -49,4 +49,35 @@
   <Text key="ItemPage.Research">原典: {0}　{1}（{2}）</Text>
   <Text key="ItemPage.Recipe">製法: {0}</Text>
   <Text key="ItemPage.History">歴史:</Text>
+  <Text key="ItemPage.Basic">【基本情報】</Text>
+  <Text key="ItemPage.Worn">それは{0}に装備する{1}だ。</Text>
+  <Text key="ItemPage.ShieldArm">片腕</Text>
+  <Text key="ItemPage.Bench">それは作業台として使う家具だ。</Text>
+  <Text key="ItemPage.Rope">それは崖や穴に垂らす道具だ。</Text>
+  <Text key="ItemPage.Torch">それは周囲を照らす道具だ。</Text>
+  <Text key="ItemPage.BothProof">それは火炎と冷気で破壊されない。</Text>
+  <Text key="ItemPage.Resistance">{0}耐性</Text>
+  <Text key="ItemPage.SkillSuffix">技能</Text>
+  <Text key="ItemPage.Cold">冷気</Text>
+  <Text key="ItemPage.Intellect">知性</Text>
+  <Text key="ItemPage.Local">【装備中・局所耐性】</Text>
+  <Text key="ItemPage.Nutrition">= 栄養価 =</Text>
+  <Text key="ItemPage.Raw">生食で食中毒の恐れがある。</Text>
+  <Text key="ItemPage.Human">人肉は調理しても食中毒の恐れがある。</Text>
+  <Text key="ItemPage.Toxic">毒  強度{0}</Text>
+  <Text key="ItemPage.CookSafe">加熱すれば毒が消える。</Text>
+  <Text key="ItemPage.Light">明かり +{0}ターン</Text>
+  <Text key="ItemPage.Descend">隣の穴や崖から最大{0}階下まで降りられる。&#10;設置後は何度でも上り下りできる。</Text>
+  <Text key="ItemPage.Burn">【燃えた時】</Text>
+  <Text key="ItemPage.RopeBurns">ロープが消え、つかまっていた生物は落下する。</Text>
+  <Text key="ItemPage.Potion">【薬の性質】</Text>
+  <Text key="ItemPage.Thrown">投擲時は自分・仲間も対象。</Text>
+  <Text key="ItemPage.Healing">全体HP +{0}
+全身 各部位 +{1}　部位 +{0}　傷 +{2}</Text>
+  <Text key="ItemPage.Cleanse">体内の毒を最大{0}減らす。残った毒は消えない。</Text>
+  <Text key="ItemPage.AntidoteHeal">治癒  強度{0}&#10;全体HPを{1}回復し、傷を癒す。</Text>
+  <Text key="ItemPage.Mana">自分のMPを{0}回復する。</Text>
+  <Text key="ItemPage.Poison">毒への耐性に応じて体内の毒が{0}増える。</Text>
+  <Text key="ItemPage.Impact">命中した相手に{0}属性の追加攻撃を与える。</Text>
+  <Text key="ItemPage.CoatHits">塗布  残り{0}回</Text>
 </Language>

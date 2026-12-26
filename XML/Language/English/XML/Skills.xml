@@ -28,6 +28,8 @@
   <Def id="鑑定" name="Identify" />
   <Def id="灯明" name="Light" />
   <Def id="帰還" name="Recall" />
+  <Def id="解呪" name="Remove Curse" />
+  <Def id="浄化" name="Purification" />
   <Def id="灼熱の息" name="Searing Breath" />
   <Def id="腐炎" name="Corrosive Flame" />
   <Def id="氷結" name="Frost" />

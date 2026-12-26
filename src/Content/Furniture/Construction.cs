@@ -335,6 +335,11 @@ internal static class Construction
                 BuildingKind.Door => Terrain.Door,
                 _ => Terrain.Floor
             };
+            if (plan.Kind == BuildingKind.Door)
+            {
+                tile.DoorOpen = tile.DoorLocked = false;
+                tile.DoorShopId = 0;
+            }
             g.Furnishings[key] = work;
             if (plan.Light > 0) g.Sconces.Add(key);
             else g.Sconces.Remove(key);
@@ -374,7 +379,7 @@ internal static class Construction
         if (salvage > 0)
         {
             var part = Workshop.Parts[f.MaterialId];
-            for (int i = 0; i < salvage; i++) g.Player.Bag.Add(part.Create(g));
+            for (int i = 0; i < salvage; i++) g.Player.ReceiveItem(part.Create(g));
             message += Loc.T("Log.Construction.Dismantle.03", part.Name, salvage);
         }
         g.Log(message);
@@ -448,7 +453,7 @@ internal static class Construction
         if (!Reach(g, rack) || rack.Plan.Kind != BuildingKind.Rack || !rack.Suits.TryGetValue(slot, out var item)) return false;
         if (!Society.CanCarry(g.Player, [item])) return Fail(g, Inventory.Full);
         rack.Suits.Remove(slot);
-        g.Player.Bag.Add(item);
+        g.Player.ReceiveItem(item);
         g.Log(Loc.T("Log.Construction.Take.01", item.Label));
         return true;
     }
@@ -458,6 +463,8 @@ internal static class Construction
         var p = g.Player;
         if (!Reach(g, rack) || rack.Plan.Kind != BuildingKind.Rack) return false;
         if (rack.Suits.Count == 0 && Slots.All(s => Gear.At(p, s) == null)) return Fail(g, Loc.T("Log.Construction.Swap.01"));
+        foreach (var slot in Slots)
+            if (Gear.At(p, slot) is { Cursed: true } bound) return Fail(g, EquipmentCurse.Blocked(bound));
         if (rack.Suits.TryGetValue(WearSlot.Shield, out var shield) &&
             Hands.Conflict(p, WearSlot.Shield, shield) is { } reason) return Fail(g, reason);
         if (rack.Suits.Values.Any(i => i.Durability <= 0 || !Wearable(i)))
@@ -470,7 +477,11 @@ internal static class Construction
             var next = rack.Suits.GetValueOrDefault(slot);
             Gear.Set(p, slot, next);
             if (old != null) removed.Add((slot, old));
-            if (next != null) equipped.Add((slot, next));
+            if (next != null)
+            {
+                p.RecordAcquisition(next);
+                equipped.Add((slot, next));
+            }
             if (old == null) rack.Suits.Remove(slot);
             else rack.Suits[slot] = old;
         }

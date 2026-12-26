@@ -1,3 +1,9 @@
 <FixedFormulas>
   <!-- Items.xml の effect から固定処方の id を参照。登録例は Docs/ModCombat.md。 -->
+  <Formula id="解呪" spell="true" shape="自己中心" radius="0" cost="5" workshop="false">
+    <Dose effect="BreakCurse" power="1" />
+  </Formula>
+  <Formula id="浄化" spell="true" shape="自己中心" radius="0" cost="5" workshop="false">
+    <Dose effect="Purify" power="1" />
+  </Formula>
 </FixedFormulas>

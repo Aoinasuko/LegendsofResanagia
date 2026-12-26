@@ -45,7 +45,7 @@ internal static class CombatVisuals
         while (hold-- > 0 && g.Frames.Count < 48) g.Frames.Enqueue(frame);
     }
 
-    static void Flight(Game g, Actor a, IEnumerable<(int X, int Y)> path, bool ray, int color)
+    internal static void Flight(Game g, Actor a, IEnumerable<(int X, int Y)> path, bool ray, int color)
     {
         var marks = new List<FxMark>();
         int x = a.X, y = a.Y;

@@ -2,6 +2,7 @@
 <Items>
   <Gold id="gold" name="金貨" power="1" price="1" material="gold" weight="1" />
   <Journal id="journal" name="旅の手帳" power="1" price="16" material="paper" weight="240" />
+  <Manual id="martialManual" name="技術書" power="1" price="36" material="paper" weight="320" />
   <Scroll id="blankScroll" name="白紙の巻物" effect="白紙" power="1" price="5" material="paper" weight="80" />
   <Tool id="fishingRod" name="釣り竿" appearance="細長い竿" power="3" price="12" material="oak" weight="650" effect="海・川・池の岸で釣り餌を付けて魚を釣る。" />
   <Tool id="fishingBait" freshHours="144" name="釣り餌" appearance="餌の小包" power="1" price="1" material="raw" weight="10" effect="釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。" />
@@ -47,7 +48,7 @@
   <Tool id="smellingSalts" name="気付け塩" appearance="刺激臭の小瓶" power="12" price="7" material="salt" weight="60" effect="眠気とめまいを{power}ずつ和らげる。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="SmellingSalts"/>
   </Tool>
-  <Tool id="lampOil" name="灯油瓶" appearance="油の小瓶" power="100" price="8" material="wax" weight="220" effect="手持ちで最も燃料の少ない通常のランタンに給油する。使い切り。" class="Resanagia.Item_Expedition">
+  <Tool id="lampOil" name="灯油瓶" appearance="油の小瓶" power="100" price="8" material="wax" weight="220" effect="ランタンに給油する。鞄や装備に塗ると水と冷気から守る。使い切り。" class="Resanagia.Item_Expedition">
     <ModSettings use="LampOil"/>
   </Tool>
   <Tool id="charcoalTablets" name="薬用炭" appearance="黒い粒の包み" power="5" price="4" material="pine" weight="95" effect="飲み込んだ毒を{power}点軽減する。使い切り。" class="Resanagia.Item_Expedition">
@@ -79,11 +80,14 @@
   <Book id="wardBook" weight="450" name="守護の魔法書" effect="守護" power="1" price="32" material="paper" />
   <Book id="recallBook" weight="450" name="帰還の魔法書" effect="帰還" power="1" price="42" material="paper" />
   <Book id="chargeBook" weight="450" name="魔力充填の魔法書" effect="魔力充填" power="1" price="26" material="paper" />
+  <Book id="blankBook" name="白紙の魔法書" effect="白紙" power="1" price="1" material="paper" weight="450" />
   <Scroll id="fireScroll" weight="80"  name="火矢の巻物" effect="火矢" power="1" price="14" material="paper" />
   <Scroll id="healScroll" weight="80"  name="治癒の巻物" effect="治癒" power="1" price="14" material="paper" />
   <Scroll id="lightScroll" weight="80" name="灯明の巻物" effect="灯明" power="1" price="14" material="paper" />
   <Scroll id="loreScroll" weight="80"  name="鑑定の巻物" effect="鑑定" power="1" price="14" material="paper" />
   <Scroll id="wardScroll" weight="80" name="守護の巻物" effect="守護" power="1" price="16" material="paper" />
+  <Scroll id="removeCurseScroll" weight="80" name="解呪の巻物" effect="解呪" power="1" price="25" material="paper" />
+  <Scroll id="purifyScroll" weight="80" name="浄化の巻物" effect="浄化" power="1" price="25" material="paper" />
   <Scroll id="recallScroll" weight="80" name="帰還の巻物" effect="帰還" power="1" price="18" material="paper" />
   <Scroll id="chargeScroll" weight="80" name="魔力充填の巻物" effect="魔力充填" power="1" price="11" material="paper" />
   <!-- 魔法杖の軸の材質。触媒の設定は Wands.xml。 -->
@@ -111,7 +115,7 @@
   <Container id="box" name="木箱" power="16" price="12" weight="2500" material="cedar" />
   <Container id="chest" name="宝箱" power="28" price="28" weight="12000" material="oak" />
 
-  <!-- rations は旅立ちの糧食。meat は動物から得られる。ほかは市場・酒場で扱う。 -->
+  <!-- rations は旅立ちの糧食。wildOnly の肉や卵は通常の市場・酒場の品揃えから除く。 -->
   <!-- nutrition は 1 食分の経験値。満腹度の空きが少ないときは回復できた割合だけ得る。 -->
   <Food id="rations" weight="350" name="旅の糧食" power="48" price="4" material="grain" nutrition="耐久:14 器用:10" />
   <Food id="bread" weight="280"   name="黒麦パン" power="36" price="3" material="grain" nutrition="耐久:12 筋力:8" />
@@ -119,7 +123,9 @@
   <Food id="fish" weight="240"    name="川魚の串焼き" power="42" price="4" material="raw" nutrition="知力:16 器用:12" />
   <Food id="porridge" weight="400" name="蜂蜜の麦粥"  power="58" price="5" material="grain" nutrition="魔力:20 知力:10 魅力:8" />
   <Food id="stew" weight="500"    name="猟師の煮込み" power="72" price="6" material="raw" nutrition="筋力:20 耐久:14 魅力:10" />
-  <Food id="meat" weight="320"    name="獣肉"     power="32" price="3" material="raw" nutrition="筋力:14 器用:6" />
+  <Food id="meat" weight="320"    name="獣肉"     power="32" price="3" material="raw" nutrition="筋力:14 器用:6" wildOnly="true" />
+  <Food id="egg" weight="65" name="卵" power="14" price="3" material="raw" nutrition="耐久:9 器用:4" freshHours="288" />
+  <Food id="dragonEgg" weight="1800" name="ドラゴンの卵" power="70" price="180" material="raw" nutrition="筋力:20 耐久:25 魔力:30" wildOnly="true" freshHours="720" />
   <Torch id="torch" class="Resanagia.Item_Torch" weight="400" name="松明" power="120" price="6" material="wax" />
 
   <!-- すべての交換品が部族の取引候補になる。 -->

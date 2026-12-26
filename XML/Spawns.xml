@@ -1,3 +1,5 @@
-<Spawns floorsPerTier="4" caveGuardians="6" defaultWeight="100">
+<Spawns floorsPerTier="4" caveGuardians="6" defaultWeight="100"
+        flasiaBeastChance="6" nestWeight="40" raiderWeight="10" herdWeight="25" nomadWeight="25" herdMin="3" herdMax="5">
+  <!-- フラシア 1 か所ごとの新種発生率、巣・襲撃・群れの旅・単独の旅の相対重み、群れの最小・最大頭数。 -->
   <!-- 出現条件を個別に制御する敵は Monster 名で指定。Spawns 登録済みの種は共通抽選から外れる。 -->
 </Spawns>

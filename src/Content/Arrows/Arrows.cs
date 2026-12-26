@@ -9,6 +9,9 @@ public partial class Item
 {
     public int ArrowCount, CoatPower;
     public string Coating = "";
+    // Weapons retain their own identity and provenance after the last coated hit.
+    public int CoatHits;
+    public Formula? CoatFormula;
 }
 
 internal static class Arrows
@@ -89,47 +92,94 @@ internal static class Arrows
         Loc.T("Text.Arrows.Describe.01", arrow.ArrowCount, Inventory.Kg(arrow.Weight / arrow.ArrowCount)) +
         Loc.T("Text.Arrows.Describe.02", arrow.Power, arrow.MaterialBonus) +
         (arrow.Coating == "" ? Loc.T("Text.Arrows.Describe.03") :
-            Loc.T("Text.Arrows.Describe.04", SharedEffects.SkillName(arrow.Coating), arrow.CoatPower)) +
-        Loc.T("Text.Arrows.Describe.05");
+            Loc.T("Text.Arrows.Describe.04", SharedEffects.SkillName(arrow.Coating), arrow.CoatPower));
 
-    public static bool CanCoat(Item vial) => vial.Kind == Kind.Potion && vial.Rarity != Rarity.Unique &&
-        !Markets.Unpaid(vial) && (vial.Formula is { Spell: false } f ? !Effect_Enhance.Targeted(f) : recipes.ContainsKey(vial.Effect));
+    public static bool HasRecipe(Item vial) => vial.Kind == Kind.Potion && vial.Rarity != Rarity.Unique &&
+        (vial.Formula is { Spell: false } f ? !Effect_Enhance.Targeted(f) : recipes.ContainsKey(vial.Effect));
 
-    static int Potency(Item vial, Actor? user) =>
-        Math.Max(1, vial.EffectivePower * recipes[vial.Effect].Percent / 100 + (user == null ? 0 : Talents.Coating(user)));
+    public static bool CanCoat(Item vial) => !Markets.Unpaid(vial) && HasRecipe(vial);
+
+    public static bool CanReceive(Item target) => target.Coating.Length == 0 && !Markets.Unpaid(target) &&
+        (target.Kind == Kind.Arrow && target.ArrowCount > 0 ||
+         target.Kind == Kind.Weapon && target.Durability > 0 && !Gear.Bow(target));
+
+    public static int CoatLimit(Actor user, Item weapon)
+    {
+        int level = Math.Clamp(Society.WeaponLevel(user, weapon.BaseId), 1, Society.MaxWeaponLevel);
+        return 10 + 40 * (level - 1) / (Society.MaxWeaponLevel - 1);
+    }
+
+    public static Formula? AppliedFormula(Item target) =>
+        target.Kind == Kind.Arrow ? target.Formula : target.CoatFormula;
+
+    public static string CoatingName(string effect) => effect switch
+    {
+        "麻痺毒の矢" => Loc.T("Coat.Nerve"),
+        "氷結" => Loc.T("ItemPage.Cold"),
+        _ when ElementData.Names.Contains(effect) => Loc.Xml("Elements", effect, "name", effect),
+        _ => Loc.Label(SharedEffects.SkillName(effect))
+    };
+
+    public static (string Effect, int Power) CoatRecipe(Item vial, Actor? user = null)
+    {
+        int bonus = user == null ? 0 : Talents.Coating(user);
+        if (vial.Formula is { Spell: false } f) return (f.Name, Math.Max(1, vial.EffectivePower + bonus));
+        var recipe = recipes[vial.Effect];
+        return (recipe.Effect, Math.Max(1, vial.EffectivePower * recipe.Percent / 100 + bonus));
+    }
 
     public static string Preview(Item vial, Actor? user = null)
     {
+        var (effect, power) = CoatRecipe(vial, user);
         if (vial.Formula is { Spell: false } formula)
-            return Loc.T("Text.Arrows.Preview.01") +
-                Discipline.Describe(formula, Discipline.Bonus(vial) + (user == null ? 0 : Talents.Coating(user)));
-        var recipe = recipes[vial.Effect];
-        return Loc.T("Text.Arrows.Preview.04", SharedEffects.SkillName(recipe.Effect), (user == null ? Loc.T("Text.Arrows.Preview.02") : Loc.T("Text.Arrows.Preview.03")), Potency(vial, user));
+        {
+            var doses = formula.Effects.Where(d => d.When is not (Trigger.滞在 or Trigger.吸入))
+                .Select(d => Exposure.Description(d, power - formula.Effects[0].Power));
+            return string.Join("\n", doses.DefaultIfEmpty(Loc.T("Coat.NoContact")));
+        }
+        return Loc.T("Text.Arrows.Preview.04", CoatingName(effect), (user == null ? Loc.T("Text.Arrows.Preview.02") : Loc.T("Text.Arrows.Preview.03")), power);
     }
 
-    public static bool Coat(Game g, Item arrow, Item vial)
+    public static bool Coat(Game g, Item target, Item vial)
     {
         var p = g.Player;
-        if (!p.Bag.Contains(vial) || !p.Bag.Contains(arrow) || Markets.Unpaid(arrow) ||
-            arrow.Kind != Kind.Arrow || arrow.Coating.Length != 0) return false;
-        if (!CanCoat(vial)) { g.Log(Loc.T("Log.Arrows.Coat.01")); return false; }
-        var coated = arrow.MakeCopy(arrow.Id, true);
-        coated.Coating = vial.Formula?.Name ?? recipes[vial.Effect].Effect;
-        coated.CoatPower = vial.Formula == null ? Potency(vial, p) : Math.Max(1, vial.EffectivePower + Talents.Coating(p));
-        if (!Society.CanCarry(p, [coated], [vial, arrow])) { g.Log(Inventory.Full); return false; }
-        arrow.Coating = coated.Coating;
-        arrow.Formula = vial.Formula;
-        arrow.CoatPower = coated.CoatPower;
-        arrow.Stolen |= vial.Stolen;
-        Update(arrow);
+        if (!p.Bag.Contains(vial) || !CanReceive(target) ||
+            !p.Bag.Contains(target) && !Gear.Equipped(p).Contains(target)) return false;
+        // A bottled liquid carries the essence chosen for this world.
+        var liquid = Discipline.Contents(g, vial);
+        (string Effect, int Power) recipe;
+        if (liquid != null && PotionMixing.CanMix(g, vial))
+            recipe = ("効能・" + SharedEffects.Key(liquid.Effect), Math.Max(1, liquid.Power + Talents.Coating(p)));
+        else if (CanCoat(vial)) recipe = CoatRecipe(vial, p);
+        else { g.Log(Loc.T("Coat.Invalid")); return false; }
+        if (target.Kind == Kind.Arrow)
+        {
+            // Splitting a stack of identical bundles can cost an extra inventory slot.
+            if (target.Rarity != Rarity.Unique)
+            {
+                var coated = target.MakeCopy(target.Id, true);
+                (coated.Coating, coated.CoatPower) = recipe;
+                if (!Society.CanCarry(p, [coated], [vial, target])) { g.Log(Inventory.Full); return false; }
+            }
+            target.Formula = vial.Formula;
+            p.QuiverId = target.Id;
+        }
+        else
+        {
+            target.CoatFormula = vial.Formula;
+            target.CoatHits = CoatLimit(p, target);
+        }
+        (target.Coating, target.CoatPower) = recipe;
+        target.Stolen |= vial.Stolen;
+        if (target.Kind == Kind.Arrow) Update(target);
         p.Bag.Remove(vial);
         ItemKnowledge.Learn(g, vial);
-        if (ModHooks.Active) ModHooks.Coated(g, arrow, vial);
+        if (ModHooks.Active) ModHooks.Coated(g, target, vial);
         Talents.Train(g, p, Talent.調合);
         Stats.Gain(g, p, Stat.器用, 6);
         Stats.Gain(g, p, Stat.知力, 4);
-        p.QuiverId = arrow.Id;
-        g.Log(Loc.T("Log.Arrows.Coat.02", vial.Label, arrow.Label));
+        g.Log(target.Kind == Kind.Arrow ? Loc.T("Log.Arrows.Coat.02", vial.Label, target.Label) :
+            Loc.T("Coat.Done", target.Label, vial.Label, target.CoatHits));
         return true;
     }
 

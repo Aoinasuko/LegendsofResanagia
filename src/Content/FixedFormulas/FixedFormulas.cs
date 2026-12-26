@@ -10,13 +10,18 @@ public abstract class Formula_Behavior : DefinitionBehavior
 public abstract partial class GameMod
 {
     public virtual void OnArrowCoated(Game game, Actor actor, Item arrow, Item vial) { }
+    public virtual void OnWeaponCoated(Game game, Actor actor, Item weapon, Item vial) { }
     public virtual void OnArrowHit(Game game, Actor attacker, Actor target, Item arrow, int part) { }
 }
 
 internal static partial class ModHooks
 {
-    internal static void Coated(Game g, Item arrow, Item vial) =>
-        Notify(g, (mod, game) => mod.OnArrowCoated(game, game.Player, arrow, vial));
+    internal static void Coated(Game g, Item target, Item vial)
+    {
+        if (target.Kind == Kind.Weapon)
+            Notify(g, (mod, game) => mod.OnWeaponCoated(game, game.Player, target, vial));
+        else Notify(g, (mod, game) => mod.OnArrowCoated(game, game.Player, target, vial));
+    }
     internal static void ArrowHit(Game g, Actor attacker, Actor target, Item arrow, int part)
     {
         if (g.InCombatRule) return;

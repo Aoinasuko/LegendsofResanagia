@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AttackMethods>
+  <!-- 武器と矢 -->
+  <Method id="exhale" name="吐息" active="息を吹きかけた" passive="息を浴びせられた" part="Head" form="Blunt" percent="100" />
+  <Method id="shieldBash" name="盾打ち" active="盾で打った" passive="盾で打たれた" part="Weapon" form="Blunt" percent="100" />
+  <Method id="slash" name="斬撃" active="切った" passive="切られた" part="Weapon" form="Cut" percent="100" />
+  <Method id="thrust" name="刺突" active="突いた" passive="突かれた" part="Weapon" form="Pierce" percent="105" />
+  <Method id="pommel" name="柄打ち" active="柄で殴った" passive="柄で殴られた" part="Weapon" form="Blunt" percent="85" effect="震盪" chance="18" power="2" />
+  <Method id="cleave" name="唐竹割り" active="たたき切った" passive="たたき切られた" part="Weapon" form="Cut" percent="110" effect="出血" chance="12" power="1" />
+  <Method id="draw" name="引き切り" active="切り裂いた" passive="切り裂かれた" part="Weapon" form="Cut" percent="95" effect="出血" chance="15" power="1" />
+  <Method id="hook" name="刈り取り" active="刈り払った" passive="刈り払われた" part="Weapon" form="Cut" percent="100" effect="出血" chance="8" power="1" />
+  <Method id="shaft" name="柄払い" active="柄で払った" passive="柄で払われた" part="Weapon" form="Blunt" percent="90" effect="震盪" chance="10" power="2" />
+  <Method id="butt" name="石突き" active="石突きで突いた" passive="石突きで突かれた" part="Weapon" form="Blunt" percent="90" />
+  <Method id="flat" name="峰打ち" active="峰で打った" passive="峰で打たれた" part="Weapon" form="Blunt" percent="90" effect="震盪" chance="15" power="2" />
+  <Method id="bash" name="打撃" active="殴った" passive="殴られた" part="Weapon" form="Blunt" percent="100" />
+  <Method id="smash" name="振り下ろし" active="打ち据えた" passive="打ち据えられた" part="Weapon" form="Blunt" percent="110" effect="震盪" chance="12" power="2" />
+  <Method id="sweep" name="薙ぎ払い" active="薙ぎ払った" passive="薙ぎ払われた" part="Weapon" form="Blunt" percent="95" />
+  <Method id="shoot" name="射撃" active="射た" passive="射られた" part="Weapon" form="Pierce" percent="100" />
+  <Method id="skewer" name="貫通射撃" active="射抜いた" passive="射抜かれた" part="Weapon" form="Pierce" percent="110" effect="出血" chance="14" power="1" />
+  <!-- 基本動作 -->
+  <Method id="struggle" name="あがき" active="必死に押した" passive="必死に押された" part="Core" form="Blunt" percent="45" />
+  <Method id="punch" name="拳打" active="殴った" passive="殴られた" part="Front" form="Blunt" percent="100" effect="震盪" chance="4" power="2" />
+  <Method id="kick" name="蹴り" active="蹴った" passive="蹴られた" part="Rear" form="Blunt" percent="105" effect="震盪" chance="5" power="2" />
+  <Method id="headbutt" name="頭突き" active="頭で突いた" passive="頭で突かれた" part="Head" form="Blunt" percent="95" effect="震盪" chance="9" power="2" />
+  <Method id="slam" name="体当たり" active="突き飛ばした" passive="突き飛ばされた" part="Core" form="Blunt" percent="100" effect="震盪" chance="5" power="2" />
+  <Method id="crush" name="叩き潰し" active="叩き潰した" passive="叩き潰された" part="Front" form="Blunt" percent="110" effect="震盪" chance="10" power="2" />
+  <Method id="stomp" name="踏みつけ" active="踏みつけた" passive="踏みつけられた" part="Rear" form="Blunt" percent="105" effect="震盪" chance="7" power="2" />
+  <!-- 牙・爪・角・翼・尾 -->
+  <Method id="bite" name="噛みつき" active="噛んだ" passive="噛まれた" part="Head" form="Pierce" percent="100" effect="出血" chance="8" power="1" />
+  <Method id="gnaw" name="かじり" active="かじった" passive="かじられた" part="Head" form="Cut" percent="95" />
+  <Method id="rend" name="食いちぎり" active="食いちぎった" passive="食いちぎられた" part="Head" form="Cut" percent="110" effect="出血" chance="16" power="1" />
+  <Method id="claw" name="引っかき" active="引っかいた" passive="引っかかれた" part="Front" form="Cut" percent="100" effect="出血" chance="9" power="1" />
+  <Method id="swipe" name="前脚打ち" active="前脚で打った" passive="前脚で打たれた" part="Front" form="Blunt" percent="100" />
+  <Method id="talon" name="鉤爪" active="鉤爪で裂いた" passive="鉤爪で裂かれた" part="Rear" form="Cut" percent="105" effect="出血" chance="12" power="1" />
+  <Method id="gore" name="角突き" active="角で突いた" passive="角で突かれた" part="Head" form="Pierce" percent="105" effect="出血" chance="13" power="1" />
+  <Method id="tusk" name="牙突き" active="牙で突いた" passive="牙で突かれた" part="Head" form="Pierce" percent="110" effect="出血" chance="10" power="1" />
+  <Method id="hoof" name="蹄蹴り" active="蹄で蹴った" passive="蹄で蹴られた" part="Rear" form="Blunt" percent="110" effect="震盪" chance="10" power="2" />
+  <Method id="wing" name="翼打ち" active="翼で打った" passive="翼で打たれた" part="Wing" form="Blunt" percent="90" effect="震盪" chance="12" power="2" />
+  <Method id="peck" name="くちばし" active="つついた" passive="つつかれた" part="Head" form="Pierce" percent="100" />
+  <Method id="tail" name="尾払い" active="尾で払った" passive="尾で払われた" part="Tail" form="Blunt" percent="95" effect="震盪" chance="8" power="2" />
+  <Method id="barb" name="毒尾" active="尾で刺した" passive="尾で刺された" part="Tail" form="Pierce" percent="105" effect="毒" chance="24" power="2" />
+  <!-- 水棲動物・蛇・虫 -->
+  <Method id="snakeBite" name="毒牙" active="毒牙で噛んだ" passive="毒牙で噛まれた" part="Fangs" form="Pierce" percent="105" effect="毒" chance="18" power="2" />
+  <Method id="fangs" name="牙" active="牙で噛んだ" passive="牙で噛まれた" part="Fangs" form="Pierce" percent="100" effect="出血" chance="10" power="1" />
+  <Method id="coil" name="締めつけ" active="締め上げた" passive="締め上げられた" part="Core" form="Blunt" percent="100" effect="震盪" chance="7" power="2" />
+  <Method id="tailTip" name="尾撃" active="尾で打った" passive="尾で打たれた" part="TailTip" form="Blunt" percent="95" effect="震盪" chance="7" power="2" />
+  <Method id="twinTail" name="双尾打ち" active="尾で打った" passive="尾で打たれた" part="Rear" form="Blunt" percent="95" effect="震盪" chance="7" power="2" />
+  <Method id="fin" name="鰭打ち" active="鰭で打った" passive="鰭で打たれた" part="Rear" form="Blunt" percent="95" effect="震盪" chance="6" power="2" />
+  <Method id="shell" name="甲羅打ち" active="甲羅で弾いた" passive="甲羅で弾かれた" part="Core" form="Blunt" percent="105" />
+  <Method id="clam" name="殻挟み" active="殻で挟んだ" passive="殻で挟まれた" part="Front" form="Blunt" percent="100" />
+  <Method id="whip" name="触手打ち" active="触手で打った" passive="触手で打たれた" part="Front" form="Blunt" percent="100" effect="震盪" chance="8" power="2" />
+  <Method id="grip" name="絡め取り" active="絡め取った" passive="絡め取られた" part="Rear" form="Blunt" percent="105" effect="震盪" chance="10" power="2" />
+  <Method id="mandible" name="大顎" active="大顎で挟んだ" passive="大顎で挟まれた" part="Head" form="Cut" percent="100" effect="出血" chance="8" power="1" />
+  <Method id="sickle" name="鎌斬り" active="鎌で切った" passive="鎌で切られた" part="Front" form="Cut" percent="105" effect="出血" chance="14" power="1" />
+  <Method id="pincer" name="鋏" active="鋏で挟んだ" passive="鋏で挟まれた" part="Front" form="Cut" percent="105" effect="出血" chance="10" power="1" />
+  <Method id="sting" name="毒針" active="毒針で刺した" passive="毒針で刺された" part="Core" form="Pierce" percent="100" effect="毒" chance="18" power="2" />
+  <Method id="venom" name="毒噛み" active="噛んだ" passive="噛まれた" part="Head" form="Pierce" percent="100" effect="毒" chance="17" power="2" />
+  <!-- 異形種 -->
+  <Method id="blob" name="仮足打ち" active="仮足で打った" passive="仮足で打たれた" part="Front" form="Blunt" percent="95" />
+  <Method id="acid" name="酸の粘液" active="酸で溶かした" passive="酸で溶かされた" part="Core" form="Blunt" percent="95" effect="効能・Acid" chance="15" power="2" />
+  <Method id="engulf" name="包み込み" active="包み込んだ" passive="包み込まれた" part="Core" form="Blunt" percent="100" effect="震盪" chance="6" power="2" />
+  <Method id="jaw" name="咬み砕き" active="噛み砕いた" passive="噛み砕かれた" part="Teeth" form="Pierce" percent="110" effect="出血" chance="13" power="1" />
+  <Method id="branch" name="枝打ち" active="枝で打った" passive="枝で打たれた" part="Front" form="Blunt" percent="100" />
+  <Method id="root" name="根縛り" active="根で締めた" passive="根で締められた" part="Rear" form="Blunt" percent="100" effect="震盪" chance="9" power="2" />
+  <Method id="spore" name="傘打ち" active="傘で打った" passive="傘で打たれた" part="Head" form="Blunt" percent="95" effect="毒" chance="14" power="2" />
+  <Method id="hypha" name="菌糸縛り" active="菌糸で締めた" passive="菌糸で締められた" part="Front" form="Blunt" percent="100" effect="震盪" chance="5" power="2" />
+  <Method id="gaze" name="凝視" active="睨んだ" passive="睨まれた" part="Eyes" form="Blunt" percent="90" effect="精神" chance="20" power="1" />
+  <Method id="glare" name="魔眼" active="見据えた" passive="見据えられた" part="Head" form="Blunt" percent="90" effect="精神" chance="15" power="2" />
+  <Method id="haunt" name="霊気" active="霊気で包んだ" passive="霊気で包まれた" part="Core" form="Blunt" percent="95" effect="魔法" chance="18" power="2" />
+  <Method id="touch" name="霊の手" active="霊の手で打った" passive="霊の手で打たれた" part="Front" form="Blunt" percent="100" effect="精神" chance="10" power="1" />
+  <Method id="doubleBite" name="双顎" active="二つの口で噛んだ" passive="二つの口で噛まれた" part="Head" form="Pierce" percent="105" effect="出血" chance="16" power="1" />
+  <Method id="rock" name="岩の突進" active="弾き飛ばした" passive="弾き飛ばされた" part="Core" form="Blunt" percent="105" effect="震盪" chance="15" power="2" />
+  <!-- 属性を帯びた攻撃 -->
+  <Method id="fire" name="炎拳" active="炎の拳で打った" passive="炎の拳で打たれた" part="Front" form="Blunt" percent="100" effect="火炎" chance="20" power="2" />
+  <Method id="frost" name="氷拳" active="氷の拳で打った" passive="氷の拳で打たれた" part="Front" form="Blunt" percent="100" effect="氷結" chance="20" power="2" />
+  <Method id="thunder" name="雷拳" active="雷の拳で打った" passive="雷の拳で打たれた" part="Front" form="Blunt" percent="100" effect="電撃" chance="20" power="2" />
+  <Method id="holy" name="聖拳" active="聖なる拳で打った" passive="聖なる拳で打たれた" part="Front" form="Blunt" percent="100" effect="神聖" chance="15" power="2" />
+  <Method id="wind" name="風切り" active="風で切った" passive="風で切られた" part="Core" form="Cut" percent="100" effect="風切りの息" chance="15" power="2" />
+  <Method id="flameBite" name="炎の牙" active="噛んだ" passive="噛まれた" part="Head" form="Pierce" percent="100" effect="火炎" chance="18" power="2" />
+  <Method id="iceBite" name="氷の牙" active="噛んだ" passive="噛まれた" part="Head" form="Pierce" percent="100" effect="氷結" chance="18" power="2" />
+  <Method id="boltBite" name="雷の牙" active="噛んだ" passive="噛まれた" part="Head" form="Pierce" percent="100" effect="電撃" chance="18" power="2" />
+  <Method id="holyBite" name="聖なる牙" active="噛んだ" passive="噛まれた" part="Head" form="Pierce" percent="100" effect="神聖" chance="18" power="2" />
+  <Method id="fireClaw" name="炎の爪" active="引っかいた" passive="引っかかれた" part="Front" form="Cut" percent="100" effect="火炎" chance="18" power="2" />
+  <Method id="iceClaw" name="氷の爪" active="引っかいた" passive="引っかかれた" part="Front" form="Cut" percent="100" effect="氷結" chance="18" power="2" />
+
+  <!-- methods は「技の ID:重み」の並び。欠損で使えない技を除いてから抽選。 -->
+  <!-- 武器 -->
+  <Set id="sword" methods="slash:76 thrust:16 pommel:8" />
+  <Set id="dagger" methods="draw:46 thrust:48 pommel:6" />
+  <Set id="greatsword" methods="slash:55 cleave:32 pommel:8 thrust:5" />
+  <Set id="mace" methods="bash:65 smash:23 shaft:12" />
+  <Set id="staff" methods="sweep:50 bash:32 butt:18" />
+  <Set id="spear" methods="thrust:75 shaft:15 butt:10" />
+  <Set id="axe" methods="slash:56 cleave:30 shaft:14" />
+  <Set id="hammer" methods="bash:49 smash:36 shaft:15" />
+  <Set id="longsword" methods="slash:61 thrust:23 draw:9 pommel:7" />
+  <Set id="rapier" methods="thrust:76 draw:18 pommel:6" />
+  <Set id="greataxe" methods="cleave:47 slash:40 shaft:13" />
+  <Set id="cleaver" methods="slash:44 draw:32 cleave:16 pommel:8" />
+  <Set id="katana" methods="slash:57 draw:28 thrust:8 flat:7" />
+  <Set id="scythe" methods="hook:60 draw:22 shaft:18" />
+  <Set id="halberd" methods="thrust:42 cleave:30 hook:14 butt:14" />
+  <Set id="arrows" methods="shoot:88 skewer:12" />
+  <!-- 人型 -->
+  <Set id="unarmed" methods="punch:64 kick:28 headbutt:8" />
+  <Set id="fairy" methods="punch:40 kick:35 wing:25" />
+  <Set id="angel" methods="holy:50 wing:30 kick:20" />
+  <Set id="centaur" methods="hoof:42 punch:32 slam:26" />
+  <Set id="giant" methods="crush:48 stomp:30 headbutt:22" />
+  <Set id="golem" methods="crush:40 punch:40 slam:20" />
+  <Set id="undead" methods="claw:47 bite:35 slam:18" />
+  <Set id="skeleton" methods="punch:52 kick:35 slam:13" />
+  <Set id="vampire" methods="bite:50 claw:30 punch:20" />
+  <Set id="werewolf" methods="bite:40 claw:42 kick:18" />
+  <Set id="horned" methods="gore:40 punch:35 kick:25" />
+  <Set id="imp" methods="talon:44 bite:36 wing:20" />
+  <Set id="wingedDemon" methods="claw:45 wing:30 bite:25" />
+  <!-- 動物 -->
+  <Set id="beast" methods="bite:36 swipe:34 slam:30" />
+  <Set id="wolf" methods="bite:54 claw:28 rend:18" />
+  <Set id="cat" methods="claw:54 bite:32 rend:14" />
+  <Set id="bear" methods="swipe:34 claw:34 bite:24 slam:8" />
+  <Set id="rodent" methods="gnaw:65 claw:35" />
+  <Set id="hare" methods="kick:62 gnaw:38" />
+  <Set id="horse" methods="hoof:55 slam:28 bite:17" />
+  <Set id="deer" methods="gore:38 hoof:38 slam:24" />
+  <Set id="bull" methods="gore:38 headbutt:32 stomp:30" />
+  <Set id="boar" methods="tusk:45 slam:38 bite:17" />
+  <Set id="rhino" methods="gore:45 slam:35 stomp:20" />
+  <Set id="elephant" methods="stomp:48 tusk:32 slam:20" />
+  <Set id="lizard" methods="bite:42 tail:35 claw:23" />
+  <Set id="wingedHorse" methods="hoof:45 wing:30 slam:25" />
+  <Set id="bird" methods="peck:52 talon:28 wing:20" />
+  <Set id="raptor" methods="talon:54 peck:30 wing:16" />
+  <Set id="bat" methods="bite:55 wing:33 slam:12" />
+  <Set id="fish" methods="fin:55 slam:45" />
+  <Set id="shark" methods="bite:50 rend:30 fin:20" />
+  <Set id="turtle" methods="bite:50 shell:36 swipe:14" />
+  <Set id="mollusc" methods="clam:65 slam:35" />
+  <Set id="octopus" methods="whip:48 grip:32 bite:20" />
+  <Set id="snake" methods="fangs:42 coil:36 tailTip:22" />
+  <Set id="venomSnake" methods="snakeBite:54 coil:26 tailTip:20" />
+  <Set id="wingedSnake" methods="fangs:48 wing:30 tailTip:22" />
+  <Set id="worm" methods="fangs:45 slam:30 coil:25" />
+  <!-- 昆虫と節足動物 -->
+  <Set id="bug" methods="mandible:55 swipe:25 slam:20" />
+  <Set id="mantis" methods="sickle:65 mandible:22 slam:13" />
+  <Set id="bee" methods="sting:46 mandible:30 wing:24" />
+  <Set id="moth" methods="wing:52 slam:48" />
+  <Set id="spider" methods="venom:48 swipe:32 slam:20" />
+  <Set id="scorpion" methods="pincer:48 sting:40 slam:12" />
+  <Set id="crab" methods="pincer:60 swipe:26 slam:14" />
+  <!-- 異形種・霊体 -->
+  <Set id="gel" methods="blob:56 engulf:30 slam:14" />
+  <Set id="acidGel" methods="blob:40 acid:42 engulf:18" />
+  <Set id="head" methods="fangs:60 headbutt:40" />
+  <Set id="eye" methods="glare:44 whip:38 slam:18" />
+  <Set id="mimic" methods="jaw:49 claw:35 slam:16" />
+  <Set id="crawler" methods="whip:46 mandible:36 slam:18" />
+  <Set id="plant" methods="branch:52 root:32 slam:16" />
+  <Set id="fungus" methods="hypha:44 spore:40 slam:16" />
+  <Set id="ghost" methods="touch:45 haunt:36 slam:19" />
+  <Set id="fireSpirit" methods="fire:52 kick:27 slam:21" />
+  <Set id="frostSpirit" methods="frost:52 kick:27 slam:21" />
+  <Set id="stormSpirit" methods="thunder:52 kick:27 slam:21" />
+  <Set id="windSpirit" methods="wind:48 touch:32 kick:20" />
+  <Set id="earthSpirit" methods="rock:40 crush:40 kick:20" />
+  <Set id="waterSpirit" methods="engulf:38 punch:34 slam:28" />
+  <Set id="starSpirit" methods="holy:52 touch:28 kick:20" />
+  <!-- 竜・属性を帯びた獣 -->
+  <Set id="dragon" methods="bite:38 talon:30 tail:19 wing:13" />
+  <Set id="wyvern" methods="barb:34 bite:30 talon:24 wing:12" />
+  <Set id="redDragon" methods="flameBite:38 talon:30 tail:19 wing:13" />
+  <Set id="blueDragon" methods="boltBite:38 talon:30 tail:19 wing:13" />
+  <Set id="whiteDragon" methods="iceBite:38 talon:30 tail:19 wing:13" />
+  <Set id="goldDragon" methods="holyBite:38 talon:30 tail:19 wing:13" />
+  <Set id="blackDragon" methods="venom:38 talon:30 tail:19 wing:13" />
+  <Set id="resanagia" methods="iceBite:30 talon:30 wing:20 tail:20" />
+  <Set id="fireHound" methods="flameBite:45 claw:35 rend:20" />
+  <Set id="iceHound" methods="iceBite:45 claw:35 rend:20" />
+  <Set id="fireCat" methods="fireClaw:52 bite:34 rend:14" />
+  <Set id="iceCat" methods="iceClaw:52 bite:34 rend:14" />
+  <Set id="fireGiant" methods="fire:40 crush:35 stomp:25" />
+  <Set id="iceGiant" methods="frost:40 crush:35 stomp:25" />
+  <Set id="stormGiant" methods="thunder:40 crush:35 stomp:25" />
+</AttackMethods>

@@ -11,7 +11,10 @@ public static partial class Society
         return Loc.T("Text.SocietyEquipment.DescribeGear.03", Loc.Label(item.Material), stats, item.Durability, material?.Properties);
     }
 
-    public static string Describe(Item item)
+    public static string Describe(Item item) => item.Cursed
+        ? Loc.T("GearCurse.Hint") + "\n" + DescribeItem(item) : DescribeItem(item);
+
+    static string DescribeItem(Item item)
     {
         if (item.Kind == Kind.Gold) return Loc.T("Gold.Description");
         if (Journals.IsPage(item))
@@ -23,6 +26,7 @@ public static partial class Society
         }
         if (!item.Identified) return (item.NameKnown ? Loc.T("Text.SocietyEquipment.Describe.01") : Loc.T("Text.SocietyEquipment.Describe.02")) +
             Loc.T("Text.SocietyEquipment.Describe.03", SocialServices.Appraisal) + Journals.Reference(item);
+        if (PotionMixing.Failed(item)) return Loc.T("Mix.Inert");
         if (item.Kind == Kind.Arrow) return Arrows.Describe(item);
         if (item.Kind == Kind.Seed && item.FloraWorld is { } world)
             return PlantKnowledge.Details(world, item);
@@ -48,6 +52,7 @@ public static partial class Society
         return item.Kind switch
         {
             Kind.Armor or Kind.Weapon => DescribeGear(item),
+            Kind.Manual => Loc.T("Manual.Hint"),
             Kind.Food => Nutrition.Describe(item),
             Kind.Torch => Loc.T("Text.SocietyEquipment.Describe.12", item.EffectivePower),
             Kind.Potion when effect == "魔力" => Loc.T("Text.SocietyEquipment.Describe.13", item.EffectivePower),
@@ -85,10 +90,20 @@ public static partial class Society
         if (item.Identified) rumor.Level = 3;
     }
 
+    internal static bool CanReachGround(Game g, int x, int y, int z)
+    {
+        var p = g.Player;
+        if (p.Distance(x, y, z) > 1 || !g.Inside(x, y, z) || g.At(x, y, z).ClosedDoor) return false;
+        return x == p.X || y == p.Y || !g.At(x, p.Y, z).Opaque || !g.At(p.X, y, z).Opaque;
+    }
+
     public static bool Pickup(Game g, Item item)
     {
         Actor p = g.Player;
-        if (p.Distance(item.X, item.Y, item.Z) != 0 || !g.Ground.Contains(item)) return false;
+        if (!CanReachGround(g, item.X, item.Y, item.Z) || !g.Ground.Contains(item)) return false;
+        if (Markets.Unpaid(item) && p.Distance(item.X, item.Y) != 0 &&
+            (g.Actors.Find(a => a.Id == item.ShopId) is not { Alive: true } owner || !Markets.InsideShop(g, owner)))
+            return Fail(g, Loc.T("Ground.Inside"));
         if (Detention.Locked(g, item)) return Fail(g, Loc.T("Log.SocietyEquipment.Pickup.01"));
         if (!CanCarry(p, [item])) return Fail(g, Inventory.Full);
         if (item.Kind == Kind.Gold && !Markets.Unpaid(item))
@@ -100,7 +115,7 @@ public static partial class Society
         }
         g.Ground.Remove(item);
         ItemKnowledge.Track(g, item);
-        p.Bag.Add(item);
+        p.ReceiveItem(item);
         if (Markets.Unpaid(item))
         {
             g.Log(Loc.T("Log.SocietyEquipment.Pickup.02", item.Label));
@@ -137,7 +152,7 @@ public static partial class Society
         PlantKnowledge.Learn(g, item, appraisal: true);
         ItemKnowledge.Learn(g, item);
         if (item.Rarity == Rarity.Unique) Archive(g, item);
-        g.Log(Loc.T("Log.SocietyEquipment.Reveal.01", item.Label, Describe(item)));
+        g.Log(Loc.T("Log.SocietyEquipment.Reveal.01", item.Label), LogTone.Notice);
         return true;
     }
 
@@ -160,7 +175,7 @@ public static partial class Society
         else
         {
             if (!g.Actors.Any(a => a.Alive && a.Role == Role.Merchant && !a.Hostile && a.Sleep <= 0 && !a.Unconscious && !Justice.Refuses(g, a)
-                && a.Distance(p) <= 1)) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.04"));
+                && !Doors.ShopClosed(g, a) && a.Distance(p) <= 1)) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.04"));
             if (p.Gold < 8) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.05"));
             p.Gold -= 8;
         }
@@ -185,7 +200,7 @@ public static partial class Society
             case "治癒":
                 Sim.Heal(g, p, strength);
                 CombatVisuals.Spell(g, p, p, effect);
-                g.Log(Loc.T("Log.SocietyEquipment.Invoke.03"));
+                g.Log(Loc.T("Log.SocietyEquipment.Invoke.03"), LogTone.Recovery);
                 return true;
             case "守護":
                 Sim.Ward(p, strength);
@@ -267,6 +282,7 @@ public static partial class Society
                 Discipline.Apply(g, p, dose, Discipline.Bonus(item));
                 return true;
             case Kind.Potion:
+                if (PotionMixing.Failed(item)) { g.Log(Loc.T("Mix.Inert")); break; }
                 if (Arrows.Oil(item.Effect)) return Fail(g, Loc.T("Log.SocietyEquipment.TryUse.05"));
                 if (item.Effect is "水" or "毒液" or "変異") Sim.Drink(g, item);
                 else if (item.Effect == "魔力") p.Mp = Math.Min(p.MaxMp, p.Mp + item.EffectivePower);
@@ -274,6 +290,8 @@ public static partial class Society
                 else Sim.Heal(g, p, item.EffectivePower);
                 g.Log(Loc.T("Log.SocietyEquipment.TryUse.04", item.Label));
                 break;
+            case Kind.Manual:
+                return MartialArts.Read(g, item);
             case Kind.Book:
                 return Reading.Read(g, item);
             case Kind.Scroll:

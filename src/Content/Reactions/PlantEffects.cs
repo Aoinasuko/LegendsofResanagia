@@ -22,7 +22,7 @@ internal static partial class Flora
         _ => $"{Label(effect)} +{power}"
     };
 
-    public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0)
+    public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0, bool announce = true)
     {
         if (!a.Alive || power <= 0 || g.ReactionDepth >= 6) return;
         using var impact = new ItemGuard.Impact(g);
@@ -32,12 +32,12 @@ internal static partial class Flora
         try
         {
             ApplyCore(g, a, effect, power, source, magic,
-                seed == 0 ? SharedEffects.Seed(g, SharedEffects.Key(effect)) : seed);
+                seed == 0 ? SharedEffects.Seed(g, SharedEffects.Key(effect)) : seed, announce);
         }
         finally { g.ReactionDepth--; }
     }
 
-    static void ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed)
+    static void ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed, bool announce = true)
     {
         if (magic && source != null && a.Passives.Count > 0 && Discipline.Harmful(effect) &&
             Passives.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed))) return;
@@ -56,7 +56,11 @@ internal static partial class Flora
                 Wonders.ApplyBlessing(g, a, effect, effect switch { Essence.Light => power * 12, Essence.Ward => power * 4, _ => power }, source: source);
                 if (effect == Essence.Heal && a.Passives.Contains("Undead")) return;
                 if (a == g.Player || a.Companion)
-                    g.Log(Loc.T("Log.PlantEffects.ApplyCore.02", (a == g.Player ? Loc.T("Log.PlantEffects.ApplyCore.01") : a.DisplayName(g)), Amount(effect, power)));
+                {
+                    string who = a == g.Player ? Loc.T("Log.PlantEffects.ApplyCore.01") : a.DisplayName(g);
+                    g.Log(effect == Essence.Heal ? Loc.T("Battle.Heal", who)
+                        : Loc.T("Battle.Blessing", who, Loc.Label(Label(effect))), LogTone.Recovery);
+                }
                 return;
             case Essence.Blast:
                 Sim.Blast(g, a, power, source, magic);
@@ -74,7 +78,7 @@ internal static partial class Flora
         {
             CreatureLore.Engage(g, source, a);
             if (source == g.Player && a != source && !a.Hostile && !a.Companion) Sim.Provoke(g, a);
-            if (effect != Essence.DragonBreath)
+            if (!def.IgnoresResistance)
             {
                 int ward = Sim.Resistance(a, 1, def.Element);
                 int spell = magic && def.Element != "魔法" ? Sim.Resistance(a, 1, "魔法") : 0;
@@ -83,7 +87,7 @@ internal static partial class Flora
                 if (power <= 0) return;
             }
         }
-        if (behavior == null && Sim.Witnessed(g, source, a)) g.Log($"【{def.Name}】{(a == g.Player ? Loc.T("Log.PlantEffects.ApplyCore.01") : effect == Essence.Invisibility ? Loc.T("Log.PlantEffects.ApplyCore.03") : a.DisplayName(g))}");
+        if (announce && behavior == null && Sim.Witnessed(g, source, a)) g.Log(Loc.T("Battle.Effect", a == g.Player ? Loc.T("Log.PlantEffects.ApplyCore.01") : effect == Essence.Invisibility ? Loc.T("Log.PlantEffects.ApplyCore.03") : a.DisplayName(g), Loc.Label(def.Name)));
         if (behavior != null)
         {
             if (!ModHooks.Enabled(behavior)) return;
@@ -116,6 +120,7 @@ public static partial class Sim
         if (g.Frames != null) CombatVisuals.Impact(g, center, "爆発", (_, _) => true);
         var victims = g.Actors.Prepend(g.Player).Prepend(center)
             .Where(a => a.Alive && a.Distance(center) <= 1).Distinct().ToArray();
+        if (victims.Any(v => Witnessed(g, source, v))) g.Log(Loc.T("Battle.Blast"), LogTone.Danger);
         foreach (var victim in victims)
         {
             CreatureLore.Engage(g, source, victim);
@@ -172,18 +177,11 @@ public static partial class Sim
             default: throw new ArgumentOutOfRangeException(nameof(effect));
         }
         if (a.Role == Role.Guard && Immobilized(a)) Justice.ResolveRaids(g);
-        if (Witnessed(g, source, a))
+        if (Witnessed(g, source, a)) Afflicted(g, a, effect switch
         {
-            string result = effect switch
-            {
-                Essence.Poison => Loc.T("Text.PlantEffects.PlantHazard.01", power),
-                Essence.Pain => Loc.T("Text.PlantEffects.PlantHazard.02", a.Dizziness),
-                Essence.Paralysis => Loc.T("Text.PlantEffects.PlantHazard.03", a.NervePoison),
-                Essence.Drowsy => Loc.T("Text.PlantEffects.PlantHazard.04", a.Drowsy),
-                Essence.Ignite => Loc.T("Text.PlantEffects.PlantHazard.05", a.Burning),
-                _ => CreatureLore.Certain(g, a) ? VitalStatus(a) : Loc.T("Text.PlantEffects.PlantHazard.06")
-            };
-            g.Log($"{name} → {Who(g, a)}  {result}");
-        }
+            Essence.Poison => "Poison", Essence.Pain => "Pain", Essence.Paralysis => "Paralyzed",
+            Essence.Drowsy => "Drowsy", Essence.Ignite => "Burning", Essence.Sleep => "Asleep",
+            _ => ""
+        });
     }
 }

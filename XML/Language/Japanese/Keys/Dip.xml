@@ -1,0 +1,19 @@
+<Language>
+  <Text key="Dip.Command">薬を混ぜる・塗る</Text>
+  <Text key="Dip.Help">薬や液体を混ぜる。武器や矢に薬を、鞄や装備に灯油を塗る。</Text>
+  <Text key="Dip.First">使う薬・液体</Text>
+  <Text key="Dip.Second">{0}を混ぜる・塗る先</Text>
+  <Text key="Dip.Oil">{0}を塗る先</Text>
+  <Text key="Dip.Oiled">それは油が塗られている</Text>
+  <Text key="Dip.Waterproof">それは水を通さない。</Text>
+  <Text key="Dip.OilDone">{0}に油を塗った。</Text>
+  <Text key="Dip.Rate">失敗率 {0}%</Text>
+  <Text key="Dip.Mix">混ぜる  </Text>
+  <Text key="Dip.Coat">塗る  </Text>
+  <Text key="Dip.Enhance">強化  </Text>
+  <Text key="Dip.Empty">使える薬や液体がない。</Text>
+  <Text key="Dip.NoTarget">混ぜる薬や塗れる品がない。</Text>
+  <Text key="Dip.NoGear">油を塗れる鞄や装備がない。</Text>
+  <Text key="Zap.Help">振る魔法杖を選び、狙いを定める。</Text>
+  <Text key="Zap.Empty">魔法杖を持っていない。</Text>
+</Language>

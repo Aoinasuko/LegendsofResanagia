@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一覧画面の共通操作｜リザナギアの伝説</title>
+<link rel="stylesheet" href="design.css">
+<script defer src="examples.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header>
+  <div><span class="brand">@</span> LEGENDS OF RESANAGIA <span class="tag">UI 仕様書</span></div>
+  <a href="../Unified.md">設計書 ↗</a>
+</header>
+<main>
+  <div class="lead">
+    <div><h1>一覧画面の共通操作</h1><p>左で選び、右で読む。操作案内は最下段の1行に。</p></div>
+    <div class="switch" role="group" aria-label="表示を切り替える"><button id="new" aria-pressed="true">操作見本</button><button id="old" aria-pressed="false">変更前の画面</button></div>
+  </div>
+  <div class="examples">
+    <nav id="demos" aria-label="見本"></nav>
+    <div id="shortcuts" role="group" aria-label="解説例を開く"></div>
+  </div>
+  <div class="frame">
+    <canvas id="screen" width="1360" height="880" role="application" tabindex="0" aria-label="一覧画面の操作見本" aria-describedby="guide">文字グリッドの見本</canvas>
+    <img id="before" width="1360" height="880" alt="変更前の画面" hidden>
+    <input id="search" aria-label="行動名の検索" autocomplete="off" maxlength="24" hidden>
+  </div>
+  <div class="controls">
+    <div id="pad" aria-label="操作見本のボタン">
+      <button data-input="ArrowUp">↑</button><button data-input="ArrowDown">↓</button>
+      <button data-input="ArrowLeft">← 解説</button><button data-input="ArrowRight">解説 →</button>
+      <button data-input="BackTab">前頁</button><button data-input="Tab">次頁</button>
+      <button id="compare" data-input="X">X 比較</button><button id="sort" data-input="Shift+S">Shift＋S 並べ替え</button>
+      <button data-input="Enter">Enter</button><button data-input="Escape">Esc</button>
+    </div>
+    <button id="reset">見本をリセット</button>
+  </div>
+  <p id="caption"></p>
+  <p id="guide">画面を選ぶとキーを試せます。Esc で見本から抜けます。表示用の仮データを含み、決定後のゲーム処理やセーブは行いません。</p>
+  <span id="live" class="sr" aria-live="polite"></span>
+</main>
+</body></html>

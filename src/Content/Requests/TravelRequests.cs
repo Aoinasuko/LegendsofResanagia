@@ -65,7 +65,7 @@ public sealed class Request_Courier : Request_Behavior
         ItemDefinitions.Materialize(game, parcel);
         parcel.Year = game.Year;
         q.CargoId = parcel.Id;
-        game.Player.Bag.Add(parcel);
+        game.Player.ReceiveItem(parcel);
         game.Log(Loc.T("Request.Travel.Packed", parcel.Name));
         return true;
     }
@@ -90,7 +90,7 @@ public sealed class Request_Expedition : Request_Behavior
 
     public override bool Prepare(Game game, Site town, Actor client, Errand request, Random random)
     {
-        var sites = ModApi.NearbyRequestTargets(town, game.Sites.Where(s => s.Kind == kind && s.EndZ != 0));
+        var sites = ModApi.NearbyRequestTargets(town, game.Sites.Where(s => !s.IsFlasia && s.Kind == kind && s.EndZ != 0));
         if (sites.Length == 0) return false;
         var site = sites[random.Next(sites.Length)];
         request.Kind = ErrandKind.Expedition;
@@ -100,7 +100,7 @@ public sealed class Request_Expedition : Request_Behavior
     }
 
     public override bool Valid(Game game, Errand q) =>
-        game.Site(q.DestinationId) is { } site && site.Kind == kind && site.EndZ == q.TargetZ;
+        game.Site(q.DestinationId) is { IsFlasia: false } site && site.Kind == kind && site.EndZ == q.TargetZ;
 
     public override void Arrived(Game game, Errand q, Site? site, int z)
     {

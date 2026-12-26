@@ -12,7 +12,7 @@ public static partial class Sim
         while (frontier.TryDequeue(out var pos))
         {
             var t = g.At(pos.X, pos.Y, z);
-            if ((!leaveHazard || pos.Depth > 0) && (!t.Walkable || t.Terrain == Terrain.Lava)) continue;
+            if ((!leaveHazard || pos.Depth > 0) && (!t.Passable || t.Terrain == Terrain.Lava)) continue;
             yield return (pos.X, pos.Y);
             if (pos.Depth == limit) continue;
             for (int dx = -1; dx <= 1; dx++)
@@ -32,7 +32,7 @@ public static partial class Sim
         if (here.Aquatic) return Swim(g, dz, here);
         int destZ = p.Z + dz;
         Tile there = g.At(p.X, p.Y, destZ);
-        if (!(dz > 0 ? here.Up && there.Down : here.Down && there.Up) || !there.Walkable)
+        if (!(dz > 0 ? here.Up && there.Down : here.Down && there.Up) || !there.Passable)
         {
             g.Log(dz > 0 ? Loc.T("Log.SimVertical.Climb.01") : Loc.T("Log.SimVertical.Climb.02"));
             return false;
@@ -76,7 +76,7 @@ public static partial class Sim
         string edge = g.At(x, y, p.Z).Terrain == Terrain.Cliff ? "崖" : "吹き抜け";
         int levels = g.DropDepth(x, y, p.Z);
         int z = p.Z - levels;
-        if (!g.At(x, y, z).Walkable)
+        if (!g.At(x, y, z).Passable)
         {
             g.Log(Loc.T("Log.SimVertical.Fall.01"));
             return false;

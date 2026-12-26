@@ -1,0 +1,10 @@
+<Language>
+  <Text key="Flasia.Origin">この品が十五日ごとに大地を揺らし、フラシアを呼び起こす。</Text>
+  <Text key="Flasia.Rubble">塔の崩落跡</Text>
+  <Text key="Flasia.Quake">大地が鳴動した。フラシアが姿を変えた。</Text>
+  <Text key="Flasia.Day">1日</Text>
+  <Text key="Flasia.Hours">{0}時間</Text>
+  <Text key="Flasia.Minutes">{0}分</Text>
+  <Text key="Flasia.Warning">地鳴りが響く！ フラシア崩壊まであと{0}。脱出せよ！</Text>
+  <Text key="Flasia.Collapse">大地が裂け、フラシアが崩れ去った！</Text>
+</Language>

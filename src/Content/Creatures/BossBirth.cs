@@ -4,6 +4,8 @@ public partial class Actor
 {
     // A named individual of an ordinary species, never the victory target (Role.Boss).
     public bool IsBoss;
+    // Pack leaders do not consume a species' historical boss or its quest.
+    public bool IsPackLeader;
     public int BossYear;
 }
 
@@ -19,7 +21,7 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
     {
         var species = CreatureDefinitions.Monsters.Concat(CreatureDefinitions.Wildlife.SelectMany(row => row))
             .Where(d => d.Boss).DistinctBy(d => (d.Role, d.Name));
-        return new(species.Select(d => (Year: ModApi.RandomFor(g, "Boss.Year." + d.Name, (int)d.Role, 0).Next(1, 501), Type: d))
+        return new(species.Select(d => (Year: ModApi.RandomFor(g, "Boss.Year." + d.Name, (int)d.Role, 0).Next(1, g.HistoryYears + 1), Type: d))
             .OrderBy(entry => entry.Year));
     }
 
@@ -42,7 +44,7 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
             {
                 var used = g.BossBirths.Select(b => b.Name).Concat(schedule.Select(e => e.Type.BossName))
                     .Append(CreatureDefinitions.Special[Role.Boss].Title).Append(type.Name).ToHashSet();
-                name = Sim.UniqueName(rng, used);
+                name = Sim.UniqueName(rng, used.Contains);
             }
             g.BossBirths.Add(new(type, name, home, g.Year));
             string species = Loc.Xml("Creatures", type.Name, "name", type.Name);
@@ -87,9 +89,6 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
         actor.BossYear = Year;
         actor.Hostile = true;
         actor.Affinity = -100;
-        for (int i = 0; i < actor.MaxHp.Length; i++)
-            actor.Hp[i] = actor.MaxHp[i] *= 2;
-        actor.Mp = actor.MaxMp += actor.MaxMp / 2;
         actor.Attack += Math.Max(2, actor.Attack / 2);
         actor.Defense += Math.Max(1, actor.Defense / 2);
     }

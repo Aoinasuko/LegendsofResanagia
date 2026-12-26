@@ -111,7 +111,7 @@ internal static partial class Fishing
         var species = candidates.First(c => (roll -= c.Weight) < 0).Fish;
         var fish = Cooking.Create(g, "fish", species);
         bool carry = Society.CanCarry(p, [fish]);
-        if (carry) p.Bag.Add(fish);
+        if (carry) p.ReceiveItem(fish);
         else
         {
             (fish.X, fish.Y, fish.Z) = (p.X, p.Y, p.Z);

@@ -6,7 +6,7 @@ public static partial class WorldGen
     internal static void ArmTreasure(Game g, Site site, Item item, int z)
     {
         uint sample = Sample(g.Seed ^ 0x1d9f91c7, site.Id, item.Id);
-        if (sample % 100 < TrapDefinitions.BoxChance) item.Trap = TrapDefinitions.Roll(sample >> 8, z, TrapDefinitions.Placement.Box);
+        if (sample % 100 < TrapDefinitions.BoxChance) item.Trap = TrapDefinitions.Roll(sample >> 8, z, TrapDefinitions.Placement.Box, g);
     }
 
     static void PlaceMechanisms(Game g, Site site, int z)
@@ -44,6 +44,26 @@ public static partial class WorldGen
             }
         }
         if (wall != null) wall.SecretDoor = true;
-        if (floor != null) floor.Trap = TrapDefinitions.Roll(Sample(seed, site.X, site.Y), z, TrapDefinitions.Placement.Floor);
+        if (floor == null) return;
+        uint pick = Sample(seed, site.X, site.Y);
+        var chosen = TrapDefinitions.Roll(pick, z, TrapDefinitions.Placement.Floor, g, pit: z > site.MinZ);
+        if (chosen?.Rule.Action == TrapDefinitions.Mechanism.Pit)
+        {
+            var pit = g.Cells(site, z).OrderByDescending(c => Sample(seed, c.X, c.Y))
+                .FirstOrDefault(c => CanOpenPit(g, site, c.X, c.Y, z)).Tile;
+            if (pit != null) floor = pit;
+            else chosen = TrapDefinitions.Roll(pick, z, TrapDefinitions.Placement.Floor, g);
+        }
+        floor.Trap = chosen;
+    }
+
+    internal static bool CanOpenPit(Game g, Site site, int x, int y, int z)
+    {
+        if (z <= site.MinZ || z <= Game.MinZ || z >= 0 || g.At(x, y, z + 1).Open) return false;
+        bool BareFloor(Tile t) => t.SiteId == site.Id && t.Terrain == Terrain.Floor && !t.BuiltLevel &&
+            !t.Up && !t.Down && t.Pillar == null && t.FaithAltar == null && t.Flood == null;
+        return BareFloor(g.At(x, y, z)) && BareFloor(g.At(x, y, z - 1)) &&
+            !Neighbors.Any(d => g.At(x + d.X, y + d.Y, z).Terrain == Terrain.Stairs) &&
+            Construction.At(g, x, y, z) == null && CanBlock(g, site, x, y, z);
     }
 }

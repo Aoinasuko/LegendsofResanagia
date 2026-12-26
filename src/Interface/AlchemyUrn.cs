@@ -14,7 +14,8 @@ internal sealed partial class Adventure
             string label = item.Label + (count > 1 ? $" ×{count}" : "") + $"  → {amount} G";
             choices.Add(new(label, ItemText(item, true), () =>
                 Confirm(Loc.T("Artifact.Choose"), Loc.T("Artifact.Confirm", item.Label, amount),
-                    () => Act(() => Wonders.Transmute(g, urn, item)), () => AlchemyUrn(urn, index)), Gold));
+                    () => Act(() => Wonders.Transmute(g, urn, item)), () => AlchemyUrn(urn, index)), Gold,
+                SortItem: item, SortCount: count, SortPrice: amount));
         }
         if (choices.Count == 0) choices.Add(new(Loc.T("Artifact.NoItem"), Society.Describe(urn), null, Dim));
         Open(Loc.T("Artifact.Choose"), choices, Back);

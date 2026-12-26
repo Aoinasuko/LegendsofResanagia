@@ -66,7 +66,7 @@ internal static class Strongholds
     {
         var ids = packs.Values.Where(p => p.Kind == kind).Select(p => p.Id).Order(StringComparer.Ordinal);
         var choices = ids.SelectMany(id => Enumerable.Repeat(id,
-            ModApi.RandomFor(g, "Core.PackCount." + id, 0, 0).Next(min, max + 1))).ToArray();
+            g.StructureCount(ModApi.RandomFor(g, "Core.PackCount." + id, 0, 0).Next(min, max + 1)))).ToArray();
         ModApi.RandomFor(g, "Core.PackOrder." + kind, 0, 0).Shuffle(choices);
         return choices;
     }

@@ -2,7 +2,7 @@
 <Bodies>
   <!-- 外層には指定不要。内層の inside は受傷する外層の slot、chance は内層にも損傷が届く確率（1～100％）。 -->
   <!-- 部位ごとに基準 HP に対する割合（%）を設定。Head・Core・Brain・Neck は通常の即死部位。optionalWings は飛行種だけ翼を持つ。 -->
-  <Body id="person">
+  <Body id="person" attacks="unarmed">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="160" />
     <Part slot="LeftArm" name="左腕" percent="80" />
@@ -29,7 +29,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="dwarf">
+  <Body id="dwarf" attacks="unarmed">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="200" />
     <Part slot="LeftArm" name="左腕" percent="80" />
@@ -56,7 +56,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="hobbit">
+  <Body id="hobbit" attacks="unarmed">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="160" />
     <Part slot="LeftArm" name="左腕" percent="80" />
@@ -83,7 +83,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="fairy">
+  <Body id="fairy" attacks="fairy">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="128" />
     <Part slot="LeftArm" name="左腕" percent="80" />
@@ -112,7 +112,7 @@
     <Part slot="LeftWing" name="左翼" percent="70" />
     <Part slot="RightWing" name="右翼" percent="70" />
   </Body>
-  <Body id="biped" armed="true" optionalWings="true">
+  <Body id="biped" armed="true" optionalWings="true" attacks="unarmed">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="150" />
     <Part slot="LeftArm" name="左腕" percent="100" />
@@ -141,7 +141,7 @@
     <Part slot="LeftWing" name="左翼" percent="70" />
     <Part slot="RightWing" name="右翼" percent="70" />
   </Body>
-  <Body id="quadruped" optionalWings="true">
+  <Body id="quadruped" optionalWings="true" attacks="beast">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="150" />
     <Part slot="LeftArm" name="左前脚" percent="100" />
@@ -167,7 +167,7 @@
     <Part slot="LeftWing" name="左翼" percent="70" />
     <Part slot="RightWing" name="右翼" percent="70" />
   </Body>
-  <Body id="winged">
+  <Body id="winged" attacks="bird">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胸" percent="150" />
     <Part slot="LeftWing" name="左翼" percent="100" />
@@ -191,7 +191,7 @@
     <Part slot="RightFoot" name="右足" percent="56" />
     <Part slot="Tail" name="尾" percent="58" />
   </Body>
-  <Body id="arthropod" optionalWings="true">
+  <Body id="arthropod" optionalWings="true" attacks="bug">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胸腹部" percent="150" />
     <Part slot="LeftArm" name="左前肢" percent="100" />
@@ -212,7 +212,7 @@
     <Part slot="LeftWing" name="左翼" percent="70" />
     <Part slot="RightWing" name="右翼" percent="70" />
   </Body>
-  <Body id="shell">
+  <Body id="shell" attacks="turtle">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="甲羅" percent="150" />
     <Part slot="LeftArm" name="左前肢" percent="100" />
@@ -233,7 +233,7 @@
     <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
   </Body>
-  <Body id="serpent" optionalWings="true">
+  <Body id="serpent" optionalWings="true" attacks="snake">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="150" />
     <Part slot="LeftArm" name="左牙" percent="100" />
@@ -257,7 +257,7 @@
     <Part slot="RightWing" name="右翼" percent="70" />
     <Part slot="Gland" name="毒腺" percent="51" inside="Head" chance="10" />
   </Body>
-  <Body id="fish">
+  <Body id="fish" attacks="fish">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="150" />
     <Part slot="LeftArm" name="左胸鰭" percent="100" />
@@ -278,7 +278,7 @@
     <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
   </Body>
-  <Body id="tentacles">
+  <Body id="tentacles" attacks="octopus">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="外套膜" percent="150" />
     <Part slot="LeftArm" name="左触腕" percent="100" />
@@ -293,7 +293,7 @@
     <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
   </Body>
-  <Body id="mollusc">
+  <Body id="mollusc" attacks="mollusc">
     <Part slot="Head" name="蝶番" percent="100" />
     <Part slot="Core" name="胴" percent="150" />
     <Part slot="LeftArm" name="左殻" percent="100" />
@@ -307,7 +307,7 @@
     <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
   </Body>
-  <Body id="plant">
+  <Body id="plant" attacks="plant">
     <Part slot="Head" name="頂芽" percent="100" />
     <Part slot="Core" name="幹" percent="150" />
     <Part slot="LeftArm" name="左枝" percent="100" />
@@ -319,7 +319,7 @@
     <Part slot="Shell" name="樹皮" percent="92" />
     <Part slot="Gland" name="花粉嚢" percent="40" inside="Head" chance="10" />
   </Body>
-  <Body id="fungus">
+  <Body id="fungus" attacks="fungus">
     <Part slot="Head" name="傘" percent="100" />
     <Part slot="Core" name="柄" percent="150" />
     <Part slot="LeftArm" name="左菌糸" percent="100" />
@@ -331,7 +331,7 @@
     <Part slot="Shell" name="菌膜" percent="60" />
     <Part slot="Gland" name="胞子嚢" percent="40" inside="Head" chance="10" />
   </Body>
-  <Body id="spirit">
+  <Body id="spirit" attacks="ghost">
     <Part slot="Head" name="霊核" percent="100" />
     <Part slot="Core" name="魂" percent="150" />
     <Part slot="LeftArm" name="左手" percent="100" />
@@ -341,7 +341,7 @@
     <Part slot="LeftSensor" name="左霊眼" percent="42" />
     <Part slot="RightSensor" name="右霊眼" percent="42" />
   </Body>
-  <Body id="eye">
+  <Body id="eye" attacks="eye">
     <Part slot="Head" name="瞳孔" percent="100" />
     <Part slot="Core" name="眼球" percent="150" />
     <Part slot="LeftArm" name="左触手" percent="100" />
@@ -352,7 +352,7 @@
     <Part slot="RightSensor" name="網膜" percent="37" inside="Core" chance="15" />
     <Part slot="Gland" name="涙腺" percent="35" inside="Core" chance="10" />
   </Body>
-  <Body id="head">
+  <Body id="head" attacks="head">
     <Part slot="Head" name="額" percent="100" />
     <Part slot="Core" name="頭蓋底" percent="150" />
     <Part slot="LeftArm" name="左牙" percent="100" />
@@ -364,7 +364,7 @@
     <Part slot="RightEye" name="右目" percent="24" />
     <Part slot="Neck" name="首" percent="60" />
   </Body>
-  <Body id="gel">
+  <Body id="gel" attacks="gel">
     <Part slot="Head" name="感覚点" percent="80" />
     <Part slot="Core" name="粘体" percent="140" />
     <Part slot="LeftArm" name="左仮足" percent="65" />
@@ -376,7 +376,7 @@
     <Part slot="Pump" name="収縮胞" percent="55" inside="Core" chance="8" />
     <Part slot="Filter" name="消化胞" percent="45" inside="Core" chance="8" />
   </Body>
-  <Body id="mimic">
+  <Body id="mimic" attacks="mimic">
     <Part slot="Head" name="口蓋" percent="110" />
     <Part slot="Core" name="擬態殻" percent="165" />
     <Part slot="LeftArm" name="左の鉤爪" percent="85" />
@@ -392,7 +392,7 @@
     <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
   </Body>
-  <Body id="crawler">
+  <Body id="crawler" attacks="crawler">
     <Part slot="Head" name="口器" percent="100" />
     <Part slot="Core" name="腹部" percent="125" />
     <Part slot="LeftArm" name="左の触手" percent="100" />
@@ -408,7 +408,7 @@
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
     <Part slot="Gland" name="分泌腺" percent="38" inside="Head" chance="10" />
   </Body>
-  <Body id="centaur" armed="true">
+  <Body id="centaur" armed="true" attacks="centaur">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胸" percent="165" />
     <Part slot="LeftArm" name="左腕" percent="105" />
@@ -436,7 +436,7 @@
     <Part slot="RightFoot" name="右足" percent="56" />
     <Part slot="Tail" name="尾" percent="58" />
   </Body>
-  <Body id="undead">
+  <Body id="undead" attacks="undead">
     <Part slot="Head" name="頭蓋" percent="95" />
     <Part slot="Core" name="胴" percent="135" />
     <Part slot="LeftArm" name="左腕" percent="90" />
@@ -452,7 +452,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="armedUndead" armed="true">
+  <Body id="armedUndead" armed="true" attacks="skeleton">
     <Part slot="Head" name="頭蓋" percent="95" />
     <Part slot="Core" name="胴" percent="135" />
     <Part slot="LeftArm" name="左腕" percent="90" />
@@ -468,7 +468,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="golem">
+  <Body id="golem" attacks="golem">
     <Part slot="Head" name="額の印" percent="80" />
     <Part slot="Core" name="胴" percent="180" />
     <Part slot="LeftArm" name="左腕" percent="155" />
@@ -480,7 +480,7 @@
     <Part slot="Shell" name="外装" percent="120" />
     <Part slot="Gland" name="魔力導管" percent="50" inside="Core" chance="10" />
   </Body>
-  <Body id="fairyGuard" armed="true">
+  <Body id="fairyGuard" armed="true" attacks="fairy">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="128" />
     <Part slot="LeftArm" name="左腕" percent="80" />
@@ -509,7 +509,7 @@
     <Part slot="LeftWing" name="左翼" percent="70" />
     <Part slot="RightWing" name="右翼" percent="70" />
   </Body>
-  <Body id="wingedGuard" armed="true">
+  <Body id="wingedGuard" armed="true" attacks="angel">
     <Part slot="Head" name="頭" percent="95" />
     <Part slot="Core" name="胴" percent="145" />
     <Part slot="LeftArm" name="左腕" percent="95" />
@@ -538,7 +538,7 @@
     <Part slot="LeftWing" name="左翼" percent="70" />
     <Part slot="RightWing" name="右翼" percent="70" />
   </Body>
-  <Body id="dragon">
+  <Body id="dragon" attacks="dragon">
     <Part slot="Head" name="頭" percent="115" />
     <Part slot="Core" name="胸" percent="175" />
     <Part slot="LeftWing" name="左翼" percent="105" />
@@ -563,7 +563,7 @@
     <Part slot="Tail" name="尾" percent="58" />
     <Part slot="Gland" name="火炎嚢" percent="70" inside="Core" chance="10" />
   </Body>
-  <Body id="tiny">
+  <Body id="tiny" attacks="bat">
     <Part slot="Head" name="頭" percent="85" />
     <Part slot="Core" name="胸" percent="110" />
     <Part slot="LeftWing" name="左翼" percent="75" />
@@ -587,7 +587,7 @@
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
     <Part slot="Tail" name="尾" percent="58" />
   </Body>
-  <Body id="nymph">
+  <Body id="nymph" attacks="unarmed">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="136" />
     <Part slot="LeftArm" name="左腕" percent="82" />
@@ -614,7 +614,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="giant" armed="true">
+  <Body id="giant" armed="true" attacks="giant">
     <Part slot="Head" name="頭" percent="120" />
     <Part slot="Core" name="胴" percent="185" />
     <Part slot="LeftArm" name="左腕" percent="135" />
@@ -641,7 +641,7 @@
     <Part slot="LeftFoot" name="左足" percent="56" />
     <Part slot="RightFoot" name="右足" percent="56" />
   </Body>
-  <Body id="fishMammal">
+  <Body id="fishMammal" attacks="fish">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="150" />
     <Part slot="LeftArm" name="左胸鰭" percent="90" />
@@ -662,7 +662,7 @@
     <Part slot="Stomach" name="胃" percent="48" inside="Core" chance="6" />
     <Part slot="Gut" name="腸" percent="55" inside="Core" chance="6" />
   </Body>
-  <Body id="mutable">
+  <Body id="mutable" attacks="unarmed">
     <Part slot="Head" name="頭" percent="100" />
     <Part slot="Core" name="胴" percent="100" />
     <Part slot="LeftArm" name="左腕" percent="100" />
@@ -688,14 +688,14 @@
   </Body>
 
   <!-- 固有個体の前肢・後肢の抽選。左右が対になり、翼は両方が無事な場合にのみ飛行可能。 -->
-  <Front name="翼" attack="0" wings="true" />
-  <Front name="鎌" attack="2" />
-  <Front name="鋏" attack="2" />
-  <Front name="腕" attack="0" />
-  <Front name="触手" attack="0" />
-  <Rear name="脚" defense="0" />
-  <Rear name="鰭" defense="0" />
-  <Rear name="根" defense="2" />
-  <Rear name="尾" defense="0" />
-  <Rear name="蹄" defense="0" />
+  <Front name="翼" attack="0" wings="true" method="wing" />
+  <Front name="鎌" attack="2" method="sickle" />
+  <Front name="鋏" attack="2" method="pincer" />
+  <Front name="腕" attack="0" method="punch" />
+  <Front name="触手" attack="0" method="whip" />
+  <Rear name="脚" defense="0" method="kick" />
+  <Rear name="鰭" defense="0" method="fin" />
+  <Rear name="根" defense="2" method="root" />
+  <Rear name="尾" defense="0" method="twinTail" />
+  <Rear name="蹄" defense="0" method="hoof" />
 </Bodies>

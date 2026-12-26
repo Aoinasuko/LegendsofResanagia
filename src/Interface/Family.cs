@@ -25,8 +25,8 @@ internal sealed partial class Adventure
             menu.Add(new(command, detail, () => Confirm(command, detail,
                 () => Act(() => Family.TravelTogether(g, a)), () => Meet(a)), Gold));
         }
-        menu.Add(new(Loc.T("UI.Family.FamilyActions.12"), Personality.Summary(a) + Family.Profile(a, g) +
-            Loc.T("UI.Family.FamilyActions.13"), () => Relations(a, () => Meet(a)), Aqua));
+        menu.Add(new(Loc.T("UI.Family.FamilyActions.12"), Personality.Summary(a) + Family.Profile(a, g),
+            () => Relations(a, () => Meet(a)), Aqua));
     }
 
     void RestOptions(bool inn)
@@ -35,7 +35,7 @@ internal sealed partial class Adventure
         var mother = P.Sex == Sex.Female ? P : spouse;
         string cost = inn ? Loc.T("UI.Family.RestOptions.01") : Loc.T("UI.Family.RestOptions.02");
         Open(inn ? Loc.T("UI.Family.RestOptions.03") : Loc.T("UI.Family.RestOptions.04"), [
-            new(Loc.T("UI.Family.RestOptions.05"), Loc.T("UI.Family.RestOptions.06") + cost, () => Rest(inn)),
+            new(Loc.T("UI.Family.RestOptions.05"), cost.TrimStart(), () => Rest(inn)),
             new(Loc.T("UI.Family.RestOptions.07"), Loc.T("UI.Family.RestOptions.08", spouse.Name) +
                 Loc.T("UI.Family.RestOptions.09", mother.Name, Family.Stages(mother).Gestation) + cost,
                 () => Act(() =>

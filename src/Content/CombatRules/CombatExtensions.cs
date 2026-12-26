@@ -17,7 +17,12 @@ internal static class CombatExtensions
     }
 }
 
-public sealed record StrikeContext(Actor? Attacker, Actor Target, Item? Weapon, Item? Arrow, int Part, string Element);
+public sealed record StrikeContext(Actor? Attacker, Actor Target, Item? Weapon, Item? Arrow, int Part, string Element)
+{
+    // Empty for damage that does not come from a weapon or natural attack.
+    public string MethodId { get; init; } = "";
+    public int ArtId { get; init; }
+}
 public enum CombatStat { Aim, Dodge, Attack, Armor, Resistance }
 
 public abstract class Combat_Behavior : DefinitionBehavior

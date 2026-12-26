@@ -27,8 +27,7 @@ internal sealed partial class Adventure
     {
         if (k == Keys.Escape) { (back ?? CloseMenu)(); return; }
         if (k == Keys.D1) { MiningMenu(); return; }
-        var (dx, dy) = Direction(k);
-        if (dx == 0 && dy == 0 && k is not (Keys.NumPad5 or Keys.D5 or Keys.OemPeriod or Keys.Decimal)) return;
+        if (!SquareOffset(k, out int dx, out int dy)) return;
         if (page == Page.DigDirection) DigAt(dx, dy);
         else BuildAt(P.X + dx, P.Y + dy);
     }

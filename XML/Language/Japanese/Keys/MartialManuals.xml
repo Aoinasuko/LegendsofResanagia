@@ -1,0 +1,9 @@
+<Language>
+  <Text key="Items.Kind.Manual">技術書</Text>
+  <Text key="Manual.Title">{0}『{1}』</Text>
+  <Text key="Manual.Legend">{0} 技術書  </Text>
+  <Text key="Manual.Hint">未習得　読後も残る。</Text>
+  <Text key="Manual.Known">この技は習得済みだ。</Text>
+  <Text key="Manual.Learned">『{0}』を会得した！</Text>
+  <Text key="Manual.Unreadable">技の記述が読めない。</Text>
+</Language>

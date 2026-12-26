@@ -32,7 +32,7 @@ internal static partial class Cooking
         target.UnderKnife = true;
         try
         {
-            Sim.BodyHit(g, p, target, 1, target.Hp[1], "解体");
+            Sim.FatalHit(g, p, target, "解体");
         }
         finally { target.UnderKnife = false; }
         if (target.Alive) return true;
@@ -40,7 +40,7 @@ internal static partial class Cooking
         int dropped = 0;
         void Keep(Item item)
         {
-            if (p.Alive && Society.CanCarry(p, [item])) p.Bag.Add(item);
+            if (p.Alive && Society.CanCarry(p, [item])) p.ReceiveItem(item);
             else { Society.DropAt(g, target, item); dropped++; }
         }
         var cut = Cut(g, flesh);

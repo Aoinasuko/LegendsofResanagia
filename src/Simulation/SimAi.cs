@@ -63,7 +63,7 @@ public static partial class Sim
         bool hasParty;
         static int Distance(int x, int y, int tx, int ty) => Math.Max(Math.Abs(tx - x), Math.Abs(ty - y));
         static (int X, int Y, int Z) Sector(Actor a) => (a.X >> 4, a.Y >> 4, a.Z);
-        static bool Indexed(Actor a) => a.Hostile || a.Companion || a.Role is Role.Animal or Role.Beast or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive;
+        static bool Indexed(Actor a) => a.Hostile || a.Companion || a.Role is Role.Monster or Role.Animal or Role.Beast or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive;
 
         public Neighborhood(Game game)
         {
@@ -79,6 +79,7 @@ public static partial class Sim
                 towns[s.Id] = s;
                 if (s.Dispute != null || s.MurdererId != 0) ReviewDispute(s);
             }
+            if (g.Minute < Game.MinutesPerTurn && towns.Count > 0) PlanRaids();
             IndexActors();
         }
 
@@ -88,6 +89,8 @@ public static partial class Sim
             g.PositionsChanged = false;
             occupied.Clear();
             sectors.Clear();
+            herds.Clear();
+            parties.Clear();
             hasParty = false;
             occupied[Game.Index(p.X, p.Y, p.Z)] = p;
             foreach (var a in g.Actors)
@@ -97,6 +100,20 @@ public static partial class Sim
                 occupied[Game.Index(a.X, a.Y, a.Z)] = a;
                 if (a.Companion) hasParty = true;
                 if (Indexed(a)) AddToSector(a);
+                if (a.Raid is { Party: > 0 } raid)
+                {
+                    if (a.Companion || !a.Hostile || a.Detained || a.Role != Role.Monster) a.Raid = null;
+                    else
+                    {
+                        if (!parties.TryGetValue(raid.Party, out var party)) parties[raid.Party] = party = [];
+                        party.Add(a);
+                    }
+                }
+                if (a.Lifestyle == BeastLifestyle.Herd && a.BeastHerdId != 0)
+                {
+                    if (!herds.TryGetValue(a.BeastHerdId, out var herd)) herds[a.BeastHerdId] = herd = [];
+                    herd.Add(a);
+                }
             }
         }
 
@@ -110,7 +127,9 @@ public static partial class Sim
         bool OffDuty(Actor a)
         {
             if (a.Tireless) return false;
+            if (a.Raid is { Party: > 0 }) return !night;
             if (a.Role == Role.Guard && a.CaravanId == 0) return night != a.NightShift;
+            if (Markets.Fixed(a)) return Doors.AfterHours(g);
             bool nocturnal = a.Cycle == ActivityCycle.Nocturnal;
             if (a.CaravanId != 0 || a.Role is Role.Resident or Role.Merchant or Role.Recruit or Role.Captive)
                 return nocturnal ? g.Minute is >= 600 and < 1080 : g.Minute is >= 1320 or < 360;
@@ -144,7 +163,7 @@ public static partial class Sim
         {
             if (!g.Inside(x, y, z)) return false;
             var tile = g.At(x, y, z);
-            if (!tile.Walkable || tile.Terrain == Terrain.Lava) return false;
+            if (!tile.Walkable || tile.Terrain == Terrain.Lava || tile.ClosedDoor && !Doors.CanOpen(g, a, tile)) return false;
             if (a.Marine && !tile.Aquatic) return false;
             if (tile.Aquatic && !CanFloat(a) && !(a.Companion && p.Boat && z == 0)) return false;
             if (z != 0 && !WaterPassage(g.At(a.X, a.Y, a.Z), tile)) return false;
@@ -158,6 +177,11 @@ public static partial class Sim
             {
                 var delta = g.Pick(Steps);
                 if (Open(a, a.X + delta.X, a.Y + delta.Y, z)) (x, y) = (a.X + delta.X, a.Y + delta.Y);
+            }
+            if (a.Z == z && g.At(x, y, z) is { ClosedDoor: true } door)
+            {
+                Doors.OpenFor(g, a, x, y, door);
+                return;
             }
             var oldSector = Sector(a);
             long oldCell = Game.Index(a.X, a.Y, a.Z);
@@ -286,7 +310,8 @@ public static partial class Sim
             int x = a.X + delta.X, y = a.Y + delta.Y;
             if (Distance(x, y, a.HomeX, a.HomeY) > radius || !Open(a, x, y, a.Z)) return;
             Tile dest = g.At(x, y, a.Z);
-            if (Drop(g.At(a.X, a.Y, a.Z), dest) == 0 && dest.Terrain is not (Terrain.Door or Terrain.Stairs))
+            if (Drop(g.At(a.X, a.Y, a.Z), dest) == 0 && dest.Terrain != Terrain.Stairs &&
+                (dest.Terrain != Terrain.Door || a.Role is Role.Monster or Role.Demon or Role.Giant or Role.Beast))
                 Step(a, x, y, a.Z);
         }
 
@@ -316,7 +341,8 @@ public static partial class Sim
         {
             if (Perception.Hidden(a, target)) return;
             if (target == p) a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
-            if (NpcActions.Act(g, a, target) || Tactics.Act(g, a, target) || Skill(g, a, target)) return;
+            if (NpcActions.Act(g, a, target) || Tactics.Act(g, a, target) ||
+                MartialArts.TryNpcArt(g, a, target) || Skill(g, a, target)) return;
             if (Gear.Range(a.Weapon) > 1 && Shoot(g, a, target)) return;
             if (a.Distance(target) <= 1) Strike(g, a, target);
             else Approach(a, target.X, target.Y);
@@ -331,7 +357,7 @@ public static partial class Sim
             }
             if (!Family.Child(a) && (a.Distance(p) <= 4 || a.Z != p.Z))
             {
-                int reach = a.Skills.Count == 0 ? 3 : a.Schools == null ? 6 : 10;
+                int reach = EnemySkills.Reach(a, 3);
                 var foe = Nearest(a, Math.Max(reach, Gear.Range(a.Weapon)), other => other.Hostile && !other.Companion);
                 if (foe != null) { Fight(a, foe); return; }
             }
@@ -356,7 +382,8 @@ public static partial class Sim
 
         bool Hunt(Actor a)
         {
-            var prey = Nearest(a, 9, other => other.Role == Role.Animal && other.Diet != Diet.Carnivore && !other.Companion);
+            var prey = Nearest(a, 9, other => other.Role == Role.Animal && other.Diet != Diet.Carnivore &&
+                !other.Companion && !RelatedBeast(a, other));
             bool canAmbush = a.Distance(p) <= (p.Sleep > 0 ? 10 : 4) && !Perception.Hidden(a, p) && Clear(g, a.X, a.Y, p.X, p.Y, a.Z);
             if (canAmbush && (prey == null || a.Distance(p) < a.Distance(prey)))
             {
@@ -398,9 +425,8 @@ public static partial class Sim
                 Fight(a, p);
                 return;
             }
-            bool hungry = a.Hunger < 55;
             if (a.Diet == Diet.Herbivore && a.Alert > 0 &&
-                Nearest(a, 4, c => c.Diet == Diet.Carnivore && !c.Companion) is { } predator)
+                Nearest(a, 4, c => c.Diet == Diet.Carnivore && !c.Companion && !RelatedBeast(a, c)) is { } predator)
             {
                 if (a.Territorial) Fight(a, predator);
                 else
@@ -411,7 +437,13 @@ public static partial class Sim
                 }
                 return;
             }
-            if (hungry && (a.Diet == Diet.Carnivore ? Hunt(a) : Graze(a))) return;
+            if (FeedBeast(a)) return;
+            if (RoamingBeast(a)) { Migrate(a); return; }
+            if (a.Role == Role.Beast && a.Z == a.HomeZ && a.Distance(a.HomeX, a.HomeY) > 24)
+            {
+                TravelStep(a, Math.Sign(a.HomeX - a.X), Math.Sign(a.HomeY - a.Y));
+                return;
+            }
             if (a.Distance(a.HomeX, a.HomeY, a.HomeZ) > 8) Approach(a, a.HomeX, a.HomeY, a.HomeZ);
             else if (g.Roll(4) == 0) Wander(a, 8);
         }
@@ -449,7 +481,7 @@ public static partial class Sim
         void Hostile(Actor a)
         {
             int d = Perception.Hidden(a, p) ? int.MaxValue : a.Distance(p);
-            int range = Detection(a);
+            int range = EnemySkills.Reach(a, Detection(a));
             if (a.Wits == Intellect.無し && a.Role == Role.Monster && d > 1)
             {
                 // A mindless creature responds to contact, but cannot track an unseen foe.
@@ -457,7 +489,7 @@ public static partial class Sim
                 if (neighbor != null) Fight(a, neighbor);
                 else if (d <= range && Gear.Range(a.Weapon) > 1 && Shoot(g, a, p)) return;
                 else if (d <= range && a.Skills.Count > 0 && g.Roll(3) == 0) Skill(g, a, p);
-                else Wander(a, 5);
+                else if (!SpeciesAction(a)) Wander(a, 5);
                 return;
             }
             if (a.Role is Role.Animal or Role.Beast && a.Alert == 0 && d > 4 && a.Affinity > -100)
@@ -475,6 +507,8 @@ public static partial class Sim
                 return;
             }
             if (a.Pursuit != null && FollowTracks(a)) return;
+            if (a.Role == Role.Monster && SpeciesAction(a)) return;
+            if (RoamingBeast(a)) { WildlifeTurn(a); return; }
             if (a.Distance(a.HomeX, a.HomeY, a.HomeZ) > 0) Approach(a, a.HomeX, a.HomeY, a.HomeZ);
             else if (a.Role == Role.Monster && (g.Turn + a.Id) % 16 == 0) Wander(a, 2);
         }
@@ -503,12 +537,16 @@ public static partial class Sim
                     if (Controlled(a) && CharmedAction(a)) continue;
                     if (JusticeAction(a)) continue;
                     if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
+                    if (a.BornOn >= 0 && !a.Companion && a.CaravanId == 0 && a.Role is Role.Animal or Role.Monster &&
+                        a.Alert == 0 && !Family.Adult(a)) { FollowParent(a); continue; }
                     if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
                     if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;
                     if (RoadAction(a)) continue;
+                    if (BeastRaid(a)) continue;
                     if (a.Companion) Companion(a);
                     else if (a.Hostile) Hostile(a);
                     else if (a.Role is Role.Animal or Role.Beast) WildlifeTurn(a);
+                    else if (a.Role == Role.Monster && SpeciesAction(a)) continue;
                     else if (a.Role != Role.Captive) Citizen(a);
                 }
                 if (distant) { g.DistantState = g.State; g.State = local; }

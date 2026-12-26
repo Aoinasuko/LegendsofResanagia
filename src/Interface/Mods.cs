@@ -18,6 +18,8 @@ internal sealed partial class Adventure
     void OpenMods(string? root = null)
     {
         page = Page.Mods;
+        pageVisits.Clear();
+        detailPage = 0;
         cursor = 0;
         modPrompt = ModPrompt.None;
         modProblem = modFailure = "";
@@ -50,7 +52,7 @@ internal sealed partial class Adventure
         catalog = null;
     }
 
-    void ModsKey(Keys key)
+    void ModsKey(Keys key, bool shift)
     {
         if (modPrompt != ModPrompt.None)
         {
@@ -84,6 +86,12 @@ internal sealed partial class Adventure
             return;
         }
 
+        if (Direction(key).X != 0)
+        {
+            detailPage = Cycle(detailPage + Direction(key).X, ModInfo().Length);
+            return;
+        }
+        detailPage = 0;
         if (key == Keys.Escape)
         {
             if (RepairingMods) modPrompt = ModPrompt.Quit;
@@ -106,6 +114,7 @@ internal sealed partial class Adventure
         }
         int count = catalog.Entries.Count;
         if (count == 0) return;
+        if (IsTurn(key)) { cursor = TurnSimple(cursor, ModsPageSize, count, Step(key, shift)); return; }
         if (key is >= Keys.A and <= Keys.Z)
         {
             int first = MenuLetters.Start(cursor, ModsPageSize);
@@ -116,10 +125,6 @@ internal sealed partial class Adventure
         }
         switch (key)
         {
-            case Keys.Home: cursor = 0; break;
-            case Keys.End: cursor = count - 1; break;
-            case Keys.PageUp: cursor = Math.Max(0, cursor - ModsPageSize); break;
-            case Keys.PageDown: cursor = Math.Min(count - 1, cursor + ModsPageSize); break;
             case Keys.Space:
             case Keys.Enter:
                 var entry = catalog.Entries[cursor];
@@ -127,58 +132,51 @@ internal sealed partial class Adventure
                 entry.SetEnabled(!entry.Enabled);
                 PreviewMods();
                 break;
-            default: cursor = Cycle(cursor + Direction(key).Y, count); break;
+            default:
+                int start = MenuLetters.Start(cursor, ModsPageSize);
+                cursor = MoveRow(key, cursor, start, Math.Min(count - start, ModsPageSize));
+                break;
         }
+    }
+
+    string[][] ModInfo()
+    {
+        string issue = modFailure.Length != 0 ? modFailure : modProblem;
+        if (issue == "" && ContentPacks.RecoveryError is { Length: > 0 } error)
+            issue = Loc.T("Mods.Repair") + "\n" + error;
+        if (catalog == null || catalog.Entries.Count == 0)
+            return SplitText(string.Join('\n', issue, Loc.T("Mods.Layout"), Loc.T("Mods.Folder"), ContentPacks.ModsPath(modRoot)));
+        var item = catalog.Entries[cursor];
+        string req = string.Join(", ", item.Requires);
+        string conflict = string.Join(", ", item.Conflicts);
+        return SplitText(string.Join('\n', issue, $"{item.Id}    v{item.Revision}    API {item.Api?.ToString() ?? "-"}",
+            Loc.T(ContentPacks.Ordered.Any(p => p.Id == item.Id) ? "Mods.Loaded" : "Mods.Unloaded"),
+            item.WithCode ? Loc.T(item.Allowed ? "Mods.Trusted" : "Mods.Dll") : "",
+            Loc.T("Mods.Requires"), req == "" ? "-" : req, Loc.T("Mods.Conflicts"), conflict == "" ? "-" : conflict,
+            Loc.T("Mods.Folder"), Path.Combine("Mods", Path.GetFileName(item.Directory)), Loc.T("Mods.Guide"),
+            Loc.T("Mods.Legend"), Loc.T("Mods.Core", Program.Release)));
     }
 
     void DrawMods(Grid c)
     {
-        c.Clear();
         var entries = catalog?.Entries ?? [];
         int first = MenuLetters.Start(cursor, ModsPageSize);
-        c.Print(7, 2, Loc.T("Mods.Title"), Gold);
-        c.Print(88, 2, Loc.T("Mods.Count", entries.Count(m => m.Enabled), entries.Count, ModApi.Version), Dim);
-        c.Print(7, 6, Loc.T("Mods.Pending"), Aqua);
-        if (entries.Count > 0) c.Print(48, 6, $"{cursor + 1} / {entries.Count}", Dim);
-        c.Print(11, 8, "[+]   Core", Dim);
-        c.Print(44, 8, Loc.T("Mods.Core", Program.Release), Dim);
-        for (int i = first; i < Math.Min(first + ModsPageSize, entries.Count); i++)
+        int n = Math.Min(entries.Count - first, ModsPageSize);
+        int pages = Math.Max(1, (entries.Count + ModsPageSize - 1) / ModsPageSize);
+        ListHead(c, Loc.T("Mods.Title") + "  " + Loc.T("Mods.Count", entries.Count(m => m.Enabled), entries.Count, ModApi.Version),
+            Loc.T("Mods.Pending"), first / ModsPageSize + 1, pages, n == 0 ? 0 : cursor + 1, entries.Count);
+        for (int i = first; i < first + n; i++)
         {
-            int y = 10 + i - first;
             var mod = entries[i];
-            MenuLetters.Mark(c, 5, y, i - first, cursor == i, ModCommands);
-            c.Print(11, y, mod.Enabled ? "[+]" : "[ ]", mod.Enabled ? Moss : Dim);
-            if (mod.Changed) c.Print(15, y, "*", Gold);
-            c.Print(17, y, Grid.Cut(mod.Name, 34), cursor == i ? Aqua : mod.Enabled ? Paper : Dim);
-            if (mod.WithCode) c.Print(52, y, "DLL", Lilac);
             int order = modPreview.FindIndex(p => p.Id == mod.Id);
-            if (order > 0) c.Print(56, y, $"{order,3}", Dim, width: 4);
+            string mark = (mod.Enabled ? "[+]" : "[ ]") + (mod.Changed ? "* " : "  ");
+            ListLine(c, i - first, mark + Grid.Cut(mod.Name, 42), i == cursor, mod.Enabled ? Paper : Dim, ModCommands);
+            if (mod.WithCode) c.Print(55, i - first + 2, "DLL", Lilac);
+            if (order > 0) c.Print(60, i - first + 2, $"{order,3}", Dim, width: 6);
         }
-        if (entries.Count == 0)
-        {
-            c.Paragraph(9, 12, 48, Loc.T(catalog == null ? "Mods.Broken" : "Mods.Empty"), Paper, 7);
-            c.Print(67, 6, Loc.T("Mods.Install"), Gold);
-            c.Paragraph(67, 9, 60, Loc.T("Mods.Layout"), Paper, 6);
-            c.Print(67, 17, Loc.T("Mods.Folder"), Aqua);
-            c.Paragraph(67, 19, 60, ContentPacks.ModsPath(modRoot), Dim, 6);
-        }
-        else
-        {
-            var item = entries[cursor];
-            string req = string.Join(", ", item.Requires);
-            string conflict = string.Join(", ", item.Conflicts);
-            c.Print(67, 6, Grid.Cut(item.Name, 61), Gold);
-            c.Print(67, 8, Grid.Cut($"{item.Id}    v{item.Revision}    API {item.Api?.ToString() ?? "-"}", 61), Paper);
-            c.Print(67, 10, Loc.T(ContentPacks.Ordered.Any(p => p.Id == item.Id) ? "Mods.Loaded" : "Mods.Unloaded"), Dim);
-            c.Print(67, 12, Loc.T("Mods.Requires"), Aqua);
-            c.Paragraph(67, 13, 60, req == "" ? "-" : req, Paper, 3);
-            c.Print(67, 16, Loc.T("Mods.Conflicts"), Coral);
-            c.Paragraph(67, 17, 60, conflict == "" ? "-" : conflict, Paper, 3);
-            c.Print(67, 20, Loc.T("Mods.Folder"), Aqua);
-            c.Paragraph(67, 21, 60, Path.Combine("Mods", Path.GetFileName(item.Directory)), Dim, 3);
-            if (item.WithCode) c.Print(67, 25, Loc.T(item.Allowed ? "Mods.Trusted" : "Mods.Dll"), Lilac);
-        }
-        if (entries.Count > 0) c.Print(7, 25, Loc.T("Mods.Legend"), Dim);
+        if (n == 0) c.Paragraph(2, 2, 64, Loc.T(catalog == null ? "Mods.Broken" : "Mods.Empty"), Dim);
+        var info = ModInfo();
+        ReadPane(c, n == 0 ? Loc.T("Mods.Install") : entries[cursor].Name, info, detailPage, modFailure != "" || modProblem != "" ? Coral : Paper);
         if (modPrompt != ModPrompt.None)
         {
             string warning = modPrompt switch
@@ -189,21 +187,12 @@ internal sealed partial class Adventure
                 ModPrompt.Reload => Loc.T("Mods.Reload"),
                 _ => Loc.T("Mods.Discard")
             };
-            c.Paragraph(7, 35, 121, warning, modPrompt == ModPrompt.Trust ? Coral : White, 7);
-            c.Print(7, 43, Loc.T("Prompt.Confirm"), Sun);
+            c.Fill(0, 35, Grid.W, 9, Ink.Void);
+            c.Paragraph(2, 35, 132, warning, modPrompt == ModPrompt.Trust ? Coral : White, 8);
+            c.Print(2, 43, Loc.T("Prompt.Confirm"), Sun);
             return;
         }
-        string issue = modFailure.Length != 0 ? modFailure : modProblem;
-        if (issue != "")
-            c.Paragraph(7, 29, 121, issue, Coral, 6);
-        else if (ContentPacks.RecoveryError is { Length: > 0 } error)
-        {
-            c.Print(7, 29, Loc.T("Mods.Repair"), Sun);
-            c.Paragraph(7, 31, 121, error, Dim, 5);
-        }
-        else
-            c.Paragraph(7, 29, 121, Loc.T("Mods.Guide"), Paper, 6);
-        if (catalog != null) c.Print(7, 38, Loc.T("Mods.Keys"), Aqua);
-        c.Print(7, 40, Loc.T(RepairingMods ? "Mods.RecoveryKeys" : "Mods.MoreKeys"), Dim);
+        Guide(c, n, info.Length > 1, pages > 1, n > 0, ModCommands,
+            Ui(catalog != null ? "Mod" : "Reload"), RepairingMods ? "Quit" : "Back");
     }
 }
