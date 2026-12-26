@@ -188,6 +188,23 @@ internal sealed partial class Adventure
         Open(title, choices.Select(row => row with { Section = group }), cancel, tab: () => InspectContainer(box, cancel, !deposit));
     }
 
+    static bool CanDrop(Item item) => item.Kind != Kind.Blood && !Markets.Unpaid(item);
+
+    void DropMenu()
+    {
+        var choices = Inventory.Stacks(P.Bag.Where(CanDrop))
+            .Select(stack => CarriedItem(stack.Item, () => DropItem(stack.Item, ResumeItemMenu()), count: stack.Count)).ToList();
+        if (choices.Count == 0) choices.Add(new(Loc.T("Drop.Empty"), "", null, Dim, Placeholder: true));
+        Open(Loc.T("UI.Commands.ItemMenu.23"), choices);
+    }
+
+    void DropItem(Item item, Action cancel)
+    {
+        if (item.Kind == Kind.Gold)
+            GoldAmount("Gold.Drop", item, n => Society.Drop(g, item, n), cancel);
+        else Act(() => Society.Drop(g, item));
+    }
+
     void GoldAmount(string key, Item pile, Func<int, bool> transfer, Action cancel)
     {
         void Ask(string heading) => Prompt(heading, "", 10, text =>

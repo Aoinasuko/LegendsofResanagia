@@ -2,6 +2,9 @@ namespace Resanagia;
 
 internal static class Shortcuts
 {
+    // A layout-independent command ID for @, also used by saved bindings and favorites.
+    public const Keys Civic = Keys.Shift | Keys.D2;
+
     public static readonly (string Name, Keys Command)[] Actions =
     [
         (Loc.T("UI.Shortcuts.Actions.01"), Keys.I),
@@ -29,14 +32,15 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.19"), Keys.U),
         (Loc.T("UI.Shortcuts.Actions.20"), Keys.V),
         (Loc.T("UI.Shortcuts.Actions.21"), Keys.Y),
-        (Loc.T("UI.Shortcuts.Actions.22"), Keys.Shift | Keys.B),
+        (Loc.T("UI.Shortcuts.Actions.22"), Civic),
         (Loc.T("UI.Shortcuts.Actions.23"), Keys.Shift | Keys.J),
         (Loc.T("UI.Shortcuts.Actions.24"), Keys.PageUp),
         (Loc.T("UI.Shortcuts.Actions.25"), Keys.PageDown),
         (Loc.T("UI.Shortcuts.Actions.26"), Keys.Enter),
         (Loc.T("UI.Shortcuts.Actions.27"), Keys.Tab),
         (Loc.T("UI.Shortcuts.Actions.28"), Keys.Shift | Keys.D),
-        (Loc.T("Dip.Command"), Keys.D),
+        (Loc.T("Dip.Command"), Keys.Shift | Keys.B),
+        (Loc.T("UI.Commands.ItemMenu.23"), Keys.D),
         (Loc.T("UI.UseItems.UseVerb.04"), Keys.Z),
         (Loc.T("UI.Shortcuts.Actions.29"), Keys.D1),
         (Loc.T("UI.Shortcuts.Actions.30"), Keys.B),
@@ -66,6 +70,7 @@ internal static class Shortcuts
     public static string Label(Keys key)
     {
         if (key == Keys.None) return Loc.T("UI.Shortcuts.Label.01");
+        if (key == Civic) return "@";
         if (key == Keys.X) return ";";
         if (key == Keys.L) return "/";
         if (key is Keys.D or Keys.Z or Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M or Keys.P or Keys.R) return key.ToString().ToLowerInvariant();

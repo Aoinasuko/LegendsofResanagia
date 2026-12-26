@@ -70,7 +70,8 @@ internal static class Wands
             _ => Rarity.Legendary
         };
         wand.Power += gem.Power + (int)wand.Rarity;
-        wand.Price += wand.MaxCharges * 2 + (wand.Power - def.Power) * 4;
+        wand.Price = EffectPrices.Base(Kind.Wand, wand.Effect, spell, wand.Power, def.Price)
+            + wand.MaxCharges * 2 + (wand.Power - def.Power) * 4;
         wand.Name = ItemNames.Named(g, wand, Loc.Label(def.Name));
         wand.Appearance = $"{gem.Gem.Name}を嵌めた{shaft.Name}の{def.Name}";
         wand.Recipe = $"{shaft.Name}の軸に{gem.Gem.Name}を嵌め、{spell.Year}年の術を刻む";

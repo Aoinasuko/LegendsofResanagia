@@ -14,6 +14,8 @@
   <Text key="UI.Shortcuts.Drink">Drink</Text>
   <Text key="UI.Drink.Empty">Nothing to drink</Text>
   <Text key="UI.Read.Empty">Nothing to read</Text>
+  <Text key="Drop.Empty">Nothing to drop</Text>
+  <Text key="Drop.Help">Drop an item at your feet. For coins, choose how many to drop.</Text>
   <Text key="UI.Eat.Title">Eat    /    Fullness {0}/100</Text>
   <Text key="UI.Eat.Empty">No food to eat in your pack</Text>
   <Text key="UI.Shortcuts.Actions.07">Rest</Text>
@@ -621,6 +623,7 @@ Your world map records each region you visit and all eight neighbors. Future tra
 [Enter] Nearby   [Tab] All actions
 [/] Search   [F] Favorite
 [Esc] Clear search or go back.
+[d] Drop   [Shift+B] Mix or coat   [@] Services or settle
 [e] Eat   [q] Drink a potion or water.
 
 For prompts in the log, press [y] to proceed or [n] to cancel.
@@ -657,8 +660,8 @@ Eating plants reveals their effects. Appraisal also reveals how they spread.
   <Text key="UI.Records.Help.19">[T] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
 [Shift+I] Choose a direction to interact with a neighbor, name a pet or attack.
 [V] Check a town's facilities. Every layout is different.
-[Shift+B] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
-[Shift+B] In the wild, settle your companions and found a village.
+[@] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
+[@] In the wild, settle your companions and found a village.
 [Shift+P] View party members and give them food.</Text>
   <Text key="UI.Records.Help.20">05   Gear, magic and clues</Text>
   <Text key="UI.Records.Help.21">[I] Inventory. Use left and right for details and Tab to turn list pages.
@@ -668,6 +671,7 @@ Coat melee weapons or arrows with potions. Melee coatings last 10 to 50 hits bas
 Appraise items to reveal their properties.
 Common through Epic items list up to two effects in the name.
 [r] Read a spellbook, technique manual or scroll.
+[d] Drop an item at your feet. For coins, enter an amount or leave it blank for all.
 [W] Equip gear. [m] Spells and skills. Press Tab to switch. Theft targets nearby items, gear and belongings. Getting caught costs goodwill and alerts town guards. Cast an unknown spell once to learn its name.
 [J] Compare clues. [Shift+H] History. [Tab] Change tabs.</Text>
   <Text key="UI.Records.Help.22">06   Rest and danger</Text>
@@ -700,7 +704,7 @@ Choose a town, village or dungeon you have visited on the map. Travel takes five
   <Text key="UI.Records.Help.53">16   Elements and mutation</Text>
   <Text key="UI.Records.Help.55">17   Technology and museum</Text>
   <Text key="UI.Records.Help.57">18   Arrows and potions</Text>
-  <Text key="UI.Records.Help.58">Buy arrows at a smithy. Use [Shift+O] to choose a stack. Material affects weight and damage. [d] Choose a liquid, then a potion to mix or a weapon or arrows to coat. Lamp oil protects bags and gear.
+  <Text key="UI.Records.Help.58">Buy arrows at a smithy. Use [Shift+O] to choose a stack. Material affects weight and damage. [Shift+B] Choose a liquid, then a potion to mix or a weapon or arrows to coat. Lamp oil protects bags and gear.
 
 Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press [Enter] to select. Fire with [f]. Even a miss costs one arrow.</Text>
   <Text key="UI.Records.Help.59">19   Shelves and payment</Text>
@@ -715,6 +719,11 @@ After death, wait two seconds and press [Enter] to see the tombstone. Press [A] 
 [Shift+Q] → [y] → [@] Retire.
 Press [Enter] to continue after retiring.</Text>
   <Text key="UI.Records.Help.65">22   Guilds</Text>
+  <Text key="UI.Records.Help.66">In town, press [@] and choose Guilds.
+
+Fighters offer weapon training. Lessons stack.
+Mages sell spellbooks and scrolls. Order one for the next delivery.
+Thieves buy stolen goods and trade slaves.</Text>
   <Text key="UI.Records.Help.67">23   Captives and rebellion</Text>
   <Text key="UI.Records.Help.69">24   Attributes and growth</Text>
   <Text key="UI.Records.Help.71">25   Skills and spells</Text>
@@ -895,6 +904,8 @@ Chance {0}%. Theft and dexterity help.</Text>
   <Text key="UI.Travel.InspectText.06">Surface</Text>
   <Text key="UI.Travel.InspectText.16">  [B] + direction to use or dismantle&#10;</Text>
   <Text key="UI.Travel.LookKey.03"> banner</Text>
+  <Text key="UI.Travel.LookKey.04">&#10;&#10;Defeat the bandits, then press [@] beside the banner to destroy the hideout.</Text>
+  <Text key="Bandit.Warning">The hideout of {0} lies {1} from here.&#10;Press [@] by the banner to destroy it.</Text>
   <Text key="UI.UseItems.UseVerb.01">Read</Text>
   <Text key="UI.Floors.LevelSite.01">Your building</Text>
   <Text key="UI.Floors.LevelSite.02">Mine</Text>

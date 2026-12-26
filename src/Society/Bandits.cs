@@ -150,7 +150,7 @@ internal static partial class Roads
             g.Pin(x, y).BandId = camp.Id;
             g.Camps.Add(camp);
             g.History.Add(new(camp.Year, $"〈{name}の蜂起〉{camp.Origin}", way.A));
-            Write(g, watch, "街道の警告札", $"{name}の根城はここから{location}。\n旗のそばで [Shift+B] を押して根城を崩せ。");
+            Write(g, watch, "街道の警告札", Loc.T("Bandit.Warning", name, location));
             camp.WarningId = g.Ground.Find(i => i.X == watch.X && i.Y == watch.Y && i.Z == 0 && i.Name == "街道の警告札")?.Id ?? 0;
             Recruit(g, camp);
             Recruit(g, camp);

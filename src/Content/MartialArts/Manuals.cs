@@ -31,7 +31,7 @@ internal static partial class MartialArts
         book.Year = art.Year;
         book.Origin = art.Origin;
         book.WorkshopName = g.Site(art.SiteId)?.Name ?? "";
-        book.Price = book.Price * (art.Ancient ? 3 : 1) + 2 * book.Level;
+        book.Price = EffectPrices.Manual(art, book.Price) * (art.Ancient ? 3 : 1) + 2 * book.Level;
         book.Rarity = art.Ancient ? Rarity.Epic : Rarity.Uncommon;
     }
 

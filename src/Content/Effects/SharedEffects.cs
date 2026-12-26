@@ -12,6 +12,7 @@ internal sealed record EffectDefinition(Essence Id, string Name, string Element,
 {
     public string ItemName { get; init; } = Name;
     public EffectSource Sources { get; init; } = EffectSource.All;
+    public Dictionary<(EffectSource, Shape?), EffectPrices.Range> Prices { get; init; } = [];
     public bool IgnoresResistance => Id == Essence.SoulBurn;
 }
 
@@ -79,7 +80,7 @@ internal static class SharedEffects
             root.Only();
             foreach (var e in root.Elements())
             {
-                if (e.Name != "Effect" || e.HasElements) throw e.Error("Effect を指定してください。");
+                if (e.Name != "Effect") throw e.Error("Effect を指定してください。");
                 e.Only("id", "name", "itemName", "element", "harmful", "risk", "pool", "description", "class", "sources");
                 string key = e.Required("id");
                 var handler = ModHooks.Bind<Effect_Behavior>(e);
@@ -105,7 +106,7 @@ internal static class SharedEffects
                 var definition = new EffectDefinition(id, name, element, e.Flag("harmful"),
                     e.Number("risk", 1, 5), pool, e.Required("description"))
                 {
-                    Sources = ReadSources(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
+                    Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
                 };
                 if (!definitions.TryAdd(id, definition)) throw e.Error($"重複した効能 {id}");
             }
@@ -164,6 +165,36 @@ internal static class SharedEffects
         return name.StartsWith("効能・", StringComparison.Ordinal) &&
             names.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(name.AsSpan(3), out effect);
     }
+
+    // Attribute attacks (e.g. a guild spell) describe contact and inhalation
+    // separately. Use the same effect IDs for their labels and prices.
+    internal static IEnumerable<Essence> AttackEffects(string skill)
+    {
+        if (!ElementData.Attacks.TryGetValue(skill, out var attack)) yield break;
+        foreach (var rule in attack.Touch.Concat(attack.Inhale))
+        {
+            if (rule.Chance <= 0) continue;
+            Essence? effect = rule.Op switch
+            {
+                EffectOp.Shared => rule.Effect,
+                EffectOp.Venom => Essence.Poison,
+                EffectOp.Nerve => Essence.Paralysis,
+                EffectOp.Mutate => Essence.Mutation,
+                _ => TryResolve(rule.Op.ToString(), out var id) ? id : null
+            };
+            if (effect.HasValue) yield return effect.Value;
+        }
+    }
+
+    // Built-in supplies without a Formula use their original XML keys.
+    internal static Essence? Traditional(string name) => name switch
+    {
+        "治癒" => Essence.Heal, "魔力" => Essence.Mana, "解毒" => Essence.Antidote,
+        "変異" => Essence.Mutation, "神経毒" => Essence.Paralysis, "灯明" => Essence.Light,
+        "守護" => Essence.Ward, "鑑定" => Essence.Identify, Wands.ChargeSpell => Essence.Charge,
+        "火矢" or "火油" => Essence.Fire, "雷油" => Essence.Shock,
+        _ => Skill(name, out var id) || TryResolve(name, out id) ? id : null
+    };
 
     public static string SkillName(string skill) => Skill(skill, out var effect) ? Of(effect).Name : skill;
 

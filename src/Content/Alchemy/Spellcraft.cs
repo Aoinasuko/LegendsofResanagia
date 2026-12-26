@@ -52,6 +52,7 @@ internal static class Spellcraft
 
     internal static Item Inscribe(string skill, Kind kind, int rank, int year, int id = 0, Formula? formula = null)
     {
+        formula ??= FixedFormulas.Template(skill);
         if (kind == Kind.Scroll && formula != null && !formula.Id.StartsWith("fixed-", StringComparison.Ordinal) &&
             !SharedEffects.Allows(formula, EffectSource.Scroll))
             throw new InvalidOperationException($"「{skill}」の効能は巻物に写せません。");
@@ -61,7 +62,7 @@ internal static class Spellcraft
         i.Effect = skill;
         i.Formula = formula;
         i.Power = rank;
-        i.Price += (rank - 1) * 3;
+        i.Price = EffectPrices.Base(kind, skill, formula, rank, def.Price) + (rank - 1) * 3;
         i.Rarity = (Rarity)Math.Min(4, (rank - 1) / 2);
         i.Year = year;
         i.Name = $"{skill}の{(kind == Kind.Book ? "魔法書" : "巻物")}〈{rank}〉";

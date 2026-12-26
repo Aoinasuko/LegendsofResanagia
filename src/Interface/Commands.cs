@@ -25,6 +25,7 @@ internal sealed partial class Adventure
             return;
         }
         var command = k | (shift ? Keys.Shift : Keys.None);
+        if (command == RetirementKey) command = Shortcuts.Civic;
         if (InspectKey(command)) command = Keys.X;
         if (LogKey(command)) command = Keys.L;
         if (command != Keys.None && ActionDefinitions.All.Find(a => a.Key == command) is { } action)
@@ -70,10 +71,11 @@ internal sealed partial class Adventure
             case Keys.T: Interact(); break;
             case Keys.Shift | Keys.I: Interact(); break;
             case Keys.V: Guide(); break;
-            case Keys.Shift | Keys.B: Civic(); break;
+            case Shortcuts.Civic: Civic(); break;
             case Keys.B: StartBuild(); break;
             case Keys.Shift | Keys.D: StartDig(); break;
-            case Keys.D: DipMenu(); break;
+            case Keys.Shift | Keys.B: DipMenu(); break;
+            case Keys.D: DropMenu(); break;
             case Keys.Z: ZapMenu(); break;
             case Keys.Shift | Keys.M: Atlas(P.X, P.Y); break;
             case Keys.U: if (P.Z != 0) TowardSurface(); else if (g.MarkX >= 0) Travel(g.MarkX, g.MarkY); else g.Log(Loc.T("Log.Commands.ExecuteField.01")); break;
@@ -273,11 +275,9 @@ internal sealed partial class Adventure
         if (i.Identified && i.Rarity == Rarity.Unique)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.21"), details,
                 () => RegisterItem(i), Aqua));
-        if (i.Kind == Kind.Gold)
+        if (P.Bag.Contains(i) && CanDrop(i))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.23"), details,
-                () => GoldAmount("Gold.Drop", i, n => Society.Drop(g, i, n), () => ItemMenu(i, index)), Gold));
-        else if (P.Bag.Contains(i) && i.Kind != Kind.Blood)
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.23"), details, () => Act(() => Society.Drop(g, i)), Dim));
+                () => DropItem(i, () => ItemMenu(i, index)), i.Kind == Kind.Gold ? Gold : Dim));
         if (i.Origin.Length > 0)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.24"), details,
                 () => History(itemId: i.Id, cancel: () => ItemMenu(i, index)), Gold));

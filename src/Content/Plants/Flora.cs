@@ -255,7 +255,7 @@ internal static partial class Flora
             MaterialId = "raw",
             Material = MaterialDefinitions.All["raw"].Name,
             Weight = plant.Type == "作物" ? 200 : 60,
-            Price = 2 + plant.Power / 3,
+            Price = EffectPrices.Value(plant.Effect, EffectSource.Plant, plant.Power) ?? 2 + plant.Power / 3,
             Power = satiety,
             Serving = new("野菜", plant.Name, true, false, toxin, values, doses, plant.Detox)
         };

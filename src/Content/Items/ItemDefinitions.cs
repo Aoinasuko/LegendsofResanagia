@@ -47,7 +47,7 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
         Material = material.Name,
         Weight = (int)Math.Max(1, (long)Weight * material.WeightPercent / 100),
         Waterproof = Waterproof,
-        Price = Price,
+        Price = EffectPrices.Base(Kind, Effect, FixedFormulas.Template(Effect), Power, Price),
         Power = Power,
         MaterialBonus = Modifier(material),
         Effect = Effect,

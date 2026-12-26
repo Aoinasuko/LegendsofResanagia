@@ -82,6 +82,10 @@ public static partial class ModApi
         return def.Create(game, material);
     }
 
+    // Null means the base item sets the price for this medium.
+    public static int? EffectBasePrice(string id, EffectSource source, int power, Shape? shape = null) =>
+        EffectPrices.Value(Effect(id), source, power, shape);
+
     public static void ApplyEffect(Game game, Actor target, string id, int power, Actor? source = null,
         bool magic = false, int seed = 0) => Flora.Apply(game, target, Effect(id), power, source, magic, seed);
 

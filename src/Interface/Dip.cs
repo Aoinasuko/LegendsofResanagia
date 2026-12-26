@@ -7,19 +7,10 @@ internal sealed partial class Adventure
     bool DipSource(Item item) => Item_Expedition.LampOil(item) || PotionMixing.CanMix(g, item) ||
         Arrows.CanCoat(item);
 
-    Row DipRow(Item item, int count, string note, Action perform, string prefix = "")
-    {
-        var row = CarriedItem(item, perform, note, prefix);
-        return row with { Name = row.Name + (count > 1 ? $" ×{count}" : ""), SortCount = count };
-    }
-
     void DipMenu()
     {
-        var sources = Inventory.Stacks(P.Bag.Where(DipSource)).Select(stack =>
-        {
-            var item = stack.Item;
-            return DipRow(item, stack.Count, "", () => DipTargets(item));
-        }).ToList();
+        var sources = Inventory.Stacks(P.Bag.Where(DipSource))
+            .Select(stack => CarriedItem(stack.Item, () => DipTargets(stack.Item), count: stack.Count)).ToList();
         if (sources.Count == 0) { g.Log(Loc.T("Dip.Empty")); return; }
         Open(Loc.T("Dip.First"), sources);
     }
@@ -43,8 +34,8 @@ internal sealed partial class Adventure
                 foreach (var (target, count) in Inventory.Stacks(Effect_Enhance.Candidates(P, source)))
                 {
                     string note = Loc.T("Infusion.Preview", target.Enhancement, target.Enhancement + 1, Enhancement.Max);
-                    options.Add(DipRow(target, count, note,
-                        () => Act(() => Effect_Enhance.Use(P, target, () => Society.Use(g, source))), Loc.T("Dip.Enhance")));
+                    options.Add(CarriedItem(target, () => Act(() => Effect_Enhance.Use(P, target, () => Society.Use(g, source))),
+                        note, Loc.T("Dip.Enhance"), count: count));
                 }
             }
             else if (liquid != null || Arrows.CanCoat(source) || !source.Identified)
@@ -55,8 +46,8 @@ internal sealed partial class Adventure
                 {
                     string uses = item.Kind == Kind.Arrow ? "" :
                         Loc.T("Coat.Uses", Society.WeaponLevel(P, item.BaseId), Arrows.CoatLimit(P, item));
-                    options.Add(DipRow(item, count, ArcLines(uses, preview),
-                        () => TryItem(source, () => Arrows.Coat(g, item, source)), Loc.T("Dip.Coat")));
+                    options.Add(CarriedItem(item, () => TryItem(source, () => Arrows.Coat(g, item, source)),
+                        ArcLines(uses, preview), Loc.T("Dip.Coat"), count: count));
                 }
             }
 
@@ -66,8 +57,8 @@ internal sealed partial class Adventure
                 {
                     string note = source.Identified && item.Identified
                         ? Loc.T("Dip.Rate", PotionMixing.FailureChance(P, source, item)) : "";
-                    options.Add(DipRow(item, count, note, () => TryItem(source.NameKnown ? item : source,
-                        () => PotionMixing.Mix(g, source, item)), Loc.T("Dip.Mix")));
+                    options.Add(CarriedItem(item, () => TryItem(source.NameKnown ? item : source,
+                        () => PotionMixing.Mix(g, source, item)), note, Loc.T("Dip.Mix"), count: count));
                 }
         }
         if (options.Count == 0)

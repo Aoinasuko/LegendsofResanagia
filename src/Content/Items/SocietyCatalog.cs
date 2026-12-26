@@ -50,7 +50,7 @@ public static partial class Society
     static Item DesignUnique(Game g, string baseId, int year) =>
         Design(g, ItemDefinitions.All[baseId], Rarity.Unique, year);
 
-    static Item Design(Game g, ItemDef def, Rarity rarity, int year, MaterialDef? material = null)
+    static Item Design(Game g, ItemDef def, Rarity rarity, int year, MaterialDef? material = null, string? school = null)
     {
         int rank = (int)rarity;
         string pigment = g.Pick(Pigments), ingredient = g.Pick(Materia);
@@ -60,7 +60,7 @@ public static partial class Society
         Item i = def.Create(g, material);
         i.Year = year;
         i.Rarity = rarity;
-        i.Price = def.Price * (new[] { 14, 29, 59, 120, 240, 420 }[rank] + g.Roll(6)) / 14;
+        int multiplier = new[] { 14, 29, 59, 120, 240, 420 }[rank] + g.Roll(6);
         i.Name = ItemNames.Named(g, i, Loc.Label(def.Name));
         switch (def.Kind)
         {
@@ -90,6 +90,8 @@ public static partial class Society
                 i.Power += rank * 2 + g.Roll(2);
                 break;
         }
+        if (school != null) Discipline.Imprint(g, i, school);
+        i.Price = EffectPrices.Base(i.Kind, i.Effect, i.Formula, i.Power, def.Price) * multiplier / 14;
         return i;
     }
 
@@ -135,8 +137,7 @@ public static partial class Society
                     cycle.Remove(def);
                 }
                 else def = patterns[type][period % patterns[type].Length];
-                Item i = Design(g, def, rarity, year);
-                Discipline.Imprint(g, i, school);
+                Item i = Design(g, def, rarity, year, school: school);
                 if (!titles.Add(i.Name))
                 {
                     i.Name = Loc.T("Gen.Maker", person, i.Name);

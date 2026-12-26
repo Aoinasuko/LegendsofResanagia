@@ -6,7 +6,7 @@ namespace Resanagia;
 // the world, character generation and save format.
 internal sealed record Preferences
 {
-    const int CurrentKeyLayout = 3;
+    const int CurrentKeyLayout = 4;
     public int KeyLayout { get; init; }
     public string Language { get; init; } = "Japanese";
     public bool MenuSound { get; init; }
@@ -48,6 +48,14 @@ internal sealed record Preferences
                 loaded.Favorites.Add((Keys.Shift | Keys.D).ToString());
             if (loaded.KeyLayout < 3 && loaded.Favorites.Remove(Keys.R.ToString()))
                 loaded.Favorites.Add((Keys.Shift | Keys.R).ToString());
+            if (loaded.KeyLayout < 4)
+            {
+                // Move services first, before assigning their old key to mixing.
+                if (loaded.Favorites.Remove((Keys.Shift | Keys.B).ToString()))
+                    loaded.Favorites.Add(Shortcuts.Civic.ToString());
+                if (loaded.Favorites.Remove(Keys.D.ToString()))
+                    loaded.Favorites.Add((Keys.Shift | Keys.B).ToString());
+            }
             Dictionary<Keys, Keys> valid = [];
             foreach (var (previous, key) in loaded.Bindings)
             {
@@ -58,6 +66,8 @@ internal sealed record Preferences
                     Keys.S when loaded.KeyLayout == 0 => Keys.H,
                     Keys.D when loaded.KeyLayout < 2 => Keys.Shift | Keys.D,
                     Keys.R when loaded.KeyLayout < 3 => Keys.Shift | Keys.R,
+                    Keys.Shift | Keys.B when loaded.KeyLayout < 4 => Shortcuts.Civic,
+                    Keys.D when loaded.KeyLayout < 4 => Keys.Shift | Keys.B,
                     Keys.F2 => Keys.Shift | Keys.J,
                     Keys.F3 => Keys.H,
                     Keys.F4 => Keys.W,

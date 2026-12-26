@@ -141,6 +141,12 @@ internal static class XmlDefinitions
                 candidates = candidates.Where(e => e.Attributes().Any(a =>
                     a.Name.LocalName == match[..sep] && a.Value == match[(sep + 1)..]));
             }
+            else if (target.Name == "Effect" && row.Name == "Price")
+            {
+                string source = row.Required("source");
+                candidates = candidates.Where(e => (string?)e.Attribute("source") == source &&
+                    (string?)e.Attribute("shape") == (string?)row.Attribute("shape"));
+            }
             else if (Identity.FirstOrDefault(k => row.Attribute(k) != null) is { } id)
                 candidates = candidates.Where(e => (string?)e.Attribute(id) == row.Required(id));
             else throw row.Error("変更対象を id、name、match などで明示してください。");

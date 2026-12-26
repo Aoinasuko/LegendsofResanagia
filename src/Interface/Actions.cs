@@ -84,11 +84,11 @@ internal sealed partial class Adventure
         if (Errands.Nearby(g) is { } board)
             Add(Loc.T("UI.Actions.NearbyChoices.17"), Keys.Shift | Keys.J, board.Name, ErrandMenu, board.BoardX, board.BoardY);
         if (g.Camps.Find(c => !c.Destroyed && P.Distance(c.X, c.Y, 0) <= 1) is { } camp)
-            Add(camp.Name + Loc.T("UI.Actions.NearbyChoices.19"), Keys.Shift | Keys.B, camp.Origin, () => CampMenu(), camp.X, camp.Y);
+            Add(camp.Name + Loc.T("UI.Actions.NearbyChoices.19"), Shortcuts.Civic, camp.Origin, () => CampMenu(), camp.X, camp.Y);
         if (Local is { IsTown: true } town)
         {
             string name = Here.Facility != Facility.None ? Facilities[(int)Here.Facility] : town.Name;
-            HereAction(name + Loc.T("UI.Actions.NearbyChoices.20"), Keys.Shift | Keys.B);
+            HereAction(name + Loc.T("UI.Actions.NearbyChoices.20"), Shortcuts.Civic);
         }
         for (int y = P.Y - 1; y <= P.Y + 1; y++)
             for (int x = P.X - 1; x <= P.X + 1; x++)
@@ -120,6 +120,8 @@ internal sealed partial class Adventure
         if (CarriedFood().Any() || CanForage()) HereAction(Loc.T("UI.Shortcuts.Actions.06"), Keys.E);
         if (HasDrink()) HereAction(Loc.T("UI.Shortcuts.Drink"), Keys.Q);
         if (P.Bag.Any(Readable)) HereAction(Loc.T("UI.UseItems.UseVerb.01"), Keys.R);
+        if (P.Bag.Any(CanDrop)) HereAction(Loc.T("UI.Commands.ItemMenu.23"), Keys.D);
+        if (P.Bag.Any(DipSource)) HereAction(Loc.T("Dip.Command"), Keys.Shift | Keys.B);
         AddActions(list, true);
         return list;
     }
@@ -161,10 +163,11 @@ internal sealed partial class Adventure
                 Keys.Shift | Keys.I => (3, Loc.T("Interaction.Help")),
                 Keys.Shift | Keys.P => (3, Loc.T("UI.Actions.AllChoices.23")),
                 Keys.P => (3, Loc.T("Faith.Hint")),
-                Keys.Shift | Keys.B => (3, Loc.T("UI.Actions.AllChoices.24")),
+                Shortcuts.Civic => (3, Loc.T("UI.Actions.AllChoices.24")),
                 Keys.Shift | Keys.J => (3, Loc.T("UI.Actions.AllChoices.25")),
                 Keys.Shift | Keys.D => (4, Loc.T("UI.Actions.AllChoices.26")),
-                Keys.D => (2, Loc.T("Dip.Help")),
+                Keys.Shift | Keys.B => (2, Loc.T("Dip.Help")),
+                Keys.D => (2, Loc.T("Drop.Help")),
                 Keys.Z => (2, Loc.T("Zap.Help")),
                 Keys.B => (4, Loc.T("UI.Actions.AllChoices.27")),
                 Keys.D1 => (4, Loc.T("UI.Actions.AllChoices.28")),
@@ -183,7 +186,8 @@ internal sealed partial class Adventure
                 Keys.C when !HasDoorOrTrap() => Loc.T("UI.Actions.AllChoices.35"),
                 Keys.A when !HasUsableItem() => Loc.T("UI.Actions.AllChoices.36"),
                 Keys.E when !CarriedFood().Any() && !CanForage() => Loc.T("UI.Eat.Empty"),
-                Keys.D when !P.Bag.Any(DipSource) => Loc.T("Dip.Empty"),
+                Keys.Shift | Keys.B when !P.Bag.Any(DipSource) => Loc.T("Dip.Empty"),
+                Keys.D when !P.Bag.Any(CanDrop) => Loc.T("Drop.Empty"),
                 Keys.Z when !P.Bag.Any(ZapSource) => Loc.T("Zap.Empty"),
                 Keys.Q when !HasDrink() => Loc.T("UI.Drink.Empty"),
                 Keys.R when !P.Bag.Any(Readable) => Loc.T("UI.Read.Empty"),
@@ -212,7 +216,7 @@ internal sealed partial class Adventure
         Extra("theft", 3, Loc.T("Theft.Name"), Shortcut(Keys.M), Loc.T("Theft.Help"), () => TheftMenu(CloseMenu));
         Extra("wait-turn", 1, Loc.T("UI.Actions.AllChoices.45"), ".", Loc.T("UI.Actions.AllChoices.46"), () => ExecuteField(Keys.OemPeriod));
         Extra("run", 1, Loc.T("UI.Actions.AllChoices.47"), Loc.T("UI.Actions.AllChoices.48"), Loc.T("UI.Actions.AllChoices.49"), () => page = Page.RunDirection);
-        Extra("guild", 3, Loc.T("UI.Actions.AllChoices.50"), Shortcut(Keys.Shift | Keys.B), Loc.T("UI.Actions.AllChoices.51"), GuildMenu,
+        Extra("guild", 3, Loc.T("UI.Actions.AllChoices.50"), Shortcut(Shortcuts.Civic), Loc.T("UI.Actions.AllChoices.51"), GuildMenu,
             !inTown ? Loc.T("UI.Actions.AllChoices.52") : Justice.Wanted(g, Local!.Id) ? Loc.T("UI.Actions.AllChoices.53") :
             !Guilds.Branches(g, Local).Any() ? Loc.T("UI.Actions.AllChoices.54") : "");
         Extra("custody", 3, Loc.T("UI.Actions.AllChoices.55"), Shortcut(Keys.Shift | Keys.P), Loc.T("UI.Actions.AllChoices.56"), PrisonMenu);

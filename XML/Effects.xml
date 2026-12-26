@@ -2,98 +2,755 @@
 <Effects>
   <!-- sources は抽選を許す用途。省略時はすべて。Potion Spell Wand Scroll Plant Skill を空白で区切る。 -->
   <!-- pool は候補入りの確率。100 は出やすい、60 は出にくい、30 は稀。発動率とは独立。 -->
-  <Effect id="Heal" pool="100" name="治癒" itemName="治癒" element="神聖" harmful="false" risk="1" description="体内では全体HPと全身の傷を、接触では触れた部位の傷を癒す" />
-  <Effect id="Mana" pool="100" name="魔力回復" itemName="魔力回復" element="魔法" harmful="false" risk="1" description="MPを回復する" />
-  <Effect id="Antidote" pool="100" name="解毒" itemName="解毒" element="神聖" harmful="false" risk="1" description="毒の量を減らす" />
-  <Effect id="Light" pool="100" name="灯明" itemName="灯明" element="火炎" harmful="false" risk="1" description="周囲を照らす" />
-  <Effect id="Ward" pool="100" name="守護" itemName="守護" element="魔法" harmful="false" risk="1" description="防護で身体と荷物を守る" />
-  <Effect id="Food" pool="100" name="滋養" itemName="滋養" element="神聖" harmful="false" risk="1" description="満腹度を回復する" />
-  <Effect id="Poison" pool="100" name="毒" itemName="毒" element="毒" harmful="true" risk="2" description="毒を蓄積する" />
-  <Effect id="Paralysis" pool="60" name="神経麻痺" itemName="神経毒" element="毒" harmful="true" risk="3" description="一時的に身体の自由を奪う" />
-  <Effect id="Pain" pool="100" name="激痛" itemName="激痛" element="毒" harmful="true" risk="2" description="痛みでめまいを起こす" />
-  <Effect id="Fire" pool="60" name="火炎" itemName="火炎" element="火炎" harmful="true" risk="3" description="炎で焼き煙を残す" />
-  <Effect id="Frost" pool="60" name="氷結" itemName="氷結" element="氷結" harmful="true" risk="3" description="氷で凍らせる" />
-  <Effect id="Shock" pool="60" name="電撃" itemName="電撃" element="電撃" harmful="true" risk="3" description="電撃で打ち通電する" />
-  <Effect id="Mutation" pool="60" name="突然変異" itemName="変異" element="混沌" harmful="true" risk="3" description="身体に未知の変化が生じる" />
-  <Effect id="Sleep" pool="30" name="昏睡" itemName="昏睡" element="精神" harmful="true" risk="4" description="意識を失う" />
-  <Effect id="Ignite" pool="100" name="炎上" itemName="炎上" element="火炎" harmful="true" risk="2" description="炎が体に燃え移る" />
-  <Effect id="Blast" pool="60" name="爆発" itemName="爆発" element="物理" harmful="true" risk="3" description="衝撃波が周囲を襲う" />
-  <Effect id="Drowsy" pool="100" name="眠気" itemName="眠気" element="精神" harmful="true" risk="1" description="眠気で速度が低下する" />
-  <Effect id="Air" pool="100" name="呼吸回復" itemName="息継ぎ" element="神聖" harmful="false" risk="1" description="残りの息を回復" />
-  <Effect id="Repair" pool="100" name="装備修復" itemName="修復" element="魔法" harmful="false" risk="1" description="最も傷んだ装備を修復" />
-  <Effect id="Map" pool="30" name="遺跡発見" itemName="遺跡探し" element="精神" harmful="false" risk="1" description="未知の遺跡の場所を知る" />
-  <Effect id="Rescue" pool="60" name="仲間の救護" itemName="救護" element="神聖" harmful="false" risk="1" description="周囲の仲間を癒す" />
-  <Effect id="Shelter" pool="100" name="温度順応" itemName="順応" element="氷結" harmful="false" risk="1" description="寒暖の影響を緩和" />
-  <Effect id="Scorch" pool="60" name="焼損" itemName="焼損" element="火炎" harmful="true" risk="2" description="可燃装備を焦がす" />
-  <Effect id="BurnPaper" pool="100" name="焚書" itemName="焚書" element="火炎" harmful="true" risk="2" description="可燃物を焼き払う" />
-  <Effect id="Acid" pool="60" name="酸蝕" itemName="腐食" element="毒" harmful="true" risk="2" description="装備を腐食させる" />
-  <Effect id="Choke" pool="100" name="窒息" itemName="窒息" element="毒" harmful="true" risk="2" description="煙で胸を傷つける" />
-  <Effect id="Soak" pool="100" name="水濡れ" itemName="水濡れ" element="氷結" harmful="true" risk="2" description="書物や薬が水に侵される" />
-  <Effect id="Taint" pool="60" name="汚染" itemName="汚染" element="氷結" harmful="true" risk="3" description="水に弱い薬が毒液に変わる" />
-  <Effect id="Frostbite" pool="60" name="凍傷" itemName="凍傷" element="氷結" harmful="true" risk="3" description="自然治癒しない凍傷" />
-  <Effect id="Conduct" pool="100" name="通電" itemName="通電" element="電撃" harmful="true" risk="2" description="液体や金属へ電流を流す" />
-  <Effect id="Shatter" pool="100" name="宝石破砕" itemName="宝石砕き" element="電撃" harmful="true" risk="2" description="宝石を壊す" />
-  <Effect id="Stun" pool="100" name="感電" itemName="感電" element="電撃" harmful="true" risk="2" description="電撃で一時的に動けなくなる" />
-  <Effect id="SlowPoison" pool="60" name="遅効毒" itemName="遅効毒" element="毒" harmful="true" risk="3" description="しばらくたって毒が回る" />
-  <Effect id="Dizzy" pool="100" name="目眩" itemName="朦朧" element="精神" harmful="true" risk="1" description="ふらついて命中が低下" />
-  <Effect id="HolyBurn" pool="100" name="聖痕" itemName="聖痕" element="神聖" harmful="true" risk="2" description="聖なる火傷を負う" />
-  <Effect id="Cut" pool="100" name="裂傷" itemName="裂傷" element="物理" harmful="true" risk="2" description="切傷を負う" />
-  <Effect id="Drain" pool="100" name="魔力吸収" itemName="魔力吸収" element="魔法" harmful="true" risk="2" description="相手のMPを奪う" />
-  <Effect id="Quake" pool="60" name="地響き" itemName="地響き" element="物理" harmful="true" risk="3" description="装備と両脚を打つ" />
-  <Effect id="Vampire" pool="30" name="吸血" itemName="吸血" element="魔法" harmful="true" risk="3" description="対象を傷つけ発生者が回復する" />
-  <Effect id="SoulBurn" pool="30" name="魂消耗" itemName="魂消耗" element="物理" harmful="true" risk="5" description="耐性を無視して命中部位を傷つける" />
-  <Effect id="Identify" pool="30" name="鑑定" itemName="鑑定" element="魔法" harmful="false" risk="1" description="持っている未鑑定品の一つを識別" />
-  <Effect id="Charge" pool="60" name="魔力充填" itemName="充填" element="魔法" harmful="false" risk="1" description="手持ちの魔法杖に魔力を戻す" />
-  <Effect id="Douse" pool="100" name="消火" itemName="消火" element="氷結" harmful="false" risk="1" description="身にまとった炎を消す" />
-  <Effect id="Pillar" pool="30" name="火柱" itemName="火柱" element="火炎" harmful="true" risk="4" description="円柱状の炎が立ち炎の中身が毎ターン発動する" />
-  <Effect id="Spill" pool="60" name="液体生成" itemName="液溜まり" element="混沌" harmful="true" risk="3" description="生成時に組成が決まった液溜まりが足元に残る" />
-  <Effect id="Nova" pool="30" name="放電環" itemName="放電" element="電撃" harmful="true" risk="4" description="周囲の生物に電流と固有の効能が走る" />
-  <Effect id="Briar" pool="60" name="茨の輪" itemName="茨" element="物理" harmful="true" risk="3" description="周囲の床に踏むと切り裂く印を置く" />
-  <Effect id="Rime" pool="60" name="霜の尾" itemName="霜跡" element="氷結" harmful="true" risk="3" description="発生者と対象を結ぶ床に凍傷を招く霜が残る" />
-  <Effect id="Miasma" pool="60" name="瘴気の幕" itemName="瘴気" element="毒" harmful="true" risk="3" description="毒霧が漂い吸入後も滞在すれば麻痺する" />
-  <Effect id="Mine" pool="60" name="遅発雷印" itemName="雷罠" element="電撃" harmful="true" risk="3" description="地面に電撃の罠を設置する" />
-  <Effect id="Spring" pool="100" name="癒泉" itemName="癒泉" element="神聖" harmful="false" risk="1" description="治癒する泉を湧かせ滞在で解毒もする" />
-  <Effect id="Refuge" pool="30" name="結界石" itemName="結界" element="魔法" harmful="false" risk="1" description="壁越しには届かない防護の陣を張る" />
-  <Effect id="Glitter" pool="100" name="星屑の霧" itemName="星屑" element="精神" harmful="false" risk="1" description="霧に入った生物を光らせ魔力を与える" />
-  <Effect id="Teleport" sources="Spell Wand Scroll" pool="60" name="テレポート" itemName="転移" element="魔法" harmful="false" risk="1" description="同じ階の周囲の空きマスへ瞬間移動。強度が高いほど遠くまで届く" />
-  <Effect id="Blink" pool="30" name="瞬歩" itemName="瞬歩" element="魔法" harmful="false" risk="1" description="同じ階の空いた床へ短距離転移" />
-  <Effect id="Exchange" pool="30" name="場所交換" itemName="入れ替え" element="混沌" harmful="true" risk="3" description="発生者と対象の位置を交換する" />
-  <Effect id="Shove" pool="60" name="吹き飛ばし" itemName="突風" element="物理" harmful="true" risk="3" description="発生者から離れる向きに押し障害に衝突すると負傷" />
-  <Effect id="Reel" pool="100" name="牽引" itemName="牽引" element="魔法" harmful="true" risk="2" description="発生者の方へ対象を引き寄せる" />
-  <Effect id="Vortex" pool="60" name="渦の中心" itemName="渦" element="混沌" harmful="true" risk="3" description="周囲の生物を中心へ引き込む" />
-  <Effect id="Scatter" pool="100" name="散開" itemName="散開" element="物理" harmful="true" risk="2" description="近くの生物を放射状に押し出す" />
-  <Effect id="Rally" pool="60" name="仲間召集" itemName="召集" element="精神" harmful="false" risk="1" description="近くの味方を隣へ呼び寄せる" />
-  <Effect id="Escape" pool="30" name="緊急離脱" itemName="脱出" element="魔法" harmful="false" risk="1" description="最も近い敵から離れた安全な床に飛ぶ" />
-  <Effect id="StairCall" pool="100" name="階段の呼び声" itemName="階段渡り" element="魔法" harmful="false" risk="1" description="見通せる最寄りの階段の側へ移る" />
-  <Effect id="Ambush" pool="30" name="影渡り" itemName="影渡り" element="精神" harmful="false" risk="1" description="敵の隣に飛び込む" />
-  <Effect id="Chain" pool="30" name="連鎖雷" itemName="連鎖雷" element="電撃" harmful="true" risk="4" description="同じ生物を二度打たずに近くの標的へ跳ねる雷" />
-  <Effect id="Cinder" pool="60" name="火種伝播" itemName="延焼" element="火炎" harmful="true" risk="3" description="燃えている生物の残り火が近くに移る" />
-  <Effect id="Steam" pool="60" name="蒸気破裂" itemName="蒸気" element="火炎" harmful="true" risk="3" description="水に浸かった対象の周囲で水蒸気が破裂" />
-  <Effect id="Thunder" pool="100" name="雷鳴" itemName="雷鳴" element="電撃" harmful="true" risk="2" description="遠くの眠りを破り近距離で強烈なめまいを与える" />
-  <Effect id="Solar" pool="60" name="天日焼き" itemName="日輪" element="神聖" harmful="true" risk="3" description="日中の地表で特に強い聖光が降る" />
-  <Effect id="Lunar" pool="100" name="月の満ち欠け" itemName="月光" element="魔法" harmful="false" risk="1" description="夜間や地下ではMPを補給し日中なら満腹を補う" />
-  <Effect id="Avalanche" pool="60" name="落石" itemName="落石" element="物理" harmful="true" risk="3" description="山岳や地下ではより重い石が頭に落ちる" />
-  <Effect id="Caltrops" pool="100" name="撒き菱" itemName="撒き菱" element="物理" harmful="true" risk="2" description="脚を傷つけ足元に投石の罠が残る" />
-  <Effect id="Aftershock" pool="60" name="余震" itemName="余震" element="物理" harmful="true" risk="3" description="数ターン後に元の地点が爆発する" />
-  <Effect id="Lure" pool="60" name="誘い火" itemName="誘い火" element="混沌" harmful="true" risk="3" description="足元に焚火が現れて可燃物が燃える" />
-  <Effect id="Ripen" pool="60" name="豊穣" itemName="豊穣" element="神聖" harmful="false" risk="1" description="近くの畑が一斉に成長" />
-  <Effect id="Blight" pool="100" name="凶作" itemName="凶作" element="毒" harmful="true" risk="2" description="近くの作物の成熟を遅らせる" />
-  <Effect id="SeedRain" pool="100" name="種子の雨" itemName="種蒔き" element="神聖" harmful="false" risk="1" description="発生源に固有の植物の種を地面に落とす" />
-  <Effect id="WildGift" pool="100" name="森の恵み" itemName="採果" element="神聖" harmful="false" risk="1" description="近くの成長した植物から実を得る" />
-  <Effect id="Thaw" pool="100" name="雪解け" itemName="雪解け" element="火炎" harmful="false" risk="1" description="凍結中の蒸気を一斉に解放" />
-  <Effect id="StillAir" pool="100" name="風払い" itemName="霧払い" element="魔法" harmful="false" risk="1" description="周囲の気体と霧を散らす" />
-  <Effect id="WashAway" pool="100" name="洗い流し" itemName="洗浄" element="氷結" harmful="false" risk="1" description="地面の薬液を洗い流し周囲の生物の火を消す" />
-  <Effect id="Feast" pool="100" name="宴" itemName="宴" element="神聖" harmful="false" risk="1" description="周囲の味方に空腹を分け隔てなく満たす食事を与える" />
-  <Effect id="Famine" pool="100" name="飢餓" itemName="飢餓" element="毒" harmful="true" risk="2" description="満腹を奪い飢えを招く" />
-  <Effect id="FloodLungs" pool="60" name="溺水" itemName="溺水" element="氷結" harmful="true" risk="3" description="水中の息を急激に減らす" />
-  <Effect id="Foresight" pool="60" name="透視" itemName="透視" element="精神" harmful="false" risk="1" description="周囲の罠と隠し扉をあばく" />
-  <Effect id="DispelTraps" pool="30" name="結界解除" itemName="罠解除" element="魔法" harmful="false" risk="1" description="周囲の魔法罠と床の仕掛けを消す" />
-  <Effect id="Magnet" pool="100" name="引き寄せの磁石" itemName="磁力" element="電撃" harmful="false" risk="1" description="落ちている金属の品を足元に集める" />
-  <Effect id="Alarm" pool="100" name="警戒の鐘" itemName="警鐘" element="精神" harmful="true" risk="2" description="近くの敵を覚醒させ警戒させる" />
-  <Effect id="Silence" pool="100" name="沈黙" itemName="沈黙" element="精神" harmful="true" risk="2" description="一時的に声を奪い呪文を封じる" />
-  <Effect id="Confuse" pool="100" name="混乱" itemName="混乱" element="精神" harmful="true" risk="2" description="方向感覚を乱す" />
-  <Effect id="Veil" pool="100" name="暗幕" itemName="暗幕" element="精神" harmful="true" risk="2" description="周囲の明かりと焚火をかき消す" />
-  <Effect id="Echo" pool="60" name="反響" itemName="反響" element="魔法" harmful="false" risk="1" description="別の単純な効能を数ターン後に再び起こす" />
-  <Effect id="MirrorPool" pool="30" name="鏡の水面" itemName="水鏡" element="魔法" harmful="false" risk="1" description="近くの液溜まりを足元に複製する" />
-  <Effect id="Offering" pool="100" name="供物の輪" itemName="供物" element="神聖" harmful="false" risk="1" description="自らのMPを近くの味方に均等に分け与える" />
+  <!-- Price の min と max は、用途ごとの最低・最高基礎価格（G）。 -->
+  <Effect id="Heal" pool="100" name="治癒" itemName="治癒" element="神聖" harmful="false" risk="1" description="体内では全体HPと全身の傷を、接触では触れた部位の傷を癒す">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="25" max="31" />
+    <Price source="Wand" min="21" max="26" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="30" max="37" />
+  </Effect>
+  <Effect id="Mana" pool="100" name="魔力回復" itemName="魔力回復" element="魔法" harmful="false" risk="1" description="MPを回復する">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="30" />
+    <Price source="Wand" min="20" max="25" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="36" />
+  </Effect>
+  <Effect id="Antidote" pool="100" name="解毒" itemName="解毒" element="神聖" harmful="false" risk="1" description="毒の量を減らす">
+    <Price source="Potion" min="6" max="8" />
+    <Price source="Spell" min="22" max="28" />
+    <Price source="Wand" min="18" max="23" />
+    <Price source="Scroll" min="10" max="13" />
+    <Price source="Plant" min="2" max="4" />
+    <Price source="Skill" min="26" max="34" />
+  </Effect>
+  <Effect id="Light" pool="100" name="灯明" itemName="灯明" element="火炎" harmful="false" risk="1" description="周囲を照らす">
+    <Price source="Potion" min="4" max="6" />
+    <Price source="Spell" min="18" max="23" />
+    <Price source="Wand" min="14" max="18" />
+    <Price source="Scroll" min="8" max="11" />
+    <Price source="Plant" min="1" max="3" />
+    <Price source="Skill" min="22" max="28" />
+  </Effect>
+  <Effect id="Ward" pool="100" name="守護" itemName="守護" element="魔法" harmful="false" risk="1" description="防護で身体と荷物を守る">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="29" max="36" />
+    <Price source="Wand" min="24" max="30" />
+    <Price source="Scroll" min="14" max="18" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="35" max="43" />
+  </Effect>
+  <Effect id="Food" pool="100" name="滋養" itemName="滋養" element="神聖" harmful="false" risk="1" description="満腹度を回復する">
+    <Price source="Potion" min="5" max="7" />
+    <Price source="Spell" min="18" max="24" />
+    <Price source="Wand" min="15" max="20" />
+    <Price source="Scroll" min="8" max="11" />
+    <Price source="Plant" min="2" max="4" />
+    <Price source="Skill" min="22" max="29" />
+  </Effect>
+  <Effect id="Poison" pool="100" name="毒" itemName="毒" element="毒" harmful="true" risk="2" description="毒を蓄積する">
+    <Price source="Potion" min="8" max="11" />
+    <Price source="Spell" min="25" max="33" />
+    <Price source="Wand" min="21" max="27" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="2" max="4" />
+    <Price source="Skill" min="30" max="40" />
+  </Effect>
+  <Effect id="Paralysis" pool="60" name="神経麻痺" itemName="神経毒" element="毒" harmful="true" risk="3" description="一時的に身体の自由を奪う">
+    <Price source="Potion" min="15" max="20" />
+    <Price source="Spell" min="49" max="63" />
+    <Price source="Wand" min="41" max="52" />
+    <Price source="Scroll" min="23" max="30" />
+    <Price source="Plant" min="5" max="7" />
+    <Price source="Skill" min="59" max="76" />
+  </Effect>
+  <Effect id="Pain" pool="100" name="激痛" itemName="激痛" element="毒" harmful="true" risk="2" description="痛みでめまいを起こす">
+    <Price source="Potion" min="6" max="8" />
+    <Price source="Spell" min="21" max="26" />
+    <Price source="Wand" min="17" max="22" />
+    <Price source="Scroll" min="10" max="12" />
+    <Price source="Plant" min="1" max="3" />
+    <Price source="Skill" min="25" max="31" />
+  </Effect>
+  <Effect id="Fire" pool="60" name="火炎" itemName="火炎" element="火炎" harmful="true" risk="3" description="炎で焼き煙を残す">
+    <Price source="Potion" min="11" max="14" />
+    <Price source="Spell" min="32" max="42" />
+    <Price source="Spell" shape="光線" min="43" max="56" />
+    <Price source="Wand" min="27" max="35" />
+    <Price source="Scroll" min="15" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="38" max="50" />
+  </Effect>
+  <Effect id="Frost" pool="60" name="氷結" itemName="氷結" element="氷結" harmful="true" risk="3" description="氷で凍らせる">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="32" max="42" />
+    <Price source="Wand" min="27" max="35" />
+    <Price source="Scroll" min="15" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="38" max="50" />
+  </Effect>
+  <Effect id="Shock" pool="60" name="電撃" itemName="電撃" element="電撃" harmful="true" risk="3" description="電撃で打ち通電する">
+    <Price source="Potion" min="13" max="17" />
+    <Price source="Spell" min="35" max="46" />
+    <Price source="Wand" min="29" max="38" />
+    <Price source="Scroll" min="16" max="22" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="42" max="55" />
+  </Effect>
+  <Effect id="Mutation" pool="60" name="突然変異" itemName="変異" element="混沌" harmful="true" risk="3" description="身体に未知の変化が生じる">
+    <Price source="Potion" min="14" max="18" />
+    <Price source="Spell" min="42" max="54" />
+    <Price source="Wand" min="35" max="45" />
+    <Price source="Scroll" min="20" max="25" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="50" max="65" />
+  </Effect>
+  <Effect id="Sleep" pool="30" name="昏睡" itemName="昏睡" element="精神" harmful="true" risk="4" description="意識を失う">
+    <Price source="Potion" min="18" max="23" />
+    <Price source="Spell" min="61" max="78" />
+    <Price source="Wand" min="51" max="65" />
+    <Price source="Scroll" min="29" max="37" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="73" max="94" />
+  </Effect>
+  <Effect id="Ignite" pool="100" name="炎上" itemName="炎上" element="火炎" harmful="true" risk="2" description="炎が体に燃え移る">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="27" max="34" />
+    <Price source="Wand" min="22" max="28" />
+    <Price source="Scroll" min="13" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="32" max="41" />
+  </Effect>
+  <Effect id="Blast" pool="60" name="爆発" itemName="爆発" element="物理" harmful="true" risk="3" description="衝撃波が周囲を襲う">
+    <Price source="Potion" min="13" max="17" />
+    <Price source="Spell" min="45" max="58" />
+    <Price source="Wand" min="37" max="48" />
+    <Price source="Scroll" min="21" max="27" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="54" max="70" />
+  </Effect>
+  <Effect id="Drowsy" pool="100" name="眠気" itemName="眠気" element="精神" harmful="true" risk="1" description="眠気で速度が低下する">
+    <Price source="Potion" min="5" max="6" />
+    <Price source="Spell" min="17" max="22" />
+    <Price source="Wand" min="14" max="18" />
+    <Price source="Scroll" min="8" max="10" />
+    <Price source="Plant" min="3" max="4" />
+    <Price source="Skill" min="20" max="26" />
+  </Effect>
+  <Effect id="Air" pool="100" name="呼吸回復" itemName="息継ぎ" element="神聖" harmful="false" risk="1" description="残りの息を回復">
+    <Price source="Potion" min="5" max="6" />
+    <Price source="Spell" min="17" max="21" />
+    <Price source="Wand" min="14" max="17" />
+    <Price source="Scroll" min="8" max="10" />
+    <Price source="Plant" min="2" max="3" />
+    <Price source="Skill" min="20" max="25" />
+  </Effect>
+  <Effect id="Repair" pool="100" name="装備修復" itemName="修復" element="魔法" harmful="false" risk="1" description="最も傷んだ装備を修復">
+    <Price source="Potion" min="10" max="13" />
+    <Price source="Spell" min="34" max="44" />
+    <Price source="Wand" min="28" max="37" />
+    <Price source="Scroll" min="16" max="21" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="41" max="53" />
+  </Effect>
+  <Effect id="Map" pool="30" name="遺跡発見" itemName="遺跡探し" element="精神" harmful="false" risk="1" description="未知の遺跡の場所を知る">
+    <Price source="Potion" min="16" max="20" />
+    <Price source="Spell" min="55" max="69" />
+    <Price source="Wand" min="46" max="57" />
+    <Price source="Scroll" min="26" max="32" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="66" max="83" />
+  </Effect>
+  <Effect id="Rescue" pool="60" name="仲間の救護" itemName="救護" element="神聖" harmful="false" risk="1" description="周囲の仲間を癒す">
+    <Price source="Potion" min="13" max="18" />
+    <Price source="Spell" min="51" max="65" />
+    <Price source="Wand" min="42" max="54" />
+    <Price source="Scroll" min="24" max="31" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="61" max="78" />
+  </Effect>
+  <Effect id="Shelter" pool="100" name="温度順応" itemName="順応" element="氷結" harmful="false" risk="1" description="寒暖の影響を緩和">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="30" />
+    <Price source="Wand" min="20" max="25" />
+    <Price source="Scroll" min="11" max="14" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="36" />
+  </Effect>
+  <Effect id="Scorch" pool="60" name="焼損" itemName="焼損" element="火炎" harmful="true" risk="2" description="可燃装備を焦がす">
+    <Price source="Potion" min="10" max="12" />
+    <Price source="Spell" min="33" max="43" />
+    <Price source="Wand" min="27" max="36" />
+    <Price source="Scroll" min="16" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="40" max="52" />
+  </Effect>
+  <Effect id="BurnPaper" pool="100" name="焚書" itemName="焚書" element="火炎" harmful="true" risk="2" description="可燃物を焼き払う">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="26" max="34" />
+    <Price source="Wand" min="22" max="28" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="31" max="41" />
+  </Effect>
+  <Effect id="Acid" pool="60" name="酸蝕" itemName="腐食" element="毒" harmful="true" risk="2" description="装備を腐食させる">
+    <Price source="Potion" min="11" max="14" />
+    <Price source="Spell" min="38" max="50" />
+    <Price source="Wand" min="32" max="42" />
+    <Price source="Scroll" min="18" max="24" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="46" max="60" />
+  </Effect>
+  <Effect id="Choke" pool="100" name="窒息" itemName="窒息" element="毒" harmful="true" risk="2" description="煙で胸を傷つける">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="30" />
+    <Price source="Wand" min="20" max="25" />
+    <Price source="Scroll" min="11" max="14" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="36" />
+  </Effect>
+  <Effect id="Soak" pool="100" name="水濡れ" itemName="水濡れ" element="氷結" harmful="true" risk="2" description="書物や薬が水に侵される">
+    <Price source="Potion" min="6" max="8" />
+    <Price source="Spell" min="22" max="29" />
+    <Price source="Wand" min="18" max="24" />
+    <Price source="Scroll" min="10" max="14" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="26" max="35" />
+  </Effect>
+  <Effect id="Taint" pool="60" name="汚染" itemName="汚染" element="氷結" harmful="true" risk="3" description="水に弱い薬が毒液に変わる">
+    <Price source="Potion" min="10" max="12" />
+    <Price source="Spell" min="34" max="42" />
+    <Price source="Wand" min="28" max="35" />
+    <Price source="Scroll" min="16" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="41" max="50" />
+  </Effect>
+  <Effect id="Frostbite" pool="60" name="凍傷" itemName="凍傷" element="氷結" harmful="true" risk="3" description="自然治癒しない凍傷">
+    <Price source="Potion" min="12" max="16" />
+    <Price source="Spell" min="42" max="55" />
+    <Price source="Wand" min="35" max="46" />
+    <Price source="Scroll" min="20" max="26" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="50" max="66" />
+  </Effect>
+  <Effect id="Conduct" pool="100" name="通電" itemName="通電" element="電撃" harmful="true" risk="2" description="液体や金属へ電流を流す">
+    <Price source="Potion" min="8" max="11" />
+    <Price source="Spell" min="29" max="39" />
+    <Price source="Wand" min="24" max="32" />
+    <Price source="Scroll" min="14" max="18" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="35" max="47" />
+  </Effect>
+  <Effect id="Shatter" pool="100" name="宝石破砕" itemName="宝石砕き" element="電撃" harmful="true" risk="2" description="宝石を壊す">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="26" max="34" />
+    <Price source="Wand" min="22" max="28" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="31" max="41" />
+  </Effect>
+  <Effect id="Stun" pool="100" name="感電" itemName="感電" element="電撃" harmful="true" risk="2" description="電撃で一時的に動けなくなる">
+    <Price source="Potion" min="11" max="13" />
+    <Price source="Spell" min="37" max="46" />
+    <Price source="Wand" min="31" max="38" />
+    <Price source="Scroll" min="17" max="22" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="44" max="55" />
+  </Effect>
+  <Effect id="SlowPoison" pool="60" name="遅効毒" itemName="遅効毒" element="毒" harmful="true" risk="3" description="しばらくたって毒が回る">
+    <Price source="Potion" min="10" max="12" />
+    <Price source="Spell" min="34" max="43" />
+    <Price source="Wand" min="28" max="36" />
+    <Price source="Scroll" min="16" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="41" max="52" />
+  </Effect>
+  <Effect id="Dizzy" pool="100" name="目眩" itemName="朦朧" element="精神" harmful="true" risk="1" description="ふらついて命中が低下">
+    <Price source="Potion" min="6" max="7" />
+    <Price source="Spell" min="19" max="25" />
+    <Price source="Wand" min="16" max="21" />
+    <Price source="Scroll" min="9" max="12" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="23" max="30" />
+  </Effect>
+  <Effect id="HolyBurn" pool="100" name="聖痕" itemName="聖痕" element="神聖" harmful="true" risk="2" description="聖なる火傷を負う">
+    <Price source="Potion" min="9" max="11" />
+    <Price source="Spell" min="30" max="39" />
+    <Price source="Wand" min="25" max="32" />
+    <Price source="Scroll" min="14" max="18" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="36" max="47" />
+  </Effect>
+  <Effect id="Cut" pool="100" name="裂傷" itemName="裂傷" element="物理" harmful="true" risk="2" description="切傷を負う">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="31" />
+    <Price source="Wand" min="20" max="26" />
+    <Price source="Scroll" min="11" max="15" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="37" />
+  </Effect>
+  <Effect id="Drain" pool="100" name="魔力吸収" itemName="魔力吸収" element="魔法" harmful="true" risk="2" description="相手のMPを奪う">
+    <Price source="Potion" min="8" max="11" />
+    <Price source="Spell" min="29" max="37" />
+    <Price source="Wand" min="26" max="34" />
+    <Price source="Scroll" min="14" max="17" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="35" max="44" />
+  </Effect>
+  <Effect id="Quake" pool="60" name="地響き" itemName="地響き" element="物理" harmful="true" risk="3" description="装備と両脚を打つ">
+    <Price source="Potion" min="13" max="17" />
+    <Price source="Spell" min="44" max="57" />
+    <Price source="Wand" min="37" max="47" />
+    <Price source="Scroll" min="21" max="27" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="53" max="68" />
+  </Effect>
+  <Effect id="Vampire" pool="30" name="吸血" itemName="吸血" element="魔法" harmful="true" risk="3" description="対象を傷つけ発生者が回復する">
+    <Price source="Potion" min="19" max="24" />
+    <Price source="Spell" min="66" max="83" />
+    <Price source="Wand" min="55" max="69" />
+    <Price source="Scroll" min="31" max="39" />
+    <Price source="Plant" min="5" max="9" />
+    <Price source="Skill" min="79" max="100" />
+  </Effect>
+  <Effect id="SoulBurn" pool="30" name="魂消耗" itemName="魂消耗" element="物理" harmful="true" risk="5" description="耐性を無視して命中部位を傷つける">
+    <Price source="Potion" min="28" max="35" />
+    <Price source="Spell" min="96" max="121" />
+    <Price source="Wand" min="80" max="100" />
+    <Price source="Scroll" min="45" max="57" />
+    <Price source="Plant" min="8" max="11" />
+    <Price source="Skill" min="115" max="145" />
+  </Effect>
+  <Effect id="Identify" pool="30" name="鑑定" itemName="鑑定" element="魔法" harmful="false" risk="1" description="持っている未鑑定品の一つを識別">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="31" max="40" />
+    <Price source="Wand" min="25" max="33" />
+    <Price source="Scroll" min="13" max="17" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="37" max="48" />
+  </Effect>
+  <Effect id="Charge" pool="60" name="魔力充填" itemName="充填" element="魔法" harmful="false" risk="1" description="手持ちの魔法杖に魔力を戻す">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="28" max="36" />
+    <Price source="Wand" min="18" max="23" />
+    <Price source="Scroll" min="11" max="15" />
+    <Price source="Plant" min="3" max="6" />
+    <Price source="Skill" min="34" max="43" />
+  </Effect>
+  <Effect id="Douse" pool="100" name="消火" itemName="消火" element="氷結" harmful="false" risk="1" description="身にまとった炎を消す">
+    <Price source="Potion" min="3" max="5" />
+    <Price source="Spell" min="15" max="19" />
+    <Price source="Wand" min="12" max="16" />
+    <Price source="Scroll" min="7" max="9" />
+    <Price source="Plant" min="3" max="4" />
+    <Price source="Skill" min="18" max="23" />
+  </Effect>
+  <Effect id="Pillar" pool="30" name="火柱" itemName="火柱" element="火炎" harmful="true" risk="4" description="円柱状の炎が立ち炎の中身が毎ターン発動する">
+    <Price source="Potion" min="21" max="28" />
+    <Price source="Spell" min="74" max="96" />
+    <Price source="Wand" min="61" max="80" />
+    <Price source="Scroll" min="35" max="45" />
+    <Price source="Plant" min="6" max="9" />
+    <Price source="Skill" min="89" max="115" />
+  </Effect>
+  <Effect id="Spill" pool="60" name="液体生成" itemName="液溜まり" element="混沌" harmful="true" risk="3" description="生成時に組成が決まった液溜まりが足元に残る">
+    <Price source="Potion" min="10" max="14" />
+    <Price source="Spell" min="36" max="48" />
+    <Price source="Wand" min="30" max="40" />
+    <Price source="Scroll" min="17" max="23" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="43" max="58" />
+  </Effect>
+  <Effect id="Nova" pool="30" name="放電環" itemName="放電" element="電撃" harmful="true" risk="4" description="周囲の生物に電流と固有の効能が走る">
+    <Price source="Potion" min="23" max="30" />
+    <Price source="Spell" min="79" max="102" />
+    <Price source="Wand" min="66" max="85" />
+    <Price source="Scroll" min="37" max="48" />
+    <Price source="Plant" min="6" max="9" />
+    <Price source="Skill" min="95" max="122" />
+  </Effect>
+  <Effect id="Briar" pool="60" name="茨の輪" itemName="茨" element="物理" harmful="true" risk="3" description="周囲の床に踏むと切り裂く印を置く">
+    <Price source="Potion" min="10" max="13" />
+    <Price source="Spell" min="36" max="46" />
+    <Price source="Wand" min="30" max="38" />
+    <Price source="Scroll" min="17" max="22" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="43" max="55" />
+  </Effect>
+  <Effect id="Rime" pool="60" name="霜の尾" itemName="霜跡" element="氷結" harmful="true" risk="3" description="発生者と対象を結ぶ床に凍傷を招く霜が残る">
+    <Price source="Potion" min="12" max="16" />
+    <Price source="Spell" min="43" max="54" />
+    <Price source="Wand" min="36" max="45" />
+    <Price source="Scroll" min="20" max="25" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="52" max="65" />
+  </Effect>
+  <Effect id="Miasma" pool="60" name="瘴気の幕" itemName="瘴気" element="毒" harmful="true" risk="3" description="毒霧が漂い吸入後も滞在すれば麻痺する">
+    <Price source="Potion" min="15" max="20" />
+    <Price source="Spell" min="53" max="69" />
+    <Price source="Wand" min="44" max="57" />
+    <Price source="Scroll" min="25" max="32" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="64" max="83" />
+  </Effect>
+  <Effect id="Mine" pool="60" name="遅発雷印" itemName="雷罠" element="電撃" harmful="true" risk="3" description="地面に電撃の罠を設置する">
+    <Price source="Potion" min="11" max="14" />
+    <Price source="Spell" min="38" max="47" />
+    <Price source="Wand" min="32" max="39" />
+    <Price source="Scroll" min="18" max="22" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="46" max="56" />
+  </Effect>
+  <Effect id="Spring" pool="100" name="癒泉" itemName="癒泉" element="神聖" harmful="false" risk="1" description="治癒する泉を湧かせ滞在で解毒もする">
+    <Price source="Potion" min="11" max="14" />
+    <Price source="Spell" min="38" max="49" />
+    <Price source="Wand" min="32" max="41" />
+    <Price source="Scroll" min="18" max="23" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="46" max="59" />
+  </Effect>
+  <Effect id="Refuge" pool="30" name="結界石" itemName="結界" element="魔法" harmful="false" risk="1" description="壁越しには届かない防護の陣を張る">
+    <Price source="Potion" min="17" max="21" />
+    <Price source="Spell" min="58" max="74" />
+    <Price source="Wand" min="48" max="61" />
+    <Price source="Scroll" min="27" max="35" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="70" max="89" />
+  </Effect>
+  <Effect id="Glitter" pool="100" name="星屑の霧" itemName="星屑" element="精神" harmful="false" risk="1" description="霧に入った生物を光らせ魔力を与える">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="32" />
+    <Price source="Wand" min="20" max="27" />
+    <Price source="Scroll" min="11" max="15" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="38" />
+  </Effect>
+  <Effect id="Teleport" sources="Spell Wand Scroll" pool="60" name="テレポート" itemName="転移" element="魔法" harmful="false" risk="1" description="同じ階の周囲の空きマスへ瞬間移動。強度が高いほど遠くまで届く">
+    <Price source="Spell" min="44" max="57" />
+    <Price source="Wand" min="37" max="47" />
+    <Price source="Scroll" min="23" max="30" />
+  </Effect>
+  <Effect id="Blink" pool="30" name="瞬歩" itemName="瞬歩" element="魔法" harmful="false" risk="1" description="同じ階の空いた床へ短距離転移">
+    <Price source="Potion" min="14" max="17" />
+    <Price source="Spell" min="48" max="60" />
+    <Price source="Wand" min="40" max="50" />
+    <Price source="Scroll" min="23" max="28" />
+    <Price source="Plant" min="5" max="7" />
+    <Price source="Skill" min="58" max="72" />
+  </Effect>
+  <Effect id="Exchange" pool="30" name="場所交換" itemName="入れ替え" element="混沌" harmful="true" risk="3" description="発生者と対象の位置を交換する">
+    <Price source="Potion" min="17" max="21" />
+    <Price source="Spell" min="59" max="74" />
+    <Price source="Wand" min="49" max="61" />
+    <Price source="Scroll" min="28" max="35" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="71" max="89" />
+  </Effect>
+  <Effect id="Shove" pool="60" name="吹き飛ばし" itemName="突風" element="物理" harmful="true" risk="3" description="発生者から離れる向きに押し障害に衝突すると負傷">
+    <Price source="Potion" min="10" max="12" />
+    <Price source="Spell" min="34" max="43" />
+    <Price source="Wand" min="28" max="36" />
+    <Price source="Scroll" min="16" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="41" max="52" />
+  </Effect>
+  <Effect id="Reel" pool="100" name="牽引" itemName="牽引" element="魔法" harmful="true" risk="2" description="発生者の方へ対象を引き寄せる">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="30" />
+    <Price source="Wand" min="20" max="25" />
+    <Price source="Scroll" min="11" max="14" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="36" />
+  </Effect>
+  <Effect id="Vortex" pool="60" name="渦の中心" itemName="渦" element="混沌" harmful="true" risk="3" description="周囲の生物を中心へ引き込む">
+    <Price source="Potion" min="13" max="17" />
+    <Price source="Spell" min="46" max="60" />
+    <Price source="Wand" min="38" max="50" />
+    <Price source="Scroll" min="22" max="28" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="55" max="72" />
+  </Effect>
+  <Effect id="Scatter" pool="100" name="散開" itemName="散開" element="物理" harmful="true" risk="2" description="近くの生物を放射状に押し出す">
+    <Price source="Potion" min="9" max="11" />
+    <Price source="Spell" min="30" max="39" />
+    <Price source="Wand" min="25" max="32" />
+    <Price source="Scroll" min="14" max="18" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="36" max="47" />
+  </Effect>
+  <Effect id="Rally" pool="60" name="仲間召集" itemName="召集" element="精神" harmful="false" risk="1" description="近くの味方を隣へ呼び寄せる">
+    <Price source="Potion" min="12" max="16" />
+    <Price source="Spell" min="42" max="55" />
+    <Price source="Wand" min="35" max="46" />
+    <Price source="Scroll" min="20" max="26" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="50" max="66" />
+  </Effect>
+  <Effect id="Escape" pool="30" name="緊急離脱" itemName="脱出" element="魔法" harmful="false" risk="1" description="最も近い敵から離れた安全な床に飛ぶ">
+    <Price source="Potion" min="20" max="25" />
+    <Price source="Spell" min="69" max="87" />
+    <Price source="Wand" min="57" max="72" />
+    <Price source="Scroll" min="35" max="45" />
+    <Price source="Plant" min="5" max="9" />
+    <Price source="Skill" min="83" max="104" />
+  </Effect>
+  <Effect id="StairCall" pool="100" name="階段の呼び声" itemName="階段渡り" element="魔法" harmful="false" risk="1" description="見通せる最寄りの階段の側へ移る">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="26" max="34" />
+    <Price source="Wand" min="22" max="28" />
+    <Price source="Scroll" min="15" max="20" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="31" max="41" />
+  </Effect>
+  <Effect id="Ambush" pool="30" name="影渡り" itemName="影渡り" element="精神" harmful="false" risk="1" description="敵の隣に飛び込む">
+    <Price source="Potion" min="15" max="19" />
+    <Price source="Spell" min="52" max="64" />
+    <Price source="Wand" min="43" max="53" />
+    <Price source="Scroll" min="24" max="30" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="62" max="77" />
+  </Effect>
+  <Effect id="Chain" pool="30" name="連鎖雷" itemName="連鎖雷" element="電撃" harmful="true" risk="4" description="同じ生物を二度打たずに近くの標的へ跳ねる雷">
+    <Price source="Potion" min="21" max="27" />
+    <Price source="Spell" min="74" max="92" />
+    <Price source="Wand" min="61" max="76" />
+    <Price source="Scroll" min="35" max="43" />
+    <Price source="Plant" min="6" max="9" />
+    <Price source="Skill" min="89" max="110" />
+  </Effect>
+  <Effect id="Cinder" pool="60" name="火種伝播" itemName="延焼" element="火炎" harmful="true" risk="3" description="燃えている生物の残り火が近くに移る">
+    <Price source="Potion" min="10" max="13" />
+    <Price source="Spell" min="36" max="45" />
+    <Price source="Wand" min="30" max="37" />
+    <Price source="Scroll" min="17" max="21" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="43" max="54" />
+  </Effect>
+  <Effect id="Steam" pool="60" name="蒸気破裂" itemName="蒸気" element="火炎" harmful="true" risk="3" description="水に浸かった対象の周囲で水蒸気が破裂">
+    <Price source="Potion" min="10" max="12" />
+    <Price source="Spell" min="34" max="42" />
+    <Price source="Wand" min="28" max="35" />
+    <Price source="Scroll" min="16" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="41" max="50" />
+  </Effect>
+  <Effect id="Thunder" pool="100" name="雷鳴" itemName="雷鳴" element="電撃" harmful="true" risk="2" description="遠くの眠りを破り近距離で強烈なめまいを与える">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="32" max="40" />
+    <Price source="Wand" min="27" max="33" />
+    <Price source="Scroll" min="15" max="19" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="38" max="48" />
+  </Effect>
+  <Effect id="Solar" pool="60" name="天日焼き" itemName="日輪" element="神聖" harmful="true" risk="3" description="日中の地表で特に強い聖光が降る">
+    <Price source="Potion" min="13" max="16" />
+    <Price source="Spell" min="44" max="56" />
+    <Price source="Wand" min="37" max="46" />
+    <Price source="Scroll" min="21" max="26" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="53" max="67" />
+  </Effect>
+  <Effect id="Lunar" pool="100" name="月の満ち欠け" itemName="月光" element="魔法" harmful="false" risk="1" description="夜間や地下ではMPを補給し日中なら満腹を補う">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="26" max="34" />
+    <Price source="Wand" min="22" max="28" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="31" max="41" />
+  </Effect>
+  <Effect id="Avalanche" pool="60" name="落石" itemName="落石" element="物理" harmful="true" risk="3" description="山岳や地下ではより重い石が頭に落ちる">
+    <Price source="Potion" min="14" max="18" />
+    <Price source="Spell" min="48" max="62" />
+    <Price source="Wand" min="40" max="51" />
+    <Price source="Scroll" min="23" max="29" />
+    <Price source="Plant" min="5" max="7" />
+    <Price source="Skill" min="58" max="74" />
+  </Effect>
+  <Effect id="Caltrops" pool="100" name="撒き菱" itemName="撒き菱" element="物理" harmful="true" risk="2" description="脚を傷つけ足元に投石の罠が残る">
+    <Price source="Potion" min="9" max="11" />
+    <Price source="Spell" min="31" max="39" />
+    <Price source="Wand" min="26" max="32" />
+    <Price source="Scroll" min="15" max="18" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="37" max="47" />
+  </Effect>
+  <Effect id="Aftershock" pool="60" name="余震" itemName="余震" element="物理" harmful="true" risk="3" description="数ターン後に元の地点が爆発する">
+    <Price source="Potion" min="14" max="19" />
+    <Price source="Spell" min="49" max="65" />
+    <Price source="Wand" min="41" max="54" />
+    <Price source="Scroll" min="23" max="31" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="59" max="78" />
+  </Effect>
+  <Effect id="Lure" pool="60" name="誘い火" itemName="誘い火" element="混沌" harmful="true" risk="3" description="足元に焚火が現れて可燃物が燃える">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="30" max="40" />
+    <Price source="Wand" min="25" max="33" />
+    <Price source="Scroll" min="14" max="19" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="36" max="48" />
+  </Effect>
+  <Effect id="Ripen" pool="60" name="豊穣" itemName="豊穣" element="神聖" harmful="false" risk="1" description="近くの畑が一斉に成長">
+    <Price source="Potion" min="13" max="17" />
+    <Price source="Spell" min="44" max="58" />
+    <Price source="Wand" min="37" max="48" />
+    <Price source="Scroll" min="21" max="27" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="53" max="70" />
+  </Effect>
+  <Effect id="Blight" pool="100" name="凶作" itemName="凶作" element="毒" harmful="true" risk="2" description="近くの作物の成熟を遅らせる">
+    <Price source="Potion" min="5" max="7" />
+    <Price source="Spell" min="18" max="24" />
+    <Price source="Wand" min="15" max="20" />
+    <Price source="Scroll" min="8" max="11" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="22" max="29" />
+  </Effect>
+  <Effect id="SeedRain" pool="100" name="種子の雨" itemName="種蒔き" element="神聖" harmful="false" risk="1" description="発生源に固有の植物の種を地面に落とす">
+    <Price source="Potion" min="7" max="8" />
+    <Price source="Spell" min="23" max="29" />
+    <Price source="Wand" min="19" max="24" />
+    <Price source="Scroll" min="11" max="14" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="28" max="35" />
+  </Effect>
+  <Effect id="WildGift" pool="100" name="森の恵み" itemName="採果" element="神聖" harmful="false" risk="1" description="近くの成長した植物から実を得る">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="24" max="31" />
+    <Price source="Wand" min="20" max="26" />
+    <Price source="Scroll" min="11" max="15" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="29" max="37" />
+  </Effect>
+  <Effect id="Thaw" pool="100" name="雪解け" itemName="雪解け" element="火炎" harmful="false" risk="1" description="凍結中の蒸気を一斉に解放">
+    <Price source="Potion" min="6" max="8" />
+    <Price source="Spell" min="19" max="26" />
+    <Price source="Wand" min="16" max="22" />
+    <Price source="Scroll" min="9" max="12" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="23" max="31" />
+  </Effect>
+  <Effect id="StillAir" pool="100" name="風払い" itemName="霧払い" element="魔法" harmful="false" risk="1" description="周囲の気体と霧を散らす">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="26" max="33" />
+    <Price source="Wand" min="22" max="27" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="31" max="40" />
+  </Effect>
+  <Effect id="WashAway" pool="100" name="洗い流し" itemName="洗浄" element="氷結" harmful="false" risk="1" description="地面の薬液を洗い流し周囲の生物の火を消す">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="23" max="30" />
+    <Price source="Wand" min="19" max="25" />
+    <Price source="Scroll" min="11" max="14" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="28" max="36" />
+  </Effect>
+  <Effect id="Feast" pool="100" name="宴" itemName="宴" element="神聖" harmful="false" risk="1" description="周囲の味方に空腹を分け隔てなく満たす食事を与える">
+    <Price source="Potion" min="10" max="12" />
+    <Price source="Spell" min="33" max="42" />
+    <Price source="Wand" min="27" max="35" />
+    <Price source="Scroll" min="16" max="20" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="40" max="50" />
+  </Effect>
+  <Effect id="Famine" pool="100" name="飢餓" itemName="飢餓" element="毒" harmful="true" risk="2" description="満腹を奪い飢えを招く">
+    <Price source="Potion" min="8" max="10" />
+    <Price source="Spell" min="26" max="34" />
+    <Price source="Wand" min="22" max="28" />
+    <Price source="Scroll" min="12" max="16" />
+    <Price source="Plant" min="2" max="3" />
+    <Price source="Skill" min="31" max="41" />
+  </Effect>
+  <Effect id="FloodLungs" pool="60" name="溺水" itemName="溺水" element="氷結" harmful="true" risk="3" description="水中の息を急激に減らす">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="30" max="41" />
+    <Price source="Wand" min="25" max="34" />
+    <Price source="Scroll" min="14" max="19" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="36" max="49" />
+  </Effect>
+  <Effect id="Foresight" pool="60" name="透視" itemName="透視" element="精神" harmful="false" risk="1" description="周囲の罠と隠し扉をあばく">
+    <Price source="Potion" min="12" max="15" />
+    <Price source="Spell" min="41" max="52" />
+    <Price source="Wand" min="34" max="43" />
+    <Price source="Scroll" min="19" max="24" />
+    <Price source="Plant" min="4" max="7" />
+    <Price source="Skill" min="49" max="62" />
+  </Effect>
+  <Effect id="DispelTraps" pool="30" name="結界解除" itemName="罠解除" element="魔法" harmful="false" risk="1" description="周囲の魔法罠と床の仕掛けを消す">
+    <Price source="Potion" min="18" max="23" />
+    <Price source="Spell" min="63" max="81" />
+    <Price source="Wand" min="52" max="67" />
+    <Price source="Scroll" min="30" max="38" />
+    <Price source="Plant" min="5" max="8" />
+    <Price source="Skill" min="76" max="97" />
+  </Effect>
+  <Effect id="Magnet" pool="100" name="引き寄せの磁石" itemName="磁力" element="電撃" harmful="false" risk="1" description="落ちている金属の品を足元に集める">
+    <Price source="Potion" min="6" max="8" />
+    <Price source="Spell" min="20" max="26" />
+    <Price source="Wand" min="17" max="22" />
+    <Price source="Scroll" min="9" max="12" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="24" max="31" />
+  </Effect>
+  <Effect id="Alarm" pool="100" name="警戒の鐘" itemName="警鐘" element="精神" harmful="true" risk="2" description="近くの敵を覚醒させ警戒させる">
+    <Price source="Potion" min="5" max="6" />
+    <Price source="Spell" min="16" max="21" />
+    <Price source="Wand" min="13" max="17" />
+    <Price source="Scroll" min="8" max="10" />
+    <Price source="Plant" min="3" max="4" />
+    <Price source="Skill" min="19" max="25" />
+  </Effect>
+  <Effect id="Silence" pool="100" name="沈黙" itemName="沈黙" element="精神" harmful="true" risk="2" description="一時的に声を奪い呪文を封じる">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="31" max="41" />
+    <Price source="Wand" min="26" max="34" />
+    <Price source="Scroll" min="15" max="19" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="37" max="49" />
+  </Effect>
+  <Effect id="Confuse" pool="100" name="混乱" itemName="混乱" element="精神" harmful="true" risk="2" description="方向感覚を乱す">
+    <Price source="Potion" min="9" max="12" />
+    <Price source="Spell" min="30" max="40" />
+    <Price source="Wand" min="25" max="33" />
+    <Price source="Scroll" min="14" max="19" />
+    <Price source="Plant" min="4" max="6" />
+    <Price source="Skill" min="36" max="48" />
+  </Effect>
+  <Effect id="Veil" pool="100" name="暗幕" itemName="暗幕" element="精神" harmful="true" risk="2" description="周囲の明かりと焚火をかき消す">
+    <Price source="Potion" min="7" max="8" />
+    <Price source="Spell" min="23" max="28" />
+    <Price source="Wand" min="19" max="23" />
+    <Price source="Scroll" min="11" max="13" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="28" max="34" />
+  </Effect>
+  <Effect id="Echo" pool="60" name="反響" itemName="反響" element="魔法" harmful="false" risk="1" description="別の単純な効能を数ターン後に再び起こす">
+    <Price source="Potion" min="14" max="18" />
+    <Price source="Spell" min="48" max="62" />
+    <Price source="Wand" min="40" max="51" />
+    <Price source="Scroll" min="23" max="29" />
+    <Price source="Plant" min="5" max="7" />
+    <Price source="Skill" min="58" max="74" />
+  </Effect>
+  <Effect id="MirrorPool" pool="30" name="鏡の水面" itemName="水鏡" element="魔法" harmful="false" risk="1" description="近くの液溜まりを足元に複製する">
+    <Price source="Potion" min="19" max="24" />
+    <Price source="Spell" min="66" max="84" />
+    <Price source="Wand" min="55" max="70" />
+    <Price source="Scroll" min="31" max="39" />
+    <Price source="Plant" min="5" max="9" />
+    <Price source="Skill" min="79" max="101" />
+  </Effect>
+  <Effect id="Offering" pool="100" name="供物の輪" itemName="供物" element="神聖" harmful="false" risk="1" description="自らのMPを近くの味方に均等に分け与える">
+    <Price source="Potion" min="7" max="9" />
+    <Price source="Spell" min="25" max="31" />
+    <Price source="Wand" min="21" max="26" />
+    <Price source="Scroll" min="12" max="15" />
+    <Price source="Plant" min="3" max="5" />
+    <Price source="Skill" min="30" max="37" />
+  </Effect>
 </Effects>

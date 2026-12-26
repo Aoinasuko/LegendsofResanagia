@@ -4,13 +4,13 @@ namespace Resanagia;
 internal sealed partial class Adventure
 {
     // All mixed lists (worn gear and bag contents) reserve the same column as the pack.
-    Row CarriedItem(Item item, Action? choose, string note = "", string prefix = "", int? color = null)
+    Row CarriedItem(Item item, Action? choose, string note = "", string prefix = "", int? color = null, int count = 1)
     {
         bool worn = !P.Bag.Contains(item);
         string where = worn ? Gear.SlotLabel(P, item) : "";
-        return new(prefix + Symbol(item) + " " + item.Label + ItemSuffix(item),
+        return new(prefix + Symbol(item) + " " + item.Label + ItemSuffix(item) + (count > 1 ? $" ×{count}" : ""),
             ItemText(item, true, ArcLines(where, note)), choose, color ?? Hue(item),
-            ItemOnly: true, Marker: worn ? "E" : "", SortItem: item);
+            ItemOnly: true, Marker: worn ? "E" : "", SortItem: item, SortCount: count);
     }
 
     void AddEquipActions(List<Row> actions, Item item, int index)

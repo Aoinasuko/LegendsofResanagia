@@ -54,7 +54,7 @@ internal static partial class Discipline
         i.Appearance = Colours[f.Year % Colours.Length] + "の小瓶";
         i.Year = year;
         i.Power = Math.Clamp(f.Effects[0].Power + bonus, 1, 35);
-        i.Price = 4 + i.Power + 2 * f.Effects.Length;
+        i.Price = EffectPrices.Base(i.Kind, i.Effect, f, i.Power, 4 + i.Power + 2 * f.Effects.Length);
         i.Recipe = $"第{f.Year}年の処方「{f.Name}」";
         return i;
     }

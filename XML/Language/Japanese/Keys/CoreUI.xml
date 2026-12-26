@@ -14,6 +14,8 @@
   <Text key="UI.Shortcuts.Drink">飲む</Text>
   <Text key="UI.Drink.Empty">飲める物がない</Text>
   <Text key="UI.Read.Empty">読める物がない</Text>
+  <Text key="Drop.Empty">置ける物がない</Text>
+  <Text key="Drop.Help">持ち物を足元の地面に置く。金貨は枚数を指定できる。</Text>
   <Text key="UI.Eat.Title">食事    /    満腹度 {0}/100</Text>
   <Text key="UI.Eat.Empty">手持ちに食べ物がない</Text>
   <Text key="UI.Shortcuts.Actions.07">休息</Text>
@@ -2109,7 +2111,8 @@ o  食卓    h  腰掛け
 [PgUp/Dn] 分類   [/] 検索   [F] お気に入り
 検索中の [Esc] は検索解除。
 
-[A] 使う   [g] または [,] 拾う
+[A] 使う   [g] または [,] 拾う   [d] 足元に置く
+[Shift+B] 混ぜる・塗る   [@] 施設・開村
 [e] 食事   [q] ポーションや水を飲む
 
 ログの確認には [y] で実行、[n] で取消。
@@ -2150,7 +2153,7 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Help.19">[T] 会話・売買・鑑定・救出・餌付け
 [Shift+I] → 方向で隣の相手に干渉。ペットの命名や攻撃もここから。
 [V] 街案内
-[Shift+B] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
+[@] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
 [Shift+P] 仲間の状態・食事</Text>
   <Text key="UI.Records.Help.20">05   装備・魔法・情報</Text>
   <Text key="UI.Records.Help.21">[I] 持ち物。左右で解説、Tabで一覧を送る。
@@ -2160,6 +2163,7 @@ o  食卓    h  腰掛け
 未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
 [W] 装備
 [r] 魔法書・技術書・巻物を読む
+[d] 足元に置く。金貨は枚数を指定。空欄で全額。
 [m] 魔法・技能。Tabで切替。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
 窃盗は足元か隣の品・所持品・装備が対象。見つかると好感度が下がり、街では衛兵が追ってくる。
 [J] 情報。証言を集めて確度を上げる。入手済みの品は「不要な情報」へ。
@@ -2281,7 +2285,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.58">鍛冶屋で矢を買う。材質で重さと威力が変わる。
 
 [Shift+O] 矢を選ぶ   [f] 射撃
-[d] 薬・液体 → 混ぜる薬、武器、矢の束
+[Shift+B] 薬・液体 → 混ぜる薬、武器、矢の束
 混合に失敗すると薬効を失う。製薬技能で失敗が減る。
 灯油瓶で鞄や装備を水と冷気から守れる。</Text>
   <Text key="UI.Records.Help.59">19   棚と支払い</Text>
@@ -2307,7 +2311,7 @@ R 鉱石  ◆ 宝石  O 支柱
 [Shift+Q] → [y] → [@] で引退。
 引退後は で続ける。</Text>
   <Text key="UI.Records.Help.65">22   ギルド</Text>
-  <Text key="UI.Records.Help.66">街や村で [Shift+B] → ギルド。
+  <Text key="UI.Records.Help.66">街や村で [@] → ギルド。
 
 戦士     武器の修練。重ねがけ可。
 魔術師   魔法書と巻物。次回入荷分を注文可。
@@ -2713,7 +2717,8 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Travel.LookKey.03">の旗</Text>
   <Text key="UI.Travel.LookKey.04">
 
-周囲の賊を倒し、旗の隣で [Shift+B] で破壊。</Text>
+周囲の賊を倒し、旗の隣で [@] で破壊。</Text>
+  <Text key="Bandit.Warning">{0}の根城はここから{1}。&#10;旗のそばで [@] を押して根城を崩せ。</Text>
   <Text key="UI.Travel.LookKey.05">の遺品</Text>
   <Text key="UI.Travel.LookKey.06">地面に残る装備
 </Text>

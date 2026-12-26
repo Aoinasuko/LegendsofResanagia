@@ -9,6 +9,9 @@
 | `e` | 手持ちから食料を選んで食べる。右上への移動はテンキーの `9` |
 | `q` | [ポーションや水を飲む](Controls.md#持ち物と拾得)。水辺から直接飲める |
 | `r` / `Shift+R` | `r` で魔法書・技術書・巻物を[読む](Reading.md)。`Shift+R` で[休息](Rest.md)する |
+| `d` / `Shift+D` | `d` で[足元に品を置く](Inventory.md#足元に品を置く)。`Shift+D` で[採掘・伐採](Mining.md) |
+| `b` / `Shift+B` | `b` で[建築](Construction.md)。`Shift+B` で[薬の混合](PotionMixing.md)・[塗布](Arrows.md)・[防水](WaterExposure.md) |
+| `@` | [施設の利用と村の開拓](Controls.md#施設と村)。日本語配列なら `@`、米国配列なら `Shift+2` |
 | `Shift+Q` | [引退](Controls.md#死亡と引退)。`y` → `@` で確定し、`Enter` で次世代へ |
 | `Shift+I` | 方向を選んで隣の相手に干渉する |
 | `s` / `Shift+S` | `s` で周囲2マスの[隠し扉や罠](Traps.md)を探す。手荷物の容器も対象。`Shift+S` で保存する |
@@ -47,7 +50,7 @@
 | F3 / F4 | `h` で体調、`W` で装備 | Health / Wear |
 | F5 | `Shift+S` で保存 | Save。タイトルに戻るときは `Esc` |
 | F6 | `Shift+O` で矢を選ぶ | `f` で撃つ前の準備 |
-| F7 | `Shift+B` → ギルド | 支部も街の施設として扱う |
+| F7 | `@` → ギルド | 支部も街の施設として扱う |
 | F8 | `Shift+P` → 捕虜と待遇 | 一行の管理にまとめる |
 | F9 | `Shift+D` → 壁の方向 → 確認 | 伐採・掘削と同じ方向指定 |
 | F10 | `;` または `X` で看板を読む。書くなら `A` → 看板 | ほかの道具と同じ操作 |

@@ -91,42 +91,20 @@ internal static class ItemPrefixes
         }
 
         // Elemental scrolls and coated arrows can carry an attack instead of a formula.
-        if (ElementData.Attacks.TryGetValue(skill, out var attack))
+        bool found = false;
+        foreach (var id in SharedEffects.AttackEffects(skill))
         {
-            bool found = false;
-            foreach (var rule in attack.Touch.Concat(attack.Inhale))
-            {
-                if (rule.Chance <= 0) continue;
-                Essence? effect = rule.Op switch
-                {
-                    EffectOp.Shared => rule.Effect,
-                    EffectOp.Venom => Essence.Poison,
-                    EffectOp.Nerve => Essence.Paralysis,
-                    EffectOp.Mutate => Essence.Mutation,
-                    _ => SharedEffects.TryResolve(rule.Op.ToString(), out var id) ? id : null
-                };
-                if (effect == null) continue;
-                found = true;
-                yield return Effect(effect.Value);
-            }
-            if (found) yield break;
+            found = true;
+            yield return Effect(id);
         }
+        if (found) yield break;
 
         yield return skill switch
         {
-            "治癒" => Effect(Essence.Heal),
-            "魔力" => Effect(Essence.Mana),
-            "解毒" => Effect(Essence.Antidote),
-            "変異" => Effect(Essence.Mutation),
-            "神経毒" => Effect(Essence.Paralysis),
-            "灯明" => Effect(Essence.Light),
-            "守護" => Effect(Essence.Ward),
-            "鑑定" => Effect(Essence.Identify),
-            Wands.ChargeSpell => Effect(Essence.Charge),
             "火矢" => Loc.T("Items.FireArrow"),
             "火油" => Loc.T("Items.FireOil"),
             "雷油" => Loc.T("Items.StormOil"),
-            _ => Loc.Label(skill)
+            _ => SharedEffects.Traditional(skill) is { } id ? Effect(id) : Loc.Label(skill)
         };
     }
 }

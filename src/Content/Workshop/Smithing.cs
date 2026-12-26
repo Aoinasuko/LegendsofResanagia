@@ -216,6 +216,8 @@ internal static class Smithing
                 Kind.Torch => 3 * (skill - 1),
                 _ => 0
             };
+            if (item.Kind == Kind.Potion)
+                item.Price = EffectPrices.Base(item.Kind, item.Effect, item.Formula, item.Power, def.Price);
         }
         item.Year = year;
         item.Level = Range(skill).Min;
