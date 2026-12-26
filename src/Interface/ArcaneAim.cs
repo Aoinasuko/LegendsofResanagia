@@ -37,12 +37,6 @@ internal sealed partial class Adventure
             void Back() => page = Page.Aim;
             void Perform() => Act(() => f.Spell ? Arcana.CastAt(g, P, f, lookX, lookY, item)
                 : Discipline.Throw(g, item!, lookX, lookY));
-            void Prepare()
-            {
-                if (!concealed && f.Spell && Arcana.Heals(f) && f.Form != Shape.罠 && trace.Targets.Contains(P))
-                    Healing(Perform, Back);
-                else Perform();
-            }
             var risk = new AttackRisk(g);
             int bonus = EffectRisk.Bonus(P, f, item);
             var preview = SpellAmplification.ForCast(P, f, bonus, item);
@@ -52,7 +46,7 @@ internal sealed partial class Adventure
                 risk.Dose(target, preview, Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell, bonus);
             }
             string title = concealed ? SpellKnowledge.Label(P, f.Name) + Loc.T("UI.ArcaneAim.AimKey.01") : f.Name + (f.Spell ? Loc.T("UI.ArcaneAim.AimKey.02") : Loc.T("UI.ArcaneAim.AimKey.03"));
-            risk.Resolve(this, title, Prepare, Back, !f.Spell && f.Effects.Any(d => Discipline.Harmful(d.Effect)), concealed);
+            risk.Resolve(this, title, Perform, Back, !f.Spell && f.Effects.Any(d => Discipline.Harmful(d.Effect)), concealed);
             return;
         }
 

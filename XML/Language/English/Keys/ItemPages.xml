@@ -76,7 +76,8 @@
   <Text key="ItemPage.Potion">[Properties]</Text>
   <Text key="ItemPage.Thrown">Also affects you and allies if thrown.</Text>
   <Text key="ItemPage.Healing">Overall HP +{0}
-Each part +{1}, one part +{0}, or one wound +{2}</Text>
+Heals {1} HP per injured part.</Text>
+  <Text key="ItemPage.ContactHealing">Heals {0} HP on the part touched.</Text>
   <Text key="ItemPage.Cleanse">Removes up to {0} poison. Any excess remains.</Text>
   <Text key="ItemPage.AntidoteHeal">Healing  Strength {0}&#10;Restores {1} overall HP and treats wounds.</Text>
   <Text key="ItemPage.Mana">Restores {0} MP.</Text>

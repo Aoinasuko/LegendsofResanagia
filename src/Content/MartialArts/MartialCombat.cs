@@ -46,7 +46,7 @@ internal static partial class MartialArts
         if (art.OnHit != "" && Sim.Applies(g, art.Chance, 0))
         {
             if (SharedEffects.Skill(art.OnHit, out var effect))
-                Flora.Apply(g, target, effect, art.Strength, attacker, seed: SharedEffects.Seed(g, art.OnHit, art.Id));
+                Flora.Apply(g, target, effect, art.Strength, attacker, seed: SharedEffects.Seed(g, art.OnHit, art.Id), contactSlot: part);
             else Sim.ElementHit(g, attacker, target, part, art.Strength, art.OnHit, art.Name);
         }
         if (art.Form == ArtForm.Bash && target.Alive && attacker.Alive)

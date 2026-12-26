@@ -41,7 +41,7 @@ internal sealed partial class Adventure
         Keys.C => Loc.T("UI.Actions.AllChoices.10"),
         Keys.U => P.Z != 0 ? Game.LevelName(0) : Loc.T("UI.Actions.Marker", g.MarkName, WalkLimit),
         Keys.E => Loc.T("UI.Actions.Hunger", P.Hunger),
-        Keys.R => Loc.T("Rest.Gauge", P.RestPercent),
+        Keys.Shift | Keys.R => Loc.T("Rest.Gauge", P.RestPercent),
         Keys.F or (Keys.Shift | Keys.O) => Arrows.Ready(P) is { } arrows ? arrows.Label + ItemSuffix(arrows) : "",
         Keys.Shift | Keys.Q => Loc.T("UI.Actions.Retire"),
         _ => ""
@@ -119,6 +119,7 @@ internal sealed partial class Adventure
         if (HasUsableItem()) HereAction(Loc.T("UI.Actions.NearbyChoices.30"), Keys.A);
         if (CarriedFood().Any() || CanForage()) HereAction(Loc.T("UI.Shortcuts.Actions.06"), Keys.E);
         if (HasDrink()) HereAction(Loc.T("UI.Shortcuts.Drink"), Keys.Q);
+        if (P.Bag.Any(Readable)) HereAction(Loc.T("UI.UseItems.UseVerb.01"), Keys.R);
         AddActions(list, true);
         return list;
     }
@@ -151,7 +152,8 @@ internal sealed partial class Adventure
                 Keys.N => (2, Loc.T("UI.Actions.AllChoices.16")),
                 Keys.E => (2, Loc.T("UI.Actions.AllChoices.17")),
                 Keys.Q => (2, Loc.T("UI.Actions.Drink")),
-                Keys.R => (2, Loc.T("UI.Actions.AllChoices.18")),
+                Keys.R => (2, Loc.T("UI.Actions.Read")),
+                Keys.Shift | Keys.R => (2, Loc.T("UI.Actions.AllChoices.18")),
                 Keys.M => (2, Loc.T("UI.Actions.AllChoices.19")),
                 Keys.F => (2, Loc.T("UI.Actions.AllChoices.20")),
                 Keys.Shift | Keys.O => (2, Loc.T("UI.Actions.AllChoices.21")),
@@ -184,6 +186,7 @@ internal sealed partial class Adventure
                 Keys.D when !P.Bag.Any(DipSource) => Loc.T("Dip.Empty"),
                 Keys.Z when !P.Bag.Any(ZapSource) => Loc.T("Zap.Empty"),
                 Keys.Q when !HasDrink() => Loc.T("UI.Drink.Empty"),
+                Keys.R when !P.Bag.Any(Readable) => Loc.T("UI.Read.Empty"),
                 Keys.G when !NearbyGoods() && !GatheringRows(CloseMenu).Any() => Loc.T("UI.Actions.AllChoices.37"),
                 Keys.U when g.MarkX < 0 && P.Z == 0 => Loc.T("UI.Actions.AllChoices.38"),
                 Keys.PageUp when !Here.Up && !(Here.Aquatic && P.Z < 0) => Loc.T("UI.Actions.AllChoices.39"),

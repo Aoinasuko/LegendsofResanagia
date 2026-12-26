@@ -64,7 +64,7 @@ internal static partial class Discipline
         return text;
     }
 
-    public static void Apply(Game g, Actor target, Formula f, int bonus, Actor? source = null)
+    public static void Apply(Game g, Actor target, Formula f, int bonus, Actor? source = null, int? hitSlot = null)
     {
         using var impact = new ItemGuard.Impact(g);
         foreach (var d in f.Effects)
@@ -72,7 +72,7 @@ internal static partial class Discipline
             if (!target.Alive) break;
             var route = f.Spell ? Encounter.Spell : source != null ? Encounter.Arrow : Encounter.Swallow;
             // Drinking an explosive mixture can hurt bystanders as well as its user.
-            Exposure.Apply(g, target, d, route, bonus, source ?? target);
+            Exposure.Apply(g, target, d, route, bonus, source ?? target, hitSlot: hitSlot);
         }
         FixedFormulas.Applied(g, target, source, f, bonus);
     }

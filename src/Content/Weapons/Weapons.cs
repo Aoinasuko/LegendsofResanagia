@@ -199,7 +199,7 @@ public static partial class Sim
             ElementHit(g, attacker, target, slot, method.Power, method.Effect, source);
         }
         else if (SharedEffects.Skill(method.Effect, out var effect))
-            Flora.Apply(g, target, effect, method.Power, attacker, false, SharedEffects.Seed(g, method.Id, attacker.Id));
+            Flora.Apply(g, target, effect, method.Power, attacker, false, SharedEffects.Seed(g, method.Id, attacker.Id), contactSlot: slot);
     }
 
     static void CoatingHit(Game g, Actor attacker, Actor defender, int slot, Item carrier)
@@ -216,11 +216,11 @@ public static partial class Sim
         }
         if (!attacker.Alive || !defender.Alive) return;
         if (formula is { Spell: false })
-            Discipline.Apply(g, defender, formula, power - formula.Effects[0].Power, attacker);
+            Discipline.Apply(g, defender, formula, power - formula.Effects[0].Power, attacker, slot);
         else if (effect.Length != 0)
         {
             if (SharedEffects.Skill(effect, out var coating))
-                Flora.Apply(g, defender, coating, power, attacker, false, SharedEffects.Seed(g, effect, carrier.Id));
+                Flora.Apply(g, defender, coating, power, attacker, false, SharedEffects.Seed(g, effect, carrier.Id), contactSlot: slot);
             else ElementHit(g, attacker, defender, slot, power, effect,
                 Loc.T(carrier.Kind == Kind.Arrow ? "Coat.ArrowHit" : "Coat.WeaponHit", Arrows.CoatingName(effect)));
         }

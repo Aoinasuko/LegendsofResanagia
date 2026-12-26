@@ -22,7 +22,7 @@ internal static partial class Flora
         _ => $"{Label(effect)} +{power}"
     };
 
-    public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0, bool announce = true)
+    public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0, bool announce = true, int? contactSlot = null)
     {
         if (!a.Alive || power <= 0 || g.ReactionDepth >= 6) return;
         using var impact = new ItemGuard.Impact(g);
@@ -32,12 +32,12 @@ internal static partial class Flora
         try
         {
             ApplyCore(g, a, effect, power, source, magic,
-                seed == 0 ? SharedEffects.Seed(g, SharedEffects.Key(effect)) : seed, announce);
+                seed == 0 ? SharedEffects.Seed(g, SharedEffects.Key(effect)) : seed, announce, contactSlot);
         }
         finally { g.ReactionDepth--; }
     }
 
-    static void ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed, bool announce = true)
+    static void ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed, bool announce = true, int? contactSlot = null)
     {
         if (magic && source != null && a.Passives.Count > 0 && Discipline.Harmful(effect) &&
             Passives.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed))) return;
@@ -53,7 +53,7 @@ internal static partial class Flora
         if (behavior == null) switch (effect)
         {
             case <= Essence.Food or >= Essence.Air and <= Essence.Shelter:
-                Wonders.ApplyBlessing(g, a, effect, effect switch { Essence.Light => power * 12, Essence.Ward => power * 4, _ => power }, source: source);
+                Wonders.ApplyBlessing(g, a, effect, effect switch { Essence.Light => power * 12, Essence.Ward => power * 4, _ => power }, source: source, contactSlot: contactSlot);
                 if (effect == Essence.Heal && a.Passives.Contains("Undead")) return;
                 if (a == g.Player || a.Companion)
                 {

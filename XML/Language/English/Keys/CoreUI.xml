@@ -13,6 +13,7 @@
   <Text key="UI.Shortcuts.Actions.06">Eat</Text>
   <Text key="UI.Shortcuts.Drink">Drink</Text>
   <Text key="UI.Drink.Empty">Nothing to drink</Text>
+  <Text key="UI.Read.Empty">Nothing to read</Text>
   <Text key="UI.Eat.Title">Eat    /    Fullness {0}/100</Text>
   <Text key="UI.Eat.Empty">No food to eat in your pack</Text>
   <Text key="UI.Shortcuts.Actions.07">Rest</Text>
@@ -45,7 +46,7 @@
   <Text key="UI.Shortcuts.Actions.35">Log</Text>
   <Text key="UI.Shortcuts.Retire">Retire</Text>
   <Text key="UI.Shortcuts.Actions.36">Save</Text>
-  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 2–9, or Shift + letter (except B C D F G H I J M O P Q S T)</Text>
+  <Text key="UI.Shortcuts.Allowed.01">Top-row 0 or 2–9, or Shift + letter (except B C D F G H I J M O P Q R S T)</Text>
   <Text key="UI.Shortcuts.Label.01">Unbound</Text>
   <Text key="UI.Shortcuts.Assign.01">This action does not support shortcuts.</Text>
   <Text key="UI.Shortcuts.Assign.02">Already assigned to {0}.</Text>
@@ -125,13 +126,14 @@
   <Text key="UI.Actions.AllChoices.09">1 action (depends on speed)</Text>
   <Text key="UI.Actions.AllChoices.10">Lockpicking uses theft and dexterity.&#10;A failed disarm attempt sets off the trap.</Text>
   <Text key="UI.Actions.AllChoices.11">Use, identify, equip, store, share, drop or return an item, or keep a museum record.</Text>
-  <Text key="UI.Actions.AllChoices.12">Use tools. Write a sign, drink or throw potions, read scrolls and books or sow seeds.</Text>
+  <Text key="UI.Actions.AllChoices.12">Use tools. Write a sign, drink or throw potions, or sow seeds.</Text>
   <Text key="UI.Actions.AllChoices.13">Choose a direction or [5] / [.] for your feet. A single item is picked up immediately. Use [a] for containers or signs.</Text>
   <Text key="UI.Actions.AllChoices.14">Equip weapons, armor, accessories or pet gear. Check proficiency and resistances.</Text>
   <Text key="UI.Actions.AllChoices.15">Check your HP, body parts, wounds, lost limbs, resistances and mutations.</Text>
   <Text key="UI.Actions.AllChoices.16">Review attributes, skills, spell mastery and racial aptitudes.</Text>
   <Text key="UI.Actions.AllChoices.17">Choose one serving of food from your pack to eat.</Text>
   <Text key="UI.Actions.Drink">Choose a potion or water to drink.</Text>
+  <Text key="UI.Actions.Read">Read a spellbook, technique manual or scroll.</Text>
   <Text key="UI.Actions.AllChoices.18">Rest or sleep. Choose somewhere safe.</Text>
   <Text key="UI.Actions.AllChoices.19">Cast a spell or use a skill such as theft, detection or fishing.</Text>
   <Text key="UI.Actions.AllChoices.20">Ready your arrows and choose a target for your bow.</Text>
@@ -497,7 +499,7 @@ Natural healing  {0}%    Wounds {1}
 Prosthesis equipped. The part is lost again if it breaks.</Text>
   <Text key="UI.Healing.HealthRows.07">
 
-[I] Potions and scrolls    [m] Healing spells</Text>
+[q] Potions    [r] Scrolls    [m] Healing spells</Text>
   <Text key="UI.Healing.Health.01">Wounds</Text>
   <Text key="UI.Healing.Health.02">Resistances</Text>
   <Text key="UI.Healing.Health.03">Mutations</Text>
@@ -638,7 +640,7 @@ Defeat the dragon and receive the Blood of Immortality for {0}. You can keep adv
   <Text key="UI.Records.Help.14">02   Your first day</Text>
   <Text key="UI.Records.Help.15">Use [V] to locate the tavern. Walk to the entrance, stand beside someone and press [T] for rumors. Hire a mercenary for 35 G.
 
-Read the book of identification in [I]. Consider buying a book of fire arrows from a magic shop.
+[r] Read the book of identification. Consider buying a book of fire arrows from a magic shop.
 
 Choose a confirmed clue in [J] to see its location on the map.</Text>
   <Text key="UI.Records.Help.16">03   Moving and inspecting</Text>
@@ -665,10 +667,11 @@ Eating plants reveals their effects. Appraisal also reveals how they spread.
 Coat melee weapons or arrows with potions. Melee coatings last 10 to 50 hits based on skill.
 Appraise items to reveal their properties.
 Common through Epic items list up to two effects in the name.
+[r] Read a spellbook, technique manual or scroll.
 [W] Equip gear. [m] Spells and skills. Press Tab to switch. Theft targets nearby items, gear and belongings. Getting caught costs goodwill and alerts town guards. Cast an unknown spell once to learn its name.
 [J] Compare clues. [Shift+H] History. [Tab] Change tabs.</Text>
   <Text key="UI.Records.Help.22">06   Rest and danger</Text>
-  <Text key="UI.Records.Help.23">[R] Sleep. Carry a torch at night and sleep at an inn for safety. You die instantly if your head, neck, torso or brain reaches zero HP. Arm wounds lower accuracy. Leg wounds hinder dodging. Beware of cliffs, poison and extreme temperatures.
+  <Text key="UI.Records.Help.23">[Shift+R] Rest. Carry a torch at night and sleep at an inn for safety. You die instantly if your head, neck, torso or brain reaches zero HP. Arm wounds lower accuracy. Leg wounds hinder dodging. Beware of cliffs, poison and extreme temperatures.
 
 After death, two years pass. Continue in the same world as a surviving child or a new traveler.</Text>
   <Text key="UI.Records.Help.24">07   Reading symbols</Text>
@@ -686,7 +689,7 @@ Fire anywhere burns the entire rope. Creatures over the gap fall.
 [U] Head to the surface via known stairs</Text>
   <Text key="UI.Records.Help.41">10   Seas, rivers and rafts</Text>
   <Text key="UI.Records.Help.43">11   Recall</Text>
-  <Text key="UI.Records.Help.44">[I] Read a scroll of recall. [m] Cast Recall after learning it from a spellbook.
+  <Text key="UI.Records.Help.44">[r] Read a scroll of recall. [m] Cast Recall after learning it from a spellbook.
 
 Choose a town, village or dungeon you have visited on the map. Travel takes five turns. A rumor alone does not unlock a destination.</Text>
   <Text key="UI.Commands.Spells.01">Spells and skills    /    {0} MP    /    {1}</Text>
@@ -705,7 +708,7 @@ Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press
   <Text key="UI.Records.Help.63">21   Family and succession</Text>
   <Text key="UI.Records.Help.64">[Shift+P] Family tree
 [T] Propose to a close adult friend.
-[R] Rest beside your spouse.
+[Shift+R] Rest beside your spouse.
 
 After death, wait two seconds and press [Enter] to see the tombstone. Press [A] to advance two years. Choose a surviving child to inherit their body and skills.
 
@@ -721,12 +724,19 @@ Press [Enter] to continue after retiring.</Text>
 Use [Shift+F] for cooking over a fire or in a travel pot and for butchering carcasses. With [A] a butcher knife can harvest meat and organs from an unconscious target. This kills the target. Learn recipes with [T] or try two ingredients with seasoning.</Text>
   <Text key="UI.Records.Help.75">27   Smithing and tools</Text>
   <Text key="UI.Records.Help.77">28   Brewing and books</Text>
+  <Text key="UI.Records.Help.78">[T] Learn recipes at a magic shop.
+[Shift+F] Brew at an alchemy bench or bind a book at a writing desk.
+
+[r] Read a spellbook. Success grants 5–30 casts. Failure can cause confusion or a magical surge. Ordinary books last 3–5 readings. Powerful books last 1–2.
+
+[m] Gray spells have no casts left. Read the book again to replenish them.
+Ordinary magic scrolls are single-use.</Text>
   <Text key="UI.Records.Help.79">29   Farming and spread</Text>
   <Text key="UI.Records.Help.81">30   Potion and spell research</Text>
   <Text key="UI.Records.Help.83">31   Aiming and lingering effects</Text>
   <Text key="UI.Records.Help.84">Choose a visible enemy with [Shift+T] and [Enter]. Bows and ranged spells track the target until you lose sight of it. Clear with [Shift+T] and [Delete].
 
-Cast with [m] or use a scroll or potion from [I]. Move the cursor or use [Tab] to cycle, [Home] to center and [Enter] to cast. Rays pierce. Projectiles strike the first body. Place traps and mist on the ground. Explosions can hit you.</Text>
+Cast with [m], read a scroll with [r] or throw a potion from [I]. Move the cursor or use [Tab] to cycle, [Home] to center and [Enter] to cast. Rays pierce. Projectiles strike the first body. Place traps and mist on the ground. Explosions can hit you.</Text>
   <Text key="UI.Records.Help.85">32   Requests and rewards</Text>
   <Text key="UI.Records.Help.86">Press [Shift+J] beside a board (?) or talk to a resident with [T]. Deliver herbs, goods, meat or fresh fish, or hunt a named outlaw. Check the species and suggested waters before fishing. Keep the fish whole and raw.
 

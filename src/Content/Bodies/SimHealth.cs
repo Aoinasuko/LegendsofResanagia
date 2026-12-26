@@ -30,7 +30,7 @@ public partial class Actor
         get => Toxins?.Sum(d => d.Amount) ?? 0;
         set => Toxins = value > 0 ? [new(null, value)] : null;
     }
-    // These only exist while dispatching a chosen spell or potion. No menu state belongs in a save.
+    // Only directed treatment (a healing spell, scroll or temple) has a selection.
     internal int CareSlot = -1;
     internal Wound? CareWound;
 }
@@ -75,17 +75,50 @@ public static partial class Sim
         if (restored > 0) a.Wounds.RemoveAll(w => w.Loss == 0);
     }
 
-    public static void Heal(Game g, Actor a, int amount, Actor? source = null)
+    // Every injured part gets its own budget. Share it across wounds, including
+    // frostbite, redistributing any excess from small wounds to deeper ones.
+    static void MendWounds(Actor a, int slot, int amount)
     {
-        if (a.Passives.Contains("Undead") && amount > 0 && a.Alive)
+        if (AnatomyRules.Missing(a, slot)) return;
+        int restored = Math.Min(amount, a.MaxHp[slot] - a.Hp[slot]);
+        if (restored <= 0) return;
+        a.Hp[slot] += restored;
+        if (a.Wounds.Count == 0) return;
+        var wounds = a.Wounds.Where(w => w.Slot == slot && w.Loss > 0).OrderBy(w => w.Loss).ToArray();
+        for (int i = 0; i < wounds.Length; i++)
+        {
+            int share = Math.Min(wounds[i].Loss, restored / (wounds.Length - i));
+            wounds[i].Loss -= share;
+            restored -= share;
+        }
+        a.Wounds.RemoveAll(w => w.Loss == 0);
+    }
+
+    // A splash or a touch spell has no weapon hit roll. Prefer an exposed
+    // injury. An actual strike supplies its own slot, even if it severed a limb.
+    internal static int HealingContact(Game g, Actor a)
+    {
+        int slot = AnatomyRules.Urgent(a).FirstOrDefault(i =>
+            !AnatomyRules.Missing(a, i) && AnatomyRules.Surface(a, i) == i, -1);
+        return slot >= 0 ? slot : HitLocation(g, a);
+    }
+
+    public static void Heal(Game g, Actor a, int amount, Actor? source = null) =>
+        Heal(g, a, amount, source, null);
+
+    internal static void Heal(Game g, Actor a, int amount, Actor? source, int? contactSlot)
+    {
+        if (!a.Alive || amount <= 0) return;
+        if (a.Passives.Contains("Undead"))
         {
             a.CareWound = null;
             a.CareSlot = -1;
             if (source == g.Player && source != a && !a.Hostile && !a.Companion) Provoke(g, a);
-            Harm(g, source, a, 1, amount, "反転治癒", wound: "聖痕", impact: false);
+            Harm(g, source, a, contactSlot ?? 1, amount, "反転治癒", wound: "聖痕", impact: false);
             return;
         }
-        Heal(a, amount);
+        if (contactSlot is int slot) MendWounds(a, slot, amount);
+        else Heal(a, amount);
     }
 
     internal static void Heal(Actor a, int amount)
@@ -98,7 +131,7 @@ public static partial class Sim
         a.CareSlot = -1;
         if (selected != null) Treat(a, selected.Slot, amount * 3, false, selected);
         else if (slot >= 0) Treat(a, slot, amount * 2, false);
-        else for (int i = 0; i < a.Hp.Length; i++) Treat(a, i, amount, false);
+        else for (int i = 0; i < a.Hp.Length; i++) MendWounds(a, i, amount);
     }
 
     internal static void NaturalHeal(Actor a)

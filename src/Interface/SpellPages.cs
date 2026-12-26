@@ -155,7 +155,7 @@ internal sealed partial class Adventure
         return string.Join('\n', parts);
     }
 
-    static string ReactionText(Dose d, int bonus = 0)
+    static string ReactionText(Dose d, int bonus = 0, Encounter encounter = Encounter.Spell)
     {
         int power = Math.Clamp(d.Power + bonus, 1, 35);
         var effect = SharedEffects.Of(d.Effect);
@@ -163,6 +163,9 @@ internal sealed partial class Adventure
         string result = d.Effect >= Essence.Air
             ? Loc.T("ItemPage.Power", power, Loc.Label(effect.Name))
             : Flora.Amount(d.Effect, power);
-        return ArcLines(Exposure.DeliveryText(d, result), Loc.Label(effect.Description));
+        string description = d.Effect != Essence.Heal ? Loc.Label(effect.Description) :
+            Exposure.LocalHealing(d, encounter) ? Loc.T("ItemPage.ContactHealing", power) :
+            Loc.T("ItemPage.Healing", 2 * power, power);
+        return ArcLines(Exposure.DeliveryText(d, result), description);
     }
 }

@@ -5,7 +5,7 @@ namespace Resanagia;
 
 internal static class Program
 {
-    internal const string Release = "v0.08";
+    internal const string Release = "v0.09";
 
     [STAThread]
     internal static int Main(string[] args) => Start(args, new Store());
@@ -117,6 +117,8 @@ internal sealed class GameWindow : Form
         ForeColor = Color.FromArgb(255, 249, 223)
     };
     readonly System.Windows.Forms.Timer timer = new() { Interval = 80 };
+    readonly System.Windows.Forms.Timer stepTimer = new();
+    Keys heldDirection;
     Display? display;
     Point origin;
     Keys stopRepeat;
@@ -150,7 +152,12 @@ internal sealed class GameWindow : Form
         {
             soundtrack.Next();
             if (playingFrame) { DrawNextFrame(); return; }
-            if (session.Walking && ContainsFocus) { session.StepRoute(); Redraw(); }
+            if (session.Walking && ContainsFocus) { session.StepRoute(); Redraw(); Update(); }
+        };
+        stepTimer.Tick += (_, _) =>
+        {
+            if (heldDirection == Keys.None || !ContainsFocus || playingFrame) StopHeld();
+            else WalkHeld(first: false);
         };
         // Use the current Windows sound scheme only when enabled in-game.
         session.Signal = warning =>
@@ -159,7 +166,11 @@ internal sealed class GameWindow : Form
             catch (InvalidOperationException) { /* A notification must never block saving. */ }
         };
         Shown += (_, _) => { ApplyWindowMode(); Redraw(); timer.Start(); };
-        Deactivate += (_, _) => { if (session.Walking) { session.StopWalking(Loc.T("Window.FocusLost")); Redraw(); } };
+        Deactivate += (_, _) =>
+        {
+            StopHeld();
+            if (session.Walking) { session.StopWalking(Loc.T("Window.FocusLost")); Redraw(); }
+        };
         Resize += (_, _) => { if (WindowState != FormWindowState.Minimized) Redraw(); };
         FormClosing += (_, e) =>
         {
@@ -168,8 +179,31 @@ internal sealed class GameWindow : Form
     }
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { timer.Dispose(); soundtrack.Dispose(); display?.Dispose(); }
+        if (disposing) { stepTimer.Dispose(); timer.Dispose(); soundtrack.Dispose(); display?.Dispose(); }
         base.Dispose(disposing);
+    }
+
+    void StopHeld()
+    {
+        stepTimer.Stop();
+        heldDirection = Keys.None;
+    }
+
+    void WalkHeld(bool first)
+    {
+        bool moved = session.StepHeld(heldDirection, first);
+        Redraw();
+        // Invalidate alone lets Windows coalesce several moves into one paint.
+        Update();
+        if (!moved || playingFrame) { StopHeld(); return; }
+        stepTimer.Interval = first ? 200 : 60;
+        stepTimer.Start();
+    }
+
+    protected override void OnKeyUp(KeyEventArgs e)
+    {
+        if (Adventure.KeypadKey(e.KeyCode) == heldDirection) StopHeld();
+        base.OnKeyUp(e);
     }
     void DrawNextFrame()
     {
@@ -238,12 +272,13 @@ internal sealed class GameWindow : Form
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keys)
     {
+        bool repeat = (msg.LParam.ToInt64() & (1L << 30)) != 0;
+        if (!repeat) StopHeld();
         bool signature = session.IsSignature(keys);
         if (entry.Visible || keys.HasFlag(Keys.Alt) && !signature) return base.ProcessCmdKey(ref msg, keys);
         var key = keys & Keys.KeyCode;
         if (key is Keys.ShiftKey or Keys.ControlKey or Keys.Menu || keys.HasFlag(Keys.Control) && !signature) return true;
         // Confirmations and run starts require a fresh press. Never pass a stop key on to play.
-        bool repeat = (msg.LParam.ToInt64() & (1L << 30)) != 0;
         if (playingFrame)
         {
             if (repeat) return true;
@@ -253,6 +288,12 @@ internal sealed class GameWindow : Form
         if (repeat && (key == stopRepeat || session.Walking || session.BlockRepeat(key, keys.HasFlag(Keys.Shift)))) return true;
         // Only the separate navigation cluster carries the extended-key bit.
         if ((msg.LParam.ToInt64() & (1 << 24)) == 0) key = Adventure.KeypadKey(key);
+        if (!keys.HasFlag(Keys.Shift) && session.CanHoldDirection(key))
+        {
+            // Discard OS repeats, including any queued while the world was busy.
+            if (!repeat) { heldDirection = key; WalkHeld(first: true); }
+            return true;
+        }
         session.Key(signature ? keys : key, (keys & Keys.Shift) != 0);
         ApplyWindowMode();
         if (session.Exit) { Close(); return true; }

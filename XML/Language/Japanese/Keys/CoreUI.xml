@@ -13,6 +13,7 @@
   <Text key="UI.Shortcuts.Actions.06">食事</Text>
   <Text key="UI.Shortcuts.Drink">飲む</Text>
   <Text key="UI.Drink.Empty">飲める物がない</Text>
+  <Text key="UI.Read.Empty">読める物がない</Text>
   <Text key="UI.Eat.Title">食事    /    満腹度 {0}/100</Text>
   <Text key="UI.Eat.Empty">手持ちに食べ物がない</Text>
   <Text key="UI.Shortcuts.Actions.07">休息</Text>
@@ -45,7 +46,7 @@
   <Text key="UI.Shortcuts.Actions.35">ログ</Text>
   <Text key="UI.Shortcuts.Retire">引退</Text>
   <Text key="UI.Shortcuts.Actions.36">保存</Text>
-  <Text key="UI.Shortcuts.Allowed.01">上段 0・2～9 または Shift+英字&#10;B C D F G H I J M O P Q S T を除く</Text>
+  <Text key="UI.Shortcuts.Allowed.01">上段 0・2～9 または Shift+英字&#10;B C D F G H I J M O P Q R S T を除く</Text>
   <Text key="UI.Shortcuts.Label.01">未設定</Text>
   <Text key="UI.Shortcuts.Assign.01">この操作には追加キーを設定できない。</Text>
   <Text key="UI.Shortcuts.Assign.02">「{0}」の基本キーは使えません。</Text>
@@ -125,14 +126,15 @@
   <Text key="UI.Actions.AllChoices.09">1行動（速度依存）</Text>
   <Text key="UI.Actions.AllChoices.10">解錠　窃盗技能・器用&#10;解除に失敗すると罠が作動する。</Text>
   <Text key="UI.Actions.AllChoices.11">使う、身につける、しまう、共有する、置く、返品する、博物館に残す。</Text>
-  <Text key="UI.Actions.AllChoices.12">薬を飲む・投げる。本や巻物を読む。種をまく。看板・道標に書く。</Text>
+  <Text key="UI.Actions.AllChoices.12">薬を飲む・投げる。種をまく。看板・道標に書く。</Text>
   <Text key="UI.Actions.AllChoices.13">方角を選ぶ。足元は [5] か [.]。対象が1つならすぐ拾う。箱や看板は [a] で使う。</Text>
   <Text key="UI.Actions.AllChoices.14">武具と装飾品の着脱。ペットの防具、熟練度、耐性。</Text>
   <Text key="UI.Actions.AllChoices.15">部位HP・傷・欠損・耐性・変異。</Text>
   <Text key="UI.Actions.AllChoices.16">六大能力・技能・呪文・種族適性。</Text>
   <Text key="UI.Actions.AllChoices.17">手持ちの食料を選んで1つ食べる。</Text>
   <Text key="UI.Actions.Drink">ポーションや水を選んで飲む。</Text>
-  <Text key="UI.Actions.AllChoices.18">休息・睡眠。安全な場所を選ぶ。</Text>
+  <Text key="UI.Actions.Read">読書 魔法書 技術書 巻物 読む Read</Text>
+  <Text key="UI.Actions.AllChoices.18">休息 休憩 睡眠 眠る Rest</Text>
   <Text key="UI.Actions.AllChoices.19">魔法を唱える。窃盗、探知、釣りなどの技能も使える。</Text>
   <Text key="UI.Actions.AllChoices.20">矢を選んで弓で撃つ。</Text>
   <Text key="UI.Actions.AllChoices.21">次の射撃に使う矢の束を選ぶ。</Text>
@@ -2132,7 +2134,7 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Help.14">02   最初の一日</Text>
   <Text key="UI.Records.Help.15">[V] 酒場へ
 [T] 隣の相手と話す。噂を聞くか、傭兵を雇う。
-[I] 鑑定の魔法書を読む
+[r] 鑑定の魔法書を読む
 [J] 確実な情報を選んで地図を開く</Text>
   <Text key="UI.Records.Help.16">03   歩く・調べる</Text>
   <Text key="UI.Records.Help.17">矢印・テンキーで移動。敵なら攻撃、友好的な相手とは位置を入れ替える。
@@ -2157,12 +2159,13 @@ o  食卓    h  腰掛け
 薬は近接武器と矢にも塗れる。近接武器は技能に応じて10～50回命中すると剥がれる。
 未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
 [W] 装備
+[r] 魔法書・技術書・巻物を読む
 [m] 魔法・技能。Tabで切替。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
 窃盗は足元か隣の品・所持品・装備が対象。見つかると好感度が下がり、街では衛兵が追ってくる。
 [J] 情報。証言を集めて確度を上げる。入手済みの品は「不要な情報」へ。
 [Shift+H] 年代記   [Tab] 切替</Text>
   <Text key="UI.Records.Help.22">06   休息と危険</Text>
-  <Text key="UI.Records.Help.23">[R] 睡眠。夜は松明を。宿なら安全。
+  <Text key="UI.Records.Help.23">[Shift+R] 休息。夜は松明を。宿なら安全。
 
 頭・首・胴・脳の欠損で即死。腕の傷で命中、脚の傷で回避が下がる。
 
@@ -2225,7 +2228,7 @@ R 鉱石  ◆ 宝石  O 支柱
 
 筏なしでは最大3層沈む。息が切れると毎ターン胴に5ダメージ。橋なら歩いて渡れる。</Text>
   <Text key="UI.Records.Help.43">11   帰還</Text>
-  <Text key="UI.Records.Help.44">[I] 帰還の巻物を読む。
+  <Text key="UI.Records.Help.44">[r] 帰還の巻物を読む。
 [m] 魔法書で覚えた「帰還」を唱える。
 
 地図から訪れたことのある街、村、ダンジョンなどを選ぶ。転移には5ターンかかる。
@@ -2250,7 +2253,7 @@ R 鉱石  ◆ 宝石  O 支柱
 [Tab] 耐性・変異
 
 内傷は外側の損傷の半分。
-治癒量は全身で等倍、部位で2倍、傷で3倍。
+飲むと全体HPと全身の傷が癒える。接触では触れた部位だけが癒える。
 
 欠損は再生の薬・術か教会で治す。義手・義足は雑貨屋で買い [I] で装着。</Text>
   <Text key="UI.Records.Help.51">15   武具と熟練度</Text>
@@ -2296,7 +2299,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.63">21   家族と継承</Text>
   <Text key="UI.Records.Help.64">[Shift+P] 家系
 [T] 親しい成人に求婚
-[R] 伴侶のそばで特別な休息
+[Shift+R] 伴侶のそばで特別な休息
 
 死亡時は2秒待って [Enter] で墓碑へ。
 墓碑で [A] を押すと2年進む。存命の子を選べば、その子の身体と技能で再開。
@@ -2339,7 +2342,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.78">[T] 魔法店で製法を習う
 [Shift+F] 調薬台で製薬、写本机で製本
 
-[I] [A] 魔法書を読む。成功で5～30回分。失敗すると混乱や暴走もある。
+[r] 魔法書を読む。成功で5～30回分。失敗すると混乱や暴走もある。
 通常の本は3～5回、強い術は1～2回で崩れる。
 
 [m] 灰色の術は残り0回。再読で補充。
@@ -2359,7 +2362,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.84">[Shift+T] 敵を指定   [Delete] 解除
 射撃と攻撃魔法は標的を追う。見失うと解除。
 
-[m] 魔法   [I] 巻物・投薬
+[m] 魔法   [r] 巻物   [I] 投薬
 方向で照準   [Tab] 標的   [Home] 足元
 発動
 

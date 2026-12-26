@@ -33,7 +33,6 @@ internal sealed partial class Adventure
     // never on a hidden spell, poison, blessing or application method.
     static string? UseVerb(Kind kind) => kind switch
     {
-        Kind.Book or Kind.Scroll or Kind.Manual => Loc.T("UI.UseItems.UseVerb.01"),
         Kind.Food => Loc.T("UI.UseItems.UseVerb.02"),
         Kind.Potion => Loc.T("UI.UseItems.UseVerb.03"),
         Kind.Torch => Loc.T("UI.UseItems.UseVerb.05"),
@@ -57,10 +56,7 @@ internal sealed partial class Adventure
         void Perform() => Act(() => Society.Use(g, item));
         void Prepare()
         {
-            if (Recall.IsScroll(item)) { OpenRecall(item, cancel); return; }
-            if (item.WonderId.Length > 0 ? Wonders.NeedsHealing(item) :
-                item.Kind is Kind.Potion or Kind.Scroll && (item.Effect is "治癒" or "解毒" ||
-                    item.Formula is { Spell: false } f && f.Effects.Any(e => e.When != Trigger.滞在 && e.Effect == Essence.Heal)))
+            if (item.Kind == Kind.Scroll && item.Effect == "治癒" && item.Formula == null)
                 Healing(Perform, cancel);
             else Perform();
         }
@@ -69,7 +65,7 @@ internal sealed partial class Adventure
 
     bool UsableItem(Item item, bool carried)
     {
-        if (Markets.Unpaid(item) || item.Kind == Kind.Wand) return false;
+        if (Markets.Unpaid(item) || item.Kind == Kind.Wand || ReadingKind(item.Kind)) return false;
         if (Wonders.IsArtifact(item)) return carried;
         if (Journals.IsPage(item)) return carried;
         if (ItemDefinitions.Behavior(item) is Item_Usable) return carried && item.Durability > 0;
@@ -94,6 +90,44 @@ internal sealed partial class Adventure
 
     bool HasUsableItem() => P.Bag.Any(i => UsableItem(i, true)) ||
         g.Ground.Any(i => AtFeet(i) && UsableItem(i, false));
+
+    static bool ReadingKind(Kind kind) => kind is Kind.Book or Kind.Scroll or Kind.Manual;
+
+    static bool Readable(Item item) => ReadingKind(item.Kind) && !Markets.Unpaid(item) &&
+        (item.Kind != Kind.Book || item.ReadsLeft > 0) &&
+        (ItemDefinitions.Behavior(item) is not Item_Usable || item.Durability > 0);
+
+    void ReadMenu()
+    {
+        var entries = new List<Row>();
+        foreach (var (item, count) in Inventory.Stacks(P.Bag.Where(Readable)))
+        {
+            string label = $"{Symbol(item)} {item.Label}" + (count > 1 ? $"  ×{count}" : "") + ItemSuffix(item);
+            entries.Add(new(label, ItemText(item, true), () => ReadItem(item, ResumeItemMenu()),
+                Hue(item), ItemOnly: true, SortItem: item, SortCount: count));
+        }
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Read.Empty"), "", null, Dim, Placeholder: true));
+        Open(Loc.T("UI.UseItems.UseVerb.01"), entries);
+    }
+
+    void ReadItem(Item item, Action cancel)
+    {
+        if (!P.Bag.Contains(item) || !Readable(item)) { cancel(); return; }
+        if (Journals.IsPage(item)) { JournalMenu(item, cancel); return; }
+        void Read()
+        {
+            // An unidentified scroll must not reveal its spell through a target picker.
+            if (Recall.IsScroll(item)) OpenRecall(item, cancel);
+            else if (!item.Identified || ItemDefinitions.Behavior(item) is Item_Usable || Wonders.IsArtifact(item))
+                Act(() => Society.Use(g, item));
+            else if (item.Kind == Kind.Scroll && item.WonderId.Length == 0 && item.Effect == Wands.ChargeSpell)
+                ChargeMenu(cancel, scroll: item);
+            else if (item.Kind == Kind.Scroll && item.WonderId.Length == 0 && item.Formula is { Spell: true } spell && item.Effect == spell.Name)
+                AimSpell(spell, item, cancel);
+            else UseWithRisk(item, cancel);
+        }
+        ConfirmUnidentified(item, Read, cancel);
+    }
 
     IEnumerable<Item> CarriedFood() => P.Bag.Where(item => item.Kind == Kind.Food && UsableItem(item, true));
     bool CanForage() => P.Hunger < 100 && Sim.Edible(g, P.X, P.Y, P.Z);

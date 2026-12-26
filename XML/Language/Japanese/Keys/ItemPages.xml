@@ -73,7 +73,8 @@
   <Text key="ItemPage.Potion">【薬の性質】</Text>
   <Text key="ItemPage.Thrown">投擲時は自分・仲間も対象。</Text>
   <Text key="ItemPage.Healing">全体HP +{0}
-全身 各部位 +{1}　部位 +{0}　傷 +{2}</Text>
+全身の傷を各部位 +{1} ずつ癒す。</Text>
+  <Text key="ItemPage.ContactHealing">触れた部位の傷を{0}回復する。</Text>
   <Text key="ItemPage.Cleanse">体内の毒を最大{0}減らす。残った毒は消えない。</Text>
   <Text key="ItemPage.AntidoteHeal">治癒  強度{0}&#10;全体HPを{1}回復し、傷を癒す。</Text>
   <Text key="ItemPage.Mana">自分のMPを{0}回復する。</Text>

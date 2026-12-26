@@ -123,7 +123,7 @@ public static partial class Sim
             }
             if (!Applies(g, rule.Chance, ward, spell)) continue;
             if (rule.Effect is { } shared)
-                Flora.Apply(g, target, shared, rule.Amount, attacker, magic, SharedEffects.Seed(g, attack.Name, (int)shared));
+                Flora.Apply(g, target, shared, rule.Amount, attacker, magic, SharedEffects.Seed(g, attack.Name, (int)shared), contactSlot: slot);
             else if (rule.Op == EffectOp.Cut) wound = "切傷";
             else if (rule.Op == EffectOp.Frostbite) wound = "凍傷";
             else if (rule.Op == EffectOp.HolyBurn)

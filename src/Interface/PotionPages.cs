@@ -52,7 +52,7 @@ internal sealed partial class Adventure
             int bonus = Discipline.Bonus(vial);
             bool targeted = Effect_Enhance.Targeted(f);
             foreach (var d in f.Effects.Where(DirectDose))
-                yield return (targeted ? "Use" : "Drink", ReactionText(d, bonus));
+                yield return (targeted ? "Use" : "Drink", ReactionText(d, bonus, Encounter.Swallow));
             if (!targeted && vial.Rarity != Rarity.Unique)
             {
                 // A thrown vial reaches everyone nearby. Only a field that
@@ -74,7 +74,7 @@ internal sealed partial class Adventure
             int power = vial.EffectivePower;
             string text = vial.Effect switch
             {
-                "治癒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Healing", 2 * power, power, 3 * power)),
+                "治癒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Healing", 2 * power, power)),
                 "解毒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Cleanse", power),
                     power >= 2 ? Loc.T("ItemPage.AntidoteHeal", power / 2, 2 * (power / 2)) : ""),
                 "魔力" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Mana", power)),

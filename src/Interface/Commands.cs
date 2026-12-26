@@ -63,7 +63,8 @@ internal sealed partial class Adventure
             case Keys.Shift | Keys.S: SaveAtExit(); break;
             case Keys.Y: Act(() => Sim.ToggleBoat(g)); break;
             case Keys.M: Spells(); break;
-            case Keys.R: RestOptions(false); break;
+            case Keys.R: ReadMenu(); break;
+            case Keys.Shift | Keys.R: RestOptions(false); break;
             case Keys.Enter: ActionMenu(false); break;
             case Keys.Tab: ActionMenu(true); break;
             case Keys.T: Interact(); break;
@@ -170,16 +171,12 @@ internal sealed partial class Adventure
         if (Markets.Unpaid(i)) { ReturnMerchandise(i, index); return; }
         var actions = new List<Row>();
         string details = ItemText(i, true);
-        void Use()
+        if (ReadingKind(i.Kind))
         {
-            if (i.Kind == Kind.Scroll && i.Formula is { Spell: true } scroll && i.WonderId.Length == 0 && i.Effect == scroll.Name)
-            {
-                AimSpell(scroll, i, () => ItemMenu(i, index));
-                return;
-            }
-            UseWithRisk(i, () => ItemMenu(i, index));
+            if (Readable(i))
+                actions.Add(new(Loc.T(Journals.IsPage(i) ? "Page.Open" : "UI.UseItems.UseVerb.01"), details,
+                    () => ReadItem(i, () => ItemMenu(i, index)), Aqua));
         }
-        if (Recall.IsScroll(i)) actions.Add(new(UseVerb(Kind.Scroll)!, details, Use, Aqua));
         else if (i.Kind is Kind.Weapon or Kind.Armor) AddEquipActions(actions, i, index);
         else if (Wonders.IsUrn(i))
             actions.Add(new(Loc.T(i.NameKnown ? "Artifact.Choose" : "UI.Commands.ItemMenu.01"), details,
@@ -212,8 +209,6 @@ internal sealed partial class Adventure
         }
         else if (i.Kind == Kind.Potion && i.Formula is { Spell: false } coating && Effect_Enhance.Targeted(coating))
             actions.Add(new(Loc.T("Infusion.Coat"), details, () => Infuse(coating, i, () => ItemMenu(i, index)), Aqua));
-        else if (i.Kind == Kind.Scroll && i.Effect == Wands.ChargeSpell && i.WonderId.Length == 0)
-            actions.Add(new(Loc.T("UI.Commands.ItemMenu.03"), details, () => ChargeMenu(() => ItemMenu(i, index), scroll: i), Aqua));
         else if (i.Kind == Kind.Seed)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.04"), details, () => ItemSubmenu(() => PlantSeedMenu(i)), Moss));
         else if (i.Kind == Kind.Arrow)
@@ -245,7 +240,8 @@ internal sealed partial class Adventure
         else if (i.Kind == Kind.Sign) SignActions(i, actions);
         else if (i.Kind == Kind.Cage) actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), details, () => Act(() => Society.Drop(g, i)), Gold));
         else if (i.Kind is not (Kind.Blood or Kind.Material or Kind.Gold) && !Arrows.Oil(i.Effect) && i.Effect != "白紙")
-            actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), details, Use, Hue(i)));
+            actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), details,
+                () => UseWithRisk(i, () => ItemMenu(i, index)), Hue(i)));
         if (i.Identified && i.Kind == Kind.Potion && i.Formula is { Spell: false } fluid && !Effect_Enhance.Targeted(fluid))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.13"), details, () => AimPotion(i, index), Aqua));
         if (useOnly)

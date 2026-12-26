@@ -22,6 +22,27 @@ internal sealed partial class Adventure
         unknown = approach = nextLeg = null;
     }
 
+    internal bool CanHoldDirection(Keys key) => page == Page.Play && !PendingInput && !Editing &&
+        !Walking && Direction(key) != (0, 0);
+
+    // The first press is still a manual move (including a bump attack or a
+    // trap prompt). Only subsequent steps are subject to walking safeguards.
+    internal bool StepHeld(Keys key, bool first)
+    {
+        if (!CanHoldDirection(key)) return false;
+        var (dx, dy) = Direction(key);
+        int x = P.X + dx, y = P.Y + dy;
+        if (first) BeginWalk(false);
+        else if ((WalkInterruption() ?? BlockedStep(x, y)) is { } reason)
+        {
+            g.Log(Loc.T("UI.Walking.StopWalking.01") + reason);
+            return false;
+        }
+        Key(key);
+        return CanHoldDirection(key) && P.Alive && P.Distance(x, y, walkZ) == 0 &&
+            walkWarning == g.FlasiaAlerts && walkHits == g.PlayerHits;
+    }
+
     void StartRun(int dx, int dy)
     {
         if (page != Page.Play || Math.Max(Math.Abs(dx), Math.Abs(dy)) != 1) return;

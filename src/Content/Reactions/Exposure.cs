@@ -157,12 +157,18 @@ internal static class Exposure
         };
     }
 
-    public static bool Apply(Game g, Actor target, Dose d, Encounter encounter, int bonus = 0, Actor? source = null, bool magic = false)
+    public static bool LocalHealing(Dose dose, Encounter encounter) =>
+        dose.Effect == Essence.Heal && dose.When == Trigger.接触 && encounter != Encounter.Swallow;
+
+    public static bool Apply(Game g, Actor target, Dose d, Encounter encounter, int bonus = 0, Actor? source = null, bool magic = false, int? hitSlot = null)
     {
         if (!target.Alive || !Enters(g, target, d, encounter) || d.Chance < 100 && g.Roll(100) >= d.Chance)
             return false;
         if (d.Content is { } content) g.Payloads.TryAdd(Sim.PayloadKey(d.Effect, d.Seed), content);
-        Flora.Apply(g, target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), source, magic || encounter == Encounter.Spell, d.Seed);
+        // Drinking also activates contact doses. Once swallowed, even these
+        // heal internally. An internal dose on an arrow likewise ignores the hit slot.
+        int? contact = LocalHealing(d, encounter) ? hitSlot ?? Sim.HealingContact(g, target) : null;
+        Flora.Apply(g, target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), source, magic || encounter == Encounter.Spell, d.Seed, contactSlot: contact);
         return true;
     }
 

@@ -39,9 +39,6 @@ internal static partial class Wonders
         return item;
     }
 
-    public static bool NeedsHealing(Item item) =>
-        item.Kind == Kind.Potion && Of(item)?.Boon?.Effect == Blessing.Heal;
-
     static string ConditionName(Window when) => when switch
     {
         Window.Always => Loc.T("Text.Wonders.ConditionName.01"),
@@ -143,12 +140,12 @@ internal static partial class Wonders
         ApplyBlessing(g, g.Player, effect, boon.Power, extendLight: false);
     }
 
-    internal static void ApplyBlessing(Game g, Actor p, Essence effect, int amount, bool extendLight = true, Actor? source = null)
+    internal static void ApplyBlessing(Game g, Actor p, Essence effect, int amount, bool extendLight = true, Actor? source = null, int? contactSlot = null)
     {
         if (!p.Alive || amount <= 0) return;
         switch (effect)
         {
-            case Essence.Heal: Sim.Heal(g, p, amount, source); break;
+            case Essence.Heal: Sim.Heal(g, p, amount, source, contactSlot); break;
             case Essence.Mana: p.Mp = Math.Min(p.MaxMp, p.Mp + amount); break;
             case Essence.Antidote: Sim.Detox(p, amount); break;
             case Essence.Food: p.Hunger = Math.Min(100, p.Hunger + amount); break;

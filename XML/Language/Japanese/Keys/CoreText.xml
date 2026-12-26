@@ -435,7 +435,7 @@
   <Text key="Text.SocietyEquipment.Describe.15">何かの突然変異を起こす。</Text>
   <Text key="Text.SocietyEquipment.Describe.16">ただの水。火を消せる。</Text>
   <Text key="Text.SocietyEquipment.Describe.17">有毒な液体。飲むと危険。</Text>
-  <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}　全身・部位・傷</Text>
+  <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}　全体HPと全身の傷</Text>
   <Text key="Text.SocietyEquipment.Describe.19">
 術の強さ {0}</Text>
   <Text key="Text.SocietyEquipment.Describe.20">視界内の最寄りの敵を攻撃。</Text>

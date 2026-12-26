@@ -2,7 +2,7 @@
 <Effects>
   <!-- sources は抽選を許す用途。省略時はすべて。Potion Spell Wand Scroll Plant Skill を空白で区切る。 -->
   <!-- pool は候補入りの確率。100 は出やすい、60 は出にくい、30 は稀。発動率とは独立。 -->
-  <Effect id="Heal" pool="100" name="治癒" itemName="治癒" element="神聖" harmful="false" risk="1" description="傷と全体HPを回復する" />
+  <Effect id="Heal" pool="100" name="治癒" itemName="治癒" element="神聖" harmful="false" risk="1" description="体内では全体HPと全身の傷を、接触では触れた部位の傷を癒す" />
   <Effect id="Mana" pool="100" name="魔力回復" itemName="魔力回復" element="魔法" harmful="false" risk="1" description="MPを回復する" />
   <Effect id="Antidote" pool="100" name="解毒" itemName="解毒" element="神聖" harmful="false" risk="1" description="毒の量を減らす" />
   <Effect id="Light" pool="100" name="灯明" itemName="灯明" element="火炎" harmful="false" risk="1" description="周囲を照らす" />

@@ -131,7 +131,8 @@ public static partial class Sim
         void Apply(FlowHead cell, Essence effect, int power)
         {
             var a = g.Player.Distance(cell.X, cell.Y, cell.Z) == 0 ? g.Player : g.Occupant(cell.X, cell.Y, cell.Z);
-            if (a is { Alive: true }) Flora.Apply(g, a, effect, power, Originator(g, from.Owner));
+            if (a is { Alive: true }) Flora.Apply(g, a, effect, power, Originator(g, from.Owner),
+                contactSlot: effect == Essence.Heal ? HealingContact(g, a) : null);
         }
         if (rule.Contact is { } effect) Apply(to, effect, rule.Power);
         if (rule.Handler is { } handler) WorldMod.Notify(g, handler, () => handler.OnAdvanced(g, from, to));
